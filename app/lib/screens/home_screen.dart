@@ -27,7 +27,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Piano'),
+        title: const Text('Musiccella'),
         actions: [
           IconButton(
             tooltip: 'Instrument setup',

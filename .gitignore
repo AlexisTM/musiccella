@@ -26,3 +26,6 @@ coverage/
 
 # Golden test diffs from failed runs
 **/test/failures/
+
+# Written by flauk (make link).
+pubspec_overrides.yaml

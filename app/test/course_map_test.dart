@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:piano/curriculum/course.dart';
-import 'package:piano/screens/course_map_screen.dart';
-import 'package:piano/screens/lesson_screen.dart';
-import 'package:piano/state/providers.dart';
-import 'package:piano/theme.dart';
+import 'package:musiccella/curriculum/course.dart';
+import 'package:musiccella/screens/course_map_screen.dart';
+import 'package:musiccella/screens/lesson_screen.dart';
+import 'package:musiccella/state/providers.dart';
+import 'package:musiccella/theme.dart';
 
 Map<String, int> _stars() {
   int steps(String id) =>

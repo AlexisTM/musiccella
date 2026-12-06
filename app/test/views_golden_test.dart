@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:notation_render/notation_render.dart' show bravuraFontFamily;
-import 'package:piano/views/keyboard.dart';
-import 'package:piano/views/player_views.dart';
+import 'package:musiccella/views/keyboard.dart';
+import 'package:musiccella/views/player_views.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 

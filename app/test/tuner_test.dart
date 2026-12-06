@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
-import 'package:piano/data/db.dart';
-import 'package:piano/screens/tuner_screen.dart';
-import 'package:piano/state/providers.dart';
-import 'package:piano/state/services.dart';
-import 'package:piano/state/tuning.dart';
-import 'package:piano/theme.dart';
-import 'package:piano/views/tuner_meter.dart';
+import 'package:musiccella/data/db.dart';
+import 'package:musiccella/screens/tuner_screen.dart';
+import 'package:musiccella/state/providers.dart';
+import 'package:musiccella/state/services.dart';
+import 'package:musiccella/state/tuning.dart';
+import 'package:musiccella/theme.dart';
+import 'package:musiccella/views/tuner_meter.dart';
 
 TunerReading _reading(int pitch, double cents) =>
     TunerReading(hz: 440.0 * (1 + cents / 1731), confidence: 0.95, pitch: pitch, cents: cents);

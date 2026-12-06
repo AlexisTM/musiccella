@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
-import 'package:piano/curriculum/course.dart';
+import 'package:musiccella/curriculum/course.dart';
 import 'package:score_io/score_io.dart';
 import 'package:yaml/yaml.dart';
 

@@ -9,13 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:piano/app.dart';
-import 'package:piano/data/db.dart';
-import 'package:piano/platform/device_info.dart';
-import 'package:piano/screens/tuner_screen.dart';
-import 'package:piano/state/providers.dart';
-import 'package:piano/views/keyboard.dart';
-import 'package:piano/views/player_views.dart';
+import 'package:musiccella/app.dart';
+import 'package:musiccella/data/db.dart';
+import 'package:musiccella/platform/device_info.dart';
+import 'package:musiccella/screens/tuner_screen.dart';
+import 'package:musiccella/state/providers.dart';
+import 'package:musiccella/views/keyboard.dart';
+import 'package:musiccella/views/player_views.dart';
 import 'package:score_model/score_model.dart';
 
 /// Drives the real desktop app (native audio included) the way a phone,
