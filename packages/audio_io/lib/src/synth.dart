@@ -175,6 +175,15 @@ class NativeSynth implements SoundSink {
   @override
   void scheduleClick(Timestamp at, {bool accent = false}) => clickAtFrame(frameOf(at), accent: accent);
 
+  /// Drops queued events after [frame]; voices already sounding keep sounding.
+  void cancelAfterFrame(int frame) {
+    own.cancelAfter(frame);
+    _post(evCancelAfter, 0, 0, 0, frame);
+  }
+
+  @override
+  void cancelScheduledAfter(Timestamp t) => cancelAfterFrame(frameOf(t));
+
   /// Cancels everything scheduled, lifts the pedal and fades all voices out.
   @override
   void allNotesOff() {

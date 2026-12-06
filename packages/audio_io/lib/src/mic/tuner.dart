@@ -1,0 +1,421 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:score_model/score_model.dart';
+
+import '../dsp/partials.dart';
+import '../dsp/pitch_tracker.dart';
+
+/// A steady pitch heard by the [Tuner]: the nearest note and how far off it is.
+class TunerReading {
+  const TunerReading({
+    required this.hz,
+    required this.confidence,
+    required this.pitch,
+    required this.cents,
+    this.targetHz,
+    this.fit,
+  });
+
+  /// The first partial, what is heard as the pitch.
+  final double hz;
+
+  /// 0..1, from the pitch tracker.
+  final double confidence;
+
+  /// Nearest sounding MIDI pitch.
+  final int pitch;
+
+  /// Signed offset from the target of [pitch], -50..50.
+  final double cents;
+
+  /// Where the first partial of [pitch] should be.
+  final double? targetHz;
+
+  /// The partials and stiffness measured, once the note has held long enough.
+  final PartialFit? fit;
+
+  /// Inharmonicity of the string, when measured.
+  double? get b => fit?.b;
+
+  @override
+  String toString() =>
+      'TunerReading($pitch ${cents >= 0 ? '+' : ''}${cents.toStringAsFixed(1)} cents, ${hz.toStringAsFixed(2)} Hz)';
+}
+
+/// Instrument tuner on raw mic blocks. The plain pitch tracker runs on a
+/// sliding frame every [hop], gated on level and confidence, and finds the
+/// note. Every [liveSeconds] the partials of the last fraction of a second
+/// are fitted with the string's stiffness held, which follows a tuning pin
+/// as it turns. Every [analysisSeconds] a longer fit over everything held
+/// since the attack measures the stiffness itself, for [TunerReading.fit].
+class Tuner {
+  Tuner({
+    this.sampleRate = 48000,
+    this.range = const PitchRange(21, 108),
+    this.stretchCentsPerOctave = 0,
+    this.referenceHz = 440,
+    this.hop = 1024,
+    this.minConfidence = 0.85,
+    this.smoothHops = 5,
+    this.minHops = 3,
+    this.releaseHops = 4,
+    this.target,
+    this.priorB,
+    this.analysisSeconds = 0.25,
+    this.attackSeconds = 0.08,
+    this.maxWindowSeconds = 1.5,
+    this.restartCents = 6,
+    this.liveSeconds = 0.04,
+    this.smoothSeconds = 0.08,
+    PitchAlgorithm algorithm = PitchAlgorithm.yin,
+  }) {
+    _minHz = 0.9 * _equalHz(range.low);
+    _maxHz = math.min(1.1 * _equalHz(range.high), sampleRate / 4.0);
+    _tracker = PitchTracker(sampleRate: sampleRate, minHz: _minHz, maxHz: _maxHz, algorithm: algorithm);
+    _frame = Float32List(_tracker.frameLength);
+    _seg = Float64List(_tracker.frameLength);
+    _hopBuf = Float32List(hop);
+    var cap = 1;
+    while (cap < maxWindowSeconds * sampleRate + 2 * hop) {
+      cap <<= 1;
+    }
+    _ring = Float32List(cap);
+    _analyzer = PartialAnalyzer(sampleRate: sampleRate);
+    _liveAnalyzer = PartialAnalyzer(sampleRate: sampleRate, maxPartials: 12);
+  }
+
+  final int sampleRate;
+
+  /// Sounding range of the instrument; bounds the tracker's search.
+  final PitchRange range;
+  final double stretchCentsPerOctave;
+
+  /// Frequency of A4.
+  final double referenceHz;
+  final int hop;
+  final double minConfidence;
+
+  /// Hops in the median window.
+  final int smoothHops;
+
+  /// Pitched hops needed before a reading shows.
+  final int minHops;
+
+  /// Unpitched hops before the reading clears.
+  final int releaseHops;
+
+  /// Target first partial of each pitch; equal temperament with the stretch
+  /// when null.
+  final double Function(int pitch)? target;
+
+  /// Expected inharmonicity of each pitch, to aim the partial search.
+  final double Function(int pitch)? priorB;
+
+  /// How often the held note's partials are fitted.
+  final double analysisSeconds;
+
+  /// Start of a note left out of the fit: hammer noise and the pitch glide of a hard strike.
+  final double attackSeconds;
+
+  /// Longest stretch of a note fitted at once.
+  final double maxWindowSeconds;
+
+  /// The live pitch moving this far from the long fit (a tuning pin turning)
+  /// restarts the long fit, so it measures the string as it is now.
+  final double restartCents;
+
+  /// How often the displayed pitch updates.
+  final double liveSeconds;
+
+  /// Time constant smoothing the displayed pitch.
+  final double smoothSeconds;
+
+  late final double _minHz, _maxHz;
+  late final PitchTracker _tracker;
+  late final Float32List _frame;
+  late final Float64List _seg;
+  int _segLen = 0;
+  final Map<int, Float64List> _hann = {};
+  late final Float32List _hopBuf;
+  int _hopFill = 0;
+  double _floorDb = -90;
+  final List<double> _midis = [];
+  final List<double> _confidences = [];
+  int _missed = 0;
+  TunerReading? _reading;
+  late final Float32List _ring;
+  int _written = 0;
+  late final PartialAnalyzer _analyzer;
+
+  /// With the stiffness known, a dozen partials pin the pitch, and fewer
+  /// partials let the audio be decimated further.
+  late final PartialAnalyzer _liveAnalyzer;
+  Float64List _window = Float64List(0);
+  double _prevDb = -120;
+  int? _heldPitch;
+  int _noteStart = 0;
+  int _lastFit = -1 << 40;
+  PartialFit? _fit;
+
+  /// Start of the long fit's window: the attack, or the last pin move.
+  int _fitStart = 0;
+
+  /// Stiffness last measured on this note, kept across pin moves.
+  double? _b;
+  int _lastLive = -1 << 40;
+  double? _liveLog;
+
+  double get _octaveScale => (1200 + stretchCentsPerOctave) / 1200;
+
+  double _equalHz(num pitch) => referenceHz * math.pow(2, (pitch - 69) / 12 * _octaveScale);
+
+  /// Target first partial of [pitch].
+  double targetHz(int pitch) => target?.call(pitch) ?? _equalHz(pitch);
+
+  /// Latest smoothed reading, null when nothing steady is heard.
+  TunerReading? get reading => _reading;
+
+  /// Feeds captured samples and returns the reading after them.
+  TunerReading? process(Float32List samples) {
+    final mask = _ring.length - 1;
+    for (var k = 0; k < samples.length; k++) {
+      _ring[(_written + k) & mask] = samples[k];
+    }
+    var i = 0;
+    while (i < samples.length) {
+      final n = math.min(hop - _hopFill, samples.length - i);
+      _hopBuf.setRange(_hopFill, _hopFill + n, samples, i);
+      _hopFill += n;
+      i += n;
+      if (_hopFill == hop) {
+        _hopFill = 0;
+        _frame.setRange(0, _frame.length - hop, _frame, hop);
+        _frame.setRange(_frame.length - hop, _frame.length, _hopBuf);
+        _step(_written + i);
+      }
+    }
+    _written += samples.length;
+    return _reading;
+  }
+
+  /// One hop ending at sample [end].
+  void _step(int end) {
+    var energy = 0.0;
+    for (var k = _frame.length - hop; k < _frame.length; k++) {
+      energy += _frame[k] * _frame[k];
+    }
+    final db = 10 * math.log(energy / hop + 1e-12) / math.ln10;
+    if (db > _prevDb + 6) _onset(end - hop);
+    _prevDb = db;
+    _floorDb = db < _floorDb ? db : _floorDb + 0.02;
+    final e = db > math.max(-55.0, _floorDb + 9) ? _tracker.estimate(_trackFrame()) : null;
+    // A tone just outside the search band pins the tracker to the band edge.
+    if (e == null || e.confidence < minConfidence || e.hz < 1.02 * _minHz || e.hz > 0.98 * _maxHz) {
+      if (++_missed >= releaseHops) _clear();
+      return;
+    }
+    _missed = 0;
+    _midis.add(69 + 12 * (math.log(e.hz / referenceHz) / math.ln2) / _octaveScale);
+    _confidences.add(e.confidence);
+    if (_midis.length > smoothHops) {
+      _midis.removeAt(0);
+      _confidences.removeAt(0);
+    }
+    if (_midis.length < minHops) return;
+    final m = (List.of(_midis)..sort())[_midis.length ~/ 2];
+    if (m.round() != _heldPitch) {
+      _heldPitch = m.round();
+      _onset(end - minHops * hop);
+    }
+    final heard = referenceHz * math.pow(2, (m - 69) / 12 * _octaveScale).toDouble();
+    if (end - _lastFit >= analysisSeconds * sampleRate) {
+      final f = _analyse(end, heard);
+      if (f != null) {
+        _fit = f;
+        _b = f.b;
+      }
+    }
+    if (end - _lastLive >= liveSeconds * sampleRate) {
+      _lastLive = end;
+      final rough = _liveLog == null ? (_fit?.fundamentalHz ?? heard) : math.pow(2, _liveLog!).toDouble();
+      final live = _analyse(end, rough, live: true);
+      if (live != null) {
+        final l = math.log(live.fundamentalHz) / math.ln2;
+        final a = 1 - math.exp(-liveSeconds / smoothSeconds);
+        _liveLog = _liveLog == null ? l : _liveLog! + a * (l - _liveLog!);
+        final f = _fit;
+        if (f != null && (l - math.log(f.fundamentalHz) / math.ln2).abs() * 1200 > restartCents) {
+          _fit = null;
+          _fitStart = end;
+          _lastFit = -1 << 40;
+        }
+      }
+    }
+    // Until the first live fit, the tracker's period (sharp on stiff strings) is refined on the fundamental alone.
+    final hz = _liveLog != null
+        ? math.pow(2, _liveLog!).toDouble()
+        : (_fit?.fundamentalHz ?? _fundamental(heard) ?? heard);
+    final pitch = _nearest(hz);
+    final aim = targetHz(pitch);
+    _reading = TunerReading(
+      hz: hz,
+      confidence: _confidences.reduce((a, b) => a + b) / _confidences.length,
+      pitch: pitch,
+      cents: (1200 * math.log(hz / aim) / math.ln2).clamp(-50.0, 50.0),
+      targetHz: aim,
+      fit: _fit,
+    );
+  }
+
+  /// The whole frame finds any note in range; while one is held, four of its
+  /// periods are enough to follow it and to notice a move to the octave below.
+  Float32List _trackFrame() {
+    final r = _reading;
+    if (r == null) return _frame;
+    var n = 1024;
+    while (n < 4 * sampleRate / r.hz && n < _frame.length) {
+      n <<= 1;
+    }
+    return n >= _frame.length ? _frame : Float32List.sublistView(_frame, _frame.length - n);
+  }
+
+  void _onset(int at) {
+    _noteStart = at;
+    _fitStart = at + (attackSeconds * sampleRate).round();
+    _fit = null;
+    _b = null;
+    _lastFit = -1 << 40;
+    _lastLive = -1 << 40;
+    _liveLog = null;
+  }
+
+  /// The pitch whose target is closest to [hz].
+  int _nearest(double hz) {
+    final guess = (69 + 12 * math.log(hz / referenceHz) / math.ln2).round();
+    var best = guess;
+    var bestCents = double.infinity;
+    for (var p = guess - 1; p <= guess + 1; p++) {
+      final c = (math.log(hz / targetHz(p)) / math.ln2).abs();
+      if (c < bestCents) {
+        bestCents = c;
+        best = p;
+      }
+    }
+    return best;
+  }
+
+  /// Fits the partials of everything held since the attack, up to
+  /// [maxWindowSeconds]; or, [live], the last fraction of a second with the
+  /// stiffness held at what was measured.
+  PartialFit? _analyse(int end, double heard, {bool live = false}) {
+    final span = live ? _liveWindowFor(heard) : _windowFor(heard);
+    final start = live ? _noteStart + (attackSeconds * sampleRate).round() : _fitStart;
+    final from = math.max(start, end - span);
+    final len = end - from;
+    final least = live ? math.max(0.06, 6 / heard) : math.max(0.1, 10 / heard);
+    if (len < least * sampleRate || len > _ring.length) return null;
+    if (!live) _lastFit = end;
+    if (_window.length != len) _window = Float64List(len);
+    final mask = _ring.length - 1;
+    for (var k = 0; k < len; k++) {
+      _window[k] = _ring[(from + k) & mask];
+    }
+    final p = (69 + 12 * math.log(heard / referenceHz) / math.ln2).round();
+    final prior = priorB?.call(p) ?? 4e-4;
+    if (live) return _liveAnalyzer.analyze(_window, heard, fixedB: math.max(_b ?? prior, 0));
+    return _analyzer.analyze(_window, heard, priorB: prior);
+  }
+
+  /// A quarter second or so: a dozen periods, short enough to follow a pin.
+  int _liveWindowFor(double hz) => (math.min(0.4, math.max(0.12, 12 / hz)) * sampleRate).round();
+
+  /// Samples worth fitting for a note at [hz]: at least half a second, and
+  /// 64 periods for the bass so its close partials separate well.
+  int _windowFor(double hz) => (math.min(maxWindowSeconds, math.max(0.5, 64 / hz)) * sampleRate).round();
+
+  /// The fundamental's spectral peak near the tracker's [hz]. The period alone
+  /// reads sharp on stiff strings, whose upper partials run sharp.
+  double? _fundamental(double hz) {
+    final n = _frame.length;
+    var len = math.min(1024, n);
+    while (len < n && len < 16 * sampleRate / hz) {
+      len <<= 1;
+    }
+    final w = _hann.putIfAbsent(len, () => _hannWindow(len));
+    for (var i = 0, j = n - len; i < len; i++, j++) {
+      _seg[i] = _frame[j] * w[i];
+    }
+    _segLen = len;
+    final bin = sampleRate / len;
+    var f = hz;
+    var top = _power(f);
+    for (var k = 0; k < 8; k++) {
+      final up = _power(f + bin), down = _power(f - bin);
+      if (up > top && up >= down) {
+        f += bin;
+        top = up;
+      } else if (down > top) {
+        f -= bin;
+        top = down;
+      } else {
+        break;
+      }
+    }
+    var step = bin;
+    for (var k = 0; k < 4; k++) {
+      final a = math.log(_power(f - step) + 1e-30);
+      final b = math.log(top + 1e-30);
+      final c = math.log(_power(f + step) + 1e-30);
+      final den = a - 2 * b + c;
+      if (den >= 0) return null;
+      f += (0.5 * (a - c) / den).clamp(-1.0, 1.0) * step;
+      top = _power(f);
+      step /= 2;
+    }
+    if ((math.log(f / hz) / math.ln2).abs() * 1200 > 30 || top < 0.01 * _power(2 * f)) return null;
+    return f;
+  }
+
+  static Float64List _hannWindow(int n) =>
+      Float64List.fromList([for (var i = 0; i < n; i++) 0.5 - 0.5 * math.cos(2 * math.pi * i / n)]);
+
+  /// Spectral power of the windowed segment at [hz] (Goertzel).
+  double _power(double hz) {
+    final c = 2 * math.cos(2 * math.pi * hz / sampleRate);
+    final x = _seg;
+    var s1 = 0.0, s2 = 0.0;
+    for (var i = 0; i < _segLen; i++) {
+      final s0 = x[i] + c * s1 - s2;
+      s2 = s1;
+      s1 = s0;
+    }
+    return s1 * s1 + s2 * s2 - c * s1 * s2;
+  }
+
+  void _clear() {
+    _midis.clear();
+    _confidences.clear();
+    _reading = null;
+    _heldPitch = null;
+    _fit = null;
+    _b = null;
+    _liveLog = null;
+  }
+
+  /// Forgets the current note and the sliding frame.
+  void reset() {
+    _clear();
+    _frame.fillRange(0, _frame.length, 0);
+    _hopFill = 0;
+    _missed = 0;
+    _floorDb = -90;
+    _prevDb = -120;
+  }
+
+  void dispose() {
+    _tracker.dispose();
+    _analyzer.dispose();
+    _liveAnalyzer.dispose();
+  }
+}

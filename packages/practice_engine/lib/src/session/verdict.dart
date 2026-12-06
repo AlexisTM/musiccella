@@ -132,6 +132,18 @@ class GroupRevealed extends FeedbackEvent {
   String toString() => 'GroupRevealed($groupIndex)';
 }
 
+enum TempoChangeReason { user, trainer }
+
+/// The tempo scale changed while the session was set up or running.
+class TempoChanged extends FeedbackEvent {
+  const TempoChanged(this.scale, this.reason);
+  final double scale;
+  final TempoChangeReason reason;
+
+  @override
+  String toString() => 'TempoChanged($scale ${reason.name})';
+}
+
 class Finished extends FeedbackEvent {
   const Finished(this.result);
   final SessionResult result;

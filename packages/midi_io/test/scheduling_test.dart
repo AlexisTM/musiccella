@@ -52,4 +52,19 @@ void main() {
       expect(rig.sentAfterProbe().map((s) => s.bytes[1]), [60]);
     });
   });
+
+  test('cancelPendingAfter drops only its own sends due after the time', () {
+    fakeAsync((fa) {
+      final rig = Rig(fa);
+      final c = rig.connect();
+      final a = Object();
+      final b = Object();
+      c.send([0x91, 60, 100], at: rig.now + ms * 10, tag: a);
+      c.send([0x91, 62, 100], at: rig.now + ms * 30, tag: a);
+      c.send([0x91, 64, 100], at: rig.now + ms * 30, tag: b);
+      c.cancelPendingAfter(a, rig.now + ms * 20);
+      fa.elapse(ms * 40);
+      expect(rig.sentAfterProbe().map((s) => s.bytes[1]), [60, 64]);
+    });
+  });
 }

@@ -31,3 +31,26 @@ class NativeFloats {
     _capacity = 0;
   }
 }
+
+/// A growable native double buffer reused across FFI calls.
+class NativeDoubles {
+  Pointer<Double> _ptr = nullptr;
+  int _capacity = 0;
+
+  Pointer<Double> ensure(int n) {
+    if (n > _capacity) {
+      if (_ptr != nullptr) calloc.free(_ptr);
+      _capacity = n < 1024 ? 1024 : n;
+      _ptr = calloc<Double>(_capacity);
+    }
+    return _ptr;
+  }
+
+  Float64List view(int n) => ensure(n).asTypedList(n);
+
+  void free() {
+    if (_ptr != nullptr) calloc.free(_ptr);
+    _ptr = nullptr;
+    _capacity = 0;
+  }
+}

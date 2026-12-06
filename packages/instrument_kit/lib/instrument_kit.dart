@@ -3,6 +3,7 @@
 library;
 
 export 'src/calibration.dart';
+export 'src/inharmonicity.dart';
 export 'src/lanes.dart';
 export 'src/profile.dart';
 export 'src/role_assigner.dart';

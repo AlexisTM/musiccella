@@ -23,3 +23,6 @@ coverage/
 *.iml
 .DS_Store
 *.swp
+
+# Golden test diffs from failed runs
+**/test/failures/

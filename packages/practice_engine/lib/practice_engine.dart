@@ -11,6 +11,7 @@ export 'src/session/lights.dart';
 export 'src/session/options.dart';
 export 'src/session/range.dart';
 export 'src/session/session.dart';
+export 'src/session/speed_trainer.dart';
 export 'src/session/transport.dart';
 export 'src/session/verdict.dart';
 export 'src/session/windows.dart';

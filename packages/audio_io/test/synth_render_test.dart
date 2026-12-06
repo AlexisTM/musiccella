@@ -87,6 +87,21 @@ void main() {
     expect(rms(out, 1000, 14000, stride: 2), lessThan(1e-3));
   });
 
+  test('cancelling after a frame drops what is queued past it and keeps what sounds', () async {
+    await e.synth.loadSoundFontBytes(squareFont());
+    e.synth.frames
+      ..scheduleNoteOn(60, 127, 0)
+      ..scheduleNoteOff(60, 4800);
+    e.synth.clickAtFrame(15000);
+    final out = Float32List(20000 * 2)..setAll(0, renderBlocks(e, 1024));
+    e.synth.cancelAfterFrame(2000);
+    e.synth.frames.scheduleNoteOff(60, 6000);
+    out.setAll(1024 * 2, renderBlocks(e, 20000 - 1024));
+    expect(rms(out, 1000, 4000, stride: 2), greaterThan(0.1));
+    expect(rms(out, 5000, 5900, stride: 2), greaterThan(0.1), reason: 'the cancelled note off did not land');
+    expect(rms(out, 12000, 20000, stride: 2), lessThan(1e-3), reason: 'the later note off and no click');
+  });
+
   test('Timestamps map to frames on the offline clock', () async {
     await e.synth.loadSoundFontBytes(squareFont());
     renderBlocks(e, 4800);

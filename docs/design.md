@@ -329,6 +329,17 @@ After any import the user sees the parts found in the file and decides, per part
 
 Shared controls: role selection (left / right / both for piano), tempo scale, A-B loop, metronome, count-in bars.
 
+#### Tempo while playing
+
+Comparable apps change speed in 5% steps (Yousician, MuseScore), with plus and minus next to a BPM readout (Synthesia), keyboard shortcuts (Soundslice `<` `>`), and loop speed trainers (Soundslice, Melodics Auto BPM, Yousician auto-adjust). We do the same:
+
+- The tempo scale (25% to 150%) can change at any moment, in every mode. The transport re-anchors at the current position, so the music never jumps.
+- Output already scheduled (150 ms of sound, up to a beat of key lights) is taken back with `cancelScheduledAfter(now)` and sent again at the new times. The session journals what it handed to the sink until it is due, so held notes and the pedal are undone exactly. MIDI sends already given to the OS (50 ms horizon) still land.
+- Controls: minus and plus in 5% steps, a slider, a `♩=72 (75%)` readout and a chip back to the target tempo (100%, or a lesson step's own `tempoScale`). On phones the toolbar hides while playing, but a tempo chip stays and opens a tempo pop-up. Shortcuts: `-` `+` `=` `<` `>` on a keyboard; rewind and fast-forward on a TV remote (D-pad up and down still move focus).
+- The last tempo of each piece is remembered (settings row `tempo:<pieceId>`). Lesson steps start at their own tempo.
+- Stars ignore tempo: perfectly in time at 60% is perfect. The tempo shows on the result card and in the progress list.
+- Speed trainer, on an A-B loop: "Speed up as I get it right" runs the loop from a start tempo towards a target. Each finished pass is scored on its own (tempo: correct over expected plus extras; wait: groups right first time; listen: always clean) and `SpeedTrainer.next` decides: clean passes in a row (default 2 at 90%) raise the tempo one step, poor passes in a row (default 2) lower it one step, never below the start. A first pass that starts inside the loop does not count, and moving the tempo by hand restarts the streaks there. The app hears every change as `TempoChanged(scale, reason)`, reason `user` or `trainer`.
+
 ### 9.2 Matching and verdicts
 
 Groups
@@ -375,11 +386,13 @@ Every lesson step is a mode plus overrides. No step has an engine of its own.
 
 ### 9.4 Curriculum
 
-- `Course > Unit > Lesson > Step`.
+- `Course > Lane / Stage > Lesson > Step`.
 - Lessons are data files in `app/assets/curriculum/`: metadata plus ABC snippets and a default `SessionConfig`. Adding a lesson needs no code.
 - Each step is tagged with skills (`note:C4`, `role:lh`, `rhythm:eighths`, `interval:third`, `chord:C`). Results update a per-skill mastery score with decay over time.
 - `ExerciseGenerator { Score generate(SkillSet, RoleId, bars, seed) }` builds drills from weak skills. The 5 minute workout is three generated drills plus one known song.
 - First course outline: keyboard geography and middle C · right hand C position · left hand C position · hands alternating · hands together · eighth notes · G position · first chords · reading across both staves.
+
+The course is a set of lanes, one per thing being trained (Notes, Right hand, Left hand, Both hands, Rhythm, Chords), drawn as a left to right path because the app runs in landscape. `course.yaml` lists the lanes, then stages: each stage gives every lane its lessons in order and may end with a check-up, an ordinary lesson file that spans all lanes and mixes the skills of every lane up to that column. A lesson is done when every step has at least one star. Inside a lane a lesson opens when the one before it is done or tested out, so lanes advance in parallel and the first lesson of each lane at the start of the path is open from day one. A lane whose material depends on others (hands together, rhythm, chords) starts after a check-up and opens when that check-up is passed or every lesson before it is done. Check-ups are always open; one is passed when every step has `checkupPassStars` (2) stars or more, and passing it tests out every lesson and check-up before it in every lane. Lane progress alone is enough to move past a check-up; the check-up is the shortcut. Progress is derived from step stars in `sessions`, so nothing new is stored. Home's Continue goes to the leftmost open lesson on the path.
 
 ## 10. Instrument setup
 
@@ -415,6 +428,16 @@ What each instrument must bring
 Honest scope: falling notes are a keyboard idea. They carry over to instruments with a row of lanes and not to the rest, which rely on the staff and the visualizer.
 
 A second profile (a monophonic mic instrument with one role and no lanes) is built right after mic input, to catch piano assumptions early.
+
+### 10.3 Tuner
+
+For people tuning their own instrument, not technicians: a big note name, a needle that glides as the pin turns, a green zone, and "Too low, tune up" / "Too high, tune down". It opens from a home tile and from instrument setup.
+
+- **Finding the note.** The plain pitch tracker (YIN) runs every 1024 samples. While a note holds, its frame shrinks to four periods of that note, which still notices a move to the octave below; an energy jump or a lost note brings back the full frame.
+- **The needle.** Every 40 ms the partials of the last 0.12 to 0.4 s are fitted with the string's stiffness held at what was measured (`PartialAnalyzer` with `fixedB`). That follows a turning pin about a quarter second behind, lightly smoothed, and the meter animates between readings so 25 updates a second read as one movement.
+- **Stiffness per note.** Partial n of a stiff string sits at `n f0 sqrt(1 + B n^2)`, so `(f_n / n)^2` is a straight line in `n^2` and one weighted least squares gives `f0` and `B`, with outliers dropped (a partial the hammer missed, noise). Every 250 ms this runs over everything held since the attack (the first 80 ms left out), up to 0.5 to 1.5 s depending on the register; when the live pitch moves more than 6 cents from it, the window starts again. It also catches a tracker an octave off, and finds bass notes whose fundamental the mic barely hears from their upper partials. On synthetic strings it reads within 0.02 cents and 0.5% of B.
+- **Where to aim.** `InharmonicityModel` starts from the upright curve the mic detector uses and bends towards each measured note (a Gaussian kernel posterior mean in log10 B). One measurement per strike is kept, merged by precision. `TuningCurve` then solves one least squares problem for all 88 notes: octaves (2:1 to 8:4), twelfths and double octaves each ask two partials to coincide, weighted by how audible those partials are, so the bass leans on 6:3 octaves and the treble on 2:1, with A4 at 440 Hz. A typical upright comes out about 12 cents flat at A0 and 24 cents sharp at C8. Instruments without stiff strings (`InstrumentProfile.stiffStrings` false) stay in equal temperament. The learned notes are stored per instrument (settings row `inharmonicity:<profileId>`) and "Start over for another piano" clears them.
+- **Speed.** Peaks come from one zero padded FFT of a Hann window (native, double precision), placed between bins through the window's spectral shape, then polished on the exact DTFT for all partials in one native pass. Low notes are decimated first (linear phase, nothing shifts), since precision depends on duration, not sample rate. The exact all-DTFT path stays as `PartialAnalyzer(exact: true)`, and a test holds the fast path to within 0.01 cents and 0.3% of it. Against the first version: fits 60 to 150 times faster, the whole tuner from several seconds of CPU per second of audio to well under a tenth.
 
 ## 11. State and persistence
 

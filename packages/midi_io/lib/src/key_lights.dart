@@ -284,6 +284,9 @@ class KeyLightDriver {
   final _lit = <int>{};
   final _touched = <int>{};
 
+  /// Light changes still ahead, with whether the key was lit before each.
+  final _ahead = <({Timestamp at, int pitch, bool wasLit})>[];
+
   bool get audible => profile.audible;
 
   Set<int> get lit => Set.unmodifiable(_lit);
@@ -295,6 +298,7 @@ class KeyLightDriver {
       connection.send(profile.offMessage(pitch), at: at, tag: this);
       when = at + darkGap;
     }
+    _remember(when, pitch, _lit.contains(pitch));
     _lit.add(pitch);
     _touched.add(pitch);
     connection.send(profile.onMessage(pitch), at: when, tag: this);
@@ -302,7 +306,29 @@ class KeyLightDriver {
 
   void lightOff(int pitch, Timestamp at) {
     if (!_lit.remove(pitch)) return;
+    _remember(at, pitch, true);
     connection.send(profile.offMessage(pitch), at: at, tag: this);
+  }
+
+  void _remember(Timestamp at, int pitch, bool wasLit) {
+    final now = connection.clock.now();
+    _ahead.removeWhere((a) => a.at <= now);
+    if (at > now) _ahead.add((at: at, pitch: pitch, wasLit: wasLit));
+  }
+
+  /// Drops light changes scheduled after [t]; lit keys stay lit.
+  void cancelScheduledAfter(Timestamp t) {
+    connection.cancelPendingAfter(this, t);
+    for (var i = _ahead.length - 1; i >= 0; i--) {
+      final a = _ahead[i];
+      if (a.at <= t) continue;
+      if (a.wasLit) {
+        _lit.add(a.pitch);
+      } else {
+        _lit.remove(a.pitch);
+      }
+      _ahead.removeAt(i);
+    }
   }
 
   void allOff() {
@@ -317,6 +343,7 @@ class KeyLightDriver {
     }
     _lit.clear();
     _touched.clear();
+    _ahead.clear();
   }
 
   /// Turns every light off and restores local control.

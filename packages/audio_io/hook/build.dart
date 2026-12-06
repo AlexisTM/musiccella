@@ -13,6 +13,7 @@ void main(List<String> args) async {
       sources: [
         'src/engine.c',
         'src/dsp.c',
+        'src/spectrum.c',
         'src/tsf_impl.c',
         if (apple) ...[
           'src/miniaudio_impl.m',

@@ -1,0 +1,3 @@
+tags:
+  speed:
+    skip: "Timing is meaningless next to other tests; run alone: flutter test --tags speed --run-skipped"

@@ -10,16 +10,32 @@ import 'package:yaml/yaml.dart';
 
 void main() {
   final root = Directory('assets/curriculum');
-  final course = loadYaml(File('${root.path}/course.yaml').readAsStringSync()) as YamlMap;
-  final lessonIds = [
-    for (final u in course['units'] as YamlList)
-      for (final l in u['lessons'] as YamlList) l as String,
-  ];
+  final course = CurriculumLoader.parseCourse(File('${root.path}/course.yaml').readAsStringSync());
+  final lessonIds = [...course.lessonIds, ...course.checkupIds];
 
-  test('course lists nine units and every lesson file exists', () {
-    expect((course['units'] as YamlList).length, 9);
-    for (final id in lessonIds) {
-      expect(File('${root.path}/lessons/$id.yaml').existsSync(), isTrue, reason: id);
+  test('course has six lanes, three check-ups and every lesson file', () {
+    expect([for (final l in course.lanes) l.id], ['notes', 'rh', 'lh', 'both', 'rhythm', 'chords']);
+    expect(course.checkupIds, hasLength(3));
+    expect(course.lessonIds, hasLength(36));
+    expect(lessonIds.toSet(), hasLength(lessonIds.length), reason: 'no lesson appears twice');
+    expect(course.lessonIds.first, 'geo-middle-c', reason: 'Continue starts here on a fresh install');
+    final onDisk = root.listSync(recursive: true).whereType<File>().where((f) => f.path.contains('/lessons/'));
+    expect({for (final f in onDisk) f.uri.pathSegments.last.replaceAll('.yaml', '')}, lessonIds.toSet());
+  });
+
+  test('hands together material sits after the single hand lanes', () {
+    final firstTogether = course.node('tog-long-bass')!.column;
+    for (final id in ['rh-g', 'lh-g', 'alt-taking-turns']) {
+      expect(course.node(id)!.column, lessThan(firstTogether), reason: id);
+    }
+    final firstCheckup = course.node('checkup-c-position')!.column;
+    expect(course.node('alt-taking-turns')!.column, greaterThan(firstCheckup));
+  });
+
+  test('check-ups have three to five steps', () {
+    for (final id in course.checkupIds) {
+      final lesson = CurriculumLoader.parseLesson(File('${root.path}/lessons/$id.yaml').readAsStringSync());
+      expect(lesson.steps.length, inInclusiveRange(3, 5), reason: id);
     }
   });
 

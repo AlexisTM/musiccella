@@ -8,6 +8,7 @@ import 'groups.dart';
 import 'lights.dart';
 import 'options.dart';
 import 'range.dart';
+import 'speed_trainer.dart';
 import 'transport.dart';
 import 'verdict.dart';
 import 'windows.dart';
@@ -93,12 +94,32 @@ class _HoldWatch {
 }
 
 class _Lit {
-  _Lit(this.pitch, this.on, this.off, this.occ, this.note);
+  _Lit(this.pitch, this.role, this.on, this.off, this.occ, this.note);
   final int pitch;
-  final Timestamp on;
-  final Timestamp off;
+  final RoleId role;
+  Timestamp on;
+  Timestamp off;
   final int occ;
   final NoteEventId note;
+  bool offSent = false;
+}
+
+/// Something handed to the sound sink, kept until it is due so a tempo
+/// change can take it back.
+class _Sent {
+  _Sent(this.at, this.u, this.undo);
+  final Timestamp at;
+  final double u;
+  final void Function() undo;
+}
+
+/// Judged results of one loop pass, for the speed trainer.
+class _PassTally {
+  int expected = 0;
+  int correct = 0;
+  int extras = 0;
+  int groups = 0;
+  int firstTry = 0;
 }
 
 /// Walks a score with the transport, judges inputs against the expected
@@ -232,6 +253,7 @@ class PracticeSession {
   bool _pedal = false;
 
   double _schedU = 0;
+  final _sent = <_Sent>[];
   final _countIn = <({double u, bool accent})>[];
   final _activeOut = <(int, int), Timestamp>{};
   final _sustainChannels = <int>{};
@@ -239,6 +261,12 @@ class PracticeSession {
   int? _lightOcc;
   final _lit = <_Lit>[];
   final _lightOffAt = <int, Timestamp>{};
+
+  SpeedTrainer? _trainer;
+  TrainerState? _trainerState;
+  int _trainerFrom = 0;
+  int _passesDone = 0;
+  final _tallies = <int, _PassTally>{};
 
   final _pendingFeedback = <FeedbackEvent>[];
   int _depth = 0;
@@ -251,6 +279,10 @@ class PracticeSession {
   Map<NoteEventId, NoteVerdict> get verdicts => Map.unmodifiable(_verdictMap);
 
   double get tempoScale => _transport.scale;
+
+  SpeedTrainer? get speedTrainer => _trainer;
+
+  TrainerState? get trainerState => _trainerState;
 
   TickRange? get loop => _transport.loop;
 
@@ -332,6 +364,8 @@ class PracticeSession {
     _waitGroups = 0;
     _waitFirstTry = 0;
 
+    final trainer = _trainer;
+    if (trainer != null) _setTempo(trainer.start, TempoChangeReason.trainer);
     final from = _clampToLoop(_startTick);
     final m = presentedScore.unrolledAt(from)?.measure ?? 0;
     final ts = presentedScore.timeAt(m);
@@ -394,7 +428,59 @@ class PracticeSession {
     if (_phase == _Phase.active || _phase == _Phase.paused) _restart(_startTick, clock.now());
   }
 
-  void setTempoScale(double scale) => _transport.setScale(scale, clock.now());
+  void setTempoScale(double scale) => _guarded(() => _setTempo(scale, TempoChangeReason.user));
+
+  /// Runs [trainer] on the A-B loop from its start tempo; null stops it and
+  /// keeps the tempo where it is.
+  void setSpeedTrainer(SpeedTrainer? trainer) => _guarded(() {
+    _trainer = trainer;
+    if (trainer == null) {
+      _trainerState = null;
+      return;
+    }
+    _setTempo(trainer.start, TempoChangeReason.trainer);
+    final now = clock.now();
+    final midRun = (_phase == _Phase.active || _phase == _Phase.paused) && !_inCountIn(now);
+    _resetTrainer(from: midRun ? _transport.passAt(now) + 1 : null);
+  });
+
+  /// Streaks start over at the current tempo. Passes before [from] do not
+  /// count; by default a first pass that starts inside the loop does not.
+  void _resetTrainer({int? from}) {
+    if (_trainer == null) return;
+    _trainerState = TrainerState(_transport.scale);
+    final loop = _transport.loop;
+    _trainerFrom = from ?? (loop != null && _runStart > loop.start ? 1 : 0);
+  }
+
+  void _setTempo(double scale, TempoChangeReason reason) {
+    final now = clock.now();
+    final old = _transport.scale;
+    _transport.setScale(scale, now);
+    final s = _transport.scale;
+    if (s == old) return;
+    if (reason == TempoChangeReason.user && _trainer != null) _trainerState = TrainerState(s);
+    if (_phase == _Phase.active) _retime(now, old / s);
+    _emit(TempoChanged(s, reason));
+  }
+
+  /// Takes back sound and lights scheduled past [now] and sends them again
+  /// at the new tempo. [ratio] is old scale over new.
+  void _retime(Timestamp now, double ratio) {
+    double? from;
+    for (var i = _sent.length - 1; i >= 0; i--) {
+      final e = _sent[i];
+      if (e.at <= now) continue;
+      if (from == null) sound.cancelScheduledAfter(now);
+      e.undo();
+      from = from == null ? e.u : math.min(from, e.u);
+      _sent.removeAt(i);
+    }
+    if (from != null && from < _schedU) _schedU = from;
+    _retimeLights(now, ratio);
+    _scheduleSound(now);
+    _scheduleLights(now);
+  }
 
   void setLoop(TickRange? loop) => _guarded(() => _setLoop(loop));
 
@@ -581,6 +667,9 @@ class PracticeSession {
 
   void _beginOccurrences(Timestamp now) {
     _runs.clear();
+    _tallies.clear();
+    _passesDone = 0;
+    _resetTrainer();
     final first = _firstOcc();
     _finalizeOcc = first;
     _pastBefore = first ?? 0;
@@ -615,6 +704,12 @@ class PracticeSession {
     _autoplay?._feed();
     if (_phase != _Phase.active) return;
     if (mode == Mode.tempo) _finalizeDue(now);
+    if (mode == Mode.listen && _transport.loop != null) {
+      final pass = _transport.passAt(now);
+      while (_passesDone < pass) {
+        _passDone(_passesDone);
+      }
+    }
     _resolveHoldsByTime(now);
     _scheduleSound(now);
     _scheduleLights(now);
@@ -635,6 +730,7 @@ class PracticeSession {
       sound.scheduleNoteOff(k.$2, now, channel: k.$1);
     }
     _activeOut.clear();
+    _sent.clear();
     _lightsReset();
     _autoplay?._releaseAll(now);
     _emit(Finished(result()));
@@ -787,6 +883,7 @@ class PracticeSession {
     if (h == null || _transport.uAt(at) >= h - 1e-9) return;
     if (_schedU < h) {
       _endOutputs(at);
+      _sent.clear();
       _schedU = h;
     }
     _transport.jumpToHold(at);
@@ -825,6 +922,7 @@ class PracticeSession {
           holdPending: holdJudged,
         ),
         scored: !ambiguous,
+        occ: run.occ,
       );
       if (holdJudged) {
         final target = j.note.start + _holdShare * j.note.duration;
@@ -833,12 +931,18 @@ class PracticeSession {
       _emit(NoteJudged(r.verdict));
     }
     _waitGroups++;
-    if (run.firstTry) _waitFirstTry++;
+    final tally = _tally(pass)..groups += 1;
+    if (run.firstTry) {
+      _waitFirstTry++;
+      tally.firstTry++;
+    }
     _emit(GroupSatisfied(run.group.index, run.firstTry));
     _lightGroupOff(run, at);
     _transport.releaseHold(at);
     _runs.remove(run.occ);
-    _makeCurrent(_nextOcc(run.occ), at);
+    final next = _nextOcc(run.occ);
+    _makeCurrent(next, at);
+    if (next == null || _passOf(next) > pass) _passDone(pass);
   }
 
   void _wrong(_Run run, NoteInput e) {
@@ -942,7 +1046,7 @@ class PracticeSession {
     final target = _nearest(e.at, w.outer, (_, j) => !j.matched && j.wrong == null);
     if (target == null) {
       if (_inCountIn(e.at)) return;
-      _extras++;
+      _extra(_transport.passAt(e.at));
       _emit(WrongNote(p, e.certainty, e.at));
       return;
     }
@@ -962,7 +1066,7 @@ class PracticeSession {
   void _pair(_Run run, _Judge j, Duration offset, NoteInput e, InputCapabilities caps, TimingWindows w) {
     final ambiguous = e.certainty == InputCertainty.ambiguous;
     if (j.wrong != null) {
-      _extras++;
+      _extra(_passOf(run.occ));
       j.wrong = null;
     }
     j.matched = true;
@@ -981,6 +1085,7 @@ class PracticeSession {
         holdPending: holdJudged,
       ),
       scored: !ambiguous,
+      occ: run.occ,
     );
     if (holdJudged) {
       final pass = _passOf(run.occ);
@@ -1010,7 +1115,7 @@ class PracticeSession {
     }
     if (best == null) {
       if (_inCountIn(e.at)) return;
-      _extras++;
+      _extra(_transport.passAt(e.at));
       _emit(WrongNote(e.pitch, e.certainty, e.at));
       return;
     }
@@ -1030,6 +1135,7 @@ class PracticeSession {
           playedPitch: e.pitch,
         ),
         scored: true,
+        occ: run.occ,
       );
       _emit(NoteJudged(r.verdict));
       _lightPlayed(run.occ, j.note, e.at);
@@ -1049,7 +1155,8 @@ class PracticeSession {
       final occ = _finalizeOcc!;
       if (now <= _occTime(occ) + _maxOuter(occ)) break;
       _finalize(occ);
-      _finalizeOcc = _nextOcc(occ);
+      final next = _finalizeOcc = _nextOcc(occ);
+      if (next == null || _passOf(next) > _passOf(occ)) _passDone(_passOf(occ));
     }
   }
 
@@ -1081,7 +1188,7 @@ class PracticeSession {
           playedPitch: played,
         );
       }
-      final r = _record(j.note, v, scored: true);
+      final r = _record(j.note, v, scored: true, occ: occ);
       _emit(NoteJudged(r.verdict));
     }
     if (occ + 1 > _pastBefore) _pastBefore = occ + 1;
@@ -1126,12 +1233,46 @@ class PracticeSession {
     _emit(NoteJudged(w.record.verdict));
   }
 
-  _Record _record(NoteEvent n, NoteVerdict v, {required bool scored}) {
+  _Record _record(NoteEvent n, NoteVerdict v, {required bool scored, required int occ}) {
     final r = _Record(n, v, scored: scored, original: _originalPitch[n.id] ?? n.pitch);
     _history.add(r);
     _latest[n.id] = r;
     _verdictMap[n.id] = v;
+    if (scored) {
+      final t = _tally(_passOf(occ))..expected += 1;
+      final pitchOk = v.pitch == PitchVerdict.ok || (step.anyPitch && v.pitch == PitchVerdict.notJudged);
+      if (pitchOk && v.onset != OnsetVerdict.missed) t.correct++;
+    }
     return r;
+  }
+
+  // Loop passes and the speed trainer.
+
+  _PassTally _tally(int pass) => _tallies.putIfAbsent(pass, _PassTally.new);
+
+  void _extra(int pass) {
+    _extras++;
+    _tally(pass).extras++;
+  }
+
+  double _passAccuracy(_PassTally? t) {
+    if (t == null || mode == Mode.listen) return 1;
+    if (mode == Mode.wait) return t.groups == 0 ? 1 : t.firstTry / t.groups;
+    final d = t.expected + t.extras;
+    return d == 0 ? 1 : t.correct / d;
+  }
+
+  /// Every group of loop [pass] is judged.
+  void _passDone(int pass) {
+    if (_transport.loop == null || pass < _passesDone) return;
+    _passesDone = pass + 1;
+    final accuracy = _passAccuracy(_tallies.remove(pass));
+    final trainer = _trainer;
+    final state = _trainerState;
+    if (trainer == null || state == null || pass < _trainerFrom) return;
+    final next = trainer.next(state, accuracy);
+    _trainerState = next;
+    if ((next.scale - _transport.scale).abs() > 1e-9) _setTempo(next.scale, TempoChangeReason.trainer);
   }
 
   void _publish(_Record r) {
@@ -1201,6 +1342,7 @@ class PracticeSession {
   }
 
   void _scheduleSound(Timestamp now) {
+    _sent.removeWhere((e) => e.at <= now);
     final hi = _transport.uAt(now + lookahead);
     final lo = _schedU;
     if (hi <= lo) return;
@@ -1208,7 +1350,9 @@ class PracticeSession {
     if (config.sound == SoundOutput.none) return;
     for (final c in _countIn) {
       if (c.u >= lo - 1e-9 && c.u < hi - 1e-9) {
-        sound.scheduleClick(_transport.timeOfU(c.u), accent: c.accent);
+        final at = _transport.timeOfU(c.u);
+        sound.scheduleClick(at, accent: c.accent);
+        _sent.add(_Sent(at, c.u, _noop));
       }
     }
     final loop = _transport.loop;
@@ -1217,7 +1361,7 @@ class PracticeSession {
     for (var k = firstPass; k <= lastPass; k++) {
       final span = _transport.passSpan(k);
       if (k > 0 && span.start >= lo - 1e-9 && span.start < hi) {
-        _endOutputs(_transport.timeOfU(span.start));
+        _endOutputs(_transport.timeOfU(span.start), u: span.start);
       }
       final segLo = math.max(lo, span.start);
       final segHi = math.min(hi, span.end);
@@ -1229,36 +1373,59 @@ class PracticeSession {
         if (k == 0 && o.tick < _runStart) continue;
         if (k > 0 && loop != null && (o.tick < loop.start || o.tick >= loop.end)) continue;
         if (k == 0 && loop != null && o.tick >= loop.end) continue;
-        _send(o, _transport.timeOfU(o.s + shift));
+        final u = o.s + shift;
+        _send(o, _transport.timeOfU(u), u);
       }
     }
   }
 
-  void _send(_Out o, Timestamp at) {
+  static void _noop() {}
+
+  /// Sends [o] at [at] (score time [u]) and remembers how to take it back.
+  void _send(_Out o, Timestamp at, double u) {
+    final key = (o.channel, o.pitch);
+    void Function() undo = _noop;
     switch (o.kind) {
       case _OutKind.on:
-        _activeOut[(o.channel, o.pitch)] = at;
+        final before = _activeOut[key];
+        _activeOut[key] = at;
         sound.scheduleNoteOn(o.pitch, o.value, at, channel: o.channel);
+        undo = () => before == null ? _activeOut.remove(key) : _activeOut[key] = before;
       case _OutKind.off:
-        if (_activeOut.remove((o.channel, o.pitch)) != null) {
-          sound.scheduleNoteOff(o.pitch, at, channel: o.channel);
-        }
+        final on = _activeOut.remove(key);
+        if (on == null) return;
+        sound.scheduleNoteOff(o.pitch, at, channel: o.channel);
+        undo = () => _activeOut[key] = on;
       case _OutKind.cc:
         if (o.pitch == 64) {
+          final held = _sustainChannels.contains(o.channel);
           if (o.value >= 64) {
             _sustainChannels.add(o.channel);
           } else {
             _sustainChannels.remove(o.channel);
           }
+          undo = () => held ? _sustainChannels.add(o.channel) : _sustainChannels.remove(o.channel);
         }
         sound.scheduleCc(o.pitch, o.value, at, channel: o.channel);
       case _OutKind.click:
         sound.scheduleClick(at, accent: o.value == 1);
     }
+    _sent.add(_Sent(at, u, undo));
   }
 
   /// Ends notes and pedal still held when the loop or the transport jumps.
-  void _endOutputs(Timestamp at) {
+  /// With [u] it is part of the schedule and a tempo change can take it back.
+  void _endOutputs(Timestamp at, {double? u}) {
+    if (u != null) {
+      final active = Map.of(_activeOut);
+      final sustained = Set.of(_sustainChannels);
+      _sent.add(
+        _Sent(at, u, () {
+          _activeOut.addAll(active);
+          _sustainChannels.addAll(sustained);
+        }),
+      );
+    }
     for (final e in _activeOut.entries) {
       final off = e.value >= at ? e.value + const Duration(milliseconds: 1) : at;
       sound.scheduleNoteOff(e.key.$2, off, channel: e.key.$1);
@@ -1280,6 +1447,7 @@ class PracticeSession {
       sound.scheduleCc(64, 0, now, channel: c);
     }
     _sustainChannels.clear();
+    _sent.clear();
     sound.allNotesOff();
   }
 
@@ -1355,11 +1523,12 @@ class PracticeSession {
     final sink = lights;
     if (!_lightsOn || sink == null || mode == Mode.wait) return;
     final horizon = now + lookahead;
-    _lit.removeWhere((l) {
-      if (l.off > horizon) return false;
+    for (final l in _lit) {
+      if (l.offSent || l.off > horizon) continue;
       sink.lightOff(l.pitch, l.off);
-      return true;
-    });
+      l.offSent = true;
+    }
+    _lit.removeWhere((l) => l.offSent && l.off <= now);
     while (_lightOcc != null) {
       final occ = _lightOcc!;
       final groupTime = _occTime(occ);
@@ -1382,7 +1551,7 @@ class PracticeSession {
           if (on >= off) continue;
           sink.lightOn(n.pitch, n.role, on);
           _lightOffAt[n.pitch] = off;
-          _lit.add(_Lit(n.pitch, on, off, occ, n.id));
+          _lit.add(_Lit(n.pitch, n.role, on, off, occ, n.id));
         }
       }
       _lightOcc = _nextOcc(occ);
@@ -1392,9 +1561,27 @@ class PracticeSession {
   void _lightPlayed(int occ, NoteEvent n, Timestamp at) {
     final sink = lights;
     if (!_lightsOn || sink == null || mode == Mode.wait) return;
-    final i = _lit.indexWhere((l) => l.occ == occ && l.note == n.id);
+    final i = _lit.indexWhere((l) => l.occ == occ && l.note == n.id && !l.offSent);
     if (i < 0) return;
     final l = _lit.removeAt(i);
     sink.lightOff(l.pitch, at > l.on ? at : l.on);
+  }
+
+  /// Lights already scheduled keep their place in the music: times past [now]
+  /// stretch by [ratio] (old scale over new).
+  void _retimeLights(Timestamp now, double ratio) {
+    final sink = lights;
+    if (!_lightsOn || sink == null || mode == Mode.wait || _lit.isEmpty) return;
+    sink.cancelScheduledAfter(now);
+    Timestamp stretch(Timestamp t) => t > now ? now + t.difference(now) * ratio : t;
+    for (final l in _lit) {
+      final pending = l.on > now;
+      final oldOff = l.off;
+      l.on = stretch(l.on);
+      l.off = stretch(l.off);
+      if (pending) sink.lightOn(l.pitch, l.role, l.on);
+      if (oldOff > now) l.offSent = false;
+      if (_lightOffAt[l.pitch] == oldOff) _lightOffAt[l.pitch] = l.off;
+    }
   }
 }

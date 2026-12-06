@@ -112,4 +112,24 @@ void main() {
       ]);
     });
   });
+
+  test('cancelScheduledAfter drops sends due after the time, latency included', () {
+    fakeAsync((fa) {
+      final rig = Rig(fa);
+      final c = rig.connect();
+      final sink = MidiOutSink(c, latency: ms * 10);
+      final t = rig.now;
+      sink.scheduleNoteOn(60, 90, t + ms * 100);
+      sink.scheduleNoteOff(60, t + ms * 300);
+      sink.cancelScheduledAfter(t + ms * 200);
+      sink.scheduleNoteOff(60, t + ms * 400);
+      fa.elapse(ms * 500);
+      final sent = rig.sentAfterProbe();
+      expect(sent.map((s) => s.bytes), [
+        [0x91, 60, 90],
+        [0x81, 60, 0],
+      ]);
+      expect(sent.map((s) => s.sentAt), [t + ms * 90, t + ms * 390]);
+    });
+  });
 }

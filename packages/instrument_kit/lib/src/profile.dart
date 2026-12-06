@@ -1,5 +1,6 @@
 import 'package:score_model/score_model.dart';
 
+import 'inharmonicity.dart' show TuningCurve;
 import 'lanes.dart';
 
 class Role {
@@ -35,6 +36,7 @@ class InstrumentProfile {
     required this.visualizer,
     this.stretchCentsPerOctave = 0,
     this.maxSpan = 16,
+    this.stiffStrings = false,
   });
 
   final String id;
@@ -56,6 +58,10 @@ class InstrumentProfile {
   /// Widest interval one role can hold at once, in semitones.
   final int maxSpan;
 
+  /// Partials run sharp, so tuning follows a [TuningCurve] instead of
+  /// equal temperament.
+  final bool stiffStrings;
+
   Role role(RoleId id) => roles.firstWhere((r) => r.id == id, orElse: () => roles.first);
 
   LaneLayout? lanes() => switch (visualizer) {
@@ -74,6 +80,7 @@ class InstrumentProfile {
     visualizer: visualizer,
     stretchCentsPerOctave: stretchCentsPerOctave,
     maxSpan: maxSpan,
+    stiffStrings: stiffStrings,
   );
 
   Map<String, Object?> toJson() => {
@@ -87,6 +94,7 @@ class InstrumentProfile {
     'visualizer': visualizer.name,
     'stretch': stretchCentsPerOctave,
     'maxSpan': maxSpan,
+    'stiffStrings': stiffStrings,
   };
 
   factory InstrumentProfile.fromJson(Map<String, Object?> j) => InstrumentProfile(
@@ -100,6 +108,7 @@ class InstrumentProfile {
     visualizer: VisualizerKind.values.byName(j['visualizer'] as String),
     stretchCentsPerOctave: (j['stretch'] as num?)?.toDouble() ?? 0,
     maxSpan: j['maxSpan'] as int? ?? 16,
+    stiffStrings: j['stiffStrings'] as bool? ?? j['id'] == 'piano',
   );
 }
 
@@ -122,6 +131,7 @@ abstract final class Profiles {
     stretchCentsPerOctave: 1.5,
     // A tenth.
     maxSpan: 16,
+    stiffStrings: true,
   );
 
   /// Soprano recorder: monophonic, mic only, sounds an octave above written.

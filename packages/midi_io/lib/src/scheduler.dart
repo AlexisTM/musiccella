@@ -54,6 +54,11 @@ class SendScheduler {
     _arm();
   }
 
+  void cancelAfter(Object tag, Timestamp t) {
+    _entries.removeWhere((e) => identical(e.tag, tag) && e.at > t);
+    _arm();
+  }
+
   void clear() {
     _entries.clear();
     _timer?.cancel();

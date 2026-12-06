@@ -10,6 +10,7 @@ const evAllOff = 4;
 const evClick = 5;
 const evPreset = 6;
 const evPitchBend = 7;
+const evCancelAfter = 8;
 
 const flagOffline = 1;
 const flagNullBackend = 2;
@@ -264,3 +265,21 @@ external void aiPitchDestroy(Pointer<Void> h);
   isLeaf: true,
 )
 external int aiPitchEstimate(Pointer<Void> h, Pointer<Float> x, int n, Pointer<Float> hz, Pointer<Float> confidence);
+
+@Native<Pointer<Void> Function(Int32)>(symbol: 'ai_spec_create')
+external Pointer<Void> aiSpecCreate(int nfft);
+
+@Native<Void Function(Pointer<Void>)>(symbol: 'ai_spec_destroy')
+external void aiSpecDestroy(Pointer<Void> p);
+
+@Native<Int32 Function(Pointer<Void>, Pointer<Double>, Int32, Pointer<Double>)>(symbol: 'ai_spec_power', isLeaf: true)
+external int aiSpecPower(Pointer<Void> p, Pointer<Double> x, int n, Pointer<Double> power);
+
+@Native<Void Function(Pointer<Double>, Int32, Pointer<Double>, Int32, Double, Pointer<Double>)>(
+  symbol: 'ai_dtft_power',
+  isLeaf: true,
+)
+external void aiDtftPower(Pointer<Double> x, int n, Pointer<Double> hz, int k, double sampleRate, Pointer<Double> power);
+
+@Native<Int32 Function(Pointer<Double>, Int32, Int32, Pointer<Double>)>(symbol: 'ai_decimate', isLeaf: true)
+external int aiDecimate(Pointer<Double> x, int n, int factor, Pointer<Double> out);

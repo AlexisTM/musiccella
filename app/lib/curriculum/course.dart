@@ -5,19 +5,72 @@ import 'package:yaml/yaml.dart';
 enum StepKind { intro, discover, drill, song, rhythm, ear }
 
 class Course {
-  const Course(this.id, this.title, this.units);
+  Course(this.id, this.title, this.lanes, this.stages);
   final String id;
   final String title;
-  final List<Unit> units;
+  final List<Lane> lanes;
+  final List<Stage> stages;
 
-  Iterable<String> get lessonIds => units.expand((u) => u.lessonIds);
+  /// Every lane lesson and check-up, with its place on the path.
+  late final List<PathNode> nodes = _layout();
+  late final Map<String, PathNode> _byId = {for (final n in nodes) n.id: n};
+
+  /// Lane lessons in path order: column by column, top lane first.
+  Iterable<String> get lessonIds => nodes.where((n) => !n.isCheckup).map((n) => n.id);
+  Iterable<String> get checkupIds => nodes.where((n) => n.isCheckup).map((n) => n.id);
+  int get columns => nodes.isEmpty ? 0 : nodes.last.column + 1;
+
+  PathNode? node(String id) => _byId[id];
+
+  /// Lane lessons of [lane] from left to right.
+  List<PathNode> laneNodes(int lane) => [
+    for (final n in nodes)
+      if (n.lane == lane) n,
+  ];
+
+  List<PathNode> _layout() {
+    final out = <PathNode>[];
+    var start = 0;
+    for (final (si, stage) in stages.indexed) {
+      for (var c = 0; c < stage.width; c++) {
+        for (final (li, lane) in lanes.indexed) {
+          final ids = stage.lessons[lane.id] ?? const [];
+          if (c < ids.length) out.add(PathNode(ids[c], start + c, si, lane: li));
+        }
+      }
+      start += stage.width;
+      if (stage.checkup case final id?) out.add(PathNode(id, start++, si));
+    }
+    return out;
+  }
 }
 
-class Unit {
-  const Unit(this.id, this.title, this.lessonIds);
+/// A track trained on its own, such as reading or one hand.
+class Lane {
+  const Lane(this.id, this.title);
   final String id;
   final String title;
-  final List<String> lessonIds;
+}
+
+/// Lessons laid out per lane, closed by an optional check-up that spans every lane.
+class Stage {
+  const Stage(this.lessons, {this.checkup});
+  final Map<String, List<String>> lessons;
+  final String? checkup;
+
+  int get width => lessons.values.fold(0, (w, l) => l.length > w ? l.length : w);
+}
+
+class PathNode {
+  const PathNode(this.id, this.column, this.stage, {this.lane});
+  final String id;
+  final int column;
+  final int stage;
+
+  /// Index into [Course.lanes]; null for a check-up.
+  final int? lane;
+
+  bool get isCheckup => lane == null;
 }
 
 class Lesson {
@@ -88,12 +141,22 @@ class CurriculumLoader {
   CurriculumLoader([AssetBundle? bundle]) : _bundle = bundle ?? rootBundle;
   final AssetBundle _bundle;
 
-  Future<Course> course() async {
-    final y = loadYaml(await _bundle.loadString('assets/curriculum/course.yaml')) as YamlMap;
-    return Course(y['id'] as String, y['title'] as String, [
-      for (final u in y['units'] as YamlList)
-        Unit(u['id'] as String, u['title'] as String, [for (final l in u['lessons'] as YamlList) l as String]),
-    ]);
+  Future<Course> course() async => parseCourse(await _bundle.loadString('assets/curriculum/course.yaml'));
+
+  static Course parseCourse(String text) {
+    final y = loadYaml(text) as YamlMap;
+    final lanes = [for (final l in y['lanes'] as YamlList) Lane(l['id'] as String, l['title'] as String)];
+    final laneIds = {for (final l in lanes) l.id};
+    final stages = <Stage>[];
+    for (final s in y['stages'] as YamlList) {
+      final lessons = <String, List<String>>{};
+      for (final MapEntry(:key, :value) in (s['lessons'] as YamlMap? ?? YamlMap()).entries) {
+        if (!laneIds.contains(key)) throw FormatException('Unknown lane "$key" in course.yaml');
+        lessons[key as String] = [for (final l in value as YamlList) l as String];
+      }
+      stages.add(Stage(lessons, checkup: s['checkup'] as String?));
+    }
+    return Course(y['id'] as String, y['title'] as String, lanes, stages);
   }
 
   Future<Lesson> lesson(String id) async => parseLesson(await _bundle.loadString('assets/curriculum/lessons/$id.yaml'));

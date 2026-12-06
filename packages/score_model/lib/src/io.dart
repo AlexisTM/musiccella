@@ -166,6 +166,10 @@ abstract interface class SoundSink {
   void scheduleNoteOff(int pitch, Timestamp at, {int channel = 0});
   void scheduleCc(int cc, int value, Timestamp at, {int channel = 0});
   void scheduleClick(Timestamp at, {bool accent = false});
+
+  /// Drops events scheduled after [t] that have not played yet. Notes already
+  /// sounding keep sounding. Events already handed to hardware may still land.
+  void cancelScheduledAfter(Timestamp t);
   void allNotesOff();
 }
 
@@ -182,6 +186,8 @@ class NullSink implements SoundSink {
   void scheduleCc(int cc, int value, Timestamp at, {int channel = 0}) {}
   @override
   void scheduleClick(Timestamp at, {bool accent = false}) {}
+  @override
+  void cancelScheduledAfter(Timestamp t) {}
   @override
   void allNotesOff() {}
 }

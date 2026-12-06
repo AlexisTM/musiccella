@@ -16,7 +16,8 @@ enum {
   AI_EV_ALL_OFF = 4,
   AI_EV_CLICK = 5,
   AI_EV_PRESET = 6,
-  AI_EV_PITCH_BEND = 7
+  AI_EV_PITCH_BEND = 7,
+  AI_EV_CANCEL_AFTER = 8
 };
 
 enum {
@@ -100,6 +101,12 @@ AI_API void* ai_onset_create(int32_t sample_rate, float threshold_db, float gate
 AI_API void ai_onset_destroy(void* h);
 AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, float* strength, float* level_db,
                              int32_t max_out);
+
+AI_API void* ai_spec_create(int32_t nfft);
+AI_API void ai_spec_destroy(void* p);
+AI_API int32_t ai_spec_power(void* p, const double* x, int32_t n, double* power);
+AI_API void ai_dtft_power(const double* x, int32_t n, const double* hz, int32_t k, double sample_rate, double* power);
+AI_API int32_t ai_decimate(const double* x, int32_t n, int32_t factor, double* out);
 
 AI_API void* ai_pitch_create(int32_t sample_rate, int32_t max_frame, float min_hz, float max_hz, int32_t algorithm,
                              float threshold);

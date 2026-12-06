@@ -96,6 +96,9 @@ class MidiConnection {
   /// Drops sends tagged [tag] that have not reached the platform yet.
   void cancelPending(Object tag) => _scheduler.cancel(tag);
 
+  /// Drops sends tagged [tag] due after [t] that have not reached the platform yet.
+  void cancelPendingAfter(Object tag, Timestamp t) => _scheduler.cancelAfter(tag, t);
+
   /// Local control (CC122) on every channel; restored to on by [close].
   void setLocalControl(bool on) {
     if (!_open || !_output) return;

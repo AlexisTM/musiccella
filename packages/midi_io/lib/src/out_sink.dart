@@ -106,6 +106,11 @@ class MidiOutSink implements SoundSink {
     _send(MidiBytes.noteOff(ch, pitch), _due(at + clickLength));
   }
 
+  /// Sends already handed to the platform (one [MidiConnection.platformLookahead]
+  /// ahead) still land.
+  @override
+  void cancelScheduledAfter(Timestamp t) => connection.cancelPendingAfter(this, _due(t));
+
   @override
   void allNotesOff() {
     connection.cancelPending(this);

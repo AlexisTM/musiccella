@@ -38,6 +38,7 @@ class PreparedPiece {
     required this.requested,
     required this.skills,
     this.tempoScale = 1.0,
+    this.targetTempo = 1.0,
   });
 
   final Score score;
@@ -51,11 +52,18 @@ class PreparedPiece {
   final StepOptions step;
   final SessionConfig requested;
   final List<String> skills;
+
+  /// Tempo the session opens at.
   final double tempoScale;
+
+  /// Tempo the piece is meant to be played at: 100%, or a lesson step's own.
+  final double targetTempo;
 }
 
 class SessionController extends ChangeNotifier {
   SessionController(this._ref, this.request) : _micService = _ref.read(micServiceProvider);
+
+  static const tempoStep = 0.05;
 
   final WidgetRef _ref;
   final MicService _micService;
@@ -71,6 +79,7 @@ class SessionController extends ChangeNotifier {
   late Set<RoleId> played;
   double tempoScale = 1.0;
   TickRange? loop;
+  SpeedTrainer? trainer;
   LayoutClass layoutClass = LayoutClass.regular;
   double keyWidthMm = 20;
 
@@ -149,6 +158,7 @@ class SessionController extends ChangeNotifier {
           requested: cfg,
           skills: step.skills,
           tempoScale: step.tempoScale,
+          targetTempo: step.tempoScale,
         );
       case final PieceRequest r:
         final repo = _ref.read(libraryRepoProvider);
@@ -170,6 +180,7 @@ class SessionController extends ChangeNotifier {
         final merged = _withAccompaniment(score, playId, accompanyIds);
         final roles = score.part(playId).roles.where((r) => r != unassignedRole).toList();
         final saved = await _ref.read(presetRepoProvider).lastUsed(r.pieceId);
+        final savedTempo = double.tryParse(await _ref.read(databaseProvider).setting(_tempoKey(r.pieceId)) ?? '');
         final cfg =
             saved ??
             (phone
@@ -185,6 +196,7 @@ class SessionController extends ChangeNotifier {
           step: const StepOptions(),
           requested: cfg,
           skills: [for (final role in roles) 'role:$role'],
+          tempoScale: savedTempo == null ? 1.0 : Transport.clampScale(savedTempo),
         );
       case final DrillRequest r:
         final cfg = phone ? SessionConfig.defaults.copyWith(fallingNotes: false) : SessionConfig.defaults;
@@ -203,6 +215,8 @@ class SessionController extends ChangeNotifier {
   }
 
   static const _silentAbc = 'X:1\nT:Rest\nM:4/4\nL:1/4\nK:C\nz4|\n';
+
+  static String _tempoKey(String pieceId) => 'tempo:$pieceId';
 
   /// Other parts set to "hear" ride along in the played part under one role,
   /// so the session schedules them with the accompaniment.
@@ -339,6 +353,7 @@ class SessionController extends ChangeNotifier {
       }
     }
     _subs.add(s.feedback.listen(_onFeedback));
+    if (trainer != null && loop != null) s.setSpeedTrainer(trainer);
     noteColours.value = const {};
     result = null;
     position.value = s.positionTicks;
@@ -417,6 +432,10 @@ class SessionController extends ChangeNotifier {
         noteColours.value = {...noteColours.value, verdict.note: c};
       case WrongNote(:final pitch):
         if (pitch != null) _flash[pitch] = (FeedbackColours.wrong, DateTime.now());
+      case TempoChanged(:final scale, :final reason):
+        tempoScale = scale;
+        if (reason == TempoChangeReason.trainer) _rememberTempo();
+        notifyListeners();
       case GroupSatisfied():
       case GroupRevealed():
         break;
@@ -555,15 +574,37 @@ class SessionController extends ChangeNotifier {
 
   void seek(Tick t) => session?.seek(t);
 
+  double get targetTempo => piece.targetTempo;
+
   void setTempoScale(double v) {
-    tempoScale = v.clamp(0.25, 1.5);
+    tempoScale = Transport.clampScale(v);
     session?.setTempoScale(tempoScale);
+    _rememberTempo();
+    notifyListeners();
+  }
+
+  /// Moves the tempo [steps] of 5% on the 5% grid.
+  void nudgeTempo(int steps) => setTempoScale(((tempoScale / tempoStep).round() + steps) * tempoStep);
+
+  void resetTempo() => setTempoScale(targetTempo);
+
+  void _rememberTempo() {
+    final req = request;
+    if (req is! PieceRequest) return;
+    unawaited(_ref.read(databaseProvider).putSetting(_tempoKey(req.pieceId), '$tempoScale'));
+  }
+
+  /// Runs [t] on the A-B loop; the session moves the tempo and reports it back.
+  void setSpeedTrainer(SpeedTrainer? t) {
+    trainer = t;
+    session?.setSpeedTrainer(t);
     notifyListeners();
   }
 
   void setLoop(TickRange? r) {
     loop = r;
     session?.setLoop(r);
+    if (r == null && trainer != null) setSpeedTrainer(null);
     notifyListeners();
   }
 

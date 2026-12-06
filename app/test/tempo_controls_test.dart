@@ -1,0 +1,202 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:piano/data/db.dart';
+import 'package:piano/screens/player_screen.dart';
+import 'package:piano/session/play_request.dart';
+import 'package:piano/state/providers.dart';
+import 'package:piano/state/services.dart';
+import 'package:practice_engine/practice_engine.dart';
+import 'package:score_model/score_model.dart';
+
+class _FakeAudio extends AudioService {
+  _FakeAudio(super.ref, this.clock);
+  final ManualClock clock;
+  @override
+  Future<(MasterClock, SoundSink)> speaker() async => (clock, const NullSink());
+}
+
+const _tune = '''X:1
+T:Steps
+M:4/4
+L:1/4
+Q:1/4=120
+K:C
+CDEF|G4|]
+''';
+
+class _Rig {
+  _Rig(this.tester, this.container, this.db, this.clock, this.pieceId);
+  final WidgetTester tester;
+  final ProviderContainer container;
+  final AppDatabase db;
+  final ManualClock clock;
+  final String pieceId;
+
+  Future<void> open() async {
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: PlayerScreen(
+            key: UniqueKey(),
+            request: PieceRequest(pieceId: pieceId, title: 'Steps'),
+          ),
+        ),
+      ),
+    );
+    for (
+      var i = 0;
+      i < 20 && find.byTooltip('Faster').evaluate().isEmpty && find.byTooltip('Tempo').evaluate().isEmpty;
+      i++
+    ) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+  }
+
+  Future<void> advance(Duration d) async {
+    for (var t = Duration.zero; t < d; t += const Duration(milliseconds: 20)) {
+      clock.advance(const Duration(milliseconds: 20));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+  }
+
+  Future<void> tap(Finder f, [int times = 1]) async {
+    for (var i = 0; i < times; i++) {
+      await tester.tap(f.first);
+      await tester.pump();
+    }
+  }
+}
+
+Future<_Rig> _rig(WidgetTester tester, {Size size = const Size(1280, 800), bool autoplay = false}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final db = AppDatabase(NativeDatabase.memory());
+  addTearDown(db.close);
+  final storage = Directory.systemTemp.createTempSync('piano_test');
+  addTearDown(() => storage.deleteSync(recursive: true));
+  final clock = ManualClock(const Timestamp(1000000));
+  final container = ProviderContainer(
+    overrides: [
+      databaseProvider.overrideWithValue(db),
+      storageDirProvider.overrideWithValue(storage),
+      monotonicClockProvider.overrideWithValue(clock),
+      audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, clock)),
+    ],
+  );
+  addTearDown(container.dispose);
+  late String pieceId;
+  await tester.runAsync(() async {
+    pieceId = await container.read(libraryRepoProvider).import(Uint8List.fromList(utf8.encode(_tune)), 'steps.abc');
+    await container
+        .read(presetRepoProvider)
+        .saveLastUsed(
+          pieceId,
+          SessionConfig.defaults.copyWith(
+            autoplay: autoplay ? AutoplayMode.playedRoles : AutoplayMode.off,
+            sound: SoundOutput.none,
+            midiIn: false,
+            mic: false,
+            touch: TouchMode.off,
+            sounding: const {},
+          ),
+        );
+  });
+  return _Rig(tester, container, db, clock, pieceId);
+}
+
+Finder _tempo(String percent) => find.textContaining('($percent)');
+
+void main() {
+  testWidgets('slower and faster move the tempo 5% and stop at 25% and 150%', (tester) async {
+    final r = await _rig(tester);
+    await r.open();
+    expect(_tempo('100%'), findsOneWidget);
+    await r.tap(find.byTooltip('Faster'));
+    expect(_tempo('105%'), findsOneWidget);
+    expect(find.byTooltip('Back to 100%'), findsOneWidget);
+    await r.tap(find.byTooltip('Slower'), 20);
+    expect(_tempo('25%'), findsOneWidget);
+    await r.tap(find.byTooltip('Faster'), 30);
+    expect(_tempo('150%'), findsOneWidget);
+    await r.tap(find.byTooltip('Back to 100%'));
+    expect(_tempo('100%'), findsOneWidget);
+    expect(find.byTooltip('Back to 100%'), findsNothing);
+  });
+
+  testWidgets('keyboard and remote shortcuts change the tempo while playing', (tester) async {
+    final r = await _rig(tester, autoplay: true);
+    await r.open();
+    await r.advance(const Duration(milliseconds: 500));
+    expect(find.byIcon(Icons.pause), findsOneWidget);
+    Future<void> key(LogicalKeyboardKey k, String expected, {String? character}) async {
+      await tester.sendKeyEvent(k, character: character);
+      await tester.pump();
+      expect(_tempo(expected), findsOneWidget, reason: '$k');
+    }
+
+    await key(LogicalKeyboardKey.equal, '105%', character: '+');
+    await key(LogicalKeyboardKey.period, '110%', character: '>');
+    await key(LogicalKeyboardKey.minus, '105%', character: '-');
+    await key(LogicalKeyboardKey.comma, '100%', character: '<');
+    await key(LogicalKeyboardKey.mediaRewind, '95%');
+    await key(LogicalKeyboardKey.mediaFastForward, '100%');
+  });
+
+  testWidgets('on a phone the tempo chip stays while playing and opens the tempo pop-up', (tester) async {
+    final r = await _rig(tester, size: const Size(915, 412), autoplay: true);
+    await r.open();
+    await r.advance(const Duration(milliseconds: 200));
+    expect(find.byTooltip('Play or pause'), findsNothing, reason: 'the toolbar hides while playing');
+    expect(find.byTooltip('Tempo'), findsOneWidget);
+    await r.tap(find.byTooltip('Tempo'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await r.tap(find.byTooltip('Faster'));
+    expect(_tempo('105%'), findsWidgets);
+  });
+
+  testWidgets('the speed trainer on an A-B loop starts at its start tempo', (tester) async {
+    final r = await _rig(tester, autoplay: true);
+    await r.open();
+    expect(find.byTooltip('Speed trainer'), findsNothing);
+    await r.tap(find.text('Loop A-B'));
+    await r.advance(const Duration(seconds: 1));
+    await r.tap(find.text('Set B'));
+    await r.tap(find.byTooltip('Speed trainer'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Speed up as I get it right'), findsOneWidget);
+    await r.tap(find.text('Start'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_tempo('60%'), findsOneWidget);
+  });
+
+  testWidgets('slowing to 50% mid-run doubles the remaining time, scores 100% and is remembered', (tester) async {
+    final r = await _rig(tester, autoplay: true);
+    await r.open();
+    final t0 = r.clock.now();
+    await r.advance(const Duration(seconds: 1));
+    await r.tap(find.byTooltip('Slower'), 10);
+    expect(_tempo('50%'), findsOneWidget);
+    for (var i = 0; i < 500 && find.text('Again').evaluate().isEmpty; i++) {
+      await r.advance(const Duration(milliseconds: 20));
+    }
+    final took = r.clock.now().difference(t0).inMilliseconds;
+    expect(took, inInclusiveRange(7000, 7100), reason: '1 s at 100%, then the last 3 s of music at 50%');
+    expect(find.text('100% accuracy'), findsOneWidget);
+    expect(find.text('at 50% tempo'), findsOneWidget);
+
+    late String? saved;
+    await tester.runAsync(() async => saved = await r.db.setting('tempo:${r.pieceId}'));
+    expect(saved, '0.5');
+    await r.open();
+    expect(_tempo('50%'), findsWidgets);
+  });
+}

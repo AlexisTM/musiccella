@@ -259,5 +259,7 @@ class LightAdapter implements LightSink {
   @override
   void lightOff(int pitch, Timestamp at) => driver.lightOff(pitch, at);
   @override
+  void cancelScheduledAfter(Timestamp t) => driver.cancelScheduledAfter(t);
+  @override
   void allOff() => driver.allOff();
 }

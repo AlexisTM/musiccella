@@ -19,6 +19,7 @@ import '../state/providers.dart';
 import '../state/services.dart';
 import 'key_light_editor_screen.dart';
 import 'sync_screen.dart';
+import 'tuner_screen.dart';
 
 class InstrumentSetupScreen extends ConsumerStatefulWidget {
   const InstrumentSetupScreen({super.key});
@@ -170,6 +171,14 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           if (midi.connection == null && _input == 'mic') _MicCalibration(onDone: _saveRange),
           if (midi.connection == null && _input != 'mic')
             _SizePicker(onDone: (n) => _saveRange(KeyboardSizes.rangeFor(n))),
+          header('Tuning'),
+          ListTile(
+            leading: const Icon(Icons.tune),
+            title: const Text('Tune instrument'),
+            subtitle: const Text('Play one note; the bars turn green when it is in tune.'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TunerScreen())),
+          ),
           header('Timing'),
           _LatencyTiles(input: _input),
           if (midi.connection != null && midi.connection!.device.hasOutput)

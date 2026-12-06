@@ -32,9 +32,23 @@ class SoundEvent {
 
 class RecordingSink implements SoundSink {
   final events = <SoundEvent>[];
+  final cancels = <Timestamp>[];
   int allOffs = 0;
 
   Iterable<SoundEvent> of(String kind) => events.where((e) => e.kind == kind);
+
+  /// What actually plays: each cancel drops the events recorded before it that were due after it.
+  List<SoundEvent> get effective {
+    final out = <SoundEvent>[];
+    for (final e in events) {
+      if (e.kind == 'cancel') {
+        out.removeWhere((o) => o.at > e.at);
+      } else {
+        out.add(e);
+      }
+    }
+    return out;
+  }
 
   @override
   OutputCapabilities get capabilities => const OutputCapabilities(scheduled: true, reportsPresentedPosition: false);
@@ -50,12 +64,19 @@ class RecordingSink implements SoundSink {
   @override
   void scheduleClick(Timestamp at, {bool accent = false}) => events.add(SoundEvent(accent ? 'accent' : 'click', 0, at));
   @override
+  void cancelScheduledAfter(Timestamp t) {
+    cancels.add(t);
+    events.add(SoundEvent('cancel', 0, t));
+  }
+
+  @override
   void allNotesOff() => allOffs++;
 }
 
 class LightEvent {
-  LightEvent(this.on, this.pitch, this.at);
+  LightEvent(this.on, this.pitch, this.at, {this.cancel = false});
   final bool on;
+  final bool cancel;
   final int pitch;
   final Timestamp? at;
 
@@ -67,10 +88,25 @@ class RecordingLights implements LightSink {
   final events = <LightEvent>[];
   int allOffs = 0;
 
+  /// Light changes that still happen once cancels are applied.
+  List<LightEvent> get effective {
+    final out = <LightEvent>[];
+    for (final e in events) {
+      if (e.cancel) {
+        out.removeWhere((o) => o.at! > e.at!);
+      } else {
+        out.add(e);
+      }
+    }
+    return out;
+  }
+
   @override
   void lightOn(int pitch, RoleId role, Timestamp at) => events.add(LightEvent(true, pitch, at));
   @override
   void lightOff(int pitch, Timestamp at) => events.add(LightEvent(false, pitch, at));
+  @override
+  void cancelScheduledAfter(Timestamp t) => events.add(LightEvent(false, 0, t, cancel: true));
   @override
   void allOff() => allOffs++;
 }

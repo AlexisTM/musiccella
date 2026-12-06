@@ -173,10 +173,7 @@ static int heap_push(ai_engine* e, const ai_event* ev) {
   return 1;
 }
 
-static ai_event heap_pop(ai_engine* e) {
-  ai_event top = e->heap[0];
-  e->heap[0] = e->heap[--e->heap_n];
-  int i = 0;
+static void heap_sift_down(ai_engine* e, int i) {
   for (;;) {
     int l = 2 * i + 1, r = l + 1, m = i;
     if (l < e->heap_n && ev_before(&e->heap[l], &e->heap[m])) m = l;
@@ -187,7 +184,22 @@ static ai_event heap_pop(ai_engine* e) {
     e->heap[m] = tmp;
     i = m;
   }
+}
+
+static ai_event heap_pop(ai_engine* e) {
+  ai_event top = e->heap[0];
+  e->heap[0] = e->heap[--e->heap_n];
+  heap_sift_down(e, 0);
   return top;
+}
+
+static void heap_drop_after(ai_engine* e, int64_t frame) {
+  int n = 0;
+  for (int i = 0; i < e->heap_n; i++) {
+    if (e->heap[i].frame <= frame) e->heap[n++] = e->heap[i];
+  }
+  e->heap_n = n;
+  for (int i = n / 2 - 1; i >= 0; i--) heap_sift_down(e, i);
 }
 
 static void start_click(ai_engine* e, int accent) {
@@ -339,6 +351,8 @@ static void engine_render(ai_engine* e, float* out, uint32_t n) {
   while (queue_pop(e, &ev)) {
     if (ev.type == AI_EV_ALL_OFF) {
       all_off_now(e);
+    } else if (ev.type == AI_EV_CANCEL_AFTER) {
+      heap_drop_after(e, ev.frame);
     } else if (!heap_push(e, &ev)) {
       apply_event(e, &ev);
     }

@@ -2,7 +2,7 @@
 
 Public API each package must expose so the others and the app can be built in parallel. Shapes only; bodies live in the packages. `docs/design.md` is the source of truth for behaviour; this file pins names. A package may add more public API, it may not rename or drop what is listed here.
 
-Shared types already implemented in `packages/score_model` (read its `lib/src/*.dart`): `Score`, `Part`, `Staff`, `StaffMeasure`, `Voice`, `Element`/`Chord`/`Rest`, `NoteHead`, `Spelling`, `NotatedDuration`, `MeasureInfo`, `RepeatStructure` + marks, `PlaybackOrder`, `UnrolledMeasure`, `NoteEvent`, `ControlEvent`, `TempoMap`, `TimeSignature`, `KeySignature`, `Clef`, `PitchRange`, `TickRange`, `ScoreCodec`, `ScoreBuilder`, `splitTicks`, and the I/O types `Timestamp`, `MasterClock`, `ManualClock`, `NoteInput` (+ `InputCertainty`), `ControlInput`, `InputCapabilities`, `OutputCapabilities`, `SoundSink`, `NullSink`.
+Shared types already implemented in `packages/score_model` (read its `lib/src/*.dart`): `Score`, `Part`, `Staff`, `StaffMeasure`, `Voice`, `Element`/`Chord`/`Rest`, `NoteHead`, `Spelling`, `NotatedDuration`, `MeasureInfo`, `RepeatStructure` + marks, `PlaybackOrder`, `UnrolledMeasure`, `NoteEvent`, `ControlEvent`, `TempoMap`, `TimeSignature`, `KeySignature`, `Clef`, `PitchRange`, `TickRange`, `ScoreCodec`, `ScoreBuilder`, `splitTicks`, and the I/O types `Timestamp`, `MasterClock`, `ManualClock`, `NoteInput` (+ `InputCertainty`), `ControlInput`, `InputCapabilities`, `OutputCapabilities`, `SoundSink`, `NullSink`. `SoundSink.cancelScheduledAfter(Timestamp t)` drops events due after `t` that have not played; sounding notes keep sounding.
 
 Conventions
 - Importers leave `NoteEvent.role` as `unassignedRole` and set `NoteEvent.staff`. Roles are assigned later by `instrument_kit`.
@@ -37,14 +37,15 @@ Session
 - `class StarThresholds { double one, two, three; }` (accuracy needed per star).
 - `class StepOptions { bool anyPitch; bool hideNotes; bool forceJudgeOrnaments; int revealAfterFailures; StarThresholds stars; int countInBars; }` with sensible defaults (`revealAfterFailures: 3`, `countInBars: 1`).
 - `class PracticeSession` constructor named args: `Score score`, `PracticeSelection selection`, `ResolvedConfig config`, `MasterClock clock`, `Map<SourceId, InputCapabilities> sources`, `StepOptions step`, `double tempoScale` (0.25..1.5), `PitchRange? range`, `SoundSink sound`, `LightSink? lights`.
-  - Control: `start()`, `pause()`, `resume()`, `stop()`, `seek(Tick t)`, `setTempoScale(double)`, `setLoop(TickRange?)`.
+  - Control: `start()`, `pause()`, `resume()`, `stop()`, `seek(Tick t)`, `setTempoScale(double)` (any time; output already scheduled is re-timed), `setLoop(TickRange?)`, `setSpeedTrainer(SpeedTrainer?)` (jumps to its start tempo; null stops it).
   - Input: `input(NoteInput)`, `control(ControlInput)`.
   - `void tick()` called every frame; advances transport, emits misses, schedules output ahead (accompaniment, autoplay, metronome, lights) into `sound`/`lights`.
-  - Views: `double get positionTicks` (fractional), `TransportState get state`, `Set<int> get expectedPitches`, `Set<int> get pressedPitches`, `Stream<FeedbackEvent> get feedback`, `Map<NoteEventId, NoteVerdict> get verdicts`, `Score get presentedScore` (after range adaptation), `Set<NoteEventId> get appPlays`.
+  - Views: `double get positionTicks` (fractional), `TransportState get state`, `Set<int> get expectedPitches`, `Set<int> get pressedPitches`, `Stream<FeedbackEvent> get feedback`, `Map<NoteEventId, NoteVerdict> get verdicts`, `Score get presentedScore` (after range adaptation), `Set<NoteEventId> get appPlays`, `double get tempoScale`, `SpeedTrainer? get speedTrainer`, `TrainerState? get trainerState`.
   - `SessionResult result()`.
 - `enum TransportState { stopped, countIn, running, waiting, paused, finished }`
-- `abstract interface class LightSink { void lightOn(int pitch, RoleId role, Timestamp at); void lightOff(int pitch, Timestamp at); void allOff(); }`
-- `sealed class FeedbackEvent` with `NoteJudged(NoteVerdict)`, `WrongNote(int? pitch, InputCertainty certainty, Timestamp at)`, `GroupSatisfied(int groupIndex, bool firstTry)`, `GroupRevealed(int groupIndex)`, `Finished(SessionResult)`.
+- `abstract interface class LightSink { void lightOn(int pitch, RoleId role, Timestamp at); void lightOff(int pitch, Timestamp at); void cancelScheduledAfter(Timestamp t); void allOff(); }`
+- `class SpeedTrainer { double start; double target; double step; int cleanLoopsPerStep; int poorLoopsPerStep; double cleanAccuracy; TrainerState next(TrainerState s, double passAccuracy); }` with defaults 0.6, 1.0, 0.05, 2, 2, 0.9; `class TrainerState { double scale; int clean; int poor; }`.
+- `sealed class FeedbackEvent` with `NoteJudged(NoteVerdict)`, `WrongNote(int? pitch, InputCertainty certainty, Timestamp at)`, `GroupSatisfied(int groupIndex, bool firstTry)`, `GroupRevealed(int groupIndex)`, `TempoChanged(double scale, TempoChangeReason reason)` (`enum TempoChangeReason { user, trainer }`), `Finished(SessionResult)`.
 - `enum PitchVerdict { ok, wrongOctave, wrong, notJudged }`, `enum OnsetVerdict { perfect, early, late, missed }`, `enum HoldVerdict { ok, short, notJudged }`, `class NoteVerdict { NoteEventId note; PitchVerdict pitch; OnsetVerdict onset; HoldVerdict hold; Duration? offset; int? playedPitch; }`
 - `class SessionResult { double accuracy; Map<int, int> timingHistogram; List<NoteVerdict> verdicts; int stars; int extras; List<RecordedNote> recording; }`, `class RecordedNote { NoteEventId note; int originalPitch; int presentedPitch; int? playedPitch; NoteVerdict verdict; }`
 - `class AutoplaySource` feeds expected notes as `NoteInput`s with perfect timing (source id `autoplay`).
@@ -60,7 +61,9 @@ Curriculum logic
 
 - `class Role { RoleId id; String label; int colour; }`
 - `enum VisualizerKind { keyboard, pitchMeter }`
-- `class InstrumentProfile { String id; String name; PitchRange range; int transposition; bool polyphonic; List<Clef> clefs; List<Role> roles; VisualizerKind visualizer; double stretchCentsPerOctave; }`, `copyWith`, `toJson`, `fromJson`, `LaneLayout? lanes()`.
+- `class InstrumentProfile { String id; String name; PitchRange range; int transposition; bool polyphonic; List<Clef> clefs; List<Role> roles; VisualizerKind visualizer; double stretchCentsPerOctave; bool stiffStrings; }`, `copyWith`, `toJson`, `fromJson`, `LaneLayout? lanes()`.
+- `class InharmonicityModel { InharmonicityModel({typical = uprightCurve, Map<int, BMeasurement> measured}); double b(int pitch); double log10B(int pitch); InharmonicityModel withMeasurement(int pitch, BMeasurement m); withoutMeasurements(); measuredToJson(); withMeasuredJson(json); }`, `class BMeasurement { double b; double sigmaLog10; DateTime at; BMeasurement.fromFit(b, sigmaB, at); merge(newer); }`.
+- `class TuningCurve { TuningCurve.solve(double Function(int pitch) b, {PitchRange range, double a4 = 440}); double fundamentalHz(int pitch); double partialHz(int pitch, int n); double centsFromEqual(int pitch); double beatHz(lower, p, upper, q); double mismatchCents(lower, p, upper, q); }`.
 - `abstract interface class LaneLayout { int get laneCount; LaneSlot? slotOf(NoteEvent n); }`, `class LaneSlot { int lane; double left; double width; bool raised; }` (normalized 0..1 across the visualizer).
 - `class KeyboardLayout implements LaneLayout` with `KeyGeometry key(int pitch)`, `List<int> get whiteKeys`, `bool isBlack(int pitch)`.
 - `abstract final class Profiles { static InstrumentProfile piano([PitchRange range]); static InstrumentProfile recorder(); }`
@@ -73,17 +76,19 @@ Curriculum logic
 - `class MidiDeviceInfo { String id; String name; MidiLink link; bool hasInput; bool hasOutput; }`, `enum MidiLink { usb, ble, network, virtual }`
 - `class MidiPortCapabilities { bool timestampedIn; bool timestampedOut; bool echoesInput; }`
 - `class MidiService { MidiService({required MasterClock clock, MidiBackend? backend}); Stream<List<MidiDeviceInfo>> get devices; Future<void> startScan({bool ble = true}); Future<void> stopScan(); Future<MidiConnection> connect(MidiDeviceInfo d); Future<void> dispose(); }`
-- `class MidiConnection { MidiDeviceInfo device; MidiPortCapabilities capabilities; Stream<NoteInput> get notes; Stream<ControlInput> get controls; int? get transmitChannel; void send(List<int> bytes, {Timestamp? at}); Future<void> close(); }`
-- `class MidiOutSink implements SoundSink`, `class LoopGuard`, `class KeyLightProfile` (data, JSON), `class KeyLightDriver implements LightSink { bool get audible; }`, `abstract final class KeyLightProfiles { static List<KeyLightProfile> builtIn; static KeyLightProfile? match(String deviceName); }`.
+- `class MidiConnection { MidiDeviceInfo device; MidiPortCapabilities capabilities; Stream<NoteInput> get notes; Stream<ControlInput> get controls; int? get transmitChannel; void send(List<int> bytes, {Timestamp? at, Object? tag}); void cancelPending(Object tag); void cancelPendingAfter(Object tag, Timestamp t); Future<void> close(); }`
+- `class MidiOutSink implements SoundSink`, `class LoopGuard`, `class KeyLightProfile` (data, JSON), `class KeyLightDriver` (same methods as `LightSink`, adapted by the app) `{ bool get audible; void cancelScheduledAfter(Timestamp t); }`, `abstract final class KeyLightProfiles { static List<KeyLightProfile> builtIn; static KeyLightProfile? match(String deviceName); }`.
 
 ## audio_io
 
 - `class AudioEngine { static Future<AudioEngine> start({int sampleRate = 48000}); NativeSynth get synth; MasterClock get clock; Duration get outputLatency; void setLatencyCorrection(Duration d); Future<MicStream> openMic(); Future<void> dispose(); }`
 - `abstract interface class Synth { Future<void> loadInstrument(SoundSource s); void scheduleNoteOn(int pitch, int velocity, int atFrame, {int channel}); void scheduleNoteOff(int pitch, int atFrame, {int channel}); void scheduleCc(int cc, int value, int atFrame, {int channel}); int get presentedFrame; void allNotesOff(); }`
-- `class NativeSynth implements SoundSink`; its frame-based `Synth` is `synth.frames` (Timestamp is an extension type over int, so one class cannot overload both).
+- `class NativeSynth implements SoundSink { void cancelAfterFrame(int frame); }` (native event `AI_EV_CANCEL_AFTER` drops queued events after the frame); its frame-based `Synth` is `synth.frames` (Timestamp is an extension type over int, so one class cannot overload both).
 - `class SoundSource { String id; String name; SoundSourceKind kind; String path; }`, `enum SoundSourceKind { sf2, sf3, npno }`, `abstract final class SoundSourceImporter { static Future<SoundSource> import(Uint8List bytes, String name, Directory into); }`.
 - `class MicStream { Stream<NoteInput> get notes; void setExpected(Set<int> pitches); void setInstrument(PitchRange range, {required bool polyphonic, double stretchCentsPerOctave}); Stream<double> get level; Future<void> close(); }`
 - `class SalienceDetector`, `class OnsetDetector`, `class PitchTracker` (YIN/MPM) usable on raw `Float32List` frames, so tests run without devices.
+- `class Tuner { Tuner({int sampleRate, PitchRange range, double stretchCentsPerOctave, double referenceHz = 440, double Function(int pitch)? target, double Function(int pitch)? priorB}); TunerReading? process(Float32List samples); void dispose(); }`, `class TunerReading { double hz; double confidence; int pitch; double cents; double? targetHz; PartialFit? fit; double? b; }`.
+- `class PartialAnalyzer { PartialAnalyzer({int sampleRate, int maxPartials = 24, double? maxHz, double minSnr = 20, bool exact = false}); PartialFit? analyze(List<double> samples, double roughHz, {double priorB, double? fixedB}); void dispose(); }`, `class PartialFit { double f0; double b; double sigmaCents; double sigmaB; List<Partial> partials; double seconds; double get fundamentalHz; double partialHz(int n); }`, `class Partial { int n; double hz; double snr; double power; }`. Native: `ai_spec_create/destroy/power` (double precision real FFT), `ai_dtft_power` (batched exact DTFT), `ai_decimate`.
 - `class LoopbackCalibrator { Future<LoopbackResult> run(AudioEngine e); }`, `class LoopbackResult { Duration micLatency; Map<int, double> ownLevelByBand; }`.
 
 ## notation_render

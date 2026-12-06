@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../curriculum/course.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import 'course_map_screen.dart';
@@ -9,30 +8,12 @@ import 'instrument_setup_screen.dart';
 import 'lesson_screen.dart';
 import 'library_screen.dart';
 import 'progress_screen.dart';
+import 'tuner_screen.dart';
 import 'workout_screen.dart';
 
-/// First lesson with a step that has never earned a star.
-String? nextLessonId(Course course, Map<String, int> stars, Map<String, int> stepCounts) {
-  for (final id in course.lessonIds) {
-    final steps = stepCounts[id];
-    if (steps == null) return id;
-    for (var i = 0; i < steps; i++) {
-      if ((stars['$id#$i'] ?? 0) == 0) return id;
-    }
-  }
-  return course.lessonIds.isEmpty ? null : course.lessonIds.last;
-}
-
-final continueLessonProvider = FutureProvider<String?>((ref) async {
-  final course = await ref.watch(courseProvider.future);
-  final stars = ref.watch(lessonStarsProvider).value ?? const {};
-  final counts = <String, int>{};
-  for (final id in course.lessonIds) {
-    if (!stars.keys.any((k) => k.startsWith('$id#'))) break;
-    counts[id] = (await ref.watch(lessonProvider(id).future)).steps.length;
-  }
-  return nextLessonId(course, stars, counts);
-});
+final continueLessonProvider = FutureProvider<String?>(
+  (ref) async => (await ref.watch(courseProgressProvider.future)).next,
+);
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -88,6 +69,12 @@ class HomeScreen extends ConsumerWidget {
                 title: 'Progress',
                 subtitle: 'Stars, accuracy, skills',
                 onTap: () => push(const ProgressScreen()),
+              ),
+              _Tile(
+                icon: Icons.tune,
+                title: 'Tune instrument',
+                subtitle: 'Nearest note and how far off',
+                onTap: () => push(const TunerScreen()),
               ),
             ];
             // Fit every tile on screen; landscape phones are short.

@@ -12,6 +12,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:piano/app.dart';
 import 'package:piano/data/db.dart';
 import 'package:piano/platform/device_info.dart';
+import 'package:piano/screens/tuner_screen.dart';
 import 'package:piano/state/providers.dart';
 import 'package:piano/views/keyboard.dart';
 import 'package:piano/views/player_views.dart';
@@ -51,7 +52,7 @@ Future<void> _settle(WidgetTester tester, [Duration d = const Duration(milliseco
 
 /// A remote button press. The desktop has no D-pad centre key, so TV runs use
 /// Enter, which the app maps to the same action.
-Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
+Future<void> _press(WidgetTester tester, LogicalKeyboardKey key, {String? platform}) async {
   // Flutter drops focus while its OS window is inactive, as a background test
   // window is; a TV app's window always has focus, so say so first.
   tester.binding.platformDispatcher.onViewFocusChange?.call(
@@ -62,7 +63,7 @@ Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
     ),
   );
   await tester.pump();
-  await tester.sendKeyEvent(key);
+  await tester.sendKeyEvent(key, platform: platform);
   await _settle(tester, const Duration(milliseconds: 400));
 }
 
@@ -95,6 +96,40 @@ void main() {
     await _screenshot(tester, 'home');
 
     if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.arrowRight);
+      await _press(tester, LogicalKeyboardKey.arrowRight);
+      await _press(tester, LogicalKeyboardKey.enter);
+    } else {
+      await tester.tap(find.text('Course'));
+    }
+    await _waitFor(tester, find.byKey(const ValueKey('course-node-geo-middle-c')));
+    await _settle(tester);
+    await _screenshot(tester, 'course');
+    if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.arrowDown);
+      await _screenshot(tester, 'course_focus');
+    }
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+
+    if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.arrowDown);
+      await _press(tester, LogicalKeyboardKey.enter);
+    } else {
+      await tester.tap(find.text('Tune instrument'));
+    }
+    await _waitFor(tester, find.byType(TunerScreen));
+    await _settle(tester, const Duration(seconds: 2));
+    await _screenshot(tester, 'tuner');
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+    if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.arrowUp);
+      await _press(tester, LogicalKeyboardKey.arrowLeft);
+      await _press(tester, LogicalKeyboardKey.arrowLeft);
+    }
+
+    if (device.tv) {
       await _press(tester, LogicalKeyboardKey.enter);
       await _waitFor(tester, find.text('Black keys are your map'));
       await _settle(tester);
@@ -107,6 +142,12 @@ void main() {
       await _settle(tester, const Duration(seconds: 2));
       expect(find.text('Listen'), findsNothing, reason: 'select on the card starts the intro');
       await _screenshot(tester, 'player');
+
+      // Linux has no media key codes; a TV is Android, so send them as Android does.
+      await _press(tester, LogicalKeyboardKey.mediaRewind, platform: 'android');
+      await _press(tester, LogicalKeyboardKey.mediaRewind, platform: 'android');
+      expect(find.textContaining('(90%)'), findsOneWidget, reason: 'rewind on the remote slows down 5% a press');
+      await _screenshot(tester, 'tempo');
       return;
     }
 
@@ -132,5 +173,17 @@ void main() {
     final judged = tester.widget<PlayerViewStack>(find.byType(PlayerViewStack)).noteColours.value;
     expect(judged.length, greaterThanOrEqualTo(4), reason: 'four taps on C4 are four judged notes');
     await _screenshot(tester, 'played');
+
+    if (find.byTooltip('Faster').evaluate().isEmpty) {
+      await tester.tap(find.byTooltip('Tempo'));
+      await _settle(tester, const Duration(milliseconds: 400));
+    }
+    await tester.tap(find.byTooltip('Slower'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Slower'));
+    await _settle(tester);
+    expect(find.textContaining('(90%)'), findsWidgets);
+    expect(find.byTooltip('Back to 100%'), findsWidgets);
+    await _screenshot(tester, 'tempo');
   });
 }

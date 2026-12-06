@@ -13,6 +13,7 @@ import '../session/session_controller.dart';
 import '../state/providers.dart';
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
+import 'tempo_controls.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
   const PlayerScreen({super.key, required this.request, this.onNext});
@@ -127,6 +128,13 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
         const SingleActivator(LogicalKeyboardKey.mediaPlay): c.resume,
         const SingleActivator(LogicalKeyboardKey.mediaPause): c.pause,
         const SingleActivator(LogicalKeyboardKey.space): c.togglePlay,
+        const CharacterActivator('-'): () => c.nudgeTempo(-1),
+        const CharacterActivator('<'): () => c.nudgeTempo(-1),
+        const CharacterActivator('+'): () => c.nudgeTempo(1),
+        const CharacterActivator('='): () => c.nudgeTempo(1),
+        const CharacterActivator('>'): () => c.nudgeTempo(1),
+        const SingleActivator(LogicalKeyboardKey.mediaRewind): () => c.nudgeTempo(-1),
+        const SingleActivator(LogicalKeyboardKey.mediaFastForward): () => c.nudgeTempo(1),
       },
       child: Scaffold(
         body: SafeArea(
@@ -159,7 +167,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                             playFocus: _playFocus,
                           )
                         else
-                          _ToolbarHandle(onTap: () => setState(() => _toolbarVisible = true)),
+                          _ToolbarHandle(c: c, onTap: () => setState(() => _toolbarVisible = true)),
                         if (showToolbar && c.issues.any((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint))
                           _IssueStrip(issues: c.issues),
                         Expanded(child: _views(context)),
@@ -294,6 +302,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                         ],
                       ),
                       Text('${(r.accuracy * 100).round()}% accuracy', style: Theme.of(context).textTheme.titleLarge),
+                      Text('at ${tempoPercent(c.tempoScale)} tempo'),
                       if (r.extras > 0) Text('${r.extras} extra notes'),
                       if (buckets.length > 1)
                         SizedBox(
@@ -388,7 +397,6 @@ class _Toolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final bpm = c.piece.score.tempoMap.bpmAt(c.position.value) * c.tempoScale;
     final roles = c.piece.roles;
     return Material(
       color: theme.colorScheme.surfaceContainer,
@@ -402,7 +410,6 @@ class _Toolbar extends StatelessWidget {
               IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
               Text(c.request.title, style: theme.textTheme.titleSmall),
               const SizedBox(width: 12),
-              ValueListenableBuilder(valueListenable: c.position, builder: (_, _, _) => Text('♩=${bpm.round()}')),
               ValueListenableBuilder(
                 valueListenable: c.transport,
                 builder: (_, state, _) => IconButton(
@@ -422,6 +429,13 @@ class _Toolbar extends StatelessWidget {
                 icon: const Icon(Icons.repeat),
                 label: Text(c.loop != null ? 'A-B on' : (loopA != null ? 'Set B' : 'Loop A-B')),
               ),
+              if (c.loop != null)
+                IconButton(
+                  tooltip: 'Speed trainer',
+                  isSelected: c.trainer != null,
+                  icon: const Icon(Icons.trending_up),
+                  onPressed: () => showSpeedTrainerDialog(context, c),
+                ),
               if (roles.length > 1)
                 SegmentedButton<String>(
                   showSelectedIcon: false,
@@ -445,23 +459,7 @@ class _Toolbar extends StatelessWidget {
                   onChanged: (m) => c.setMode(m!),
                 ),
               ],
-              SizedBox(
-                width: 170,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Slider(
-                        min: 0.25,
-                        max: 1.5,
-                        divisions: 25,
-                        value: c.tempoScale,
-                        onChanged: c.setTempoScale,
-                      ),
-                    ),
-                    Text('${(c.tempoScale * 100).round()}%'),
-                  ],
-                ),
-              ),
+              TempoControl(c: c),
               if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
                 IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
               IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),
@@ -473,17 +471,32 @@ class _Toolbar extends StatelessWidget {
   }
 }
 
-/// What is left of the toolbar while playing on a small screen.
+/// What is left of the toolbar while playing on a small screen: a way back
+/// to it, and the tempo, one tap away.
 class _ToolbarHandle extends StatelessWidget {
-  const _ToolbarHandle({required this.onTap});
+  const _ToolbarHandle({required this.c, required this.onTap});
+  final SessionController c;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Material(
     color: Theme.of(context).colorScheme.surfaceContainer,
-    child: InkWell(
-      onTap: onTap,
-      child: const SizedBox(width: double.infinity, height: 18, child: Icon(Icons.expand_more, size: 16)),
+    child: SizedBox(
+      height: 32,
+      child: Row(
+        children: [
+          Expanded(
+            child: InkWell(
+              onTap: onTap,
+              child: const SizedBox.expand(child: Icon(Icons.expand_more, size: 16)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: TempoChip(c: c),
+          ),
+        ],
+      ),
     ),
   );
 }

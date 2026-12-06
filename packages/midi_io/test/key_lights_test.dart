@@ -122,4 +122,28 @@ void main() {
     expect(p.onMessage(60), [0xA3, 60, 64]);
     expect(p.offMessage(60), [0xA3, 60, 0]);
   });
+
+  test('cancelling scheduled light changes keeps the driver in step with the keys', () {
+    fakeAsync((fa) {
+      final rig = Rig(fa);
+      final c = rig.connect();
+      final driver = KeyLightDriver(c, casio.copyWith(requiresLocalControlOff: false));
+      final t = rig.now;
+      driver.lightOn(60, 'upper', t);
+      driver.lightOff(60, t + ms * 300);
+      driver.lightOn(62, 'upper', t + ms * 250);
+      fa.elapse(ms * 100);
+      driver.cancelScheduledAfter(t + ms * 100);
+      expect(driver.lit, {60});
+      driver.lightOff(60, t + ms * 500);
+      fa.elapse(ms * 600);
+      final sent = rig.sentAfterProbe();
+      expect(sent.map((s) => s.bytes), [
+        [0x93, 60, 127],
+        [0x83, 60, 0],
+      ]);
+      expect(sent.map((s) => s.sentAt), [t, t + ms * 500]);
+      expect(driver.lit, isEmpty);
+    });
+  });
 }

@@ -77,6 +77,17 @@ void main() {
     expect(r.extras, 0);
   });
 
+  test('autoplay still scores 100% when the tempo changes mid-run', () {
+    final h = Harness(_piece(), played: const {'upper', 'lower'}, config: _autoplay);
+    h.start();
+    h.runTo(1700);
+    h.session.setTempoScale(0.5);
+    h.runTo(5000);
+    h.session.setTempoScale(1.25);
+    h.runTo(15000);
+    _expectPerfect(h);
+  });
+
   test('autoplay scores 100% on a rhythm step', () {
     final h = Harness(_piece(), config: _autoplay, step: const StepOptions(countInBars: 0, anyPitch: true));
     h.start();
