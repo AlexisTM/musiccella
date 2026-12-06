@@ -1,0 +1,13 @@
+name: practice_engine
+description: Transport, matcher, scoring, config resolver and exercise generator.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  score_model: any
+
+dev_dependencies:
+  test: ^1.26.0

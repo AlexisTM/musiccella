@@ -1,0 +1,109 @@
+id: eighth-dotted
+title: "Dotted rhythms"
+summary: "Learn the long-short dotted rhythm and play the chorus of Jingle Bells."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Long, short"
+    text: "A dot makes a note half as long again. A dotted quarter and an eighth make a long-short skip."
+    abc: |
+      X:1
+      T:Long, short
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C
+      !3!E2 E2 E4 | E2 !5!G2 !1!C3 !2!D | !3!E8 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Skip along"
+    text: "Hold the dotted note a little longer, then hop on the short one."
+    abc: |
+      X:1
+      T:Skip along
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      B3 B B3 B | B2 B2 B4 | B3 B B2 B2 | B8 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:dotted, rhythm:eighths, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: drill
+    title: "Dotted steps"
+    abc: |
+      X:1
+      T:Dotted steps
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!C3 D E3 F | G2 E2 C4 | D3 E F3 E | D8 | E3 F G3 F | E2 D2 C4 | D3 D E3 D | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: discover
+    title: "Jingle Bells, line one"
+    abc: |
+      X:1
+      T:Jingle Bells, line one
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      K:C
+      !3!E2 E2 E4 | E2 E2 E4 | E2 !5!G2 !1!C3 !2!D | !3!E8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:G4, role:rh, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Jingle Bells, line two"
+    abc: |
+      X:1
+      T:Jingle Bells, line two
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      K:C
+      !4!F2 F2 F3 F | F2 E2 E2 EE | E2 D2 D2 E2 | D4 !5!G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:dotted, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Jingle Bells"
+    text: "Written in 1857 by James Lord Pierpont. Dashing through the snow!"
+    abc: |
+      X:1
+      T:Jingle Bells
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E2 E2 E4 | E2 E2 E4 | E2 !5!G2 !1!C3 !2!D | !3!E8 | !4!F2 F2 F3 F | F2 E2 E2 EE | E2 D2 D2 E2 | D4 !5!G4 |
+      !3!E2 E2 E4 | E2 E2 E4 | E2 !5!G2 !1!C3 !2!D | !3!E8 | !4!F2 F2 F3 F | F2 E2 E2 EE | !5!G2 G2 F2 D2 | !1!C8 |]
+      V:LH
+      !5!C,8 | C,8 | C,8 | C,8 | !2!F,8 | C,8 | !1!G,8 | G,8 |
+      C,8 | C,8 | C,8 | C,8 | F,8 | C,8 | G,8 | C,8 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:F3, note:G3, role:rh, role:lh, rhythm:dotted, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

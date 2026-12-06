@@ -1,0 +1,92 @@
+id: geo-d
+title: "D sits between two black keys"
+summary: "Find D and play it with finger 2, next to middle C."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Two black keys, one D"
+    text: "D is the white key in the middle of the two black keys. Your second finger plays it."
+    abc: |
+      X:1
+      T:Meet D
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D C D | C2 D2 | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet D"
+    text: "Thumb on C, finger 2 on D. Take your time."
+    abc: |
+      X:1
+      T:Meet D
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !2!D D D2 | !1!C D C2 | D C D2 | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, role:rh, interval:second]
+    stars: [0.5, 0.75, 0.9]
+  - kind: drill
+    title: "C and D"
+    abc: |
+      X:1
+      T:C and D
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D C D | D2 C2 | C C D D | D4 | D C D C | C2 D2 | D D C C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, role:rh, interval:second]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1
+  - kind: ear
+    title: "Listen and copy"
+    text: "Listen first, then play it back. You can hear it again any time."
+    abc: |
+      X:1
+      T:Listen and copy
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      C D D2 | D C C2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, role:rh]
+    stars: [0.5, 0.75, 0.9]
+  - kind: song
+    title: "Seesaw"
+    text: "Up and down, like a seesaw in the park."
+    abc: |
+      X:1
+      T:Seesaw
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C !2!D C2 | D C D2 | C D C D | C4 | D D C2 | D D C2 | C D D C | C4 |]
+      V:LH
+      C,4 | G,,4 | C,4 | C,4 | G,,4 | G,,4 | G,,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, role:rh, interval:second]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1

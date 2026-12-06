@@ -1,0 +1,25 @@
+# Dart and Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+coverage/
+
+# Native and platform build output
+**/android/.gradle/
+**/android/local.properties
+**/android/app/.cxx/
+**/android/captures/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Editors and OS
+.idea/
+*.iml
+.DS_Store
+*.swp

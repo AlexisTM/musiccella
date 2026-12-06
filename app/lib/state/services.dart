@@ -1,0 +1,263 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:audio_io/audio_io.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:instrument_kit/instrument_kit.dart';
+import 'package:midi_io/midi_io.dart';
+import 'package:path/path.dart' as p;
+import 'package:permission_handler/permission_handler.dart';
+import 'package:practice_engine/practice_engine.dart';
+import 'package:score_model/score_model.dart';
+
+import '../data/repositories.dart';
+import 'providers.dart';
+
+/// One [MasterClock] shared by MIDI, mic and the session. A session points
+/// it at the audio clock or at the monotonic clock (7.6).
+class ClockHub implements MasterClock {
+  ClockHub(this.current);
+  MasterClock current;
+
+  @override
+  Timestamp now() => current.now();
+  @override
+  Timestamp fromMonotonicNanos(int nanos) => current.fromMonotonicNanos(nanos);
+  @override
+  int toMonotonicNanos(Timestamp t) => current.toMonotonicNanos(t);
+}
+
+final monotonicClockProvider = Provider<MasterClock>((ref) => MonotonicClock());
+final clockHubProvider = Provider<ClockHub>((ref) => ClockHub(ref.watch(monotonicClockProvider)));
+
+const bundledSoundAsset = 'assets/sounds/piano.sf2';
+
+/// Starts the native engine once and loads the selected sound.
+class AudioService {
+  AudioService(this._ref);
+  final Ref _ref;
+  AudioEngine? _engine;
+  Future<AudioEngine>? _starting;
+
+  AudioEngine? get engine => _engine;
+
+  Future<AudioEngine> ensure() => _starting ??= _start().catchError((Object e) {
+    _starting = null;
+    throw e;
+  });
+
+  Future<AudioEngine> _start() async {
+    final engine = await AudioEngine.start();
+    final db = _ref.read(databaseProvider);
+    final selected = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
+    final source = selected != null && File(selected.path).existsSync()
+        ? SoundSource(
+            id: selected.id,
+            name: selected.name,
+            kind: SoundSourceKind.values.byName(selected.kind),
+            path: selected.path,
+          )
+        : await _bundled();
+    await engine.synth.loadInstrument(source);
+    final correction = await _ref.read(latencyRepoProvider).get(outputDeviceKey, LatencyDirection.correction);
+    if (correction != null) engine.setLatencyCorrection(correction);
+    _engine = engine;
+    return engine;
+  }
+
+  Future<SoundSource> _bundled() async {
+    final dir = Directory(p.join(_ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
+    final file = File(p.join(dir.path, 'piano.sf2'));
+    if (!file.existsSync()) {
+      final data = await rootBundle.load(bundledSoundAsset);
+      await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
+    }
+    return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf2, path: file.path);
+  }
+
+  Future<void> reloadSound(SoundSource s) async => (await ensure()).synth.loadInstrument(s);
+
+  /// Clock and sink for sessions that sound on this device.
+  Future<(MasterClock, SoundSink)> speaker() async {
+    final e = await ensure();
+    return (e.clock, e.synth as SoundSink);
+  }
+
+  Future<void> dispose() async => _engine?.dispose();
+}
+
+/// Output device key for stored latencies; Bluetooth gets its own entry.
+String get outputDeviceKey => 'speaker';
+
+/// Starts the engine and loads the sound while the user is still on the home
+/// screen, so the first lesson opens without waiting.
+final audioWarmupProvider = FutureProvider<void>((ref) async {
+  try {
+    await ref.read(audioServiceProvider).ensure();
+  } on Object {
+    // A session retries and reports the error if it needs the speaker.
+  }
+});
+
+final audioServiceProvider = Provider<AudioService>((ref) {
+  final s = AudioService(ref);
+  ref.onDispose(s.dispose);
+  return s;
+});
+
+/// The connected MIDI device, if any, plus its key light driver.
+class MidiState {
+  const MidiState({this.connection, this.lights, this.makesOwnSound = true});
+  final MidiConnection? connection;
+  final KeyLightDriver? lights;
+  final bool makesOwnSound;
+
+  String get deviceKey => connection?.device.name ?? 'none';
+}
+
+final midiServiceProvider = Provider<MidiService>((ref) {
+  final s = MidiService(clock: ref.watch(clockHubProvider));
+  ref.onDispose(s.dispose);
+  return s;
+});
+
+class MidiController extends Notifier<MidiState> {
+  @override
+  MidiState build() => const MidiState();
+
+  Future<void> connect(MidiDeviceInfo device) async {
+    await disconnect();
+    if (device.link == MidiLink.ble && defaultTargetPlatform == TargetPlatform.android) {
+      await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
+    }
+    final c = await ref.read(midiServiceProvider).connect(device);
+    final db = ref.read(databaseProvider);
+    final ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
+    final profile = KeyLightProfiles.match(device.name) ?? await _manualProfile(device.name);
+    state = MidiState(
+      connection: c,
+      lights: profile == null || !device.hasOutput ? null : KeyLightDriver(c, profile),
+      makesOwnSound: ownSound,
+    );
+  }
+
+  Future<KeyLightProfile?> _manualProfile(String deviceName) async {
+    final db = ref.read(databaseProvider);
+    for (final row in await db.select(db.keyLightProfileRows).get()) {
+      final prof = KeyLightProfile.fromJson(jsonDecode(row.json) as Map<String, Object?>);
+      if (prof.matches(deviceName)) return prof;
+    }
+    return null;
+  }
+
+  Future<void> setMakesOwnSound(bool v) async {
+    final c = state.connection;
+    if (c == null) return;
+    await ref.read(databaseProvider).putSetting('ownSound:${c.device.name}', '$v');
+    state = MidiState(connection: c, lights: state.lights, makesOwnSound: v);
+  }
+
+  Future<void> reloadLights() async {
+    final c = state.connection;
+    if (c == null) return;
+    final profile = KeyLightProfiles.match(c.device.name) ?? await _manualProfile(c.device.name);
+    state = MidiState(
+      connection: c,
+      lights: profile == null || !c.device.hasOutput ? null : KeyLightDriver(c, profile),
+      makesOwnSound: state.makesOwnSound,
+    );
+  }
+
+  Future<void> disconnect() async {
+    state.lights?.allOff();
+    await state.connection?.close();
+    state = const MidiState();
+  }
+}
+
+final midiProvider = NotifierProvider<MidiController, MidiState>(MidiController.new);
+
+/// Microphone permission and stream.
+class MicService {
+  MicService(this._ref);
+  final Ref _ref;
+  MicStream? _stream;
+
+  Future<bool> available() async {
+    if (!_ref.read(deviceInfoProvider).microphone) return false;
+    if (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) return true;
+    try {
+      return !(await Permission.microphone.isPermanentlyDenied);
+    } on Exception {
+      return false;
+    }
+  }
+
+  Future<MicStream?> open() async {
+    if (_stream != null) return _stream;
+    if (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) {
+      if (!(await Permission.microphone.request()).isGranted) return null;
+    }
+    final engine = await _ref.read(audioServiceProvider).ensure();
+    final latency = await _ref.read(latencyRepoProvider).get('mic', LatencyDirection.input);
+    final stream = await engine.openMic(micLatency: latency);
+    final levels = await _ref.read(databaseProvider).setting('micOwnLevels');
+    if (levels != null) {
+      stream.setOwnLevels({
+        for (final e in (jsonDecode(levels) as Map<String, Object?>).entries)
+          int.parse(e.key): (e.value as num).toDouble(),
+      });
+    }
+    return _stream = stream;
+  }
+
+  /// Keeps what loopback calibration measured for every later mic session.
+  Future<void> saveCalibration(Duration micLatency, Map<int, double> ownLevels) async {
+    await _ref.read(latencyRepoProvider).put('mic', LatencyDirection.input, micLatency);
+    await _ref
+        .read(databaseProvider)
+        .putSetting('micOwnLevels', jsonEncode({for (final e in ownLevels.entries) '${e.key}': e.value}));
+    _stream?.setMicLatency(micLatency);
+    _stream?.setOwnLevels(ownLevels);
+  }
+
+  Future<void> close() async {
+    await _stream?.close();
+    _stream = null;
+  }
+}
+
+final micServiceProvider = Provider<MicService>((ref) {
+  final s = MicService(ref);
+  ref.onDispose(s.close);
+  return s;
+});
+
+/// Instrument profile for whatever is connected: the MIDI device's own
+/// calibration, else the mic or no-instrument profile.
+final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
+  final midi = ref.watch(midiProvider);
+  final repo = ref.watch(instrumentRepoProvider);
+  final db = ref.watch(databaseProvider);
+  final key = midi.connection?.device.name ?? (await db.setting('inputDevice') ?? 'none');
+  return await repo.forDevice(key) ?? Profiles.piano();
+});
+
+final instrumentChoiceProvider = FutureProvider<String>(
+  (ref) async => await ref.watch(databaseProvider).setting('instrument') ?? 'piano',
+);
+
+/// Lets a session adapt practice_engine light cues to the MIDI driver.
+class LightAdapter implements LightSink {
+  LightAdapter(this.driver);
+  final KeyLightDriver driver;
+  @override
+  void lightOn(int pitch, RoleId role, Timestamp at) => driver.lightOn(pitch, role, at);
+  @override
+  void lightOff(int pitch, Timestamp at) => driver.lightOff(pitch, at);
+  @override
+  void allOff() => driver.allOff();
+}

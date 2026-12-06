@@ -1,0 +1,106 @@
+id: g-move-up
+title: "Moving to G"
+summary: "Slide your right hand up to G position and meet A and B."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Moving to G"
+    text: "Time to move! Slide your right thumb up to G, and fingers 2 and 3 land on A and B."
+    abc: |
+      X:1
+      T:Moving to G
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      !1!G !2!A !3!B2 | B A G2 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet A"
+    text: "G now goes to your thumb. Finger 2 plays A, right next door."
+    abc: |
+      X:1
+      T:Meet A
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      !1!G !2!A G A | A2 G2 | G A A2 | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet B"
+    abc: |
+      X:1
+      T:Meet B
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      !3!B B B2 | !2!A B A2 | !1!G A B2 | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "G, A, B"
+    abc: |
+      X:1
+      T:G, A, B
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:G
+      !1!G A B A | G4 | B A G A | B4 | G G A A | B2 A2 | B A G A | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Three steps"
+    text: "Listen, then play it back. It starts on G."
+    abc: |
+      X:1
+      T:Three steps
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      G A B2 | A G G2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, role:rh]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Up the Hill"
+    text: "Your first song in a new place. The app plays the bass."
+    abc: |
+      X:1
+      T:Up the Hill
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      !1!G A B2 | B A G2 | G A B A | G4 | B B A A | G2 A2 | B A G A | G4 |]
+      V:LH
+      G,,4 | D,4 | G,,4 | G,,4 | G,,4 | D,4 | D,4 | G,,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:G4, note:A4, note:B4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

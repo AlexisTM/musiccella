@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<museScore version="4.30">
+  <Score>
+    <Division>480</Division>
+    <metaTag name="workTitle">Jumps</metaTag>
+    <Part id="1">
+      <Staff id="1"><StaffType group="pitched"><name>stdNormal</name></StaffType></Staff>
+      <trackName>Clarinet</trackName>
+      <Instrument id="bb-clarinet">
+        <longName>Clarinet in B♭</longName>
+        <transposeDiatonic>-1</transposeDiatonic>
+        <transposeChromatic>-2</transposeChromatic>
+      </Instrument>
+    </Part>
+    <Staff id="1">
+      <Measure len="1/4">
+        <voice>
+          <KeySig><concertKey>0</concertKey><actualKey>2</actualKey></KeySig>
+          <TimeSig><sigN>3</sigN><sigD>4</sigD></TimeSig>
+          <Tempo><tempo>1.5</tempo><followText>1</followText><text>Andante <sym>metNoteQuarterUp</sym><sym>space</sym><sym>metAugmentationDot</sym> = 60</text></Tempo>
+          <Chord><durationType>quarter</durationType><Note><pitch>72</pitch><tpc>14</tpc><tpc2>16</tpc2></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <Marker><style>repeat_left</style><text><sym>segno</sym></text><label>segno</label></Marker>
+        <voice>
+          <Dynamic><subtype>mf</subtype></Dynamic>
+          <Chord><durationType>half</durationType><Note><pitch>67</pitch><tpc>15</tpc><tpc2>17</tpc2></Note></Chord>
+          <Clef><concertClefType>F</concertClefType><transposingClefType>F</transposingClefType></Clef>
+          <Chord><durationType>quarter</durationType><Note><pitch>55</pitch><tpc>15</tpc><tpc2>17</tpc2></Note></Chord>
+        </voice>
+        <voice>
+          <location><fractions>1/4</fractions></location>
+          <Chord><durationType>quarter</durationType><Note><pitch>60</pitch><tpc>14</tpc><tpc2>16</tpc2></Note></Chord>
+          <Rest><visible>0</visible><durationType>quarter</durationType></Rest>
+        </voice>
+      </Measure>
+      <Measure>
+        <Marker><style>repeat_right</style><text>To Coda</text><label>coda</label><subtype>toCoda</subtype></Marker>
+        <voice>
+          <Dynamic><subtype>sfz</subtype></Dynamic>
+          <Chord><durationType>half</durationType><dots>1</dots><Note><pitch>53</pitch><tpc>13</tpc><tpc2>15</tpc2></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <Jump><text>D.S. al Coda</text><jumpTo>segno</jumpTo><playUntil>coda</playUntil><continueAt>codab</continueAt></Jump>
+        <voice>
+          <Chord><durationType>half</durationType><dots>1</dots><Note><pitch>52</pitch><tpc>18</tpc><tpc2>20</tpc2></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <Marker><text><sym>coda</sym></text><label>codab</label><subtype>codab</subtype></Marker>
+        <voice>
+          <Chord><durationType>half</durationType><dots>1</dots><Articulation><subtype>articTenutoStaccatoAbove</subtype></Articulation><Note><pitch>48</pitch><tpc>14</tpc><tpc2>16</tpc2></Note></Chord>
+        </voice>
+      </Measure>
+    </Staff>
+  </Score>
+</museScore>

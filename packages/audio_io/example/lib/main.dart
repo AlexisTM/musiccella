@@ -1,0 +1,125 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:audio_io/audio_io.dart';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: DemoPage()));
+
+class DemoPage extends StatefulWidget {
+  const DemoPage({super.key});
+
+  @override
+  State<DemoPage> createState() => _DemoPageState();
+}
+
+class _DemoPageState extends State<DemoPage> {
+  AudioEngine? _engine;
+  MicStream? _mic;
+  double _level = 0;
+  Timer? _ticker;
+  String _status = 'starting';
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      final e = await AudioEngine.start();
+      await e.synth.loadSoundFontBytes(_squareFont());
+      try {
+        final mic = await e.openMic();
+        mic.level.listen((l) => _level = l);
+        _mic = mic;
+      } on AudioException catch (err) {
+        debugPrint('audio_io: no mic: $err');
+      }
+      _ticker = Timer.periodic(const Duration(milliseconds: 100), (t) {
+        if (t.tick % 20 == 0) {
+          debugPrint(
+            'audio_io: ${e.backend} clock=${e.clock.now().micros}us '
+            'latency=${e.outputLatency.inMilliseconds}ms source=${e.latencySource} gaps=${e.gaps} '
+            'mic=${_mic == null ? 'off' : 'level ${_level.toStringAsFixed(2)} input ${_mic!.platformInputLatency.inMilliseconds}ms dropped ${_mic!.droppedSamples}'}',
+          );
+        }
+        setState(() {});
+      });
+      setState(() {
+        _engine = e;
+        _status = 'running on ${e.backend}';
+      });
+    } on AudioException catch (err) {
+      setState(() => _status = '$err');
+    }
+  }
+
+  void _play() {
+    final e = _engine;
+    if (e == null) return;
+    final at = e.clock.now() + const Duration(milliseconds: 50);
+    for (var i = 0; i < 4; i++) {
+      final t = at + Duration(milliseconds: 250 * i);
+      e.synth.scheduleClick(t, accent: i == 0);
+      e.synth.scheduleNoteOn(60 + 4 * i, 100, t);
+      e.synth.scheduleNoteOff(
+        60 + 4 * i,
+        t + const Duration(milliseconds: 200),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _engine?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final e = _engine;
+    return Scaffold(
+      appBar: AppBar(title: const Text('audio_io')),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_status),
+            if (e != null) ...[
+              Text('clock ${e.clock.now().seconds.toStringAsFixed(2)} s'),
+              Text(
+                'output latency ${e.outputLatency.inMilliseconds} ms (${e.latencySource})',
+              ),
+              const SizedBox(height: 16),
+              FilledButton(onPressed: _play, child: const Text('Play')),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Uint8List _squareFont() {
+  final pcm = Int16List(96 * 50);
+  for (var i = 0; i < pcm.length; i++) {
+    pcm[i] = (i % 96) < 48 ? 8000 : -8000;
+  }
+  return Sf2Writer.write(
+    name: 'square',
+    samples: [
+      Sf2Sample.pcm(
+        name: 'square',
+        pcm: pcm,
+        sampleRate: 48000,
+        rootKey: 60,
+        loopEnd: pcm.length,
+      ),
+    ],
+    zones: [const Sf2Zone(sample: 0, loop: true, releaseSeconds: 0.1)],
+  );
+}

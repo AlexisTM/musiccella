@@ -1,0 +1,14 @@
+X:1
+T:Für Elise
+C:Ludwig van Beethoven
+M:3/8
+L:1/16
+Q:1/8=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Am
+V:RH
+z4 !5!e^d | e^d eB=dc | !1!A2 z CEA | B2 z E^GB | c2 z Ee^d | e^d eB=dc | A2 z CEA | B2 z EcB | A6 |]
+V:LH
+z6 | z6 | !5!A,,E,A, z3 | E,,E,^G, z3 | A,,E,A, z3 | z6 | A,,E,A, z3 | E,,E,^G, z3 | A,,E,A, z3 |]

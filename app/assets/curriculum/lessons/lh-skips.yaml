@@ -1,0 +1,95 @@
+id: lh-skips
+title: "Left hand skips"
+summary: "Thirds and fifths in the left hand, from pinky to thumb."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Skips down low"
+    text: "Skips work the same way in the left hand. C to E is a third, and C to G is a fifth, the whole hand wide."
+    abc: |
+      X:1
+      T:Skips down low
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, !3!E,2 z | !5!C, !1!G,2 z | C,4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Thirds and fifths"
+    abc: |
+      X:1
+      T:Thirds and fifths
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, !3!E, C, E, | E, !1!G, E, G, | !5!C, !1!G, C, G, | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:E3, note:G3, role:lh, interval:third, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Bass skips"
+    abc: |
+      X:1
+      T:Bass skips
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, E, G, E, | C,2 G,2 | D, F, E, G, | C,4 | G, E, F, D, | E, C, D,2 | C, E, G,2 | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, role:lh, interval:second, interval:third, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Wide echo"
+    text: "A big skip, then a smaller one. Listen, then copy."
+    abc: |
+      X:1
+      T:Wide echo
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      C, G, E,2 | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:E3, note:G3, role:lh, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Big Bell"
+    text: "Ring it out like a church bell. Let the long notes sing."
+    abc: |
+      X:1
+      T:Big Bell
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      [CEG]4 | [CEG]4 | [B,DG]4 | [CEG]4 | [CEG]4 | [B,DF]4 | [B,DG]4 | [CEG]4 |]
+      V:LH
+      !5!C, G, C, G, | E,2 C,2 | D, F, E, G, | C,4 | G, E, G, E, | F, D, F,2 | E, D, C, D, | C,4 |]
+    play: [lh]
+    accompany: [rh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, role:lh, interval:third, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

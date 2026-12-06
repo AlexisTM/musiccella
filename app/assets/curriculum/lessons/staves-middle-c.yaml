@@ -1,0 +1,126 @@
+id: staves-middle-c
+title: "Both thumbs on middle C"
+summary: "Share middle C between both hands and read B and A just below it."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Middle C between the staves"
+    text: "Middle C sits between the two staves, just below the treble and just above the bass. Both thumbs can share it."
+    abc: |
+      X:1
+      T:Middle C between the staves
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C4 | z4 |]
+      V:LH
+      z4 | !1!C4 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "B and A below middle C"
+    text: "Left thumb on middle C. Fingers 2 and 3 fall on B and A, right below it."
+    abc: |
+      X:1
+      T:B and A below middle C
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E2 | z4 | E D C2 | z4 |]
+      V:LH
+      z4 | !1!C !2!B, !3!A,2 | z4 | A, B, C2 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:A3, note:B3, role:rh, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Across the line"
+    abc: |
+      X:1
+      T:Across the line
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E D C2 | z4 | !2!D E F D | z4 | !5!G F E D | C4 | z4 | z4 |]
+      V:LH
+      z4 | !1!C B, A,2 | z4 | !2!B, C B, A, | z4 | z4 | A, B, C B, | C4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A3, note:B3, role:rh, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Thumb echo"
+    text: "Start on middle C with your left thumb. Listen, then copy."
+    abc: |
+      X:1
+      T:Thumb echo
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      C B, A, B, | C4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A3, note:B3, note:C4, role:lh]
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Steady across"
+    abc: |
+      X:1
+      T:Steady across
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C
+      B2 B2 B3 B | BB B2 B4 | B2 BB BB B2 | B8 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:dotted, rhythm:eighths, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Middle C Meeting"
+    text: "The two hands meet in the middle and hand the tune across."
+    abc: |
+      X:1
+      T:Middle C Meeting
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | E D C2 | z4 | z4 | !3!E F G E | D E C2 | z4 | z4 |]
+      V:LH
+      z4 | z4 | !1!C !2!B, !3!A, B, | C2 C2 | z4 | z4 | !3!A, B, C B, | C4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A3, note:B3, role:rh, role:lh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

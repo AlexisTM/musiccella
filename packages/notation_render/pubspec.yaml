@@ -1,0 +1,23 @@
+name: notation_render
+description: Staff layout and painters using the Bravura SMuFL font.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  score_model: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: Bravura
+      fonts:
+        - asset: fonts/Bravura.otf

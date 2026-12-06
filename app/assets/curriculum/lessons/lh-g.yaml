@@ -1,0 +1,96 @@
+id: lh-g
+title: "Left hand G and C position"
+summary: "Your thumb takes G. The left hand now has all five keys of C position."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Thumb on G"
+    text: "Your thumb finds G, just below middle C. Now your left hand covers C, D, E, F and G."
+    abc: |
+      X:1
+      T:Thumb on G
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, !4!D, !3!E, !2!F, | !1!G,4 | G, F, E, D, | C,4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet G"
+    abc: |
+      X:1
+      T:Meet G
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !1!G, G, G,2 | !2!F, G, F,2 | !3!E, F, G,2 | G,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:E3, note:F3, note:G3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Left hand scale"
+    abc: |
+      X:1
+      T:Left hand scale
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, D, E, F, | G,4 | G, F, E, D, | C,4 | G, F, E, F, | G,2 G,2 | F, E, D, E, | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Bass drum"
+    text: "Play it like a big bass drum. Hold the long ones."
+    abc: |
+      X:1
+      T:Bass drum
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      D,4 | D,2 D,2 | D, D, D,2 | D,4 | D, D, D, D, | D,2 D, D, | D, D, D,2 | D,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [role:lh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Ode to Joy, Left Hand"
+    text: "You know this tune already. Now the left hand sings it, down low."
+    abc: |
+      X:1
+      T:Ode to Joy, Left Hand
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      [CEG]4 | [B,DG]4 | [CEG]4 | [B,DG]4 | [CEG]4 | [B,DG]4 | [CEG]2 [B,DG]2 | [B,DG]2 [CEG]2 |]
+      V:LH
+      !3!E, E, F, G, | G, F, E, D, | C, C, D, E, | E,2 D,2 | E, E, F, G, | G, F, E, D, | C, C, D, E, | D,2 C,2 |]
+    play: [lh]
+    accompany: [rh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

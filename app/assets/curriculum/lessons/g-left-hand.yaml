@@ -1,0 +1,111 @@
+id: g-left-hand
+title: "Left hand G position"
+summary: "Move the left hand down to G and learn low G, A and B."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Left hand to G"
+    text: "The left hand moves down to G too. Pinky on the low G, thumb on the D below middle C."
+    abc: |
+      X:1
+      T:Left hand to G
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G clef=bass
+      !5!G,, !4!A,, !3!B,, !2!C, | !1!D,4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Low G and A"
+    text: "Low G sits on the bottom line of the bass staff. A is the space just above it."
+    abc: |
+      X:1
+      T:Low G and A
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G clef=bass
+      !5!G,, G,, !4!A,,2 | A,, G,, A,,2 | G,, A,, G,, A,, | G,,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:G2, note:A2, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "B and the whole hand"
+    abc: |
+      X:1
+      T:B and the whole hand
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G clef=bass
+      !3!B,, B,, B,,2 | A,, B,, !2!C, !1!D, | D, C, B,, A,, | G,,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:G2, note:A2, note:B2, note:C3, note:D3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Left hand in G"
+    abc: |
+      X:1
+      T:Left hand in G
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:G clef=bass
+      !5!G,, A,, B,, C, | D,4 | D, C, B,, A,, | G,,4 | G,, B,, D, B,, | C, A,, B,,2 | A,, B,, A,, G,, | G,,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:G2, note:A2, note:B2, note:C3, note:D3, role:lh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Low drum"
+    abc: |
+      X:1
+      T:Low drum
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C clef=bass
+      D,2 D,2 D,D, D,2 | D,3 D, D,4 | D,D, D,D, D,2 D,2 | D,8 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [role:lh, rhythm:eighths, rhythm:dotted, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Low Song in G"
+    text: "The left hand gets the tune this time. The app plays soft chords above."
+    abc: |
+      X:1
+      T:Low Song in G
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      [GB]4 | [FA]4 | [GB]4 | [FA]4 | [GB]4 | [GB]4 | [FA]4 | [GB]4 |]
+      V:LH
+      !5!G,, A,, B,, G,, | A,, B,, C,2 | B,, C, D, B,, | A,,4 | G,, A,, B,, C, | D,2 B,,2 | A,, B,, A,, G,, | G,,4 |]
+    play: [lh]
+    accompany: [rh]
+    skills: [note:G2, note:A2, note:B2, note:C3, note:D3, role:lh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

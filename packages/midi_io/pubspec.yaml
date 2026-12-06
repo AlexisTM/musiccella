@@ -1,0 +1,21 @@
+name: midi_io
+description: MIDI device discovery, timestamped in/out, loop guard and key light drivers.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  score_model: any
+  flutter_midi_command: ^1.4.0
+  flutter_midi_command_ble: ^1.4.0
+  ffi: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: ^1.3.0

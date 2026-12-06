@@ -1,0 +1,8 @@
+/// Piano and other instrument specifics: profiles, roles, ranges, lane
+/// geometry, calibration and role assignment.
+library;
+
+export 'src/calibration.dart';
+export 'src/lanes.dart';
+export 'src/profile.dart';
+export 'src/role_assigner.dart';

@@ -1,0 +1,14 @@
+name: instrument_kit
+description: Instrument profiles, roles, ranges, lane layouts and calibration logic.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  score_model: any
+  score_io: any
+
+dev_dependencies:
+  test: ^1.26.0

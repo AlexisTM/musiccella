@@ -1,0 +1,16 @@
+X:1
+T:Lullaby
+C:Johannes Brahms
+M:3/4
+L:1/8
+Q:1/4=76
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+z4 !3!EE | !5!G4 EE | G4 EG | c2 B3 A | A2 G2 DE | F2 D2 DE | F4 DF | BA G2 B2 |
+c4 CC | c4 AF | G4 EC | F2 G2 A2 | G4 CC | c4 AF | G4 EC | F2 E2 D2 | C4 z2 |]
+V:LH
+z6 | !5!C,2 [E,G,]2 [E,G,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [F,B,]2 | D,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [D,F,]2 |
+C,2 [E,G,]2 [E,G,]2 | F,,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | C,2 [E,G,]2 [E,G,]2 | F,,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | C,4 z2 |]

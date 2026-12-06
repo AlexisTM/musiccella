@@ -1,0 +1,66 @@
+id: piano-basics
+title: "Piano Basics"
+units:
+  - id: keyboard-geography
+    title: "Keyboard geography and middle C"
+    lessons:
+      - geo-middle-c
+      - geo-d
+      - geo-e
+      - geo-all-the-cs
+  - id: rh-c-position
+    title: "Right hand C position"
+    lessons:
+      - rh-f
+      - rh-g
+      - rh-skips
+      - rh-long-notes
+  - id: lh-c-position
+    title: "Left hand C position"
+    lessons:
+      - lh-c-d
+      - lh-e-f
+      - lh-g
+      - lh-skips
+  - id: hands-alternating
+    title: "Hands alternating"
+    lessons:
+      - alt-taking-turns
+      - alt-call-and-answer
+      - alt-mary
+  - id: hands-together
+    title: "Hands together"
+    lessons:
+      - tog-long-bass
+      - tog-octaves
+      - tog-contrary
+      - tog-tune-and-bass
+  - id: eighth-notes
+    title: "Eighth notes"
+    lessons:
+      - eighth-pairs
+      - eighth-hot-cross-buns
+      - eighth-left-hand
+      - eighth-dotted
+  - id: g-position
+    title: "G position"
+    lessons:
+      - g-move-up
+      - g-c-d
+      - g-left-hand
+      - g-both-hands
+  - id: first-chords
+    title: "First chords"
+    lessons:
+      - chord-c
+      - chord-g
+      - chord-f
+      - chord-minor
+      - chord-saints
+  - id: both-staves
+    title: "Reading across both staves"
+    lessons:
+      - staves-middle-c
+      - staves-g-and-f
+      - staves-crossing
+      - staves-twinkle

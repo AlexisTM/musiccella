@@ -1,0 +1,519 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:instrument_kit/instrument_kit.dart';
+import 'package:practice_engine/practice_engine.dart';
+import 'package:score_model/score_model.dart';
+
+import '../curriculum/course.dart';
+import '../session/play_request.dart';
+import '../session/session_controller.dart';
+import '../state/providers.dart';
+import '../views/player_views.dart';
+import 'session_settings_sheet.dart';
+
+class PlayerScreen extends ConsumerStatefulWidget {
+  const PlayerScreen({super.key, required this.request, this.onNext});
+  final PlayRequest request;
+
+  /// Called from the result card when there is a next item (workouts).
+  final VoidCallback? onNext;
+
+  @override
+  ConsumerState<PlayerScreen> createState() => _PlayerScreenState();
+}
+
+class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerProviderStateMixin {
+  late final SessionController c = SessionController(ref, widget.request);
+  bool _built = false;
+  bool _introShown = false;
+  bool _toolbarVisible = false;
+  PitchRange? _visible;
+  Tick? _loopA;
+  Size? _lastSize;
+  final _playFocus = FocusNode(debugLabel: 'play');
+
+  @override
+  void initState() {
+    super.initState();
+    c.attachTicker(this);
+    c.addListener(_changed);
+    c.transport.addListener(_hideToolbarOnPlay);
+    c.load();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  void _hideToolbarOnPlay() {
+    final playing =
+        c.transport.value == TransportState.running ||
+        c.transport.value == TransportState.waiting ||
+        c.transport.value == TransportState.countIn;
+    if (playing && _toolbarVisible && mounted) setState(() => _toolbarVisible = false);
+  }
+
+  @override
+  void dispose() {
+    c.removeListener(_changed);
+    c.transport.removeListener(_hideToolbarOnPlay);
+    c.dispose();
+    _playFocus.dispose();
+    super.dispose();
+  }
+
+  LessonStep? get _step => switch (widget.request) {
+    final LessonStepRequest r => r.step,
+    _ => null,
+  };
+
+  Future<void> _buildFor(Size size) async {
+    _lastSize = size;
+    c.layoutClass = size.height < 480 ? LayoutClass.compact : LayoutClass.regular;
+    final kb = KeyboardLayout(_visibleRange());
+    final device = ref.read(deviceInfoProvider);
+    c.keyWidthMm = device.mmFromLogical(size.width * kb.whiteKeyWidth);
+    await c.build();
+    _built = true;
+    final intro = _step?.kind == StepKind.intro;
+    if (!intro || _introShown) c.start();
+  }
+
+  PitchRange _visibleRange() {
+    if (_visible != null) return _visible!;
+    final span = c.piece.score.pitchRange(part: c.piece.partId) ?? const PitchRange(60, 72);
+    final range = c.profile.range;
+    var lo = math.max(range.low, span.low - 2);
+    var hi = math.min(range.high, span.high + 2);
+    if (hi - lo < 24) {
+      final mid = (lo + hi) ~/ 2;
+      lo = math.max(range.low, mid - 12);
+      hi = math.min(range.high, lo + 24);
+    }
+    return _visible = PitchRange(lo, hi);
+  }
+
+  void _loopTap() {
+    final pos = c.position.value.round();
+    if (c.loop != null) {
+      c.setLoop(null);
+      _loopA = null;
+    } else if (_loopA == null) {
+      setState(() => _loopA = pos);
+    } else {
+      final a = math.min(_loopA!, pos), b = math.max(_loopA!, pos);
+      if (b > a) c.setLoop(TickRange(a, b));
+      _loopA = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (c.error != null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text('Could not open this: ${c.error}')),
+      );
+    }
+    if (!c.ready) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.mediaPlayPause): c.togglePlay,
+        const SingleActivator(LogicalKeyboardKey.mediaPlay): c.resume,
+        const SingleActivator(LogicalKeyboardKey.mediaPause): c.pause,
+        const SingleActivator(LogicalKeyboardKey.space): c.togglePlay,
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = Size(box.maxWidth, box.maxHeight);
+              if (!_built && _lastSize == null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) => _buildFor(size));
+              }
+              if (!_built || c.session == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final compact = c.layoutClass == LayoutClass.compact;
+              final overlay = (_step?.kind == StepKind.intro && !_introShown) || c.result != null;
+              final playing =
+                  c.transport.value == TransportState.running || c.transport.value == TransportState.waiting;
+              final showToolbar = !compact || !playing || _toolbarVisible;
+              return Stack(
+                children: [
+                  ExcludeFocus(
+                    excluding: overlay,
+                    child: Column(
+                      children: [
+                        if (showToolbar)
+                          _Toolbar(
+                            c: c,
+                            loopA: _loopA,
+                            onLoop: _loopTap,
+                            onSettings: _openSettings,
+                            playFocus: _playFocus,
+                          )
+                        else
+                          _ToolbarHandle(onTap: () => setState(() => _toolbarVisible = true)),
+                        if (showToolbar && c.issues.any((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint))
+                          _IssueStrip(issues: c.issues),
+                        Expanded(child: _views(context)),
+                      ],
+                    ),
+                  ),
+                  if (_step?.kind == StepKind.intro && !_introShown) _introCard(context),
+                  if (c.result != null) _resultCard(context),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _views(BuildContext context) {
+    final s = c.session!;
+    return PlayerViewStack(
+      config: c.config,
+      score: s.presentedScore,
+      part: c.piece.partId,
+      played: c.played.isEmpty ? {...c.piece.roles} : c.played,
+      shownRoles: {...c.played, ...c.piece.roles},
+      position: c.position,
+      highlights: c.highlights,
+      noteColours: c.noteColours,
+      keys: KeyboardLayout(_visibleRange()),
+      roleColour: c.roleColour,
+      visualizer: c.profile.visualizer,
+      appPlays: s.appPlays,
+      hideNotes: c.piece.step.hideNotes && c.earPhase == 2,
+      tapPad: _step?.kind == StepKind.rhythm && c.config.touch,
+      onTap: c.tapPad,
+      onKey: c.touchKey,
+      expected: c.expectedNotifier,
+      heard: c.heardNotifier,
+      rangeBar: _rangeBar,
+    );
+  }
+
+  /// Drag to pan the visible keys, pinch to zoom.
+  Widget _rangeBar(Widget child) {
+    final full = c.profile.range;
+    PitchRange? startRange;
+    double startFocal = 0;
+    return LayoutBuilder(
+      builder: (context, box) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onScaleStart: (d) {
+          startRange = _visibleRange();
+          startFocal = d.localFocalPoint.dx;
+        },
+        onScaleUpdate: (d) {
+          final r = startRange!;
+          final span = (r.span / d.scale).clamp(12, full.span.toDouble()).round();
+          final perPx = r.span / box.maxWidth;
+          final shift = ((startFocal - d.localFocalPoint.dx) * perPx).round();
+          var lo = r.low + (r.span - span) ~/ 2 + shift;
+          lo = lo.clamp(full.low, full.high - span + 1);
+          setState(() => _visible = PitchRange(lo, lo + span - 1));
+        },
+        child: child,
+      ),
+    );
+  }
+
+  Widget _introCard(BuildContext context) {
+    final step = _step!;
+    return Positioned.fill(
+      child: ColoredBox(
+        color: Colors.black54,
+        child: Center(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(step.title, style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 12),
+                    Text(step.text, textAlign: TextAlign.center),
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      autofocus: true,
+                      onPressed: () {
+                        setState(() => _introShown = true);
+                        c.start();
+                        WidgetsBinding.instance.addPostFrameCallback((_) => _playFocus.requestFocus());
+                      },
+                      child: const Text('Listen'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _resultCard(BuildContext context) {
+    final r = c.result!;
+    final req = widget.request;
+    final listen = c.mode == Mode.listen;
+    final hasNext = (req is LessonStepRequest && req.hasNext) || widget.onNext != null;
+    if (listen && req is LessonStepRequest) c.markWatched();
+    final buckets = r.timingHistogram.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    final maxCount = buckets.fold<int>(1, (a, e) => math.max(a, e.value));
+    return Positioned.fill(
+      child: ColoredBox(
+        color: Colors.black54,
+        child: Center(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!listen) ...[
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (var i = 0; i < 3; i++)
+                            Icon(i < r.stars ? Icons.star : Icons.star_border, size: 48, color: Colors.amber),
+                        ],
+                      ),
+                      Text('${(r.accuracy * 100).round()}% accuracy', style: Theme.of(context).textTheme.titleLarge),
+                      if (r.extras > 0) Text('${r.extras} extra notes'),
+                      if (buckets.length > 1)
+                        SizedBox(
+                          height: 56,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              for (final b in buckets)
+                                Expanded(
+                                  child: Tooltip(
+                                    message: '${b.key} ms: ${b.value}',
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(horizontal: 1),
+                                      height: 52 * b.value / maxCount,
+                                      color: b.key.abs() <= 30 ? Colors.green : Colors.amber,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                    ] else
+                      Text('Well listened.', style: Theme.of(context).textTheme.titleLarge),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      spacing: 12,
+                      children: [
+                        OutlinedButton(
+                          onPressed: () async {
+                            await c.restart();
+                            WidgetsBinding.instance.addPostFrameCallback((_) => _playFocus.requestFocus());
+                          },
+                          child: const Text('Again'),
+                        ),
+                        if (hasNext)
+                          FilledButton(
+                            autofocus: true,
+                            onPressed: () {
+                              if (widget.onNext != null) {
+                                widget.onNext!();
+                              } else if (req is LessonStepRequest) {
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute<void>(builder: (_) => PlayerScreen(request: req.next)),
+                                );
+                              }
+                            },
+                            child: const Text('Next'),
+                          )
+                        else
+                          FilledButton(
+                            autofocus: true,
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: const Text('Done'),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openSettings() async {
+    c.pause();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SessionSettingsSheet(controller: c),
+    );
+    if (_lastSize != null) await _buildFor(_lastSize!);
+  }
+}
+
+class _Toolbar extends StatelessWidget {
+  const _Toolbar({
+    required this.c,
+    required this.loopA,
+    required this.onLoop,
+    required this.onSettings,
+    required this.playFocus,
+  });
+  final SessionController c;
+  final Tick? loopA;
+  final VoidCallback onLoop;
+  final VoidCallback onSettings;
+  final FocusNode playFocus;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bpm = c.piece.score.tempoMap.bpmAt(c.position.value) * c.tempoScale;
+    final roles = c.piece.roles;
+    return Material(
+      color: theme.colorScheme.surfaceContainer,
+      child: SizedBox(
+        width: double.infinity,
+        height: 52,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
+              Text(c.request.title, style: theme.textTheme.titleSmall),
+              const SizedBox(width: 12),
+              ValueListenableBuilder(valueListenable: c.position, builder: (_, _, _) => Text('♩=${bpm.round()}')),
+              ValueListenableBuilder(
+                valueListenable: c.transport,
+                builder: (_, state, _) => IconButton(
+                  autofocus: true,
+                  focusNode: playFocus,
+                  tooltip: 'Play or pause',
+                  icon: Icon(switch (state) {
+                    TransportState.running || TransportState.waiting || TransportState.countIn => Icons.pause,
+                    TransportState.finished => Icons.replay,
+                    _ => Icons.play_arrow,
+                  }),
+                  onPressed: c.togglePlay,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onLoop,
+                icon: const Icon(Icons.repeat),
+                label: Text(c.loop != null ? 'A-B on' : (loopA != null ? 'Set B' : 'Loop A-B')),
+              ),
+              if (roles.length > 1)
+                SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: [
+                    for (final r in roles) ButtonSegment(value: r, label: Text(r.toUpperCase())),
+                    const ButtonSegment(value: '*', label: Text('Both')),
+                  ],
+                  selected: {c.played.length == roles.length ? '*' : c.played.first},
+                  onSelectionChanged: (s) => c.setPlayed(s.first == '*' ? roles.toSet() : {s.first}),
+                ),
+              if (c.request is PieceRequest) ...[
+                const SizedBox(width: 8),
+                DropdownButton<Mode>(
+                  value: c.mode,
+                  underline: const SizedBox(),
+                  items: const [
+                    DropdownMenuItem(value: Mode.wait, child: Text('Wait for me')),
+                    DropdownMenuItem(value: Mode.tempo, child: Text('In tempo')),
+                    DropdownMenuItem(value: Mode.listen, child: Text('Listen')),
+                  ],
+                  onChanged: (m) => c.setMode(m!),
+                ),
+              ],
+              SizedBox(
+                width: 170,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Slider(
+                        min: 0.25,
+                        max: 1.5,
+                        divisions: 25,
+                        value: c.tempoScale,
+                        onChanged: c.setTempoScale,
+                      ),
+                    ),
+                    Text('${(c.tempoScale * 100).round()}%'),
+                  ],
+                ),
+              ),
+              if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
+                IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
+              IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What is left of the toolbar while playing on a small screen.
+class _ToolbarHandle extends StatelessWidget {
+  const _ToolbarHandle({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.surfaceContainer,
+    child: InkWell(
+      onTap: onTap,
+      child: const SizedBox(width: double.infinity, height: 18, child: Icon(Icons.expand_more, size: 16)),
+    ),
+  );
+}
+
+class _IssueStrip extends StatelessWidget {
+  const _IssueStrip({required this.issues});
+  final List<ConfigIssue> issues;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = issues.where((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint).toList();
+    return Material(
+      color: Theme.of(context).colorScheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Row(
+          children: [
+            const Icon(Icons.info_outline, size: 16),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                shown.map((i) => i.reason).join('  '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

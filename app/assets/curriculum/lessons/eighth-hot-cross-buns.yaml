@@ -1,0 +1,91 @@
+id: eighth-hot-cross-buns
+title: "Hot Cross Buns"
+summary: "Play Hot Cross Buns again, this time with its real eighth note rhythm."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "The real rhythm"
+    text: "Remember Hot Cross Buns? Here it is with its real rhythm, with quick eighth notes in the middle."
+    abc: |
+      X:1
+      T:The real rhythm
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!CCCC !2!DDDD | !3!E2 D2 C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "One a penny"
+    abc: |
+      X:1
+      T:One a penny
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!CCCC !2!DDDD | !3!E2 D2 C4 | CCCC DDDD | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Buns in time"
+    text: "The second half starts higher, on G. Same pattern, new place."
+    abc: |
+      X:1
+      T:Buns in time
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C
+      !3!E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 | !5!G2 F2 E4 | G2 F2 E4 | !3!EEEE FFFF | G2 F2 E4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Penny echo"
+    text: "Listen for the quick notes, then play them back."
+    abc: |
+      X:1
+      T:Penny echo
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      E2 D2 C4 | CCCC DDDD |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Hot Cross Buns"
+    abc: |
+      X:1
+      T:Hot Cross Buns
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 | E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |]
+      V:LH
+      !5!C,8 | C,8 | C,4 !1!G,4 | G,4 C,4 | C,8 | C,8 | C,4 G,4 | G,4 C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:C3, note:G3, role:rh, role:lh, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

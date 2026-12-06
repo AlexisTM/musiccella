@@ -1,0 +1,90 @@
+id: rh-f
+title: "Finger 4 finds F"
+summary: "Add F under finger 4 and walk up and down four keys."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "F hides by three black keys"
+    text: "F is the white key just left of the three black keys. With your thumb on middle C, finger 4 lands right on F."
+    abc: |
+      X:1
+      T:Meet F
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D !3!E !4!F | F4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet F"
+    abc: |
+      X:1
+      T:Meet F
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !4!F F F2 | !3!E F E2 | D E F2 | F E D C |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Four finger walk"
+    abc: |
+      X:1
+      T:Four finger walk
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C D E F | F E D C | C D E F | F4 | F E D C | C D E F | F E D C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Echo"
+    text: "Listen, then play it back. Start on E."
+    abc: |
+      X:1
+      T:Echo
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      E F E D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, role:rh]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Climbing Stairs"
+    abc: |
+      X:1
+      T:Climbing Stairs
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | E2 D2 | C D E F | E4 | F E D E | F2 E2 | D E D C | C4 |]
+      V:LH
+      C,4 | G,,4 | C,4 | C,4 | F,,4 | C,4 | G,,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

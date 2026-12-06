@@ -1,0 +1,92 @@
+id: rh-long-notes
+title: "Long notes and Ode to Joy"
+summary: "Hold half and whole notes, then play the famous Ode to Joy."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Hold that note"
+    text: "A half note gets two beats and a whole note gets four. Keep the key down and count."
+    abc: |
+      X:1
+      T:Hold that note
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !3!E4 | E2 E2 | E E E E | E4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Count to four"
+    abc: |
+      X:1
+      T:Count to four
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B2 B2 | B4 | B B B2 | B4 | B B B B | B2 B2 | B4 | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: drill
+    title: "Hold it"
+    abc: |
+      X:1
+      T:Hold it
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C2 E2 | G4 | F2 D2 | E4 | E D C2 | D4 | G F E D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:halves, rhythm:wholes, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Ode to Joy, first line"
+    text: "Learn the first line at your own pace. It starts on E with finger 3."
+    abc: |
+      X:1
+      T:Ode to Joy, first line
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !3!E E F G | G F E D | C C D E | E2 D2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Ode to Joy"
+    text: "Beethoven wrote this tune about 200 years ago. Now it's yours."
+    abc: |
+      X:1
+      T:Ode to Joy
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E E F G | G F E D | C C D E | E2 D2 | E E F G | G F E D | C C D E | D2 C2 |]
+      V:LH
+      C,4 | G,,4 | C,4 | G,,4 | C,4 | G,,4 | C,2 G,,2 | G,,2 C,2 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

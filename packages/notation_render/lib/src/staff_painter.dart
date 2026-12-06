@@ -1,0 +1,344 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:score_model/score_model.dart';
+
+import 'engraving.dart';
+import 'smufl.dart';
+import 'staff_layout.dart';
+
+/// Font family of the bundled Bravura font as registered by Flutter.
+const bravuraFontFamily = 'packages/notation_render/Bravura';
+
+@immutable
+class StaffPalette {
+  const StaffPalette({
+    required this.background,
+    required this.ink,
+    required this.lines,
+    required this.muted,
+    required this.faint,
+    required this.playhead,
+  });
+
+  final Color background;
+  final Color ink;
+  final Color lines;
+
+  /// Notes the app plays for the user.
+  final Color muted;
+
+  /// Measure numbers.
+  final Color faint;
+  final Color playhead;
+
+  static const light = StaffPalette(
+    background: Color(0xFFFFFFFF),
+    ink: Color(0xFF141414),
+    lines: Color(0xFF5F5F5F),
+    muted: Color(0xFFB3B3B3),
+    faint: Color(0xFF8A8A8A),
+    playhead: Color(0xFF2F80ED),
+  );
+
+  static const dark = StaffPalette(
+    background: Color(0xFF16181B),
+    ink: Color(0xFFECECEC),
+    lines: Color(0xFF9A9A9A),
+    muted: Color(0xFF5D6166),
+    faint: Color(0xFF8C9196),
+    playhead: Color(0xFF5AA9FF),
+  );
+
+  factory StaffPalette.fromTheme(ThemeData theme) {
+    final base = theme.brightness == Brightness.dark ? dark : light;
+    return base.copyWith(
+      background: theme.colorScheme.surface,
+      ink: theme.colorScheme.onSurface,
+      playhead: theme.colorScheme.primary,
+    );
+  }
+
+  StaffPalette copyWith({Color? background, Color? ink, Color? lines, Color? muted, Color? faint, Color? playhead}) =>
+      StaffPalette(
+        background: background ?? this.background,
+        ink: ink ?? this.ink,
+        lines: lines ?? this.lines,
+        muted: muted ?? this.muted,
+        faint: faint ?? this.faint,
+        playhead: playhead ?? this.playhead,
+      );
+
+  @override
+  bool operator ==(Object other) =>
+      other is StaffPalette &&
+      other.background == background &&
+      other.ink == ink &&
+      other.lines == lines &&
+      other.muted == muted &&
+      other.faint == faint &&
+      other.playhead == playhead;
+
+  @override
+  int get hashCode => Object.hash(background, ink, lines, muted, faint, playhead);
+}
+
+/// Laid-out glyph paragraphs keyed by code point, size and colour.
+abstract final class _Glyphs {
+  static final _cache = <(int, int, int), ui.Paragraph>{};
+
+  static ui.Paragraph of(Glyph g, double fontSize, Color colour) {
+    final key = (g.codepoint, (fontSize * 16).round(), colour.toARGB32());
+    final hit = _cache[key];
+    if (hit != null) return hit;
+    if (_cache.length > 4000) _cache.clear();
+    final b = ui.ParagraphBuilder(ui.ParagraphStyle(fontFamily: bravuraFontFamily, fontSize: fontSize))
+      ..pushStyle(ui.TextStyle(color: colour, fontFamily: bravuraFontFamily, fontSize: fontSize))
+      ..addText(g.char);
+    final p = b.build()..layout(ui.ParagraphConstraints(width: fontSize * 8));
+    return _cache[key] = p;
+  }
+}
+
+/// Paints the visible window of a [StaffLayout] under a fixed playhead.
+/// Repaints from [position] (fractional performance tick) without rebuilds.
+class StaffPainter extends CustomPainter {
+  StaffPainter({
+    required this.layout,
+    required this.position,
+    this.playheadFraction = 0.25,
+    this.noteColours = const {},
+    this.roleColour,
+    this.hideNotes = false,
+    this.appPlays = const {},
+    this.palette = StaffPalette.light,
+  }) : super(repaint: position);
+
+  final StaffLayout layout;
+  final ValueListenable<double> position;
+  final double playheadFraction;
+
+  /// Feedback colours per performance event; they win over everything and
+  /// reveal hidden notes.
+  final Map<NoteEventId, Color> noteColours;
+  final Color Function(RoleId)? roleColour;
+
+  /// Hides note heads and everything attached to them (ear training).
+  final bool hideNotes;
+
+  /// Events the app plays, drawn muted.
+  final Set<NoteEventId> appPlays;
+  final StaffPalette palette;
+
+  final _headStyle = <int, Color?>{};
+  final _chordStyle = <int, (Color?, bool)>{};
+  final _fill = Paint()..isAntiAlias = true;
+  final _stroke = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.butt;
+
+  Color? _headColour(int hi) => _headStyle.putIfAbsent(hi, () {
+    final h = layout.engraving.heads[hi];
+    final ev = h.event;
+    final feedback = ev == null ? null : noteColours[ev];
+    if (feedback != null) return feedback;
+    if (hideNotes) return null;
+    if (ev != null && appPlays.contains(ev)) return palette.muted;
+    final rc = roleColour;
+    if (rc != null && ev != null) return rc(h.role);
+    return palette.ink;
+  });
+
+  /// Chord colour (null when hidden) and whether all its notes are muted.
+  (Color?, bool) _chordColour(int ci) => _chordStyle.putIfAbsent(ci, () {
+    final e = layout.engraving;
+    final heads = e.chords[ci];
+    var visible = !hideNotes;
+    var muted = heads.isNotEmpty;
+    RoleId? role;
+    var sameRole = true;
+    for (final hi in heads) {
+      final h = e.heads[hi];
+      final ev = h.event;
+      if (ev != null && noteColours.containsKey(ev)) visible = true;
+      if (ev == null || !appPlays.contains(ev)) muted = false;
+      if (ev == null) {
+        sameRole = false;
+      } else if (role == null) {
+        role = h.role;
+      } else if (role != h.role) {
+        sameRole = false;
+      }
+    }
+    if (!visible) return (null, muted);
+    if (muted) return (palette.muted, true);
+    final rc = roleColour;
+    if (rc != null && sameRole && role != null) return (rc(role), false);
+    return (palette.ink, false);
+  });
+
+  Color? _colour(Item it) => switch (it.ink) {
+    ItemInk.plain => palette.ink,
+    ItemInk.faint => palette.faint,
+    ItemInk.head => it.ref < 0 ? palette.ink : _headColour(it.ref),
+    ItemInk.chord => it.ref < 0 ? palette.ink : _chordColour(it.ref).$1,
+    ItemInk.chordMuted =>
+      it.ref < 0
+          ? palette.ink
+          : switch (_chordColour(it.ref)) {
+              (null, _) => null,
+              (_, true) => palette.muted,
+              _ => palette.ink,
+            },
+  };
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final e = layout.engraving;
+    final sp = layout.staffSpace;
+    final pxPerTick = layout.pixelsPerTick;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    _fill.color = palette.background;
+    _fill.shader = null;
+    canvas.drawRect(Offset.zero & size, _fill);
+    final top = size.height > layout.height ? (size.height - layout.height) / 2 : 0.0;
+    canvas.translate(0, top);
+
+    final playX = size.width * playheadFraction;
+    final originX = playX - position.value * pxPerTick;
+    final endX = originX + e.endTick * pxPerTick + e.endDx * sp;
+
+    _staffLines(canvas, 0, endX.clamp(0.0, size.width));
+
+    if (pxPerTick > 0) {
+      final margin = (e.maxDx + 2) * sp / pxPerTick;
+      final tLo = -originX / pxPerTick - margin;
+      final tHi = (size.width - originX) / pxPerTick + margin;
+      for (var i = e.firstEndingAfter(tLo); i < e.items.length; i++) {
+        final it = e.items[i];
+        if (it.t0 > tHi) break;
+        if (it.t1 < tLo && it.t0 < tLo) continue;
+        _item(canvas, it, originX, pxPerTick, sp);
+      }
+    }
+
+    final headerIndex = layout.headerIndexAt(position.value);
+    final hw = e.headers[headerIndex].width * sp;
+    _fill.color = palette.background;
+    canvas.drawRect(Rect.fromLTWH(0, -top, hw, size.height), _fill);
+    _fill.shader = LinearGradient(colors: [palette.background, palette.background.withAlpha(0)])
+        .createShader(Rect.fromLTWH(hw, 0, sp * 1.5, 1));
+    canvas.drawRect(Rect.fromLTWH(hw, -top, sp * 1.5, size.height), _fill);
+    _fill.shader = null;
+    _staffLines(canvas, 0, hw);
+    for (final it in e.headerItems[headerIndex]) {
+      _item(canvas, it, 0, 0, sp);
+    }
+
+    _stroke
+      ..color = palette.playhead
+      ..strokeWidth = (sp * 0.2).clamp(1.5, 4.0);
+    canvas.drawLine(Offset(playX, -top), Offset(playX, size.height - top), _stroke);
+    canvas.restore();
+  }
+
+  void _staffLines(Canvas canvas, double x0, double x1) {
+    if (x1 <= x0) return;
+    final e = layout.engraving;
+    final sp = layout.staffSpace;
+    _stroke
+      ..color = palette.lines
+      ..strokeWidth = Smufl.staffLineThickness * sp;
+    for (var s = 0; s < e.staffTops.length; s++) {
+      final n = e.staffLines[s];
+      final first = n >= 5 ? 0.0 : (4 - (n - 1)) / 2;
+      for (var l = 0; l < n; l++) {
+        final y = (e.staffTops[s] + first + l) * sp;
+        canvas.drawLine(Offset(x0, y), Offset(x1, y), _stroke);
+      }
+    }
+  }
+
+  void _item(Canvas canvas, Item it, double originX, double pxPerTick, double sp) {
+    final colour = _colour(it);
+    if (colour == null) return;
+    double x(double t, double dx) => originX + t * pxPerTick + dx * sp;
+    switch (it.kind) {
+      case ItemKind.glyph:
+        final g = it.glyph!;
+        final p = _Glyphs.of(g, 4 * sp * it.scale, colour);
+        canvas.drawParagraph(p, Offset(x(it.t0, it.dx0), it.y0 * sp - p.alphabeticBaseline));
+      case ItemKind.line:
+        final x0 = x(it.t0, it.dx0), x1 = x(it.t1, it.dx1);
+        if (it.flag && x1 <= x0) return;
+        _stroke
+          ..color = colour
+          ..strokeWidth = it.thickness * sp;
+        canvas.drawLine(Offset(x0, it.y0 * sp), Offset(x1, it.y1 * sp), _stroke);
+      case ItemKind.stem:
+        final sx = x(it.t0, it.dx0);
+        final y1 = it.beam >= 0 ? _beamY(layout.engraving.beams[it.beam], sx, originX, pxPerTick, sp) : it.y1 * sp;
+        _stroke
+          ..color = colour
+          ..strokeWidth = it.thickness * sp;
+        canvas.drawLine(Offset(sx, it.y0 * sp), Offset(sx, y1), _stroke);
+      case ItemKind.beam:
+        final line = layout.engraving.beams[it.beam];
+        final xa = x(it.t0, it.dx0), xb = x(it.t1, it.dx1);
+        final ya = _beamY(line, xa, originX, pxPerTick, sp) + it.y0 * sp;
+        final yb = _beamY(line, xb, originX, pxPerTick, sp) + it.y0 * sp;
+        final th = it.thickness * sp * (it.flag ? 1 : -1);
+        _fill.color = colour;
+        canvas.drawPath(
+          Path()
+            ..moveTo(xa, ya)
+            ..lineTo(xb, yb)
+            ..lineTo(xb, yb + th)
+            ..lineTo(xa, ya + th)
+            ..close(),
+          _fill,
+        );
+      case ItemKind.tie:
+        final x0 = x(it.t0, it.dx0), x1 = x(it.t1, it.dx1);
+        final len = x1 - x0;
+        if (len <= 0) return;
+        final sign = it.flag ? -1.0 : 1.0;
+        final h = (len * 0.18).clamp(0.4 * sp, 1.3 * sp) * sign / 0.75;
+        final t = Smufl.tieMidpointThickness * sp * sign / 0.75;
+        final y0 = it.y0 * sp, y1 = it.y1 * sp;
+        final end = Smufl.tieEndpointThickness * sp * sign * 0.5;
+        _fill.color = colour;
+        canvas.drawPath(
+          Path()
+            ..moveTo(x0, y0)
+            ..cubicTo(x0 + len * 0.25, y0 + h, x1 - len * 0.25, y1 + h, x1, y1)
+            ..lineTo(x1, y1 + end)
+            ..cubicTo(x1 - len * 0.25, y1 + h + t, x0 + len * 0.25, y0 + h + t, x0, y0 + end)
+            ..close(),
+          _fill,
+        );
+    }
+  }
+
+  double _beamY(BeamLine b, double atX, double originX, double pxPerTick, double sp) {
+    final xa = originX + b.t0 * pxPerTick + b.dx0 * sp;
+    final xb = originX + b.t1 * pxPerTick + b.dx1 * sp;
+    final ya = b.y0 * sp, yb = b.y1 * sp;
+    if ((xb - xa).abs() < 1e-6) return ya;
+    return ya + (atX - xa) * (yb - ya) / (xb - xa);
+  }
+
+  @override
+  bool shouldRepaint(StaffPainter old) =>
+      !identical(old.layout, layout) ||
+      old.position != position ||
+      old.playheadFraction != playheadFraction ||
+      !identical(old.noteColours, noteColours) ||
+      old.roleColour != roleColour ||
+      old.hideNotes != hideNotes ||
+      !identical(old.appPlays, appPlays) ||
+      old.palette != palette;
+}

@@ -1,0 +1,23 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  exclude:
+    - "**/*.g.dart"
+    - "**/build/**"
+
+linter:
+  rules:
+    - prefer_final_locals
+    - prefer_single_quotes
+    - avoid_print
+    - unawaited_futures
+
+plugins:
+  vocab_lint:
+    path: packages/vocab_lint
+
+formatter:
+  page_width: 120

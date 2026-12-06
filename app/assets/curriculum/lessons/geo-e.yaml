@@ -1,0 +1,108 @@
+id: geo-e
+title: "E and a first tune"
+summary: "Add E with finger 3 and play an old street song."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "E sits on the right"
+    text: "E is the white key just right of the two black keys. Now C, D and E sit under fingers 1, 2 and 3."
+    abc: |
+      X:1
+      T:Meet E
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D !3!E2 | E D C2 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet E"
+    text: "Finger 3 plays E. Going from C straight to E skips right over D."
+    abc: |
+      X:1
+      T:Meet E
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !3!E E E2 | !2!D E D2 | !1!C E C E | C D E2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh, interval:second, interval:third]
+    stars: [0.5, 0.75, 0.9]
+  - kind: rhythm
+    title: "Long and short"
+    text: "Half notes last two beats. Hold them while you count."
+    abc: |
+      X:1
+      T:Long and short
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B2 B B | B2 B2 | B B B B | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1
+  - kind: drill
+    title: "Up and down"
+    abc: |
+      X:1
+      T:Up and down
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C D E2 | E D C2 | C D E D | C4 | E D E2 | C D C2 | E E D D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh, interval:second]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1
+  - kind: ear
+    title: "Copy cat"
+    text: "Three notes go up, then come back down. Can you copy them?"
+    abc: |
+      X:1
+      T:Copy cat
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      C D E2 | E D C2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh]
+    stars: [0.5, 0.75, 0.9]
+  - kind: song
+    title: "Hot Cross Buns"
+    text: "A very old street song. It only needs three notes."
+    abc: |
+      X:1
+      T:Hot Cross Buns
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E !2!D !1!C2 | E D C2 | C C D D | E D C2 | E D C2 | E D C2 | C C D D | E D C2 |]
+      V:LH
+      C,4 | C,4 | C,2 G,,2 | G,,2 C,2 | C,4 | C,4 | C,2 G,,2 | G,,2 C,2 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, role:rh, rhythm:quarters, rhythm:halves]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

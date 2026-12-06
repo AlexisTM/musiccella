@@ -1,0 +1,14 @@
+X:1
+T:Golden Tune
+C:Test
+M:4/4
+L:1/8
+Q:1/4=96
+%%score {U | L}
+V:U clef=treble name="Upper"
+V:L clef=bass name="Lower"
+K:G
+V:U
+!p!d2 |: !5!g!4!f .e2 Td2 B2 | {/d}!accent!c2 (3BcB A4 |[1 B4 A4 & G8 :|[2 !f!e2 !mordent!=f2 g4- | g2 z2 !fermata!G4 |]
+V:L
+z2 |: !ped![G,,D,]4 B,,4 | !ped-up!C,4 D,4 |[1 G,,8 :|[2 C,2 z2 D,4 | G,,8 |]

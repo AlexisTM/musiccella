@@ -1,0 +1,97 @@
+id: lh-c-d
+title: "Left hand C and D"
+summary: "Meet the bass clef and play C and D with your left hand."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Left hand home"
+    text: "Your left hand reads the bass clef. Put finger 5, your pinky, on the C below middle C."
+    abc: |
+      X:1
+      T:Left hand home
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C,2 !4!D,2 | C,4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet C and D"
+    text: "Pinky on C, finger 4 on D. Left hand fingers count from the thumb too."
+    abc: |
+      X:1
+      T:Meet C and D
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, C, !4!D,2 | D, D, C,2 | C, D, C, D, | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Pinky and ring finger"
+    abc: |
+      X:1
+      T:Pinky and ring finger
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !5!C, D, C,2 | D, C, D,2 | C, C, D, D, | C,4 | D, D, C,2 | C, D, D,2 | D, C, D, C, | C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Left hand beat"
+    text: "Tap the beat with your left hand. Any key is fine."
+    abc: |
+      X:1
+      T:Left hand beat
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      D,2 D,2 | D, D, D,2 | D, D, D, D, | D,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [role:lh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Bear Walk"
+    text: "Heavy, slow steps, like a big friendly bear. The app plays the top part."
+    abc: |
+      X:1
+      T:Bear Walk
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      [EG]4 | [FA]4 | [EG]4 | [DG]4 | [EG]4 | [FA]4 | [DG]4 | [EG]4 |]
+      V:LH
+      !5!C, C, C,2 | !4!D, D, D,2 | C, D, C,2 | D,4 | C, C, D, D, | D,2 D,2 | D, D, C, D, | C,4 |]
+    play: [lh]
+    accompany: [rh]
+    skills: [note:C3, note:D3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

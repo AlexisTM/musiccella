@@ -1,0 +1,92 @@
+id: g-c-d
+title: "C and D up top"
+summary: "Fingers 4 and 5 reach C and D to complete G position."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "The top of the hand"
+    text: "Fingers 4 and 5 reach C and D, up above middle C. Now your right hand covers G, A, B, C and D."
+    abc: |
+      X:1
+      T:The top of the hand
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      !1!G !2!A !3!B !4!c | !5!d4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet high D"
+    text: "You met this C back in the first unit. D sits right above it."
+    abc: |
+      X:1
+      T:Meet high D
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:G
+      !4!c c c2 | !5!d d d2 | c d c B | c4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:B4, note:C5, note:D5, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "G position scale"
+    abc: |
+      X:1
+      T:G position scale
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:G
+      !1!G A B c | d4 | d c B A | G4 | B c d c | B2 A2 | G A B A | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Mix it up"
+    text: "Eighths, dotted notes and long notes, all in one line."
+    abc: |
+      X:1
+      T:Mix it up
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C
+      B2 BB B2 B2 | B3 B B4 | B2 B2 BB BB | B8 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:eighths, rhythm:dotted, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Sunny Day"
+    abc: |
+      X:1
+      T:Sunny Day
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      !1!G B d B | c A B2 | G A B c | d4 | d c B A | B c d2 | c B A B | G4 |]
+      V:LH
+      G,,4 | D,4 | G,,4 | D,4 | D,4 | G,,4 | D,4 | G,,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, role:rh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

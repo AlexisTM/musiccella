@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<museScore version="4.20">
+  <programVersion>4.2.1</programVersion>
+  <Score>
+    <Division>480</Division>
+    <metaTag name="workTitle">Golden Tune</metaTag>
+    <metaTag name="composer">Test</metaTag>
+    <Part id="1">
+      <Staff id="1">
+        <StaffType group="pitched"><name>stdNormal</name></StaffType>
+      </Staff>
+      <Staff id="2">
+        <StaffType group="pitched"><name>stdNormal</name></StaffType>
+        <defaultClef>F</defaultClef>
+      </Staff>
+      <trackName>Harp</trackName>
+      <Instrument id="harp">
+        <longName>Harp</longName>
+        <shortName>Hp.</shortName>
+        <trackName>Harp</trackName>
+        <Channel><program value="46"/></Channel>
+      </Instrument>
+    </Part>
+    <Staff id="1">
+      <VBox><height>10</height><Text><style>title</style><text>Golden Tune</text></Text></VBox>
+      <Measure len="1/4">
+        <voice>
+          <KeySig><concertKey>1</concertKey></KeySig>
+          <TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>
+          <Tempo><tempo>1.6</tempo><followText>1</followText><text><sym>metNoteQuarterUp</sym> = 96</text></Tempo>
+          <Dynamic><subtype>p</subtype><velocity>49</velocity></Dynamic>
+          <Chord><durationType>quarter</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <startRepeat/>
+        <voice>
+          <Chord><durationType>eighth</durationType><Note><Fingering><text>5</text></Fingering><pitch>79</pitch><tpc>15</tpc></Note></Chord>
+          <Chord><durationType>eighth</durationType><Note><Fingering><text>4</text></Fingering><pitch>78</pitch><tpc>20</tpc></Note></Chord>
+          <Chord><durationType>quarter</durationType><Articulation><subtype>articStaccatoAbove</subtype></Articulation><Note><pitch>76</pitch><tpc>18</tpc></Note></Chord>
+          <Chord><durationType>quarter</durationType><Ornament><subtype>ornamentTrill</subtype></Ornament><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord>
+          <Chord><durationType>quarter</durationType><Note><pitch>71</pitch><tpc>19</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Chord><acciaccatura/><durationType>eighth</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord>
+          <Chord><durationType>quarter</durationType><Articulation><subtype>articAccentAbove</subtype></Articulation><Note><pitch>72</pitch><tpc>14</tpc></Note></Chord>
+          <Tuplet><normalNotes>2</normalNotes><actualNotes>3</actualNotes><baseNote>eighth</baseNote><Number><style>tuplet</style><text>3</text></Number></Tuplet>
+          <Chord><durationType>eighth</durationType><Note><pitch>71</pitch><tpc>19</tpc></Note></Chord>
+          <Chord><durationType>eighth</durationType><Note><pitch>72</pitch><tpc>14</tpc></Note></Chord>
+          <Chord><durationType>eighth</durationType><Note><pitch>71</pitch><tpc>19</tpc></Note></Chord>
+          <endTuplet/>
+          <Chord><durationType>half</durationType><Note><pitch>69</pitch><tpc>17</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <endRepeat>2</endRepeat>
+        <voice>
+          <Spanner type="Volta">
+            <Volta><endHookType>1</endHookType><beginText>1.</beginText><endings>1</endings></Volta>
+            <next><location><measures>1</measures></location></next>
+          </Spanner>
+          <Chord><durationType>half</durationType><Note><pitch>71</pitch><tpc>19</tpc></Note></Chord>
+          <Chord><durationType>half</durationType><Note><pitch>69</pitch><tpc>17</tpc></Note></Chord>
+        </voice>
+        <voice>
+          <Chord><durationType>whole</durationType><Note><pitch>67</pitch><tpc>15</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Spanner type="Volta"><prev><location><measures>-1</measures></location></prev></Spanner>
+          <Spanner type="Volta">
+            <Volta><beginText>2.</beginText><endings>2</endings></Volta>
+            <next><location><measures>1</measures></location></next>
+          </Spanner>
+          <Dynamic><subtype>f</subtype><velocity>96</velocity></Dynamic>
+          <Chord><durationType>quarter</durationType><Note><pitch>76</pitch><tpc>18</tpc></Note></Chord>
+          <Chord><durationType>quarter</durationType><Ornament><subtype>ornamentMordent</subtype></Ornament><Note><Accidental><subtype>accidentalNatural</subtype></Accidental><pitch>77</pitch><tpc>13</tpc></Note></Chord>
+          <Chord><durationType>half</durationType><Note>
+              <Spanner type="Tie"><Tie/><next><location><fractions>1/2</fractions></location></next></Spanner>
+              <pitch>79</pitch><tpc>15</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Spanner type="Volta"><prev><location><measures>-1</measures></location></prev></Spanner>
+          <Chord><durationType>quarter</durationType><Note>
+              <Spanner type="Tie"><prev><location><fractions>-1/2</fractions></location></prev></Spanner>
+              <pitch>79</pitch><tpc>15</tpc></Note></Chord>
+          <Rest><durationType>quarter</durationType></Rest>
+          <Fermata><subtype>fermataAbove</subtype></Fermata>
+          <Chord><durationType>half</durationType><Note><pitch>67</pitch><tpc>15</tpc></Note></Chord>
+          <BarLine><subtype>end</subtype></BarLine>
+        </voice>
+      </Measure>
+    </Staff>
+    <Staff id="2">
+      <Measure len="1/4">
+        <voice>
+          <KeySig><concertKey>1</concertKey></KeySig>
+          <TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>
+          <Rest><durationType>quarter</durationType></Rest>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Spanner type="Pedal">
+            <Pedal><beginHookType>1</beginHookType><endHookType>1</endHookType></Pedal>
+            <next><location><measures>1</measures></location></next>
+          </Spanner>
+          <Chord><durationType>half</durationType><Note><pitch>43</pitch><tpc>15</tpc></Note><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord>
+          <Chord><durationType>half</durationType><Note><pitch>47</pitch><tpc>19</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Spanner type="Pedal"><prev><location><measures>-1</measures></location></prev></Spanner>
+          <Chord><durationType>half</durationType><Note><pitch>48</pitch><tpc>14</tpc></Note></Chord>
+          <Chord><durationType>half</durationType><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Chord><durationType>whole</durationType><Note><pitch>43</pitch><tpc>15</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Chord><durationType>quarter</durationType><Note><pitch>48</pitch><tpc>14</tpc></Note></Chord>
+          <Rest><durationType>quarter</durationType></Rest>
+          <Chord><durationType>half</durationType><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Chord><durationType>whole</durationType><Note><pitch>43</pitch><tpc>15</tpc></Note></Chord>
+          <BarLine><subtype>end</subtype></BarLine>
+        </voice>
+      </Measure>
+    </Staff>
+  </Score>
+</museScore>

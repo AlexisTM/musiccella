@@ -1,0 +1,16 @@
+X:1
+T:Amazing Grace
+C:Traditional
+M:3/4
+L:1/4
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+z2 !1!D | G2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | d3 |
+d2 B | d2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | G3 |]
+V:LH
+z3 | !5!G,,2 D, | G,,2 D, | C,2 E, | G,,2 D, | G,,2 D, | E,2 B,, | D,2 A, |
+D,2 F, | G,,2 D, | G,,2 D, | C,2 E, | G,,2 D, | E,2 B,, | D,2 F, | G,,3 |]

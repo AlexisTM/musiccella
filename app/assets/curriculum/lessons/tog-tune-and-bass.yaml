@@ -1,0 +1,109 @@
+id: tog-tune-and-bass
+title: "Tune and bass"
+summary: "The left hand plays a slow bass line under the right hand tune."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Tune and bass"
+    text: "Now the left hand moves too, slowly, while the right hand sings. Listen to how full it sounds."
+    abc: |
+      X:1
+      T:Tune and bass
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E E F G | G F E D |]
+      V:LH
+      !5!C,4 | !1!G,4 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Changing bass"
+    abc: |
+      X:1
+      T:Changing bass
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | G4 | F E D E | C4 |]
+      V:LH
+      !5!C,4 | !3!E,4 | !1!G,4 | !5!C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:E3, note:G3, role:rh, role:lh, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Bass moves"
+    abc: |
+      X:1
+      T:Bass moves
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !5!G F E D | C2 E2 | F E D C | D4 | E F G E | F2 D2 | E D C D | C4 |]
+      V:LH
+      !5!C,4 | E,4 | F,4 | G,4 | C,4 | D,4 | G,4 | C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:D3, note:E3, note:F3, note:G3, role:rh, role:lh, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: ear
+    title: "Whose tune is this?"
+    text: "You know this one. Listen, then play it with your right hand."
+    abc: |
+      X:1
+      T:Whose tune is this?
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      E E F G | G F E2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:E4, note:F4, note:G4, role:rh]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Ode to Joy with Bass"
+    text: "The tune you know, now with your own bass line underneath."
+    abc: |
+      X:1
+      T:Ode to Joy with Bass
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E E F G | G F E D | C C D E | E2 D2 | E E F G | G F E D | C C D E | D2 C2 |]
+      V:LH
+      !5!C,4 | !1!G,4 | E,4 | G,4 | C,4 | G,4 | E,2 G,2 | G,2 C,2 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:E3, note:G3, role:rh, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

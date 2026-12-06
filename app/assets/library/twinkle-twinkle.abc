@@ -1,0 +1,18 @@
+X:1
+T:Twinkle, Twinkle, Little Star
+C:Traditional
+M:4/4
+L:1/4
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+!1!C C !4!G G | !5!A A !4!G2 | !4!F F E E | D D C2 |
+!5!G G F F | E E D2 | G G F F | E E D2 |
+!1!C C !4!G G | !5!A A !4!G2 | !4!F F E E | D D C2 |]
+V:LH
+!5!C,2 E,2 | F,2 E,2 | D,2 C,2 | G,,2 C,2 |
+E,2 D,2 | C,2 G,,2 | E,2 D,2 | C,2 G,,2 |
+C,2 E,2 | F,2 E,2 | D,2 C,2 | G,,2 C,2 |]

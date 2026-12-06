@@ -1,0 +1,94 @@
+id: geo-middle-c
+title: "Find middle C"
+summary: "Learn the black key map and play your very first note, middle C."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Black keys are your map"
+    text: "Black keys come in groups of two and three. Middle C is the white key just left of the two black keys near the middle of your piano."
+    abc: |
+      X:1
+      T:Middle C
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C2 C2 | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Play middle C"
+    text: "Put your right thumb on middle C. Play each time the note lights up."
+    abc: |
+      X:1
+      T:Play middle C
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C C C C | C2 C2 | C C C2 | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.5, 0.75, 0.9]
+  - kind: rhythm
+    title: "Steady beat"
+    text: "Tap along with the beat. Any key works here."
+    abc: |
+      X:1
+      T:Steady beat
+      M:4/4
+      L:1/4
+      Q:1/4=70
+      K:C
+      B B B B | B2 B2 | B B B2 | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1
+  - kind: drill
+    title: "Middle C in time"
+    text: "Now the music keeps moving. Rests are quiet beats, so just wait."
+    abc: |
+      X:1
+      T:Middle C in time
+      M:4/4
+      L:1/4
+      Q:1/4=70
+      K:C
+      !1!C z C z | C C C2 | z C z C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1
+  - kind: song
+    title: "Middle C March"
+    text: "Your first song! The app plays the low notes for you."
+    abc: |
+      X:1
+      T:Middle C March
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C C C2 | C C C2 | C2 C2 | C4 | C C C C | C2 z2 | C C C2 | C4 |]
+      V:LH
+      C,4 | G,,4 | C,4 | G,,4 | C,4 | G,,4 | C,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.5, 0.75, 0.9]
+    countInBars: 1

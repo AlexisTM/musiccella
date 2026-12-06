@@ -1,0 +1,117 @@
+id: chord-minor
+title: "Three minor chords"
+summary: "Meet A minor, D minor and E minor, and hear how they change the mood."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Minor chords"
+    text: "Minor chords sound a little sad or dreamy. Let's meet A minor, D minor and E minor."
+    abc: |
+      X:1
+      T:Minor chords
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet B"
+    text: "This B sits just below middle C. Your thumb takes it."
+    abc: |
+      X:1
+      T:Meet B
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      !1!B, B, B,2 | !2!A, B, A,2 | !3!G, A, B,2 | B,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:G3, note:A3, note:B3, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Three minor chords"
+    text: "Same shape every time: fingers 5, 3 and 1 on every other white key."
+    abc: |
+      X:1
+      T:Three minor chords
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:lh, chord:Am, chord:Dm, chord:Em]
+    stars: [0.6, 0.8, 0.95]
+  - kind: ear
+    title: "Minor echo"
+    abc: |
+      X:1
+      T:Minor echo
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      A,, C, E,2 | E, C, A,,2 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A2, note:C3, note:E3, role:lh, interval:third]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Minor and major"
+    abc: |
+      X:1
+      T:Minor and major
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E C | D E F D | E D E G | E4 | E F G E | D E F D | E D C D | E4 |]
+      V:LH
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 | [!5!C,!3!E,!1!G,]4 | [D,F,A,]4 | [E,G,B,]4 | [A,,C,E,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:rh, role:lh, chord:Am, chord:Dm, chord:Em, chord:C]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Rainy Day"
+    text: "Raindrops on the window. Let the minor chords set the mood."
+    abc: |
+      X:1
+      T:Rainy Day
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E D C D | E2 E2 | F E D F | E4 | G F E D | E D C2 | D E D C | C4 |]
+      V:LH
+      [!5!A,,!3!C,!1!E,]4 | [A,,C,E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [!5!C,!3!E,!1!G,]4 | [A,,C,E,]4 | [D,F,A,]4 | [A,,C,E,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:rh, role:lh, chord:Am, chord:Dm, chord:Em, chord:C]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

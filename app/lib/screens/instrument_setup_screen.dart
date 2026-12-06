@@ -1,0 +1,565 @@
+import 'dart:async';
+
+import 'package:audio_io/audio_io.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:instrument_kit/instrument_kit.dart';
+import 'package:midi_io/midi_io.dart';
+import 'package:path/path.dart' as p;
+
+import 'dart:io';
+
+import 'package:score_model/score_model.dart';
+
+import '../data/db.dart';
+import '../data/repositories.dart';
+import '../state/providers.dart';
+import '../state/services.dart';
+import 'key_light_editor_screen.dart';
+import 'sync_screen.dart';
+
+class InstrumentSetupScreen extends ConsumerStatefulWidget {
+  const InstrumentSetupScreen({super.key});
+
+  @override
+  ConsumerState<InstrumentSetupScreen> createState() => _InstrumentSetupScreenState();
+}
+
+class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
+  StreamSubscription<List<MidiDeviceInfo>>? _devicesSub;
+  List<MidiDeviceInfo> _devices = const [];
+  String _instrument = 'piano';
+  String _input = 'none';
+  String? _status;
+
+  @override
+  void initState() {
+    super.initState();
+    final midi = ref.read(midiServiceProvider);
+    _devicesSub = midi.devices.listen((d) => setState(() => _devices = d));
+    midi.startScan();
+    _loadChoices();
+  }
+
+  Future<void> _loadChoices() async {
+    final db = ref.read(databaseProvider);
+    _instrument = await db.setting('instrument') ?? 'piano';
+    _input = await db.setting('inputDevice') ?? 'none';
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _devicesSub?.cancel();
+    ref.read(midiServiceProvider).stopScan();
+    super.dispose();
+  }
+
+  String get _deviceKey => ref.read(midiProvider).connection?.device.name ?? _input;
+
+  Future<void> _saveRange(PitchRange range) async {
+    final base = _instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
+    await ref.read(instrumentRepoProvider).save(_deviceKey, base.copyWith(range: range));
+    ref.invalidate(activeInstrumentProvider);
+    setState(() => _status = 'Saved range ${pitchName(range.low)} to ${pitchName(range.high)} (${range.span} keys).');
+  }
+
+  Future<void> _setInput(String key) async {
+    await ref.read(databaseProvider).putSetting('inputDevice', key);
+    if (key != 'midi') await ref.read(midiProvider.notifier).disconnect();
+    setState(() => _input = key);
+    ref.invalidate(activeInstrumentProvider);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final midi = ref.watch(midiProvider);
+    final profile = ref.watch(activeInstrumentProvider).value;
+    final device = ref.watch(deviceInfoProvider);
+    Widget header(String t) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
+      child: Text(t, style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.primary)),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Instrument setup')),
+      body: ListView(
+        children: [
+          if (_status != null) ListTile(leading: const Icon(Icons.check_circle), title: Text(_status!)),
+          header('Instrument'),
+          RadioGroup<String>(
+            groupValue: _instrument,
+            onChanged: (v) async {
+              await ref.read(databaseProvider).putSetting('instrument', v!);
+              setState(() => _instrument = v);
+              ref.invalidate(activeInstrumentProvider);
+            },
+            child: const Column(
+              children: [
+                RadioListTile(value: 'piano', title: Text('Piano or keyboard')),
+                RadioListTile(
+                  value: 'recorder',
+                  title: Text('Recorder'),
+                  subtitle: Text('Microphone only, one note at a time'),
+                ),
+              ],
+            ),
+          ),
+          header('How you play'),
+          ListTile(
+            leading: const Icon(Icons.cable),
+            title: Text(
+              midi.connection == null ? 'MIDI keyboard: not connected' : 'MIDI: ${midi.connection!.device.name}',
+            ),
+            subtitle: const Text('USB or Bluetooth. Best timing, every note exact.'),
+          ),
+          for (final (i, d) in _devices.indexed)
+            ListTile(
+              autofocus: i == 0,
+              contentPadding: const EdgeInsets.only(left: 56, right: 16),
+              title: Text(d.name),
+              subtitle: Text('${d.link.name.toUpperCase()}${d.hasOutput ? ', can light keys / play sound' : ''}'),
+              trailing: midi.connection?.device.id == d.id
+                  ? TextButton(
+                      onPressed: () => ref.read(midiProvider.notifier).disconnect(),
+                      child: const Text('Disconnect'),
+                    )
+                  : FilledButton.tonal(
+                      onPressed: () async {
+                        await ref.read(midiProvider.notifier).connect(d);
+                        await _setInput('midi');
+                      },
+                      child: const Text('Connect'),
+                    ),
+            ),
+          if (midi.connection != null)
+            SwitchListTile(
+              contentPadding: const EdgeInsets.only(left: 56, right: 16),
+              title: const Text('This keyboard has its own speakers'),
+              subtitle: const Text('Then the app does not play back what you press.'),
+              value: midi.makesOwnSound,
+              onChanged: (v) => ref.read(midiProvider.notifier).setMakesOwnSound(v),
+            ),
+          if (device.microphone)
+            ListTile(
+              leading: const Icon(Icons.mic),
+              title: const Text('Microphone'),
+              subtitle: const Text('Any piano. Headphones help when the app plays along.'),
+              trailing: _input == 'mic' ? const Icon(Icons.check) : null,
+              onTap: () => _setInput('mic'),
+            ),
+          ListTile(
+            leading: const Icon(Icons.touch_app),
+            title: Text(device.tv ? 'No instrument (watch and listen)' : 'No instrument (on-screen keys)'),
+            trailing: _input == 'none' ? const Icon(Icons.check) : null,
+            onTap: () => _setInput('none'),
+          ),
+          header('Range'),
+          ListTile(
+            title: Text(
+              profile == null
+                  ? '...'
+                  : '${profile.range.span} keys, ${pitchName(profile.range.low)} to ${pitchName(profile.range.high)}',
+            ),
+            subtitle: const Text('Notes outside your range are still shown; the app plays them for you.'),
+          ),
+          if (midi.connection != null) _MidiCalibration(connection: midi.connection!, onDone: _saveRange),
+          if (midi.connection == null && _input == 'mic') _MicCalibration(onDone: _saveRange),
+          if (midi.connection == null && _input != 'mic')
+            _SizePicker(onDone: (n) => _saveRange(KeyboardSizes.rangeFor(n))),
+          header('Timing'),
+          _LatencyTiles(input: _input),
+          if (midi.connection != null && midi.connection!.device.hasOutput)
+            _MidiOutLatency(deviceName: midi.connection!.device.name),
+          if (midi.connection != null && midi.connection!.device.hasOutput) ...[
+            header('Key lights'),
+            ListTile(
+              leading: const Icon(Icons.lightbulb),
+              title: Text(
+                midi.lights == null ? 'No light profile for this keyboard' : 'Profile: ${midi.lights!.profile.label}',
+              ),
+              subtitle: Text(
+                midi.lights == null
+                    ? 'Create one if your keyboard has lights.'
+                    : (midi.lights!.audible ? 'Lighting a key also plays it on this keyboard.' : 'Silent lights.'),
+              ),
+              trailing: const Icon(Icons.edit),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      KeyLightEditorScreen(deviceName: midi.connection!.device.name, existing: midi.lights?.profile),
+                ),
+              ),
+            ),
+          ],
+          header('Sound'),
+          const _SoundSources(),
+          const SizedBox(height: 32),
+        ],
+      ),
+    );
+  }
+}
+
+class _MidiCalibration extends StatefulWidget {
+  const _MidiCalibration({required this.connection, required this.onDone});
+  final MidiConnection connection;
+  final ValueChanged<PitchRange> onDone;
+
+  @override
+  State<_MidiCalibration> createState() => _MidiCalibrationState();
+}
+
+class _MidiCalibrationState extends State<_MidiCalibration> {
+  MidiRangeCalibration? _cal;
+  StreamSubscription<NoteInput>? _sub;
+
+  void _start() {
+    _sub?.cancel();
+    setState(() => _cal = MidiRangeCalibration());
+    _sub = widget.connection.notes.listen((n) {
+      if (!n.on || n.pitch == null) return;
+      setState(() => _cal!.onNote(n.pitch!));
+      final r = _cal!.result;
+      if (r != null) {
+        _sub?.cancel();
+        widget.onDone(r);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cal = _cal;
+    if (cal == null || cal.step == MidiCalibrationStep.done) {
+      return ListTile(
+        leading: const Icon(Icons.straighten),
+        title: const Text('Measure my keyboard'),
+        trailing: FilledButton.tonal(onPressed: _start, child: const Text('Start')),
+      );
+    }
+    return ListTile(
+      leading: const Icon(Icons.piano),
+      title: Text(cal.step == MidiCalibrationStep.lowest ? 'Press the lowest key' : 'Now press the highest key'),
+      subtitle: cal.error != null ? Text(cal.error!) : null,
+    );
+  }
+}
+
+class _MicCalibration extends ConsumerStatefulWidget {
+  const _MicCalibration({required this.onDone});
+  final ValueChanged<PitchRange> onDone;
+
+  @override
+  ConsumerState<_MicCalibration> createState() => _MicCalibrationState();
+}
+
+class _MicCalibrationState extends ConsumerState<_MicCalibration> {
+  final _cal = MicRangeCalibration();
+  StreamSubscription<NoteInput>? _sub;
+
+  Future<void> _listen() async {
+    final mic = await ref.read(micServiceProvider).open();
+    if (mic == null) return;
+    mic.setInstrument(const PitchRange(21, 108), polyphonic: true, stretchCentsPerOctave: 1.5);
+    mic.setExpected(const {});
+    _sub = mic.notes.listen((n) {
+      if (n.on && n.pitch != null) setState(() => _cal.onDetected(n.pitch!));
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    ref.read(micServiceProvider).close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    switch (_cal.step) {
+      case MicCalibrationStep.size:
+        return _SizePicker(
+          onDone: (n) {
+            setState(() => _cal.chooseSize(n));
+            _listen();
+          },
+        );
+      case MicCalibrationStep.lowest:
+        final low = _cal.detectedLowest!;
+        return Column(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.hearing),
+              title: const Text('Play your lowest key and hold it for a second'),
+              subtitle: Text('Heard: ${pitchName(low)}. Low notes are hard for phone mics, nudge it if needed.'),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton(onPressed: () => setState(() => _cal.nudge(-12)), child: const Text('Octave -')),
+                OutlinedButton(onPressed: () => setState(() => _cal.nudge(-1)), child: const Text('-1')),
+                OutlinedButton(onPressed: () => setState(() => _cal.nudge(1)), child: const Text('+1')),
+                OutlinedButton(onPressed: () => setState(() => _cal.nudge(12)), child: const Text('Octave +')),
+                FilledButton(
+                  onPressed: () {
+                    _cal.confirm();
+                    widget.onDone(_cal.result!);
+                    _sub?.cancel();
+                    setState(() {});
+                  },
+                  child: const Text('Looks right'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    _cal.skipCheck();
+                    widget.onDone(_cal.result!);
+                    setState(() {});
+                  },
+                  child: const Text('Skip'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
+        );
+      case MicCalibrationStep.done:
+        return ListTile(
+          title: const Text('Range saved'),
+          trailing: TextButton(
+            onPressed: () => setState(() => _cal.step = MicCalibrationStep.size),
+            child: const Text('Redo'),
+          ),
+        );
+    }
+  }
+}
+
+class _SizePicker extends StatelessWidget {
+  const _SizePicker({required this.onDone});
+  final ValueChanged<int> onDone;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('How many keys?'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final n in KeyboardSizes.sizes) OutlinedButton(onPressed: () => onDone(n), child: Text('$n')),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+class _LatencyTiles extends ConsumerStatefulWidget {
+  const _LatencyTiles({required this.input});
+  final String input;
+
+  @override
+  ConsumerState<_LatencyTiles> createState() => _LatencyTilesState();
+}
+
+class _LatencyTilesState extends ConsumerState<_LatencyTiles> {
+  Duration? _output;
+  Duration? _mic;
+  bool _running = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final engine = await ref.read(audioServiceProvider).ensure();
+    final mic = await ref.read(latencyRepoProvider).get('mic', LatencyDirection.input);
+    if (!mounted) return;
+    setState(() {
+      _output = engine.outputLatency;
+      _mic = mic;
+    });
+  }
+
+  Future<void> _calibrate() async {
+    setState(() => _running = true);
+    try {
+      final engine = await ref.read(audioServiceProvider).ensure();
+      final result = await LoopbackCalibrator().run(engine);
+      await ref.read(micServiceProvider).saveCalibration(result.micLatency, result.ownLevelByBand);
+      setState(() => _mic = result.micLatency);
+    } on Object catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Calibration failed: $e')));
+    } finally {
+      if (mounted) setState(() => _running = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final echo = _output?.inMilliseconds;
+    return Column(
+      children: [
+        ListTile(
+          leading: const Icon(Icons.speaker),
+          title: Text(echo == null ? 'Speaker latency: measuring' : 'Touch to sound: about $echo ms'),
+          subtitle: Text(
+            echo != null && echo > 50
+                ? 'Above the 50 ms target on this device. A MIDI piano does not need it.'
+                : 'Reported by the system and compensated for the app\'s own sound.',
+          ),
+        ),
+        if (widget.input == 'mic')
+          ListTile(
+            leading: const Icon(Icons.mic),
+            title: Text(_mic == null ? 'Microphone not calibrated' : 'Microphone latency: ${_mic!.inMilliseconds} ms'),
+            subtitle: const Text('The app plays a few clicks and listens to them. Keep the room quiet.'),
+            trailing: _running
+                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                : FilledButton.tonal(onPressed: _calibrate, child: const Text('Calibrate')),
+          ),
+        ListTile(
+          leading: const Icon(Icons.bluetooth_audio),
+          title: const Text('Bluetooth audio sync'),
+          subtitle: const Text('Line up a click with a bouncing ball by eye and ear.'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SyncScreen())),
+        ),
+      ],
+    );
+  }
+}
+
+/// MIDI out to the piano: a small fixed default, adjustable by ear (7.6).
+class _MidiOutLatency extends ConsumerStatefulWidget {
+  const _MidiOutLatency({required this.deviceName});
+  final String deviceName;
+
+  @override
+  ConsumerState<_MidiOutLatency> createState() => _MidiOutLatencyState();
+}
+
+class _MidiOutLatencyState extends ConsumerState<_MidiOutLatency> {
+  double? _ms;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(latencyRepoProvider).get(widget.deviceName, LatencyDirection.midiOut).then((d) {
+      if (mounted) setState(() => _ms = (d ?? MidiOutSink.defaultLatency).inMicroseconds / 1000);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ms = _ms ?? MidiOutSink.defaultLatency.inMilliseconds.toDouble();
+    return ListTile(
+      leading: const Icon(Icons.piano),
+      title: Text('Piano sound delay: ${ms.round()} ms'),
+      subtitle: Slider(
+        min: 0,
+        max: 100,
+        divisions: 100,
+        value: ms.clamp(0, 100),
+        onChanged: (v) => setState(() => _ms = v),
+        onChangeEnd: (v) => ref
+            .read(latencyRepoProvider)
+            .put(widget.deviceName, LatencyDirection.midiOut, Duration(microseconds: (v * 1000).round())),
+      ),
+    );
+  }
+}
+
+class _SoundSources extends ConsumerWidget {
+  const _SoundSources();
+
+  Future<void> _import(BuildContext context, WidgetRef ref) async {
+    final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: const ['sf2', 'sf3', 'npno']);
+    final file = picked.singleOrNull;
+    if (file == null) return;
+    try {
+      final dir = Directory(p.join(ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
+      final source = await SoundSourceImporter.import(await file.readAsBytes(), file.name, dir);
+      final db = ref.read(databaseProvider);
+      await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
+      await db
+          .into(db.soundSources)
+          .insertOnConflictUpdate(
+            SoundSourcesCompanion.insert(
+              id: source.id,
+              name: source.name,
+              kind: source.kind.name,
+              path: source.path,
+              selected: const Value(true),
+              importedAt: DateTime.now(),
+            ),
+          );
+      await ref.read(audioServiceProvider).reloadSound(source);
+    } on Object catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not use ${file.name}: $e')));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final db = ref.watch(databaseProvider);
+    return StreamBuilder<List<SoundSourceRow>>(
+      stream: db.select(db.soundSources).watch(),
+      builder: (context, snap) {
+        final rows = snap.data ?? const [];
+        return Column(
+          children: [
+            ListTile(
+              title: const Text('Built-in piano'),
+              trailing: rows.any((r) => r.selected) ? null : const Icon(Icons.check),
+              onTap: () async {
+                await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
+                ref.invalidate(audioServiceProvider);
+              },
+            ),
+            for (final r in rows)
+              ListTile(
+                title: Text(r.name),
+                subtitle: Text(r.kind.toUpperCase()),
+                trailing: r.selected ? const Icon(Icons.check) : null,
+                onTap: () async {
+                  await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
+                  await (db.update(
+                    db.soundSources,
+                  )..where((t) => t.id.equals(r.id))).write(const SoundSourcesCompanion(selected: Value(true)));
+                  await ref
+                      .read(audioServiceProvider)
+                      .reloadSound(
+                        SoundSource(id: r.id, name: r.name, kind: SoundSourceKind.values.byName(r.kind), path: r.path),
+                      );
+                },
+              ),
+            ListTile(
+              leading: const Icon(Icons.add),
+              title: const Text('Import a sound (SoundFont SF2 / SF3)'),
+              onTap: () => _import(context, ref),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

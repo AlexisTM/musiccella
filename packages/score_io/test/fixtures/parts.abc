@@ -1,0 +1,72 @@
+X:1
+T:Song form
+M:2/4
+L:1/4
+P:AABA
+K:C
+P:A
+C D|E F|
+P:B
+G A|B c|
+
+X:2
+T:Groups and an intro
+M:4/4
+L:1
+P:(AB)2.C
+K:G
+G|
+P:A
+A|
+P:B
+B|
+P:C
+c|
+
+X:3
+T:Inline labels and inner repeats
+M:2/4
+L:1/4
+P:B2A
+K:C
+[P:A]|: C D :| E F |[P:B] G A |]
+
+X:4
+T:Labels in a multi-voice tune
+M:2/4
+L:1/4
+P:BA
+%%score {U | L}
+V:U
+V:L clef=bass
+K:C
+V:U
+P:A
+c d|
+P:B
+e f|
+V:L
+C, D,|E, F,|
+
+X:5
+T:Nested groups
+M:2/4
+L:1/2
+P:((AB)2C)2
+K:C
+P:A
+C|
+P:B
+D|
+P:C
+E|
+
+X:6
+T:Labels without a play order
+M:2/4
+L:1/2
+K:C
+P:A
+C|
+P:B
+D|

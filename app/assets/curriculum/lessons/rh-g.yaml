@@ -1,0 +1,91 @@
+id: rh-g
+title: "G completes the hand"
+summary: "Add G under your pinky. All five fingers are now in C position."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Five fingers, five keys"
+    text: "G is your pinky's key. With all five fingers on C, D, E, F and G, you're in C position."
+    abc: |
+      X:1
+      T:C position
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D !3!E !4!F | !5!G4 | G F E D | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet G"
+    abc: |
+      X:1
+      T:Meet G
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !5!G G G2 | !4!F G F2 | !3!E F G2 | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Five finger scale"
+    abc: |
+      X:1
+      T:Five finger scale
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C D E F | G4 | G F E D | C4 | C D E F | G F E D | C D E D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Whole notes"
+    text: "A whole note lasts the full bar. Count to four before you let go."
+    abc: |
+      X:1
+      T:Whole notes
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B4 | B2 B2 | B B B B | B4 | B2 B B | B B B2 | B2 B2 | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Five Finger Song"
+    abc: |
+      X:1
+      T:Five Finger Song
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | G2 G2 | G F E D | E4 | E F G F | E2 D2 | E D D C | C4 |]
+      V:LH
+      C,4 | C,4 | G,,4 | C,4 | C,4 | G,,4 | G,,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

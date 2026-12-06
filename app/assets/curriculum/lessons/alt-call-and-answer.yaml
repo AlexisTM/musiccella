@@ -1,0 +1,111 @@
+id: alt-call-and-answer
+title: "Call and answer"
+summary: "The right hand calls and the left hand echoes, an octave lower."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Call and answer"
+    text: "The right hand calls. The left hand answers with the same notes, one octave lower."
+    abc: |
+      X:1
+      T:Call and answer
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E C | z4 |]
+      V:LH
+      z4 | !5!C, D, E, C, |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Echo below"
+    abc: |
+      X:1
+      T:Echo below
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E F G2 | z4 | G F E2 | z4 |]
+      V:LH
+      z4 | !3!E, F, G,2 | z4 | G, F, E,2 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:E4, note:F4, note:G4, note:E3, note:F3, note:G3, role:rh, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Quick turns"
+    text: "Now the hands swap in the middle of the bar. Stay ready."
+    abc: |
+      X:1
+      T:Quick turns
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D z2 | E F z2 | G F z2 | E4 | z4 | E D z2 | C2 z2 | z4 |]
+      V:LH
+      z2 !5!C, D, | z2 E, F, | z2 G, F, | z4 | E,4 | z2 E, D, | z2 C,2 | C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:D3, note:E3, note:F3, note:G3, role:rh, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: rhythm
+    title: "Ping and pong"
+    text: "Rests are part of the rhythm. Keep counting through them."
+    abc: |
+      X:1
+      T:Ping and pong
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B z B z | B B B2 | z B z B | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Echo Valley"
+    abc: |
+      X:1
+      T:Echo Valley
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C E D F | E2 C2 | z4 | z4 | G F E D | C2 E2 | z4 | z4 |]
+      V:LH
+      z4 | z4 | !5!C, E, D, F, | E,2 C,2 | z4 | z4 | G, F, E, D, | C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:D3, note:E3, note:F3, note:G3, role:rh, role:lh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

@@ -1,0 +1,93 @@
+id: eighth-pairs
+title: "Two notes per beat"
+summary: "Meet eighth notes: two quick notes that share one beat."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Two notes per beat"
+    text: "Eighth notes are twice as fast, so two of them fit in one beat. Say 'ti-ti' for each pair."
+    abc: |
+      X:1
+      T:Two notes per beat
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!C2 C2 CC CC | C8 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Ta and ti-ti"
+    text: "Quarter notes are 'ta', eighth pairs are 'ti-ti'. Tap them evenly."
+    abc: |
+      X:1
+      T:Ta and ti-ti
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      B2 B2 BB B2 | BB BB B4 | B2 BB B2 BB | B8 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:eighths, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Eighths on C, D and E"
+    abc: |
+      X:1
+      T:Eighths on C, D and E
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!C2 DE C2 DE | E2 DC D4 | CD ED C2 z2 | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Running eighths"
+    abc: |
+      X:1
+      T:Running eighths
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!CD EF G4 | GF ED C4 | CD EF GF ED | C8 | E2 EF G2 GF | E2 ED C4 | DE FE D2 C2 | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:eighths, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Little Train"
+    text: "Chugga chugga. The eighth notes are the wheels, the left hand is the track."
+    abc: |
+      X:1
+      T:Little Train
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C2 CD E2 EF | G4 G4 | G2 FE D2 DE | C8 | E2 EF G2 GF | E2 D2 C4 | DE FE D2 D2 | C8 |]
+      V:LH
+      !5!C,8 | C,8 | !1!G,8 | C,8 | C,8 | C,8 | G,8 | C,8 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:G3, role:rh, role:lh, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
