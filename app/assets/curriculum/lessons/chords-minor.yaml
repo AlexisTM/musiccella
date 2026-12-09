@@ -1,0 +1,96 @@
+id: chords-minor
+title: "Minor moods"
+summary: "Play A minor, D minor and E minor under a moody tune."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Sad and dreamy"
+    text: "Minor chords have a darker color than C, F and G. Same hand shape, 5, 3 and 1, just new keys."
+    abc: |
+      X:1
+      T:Sad and dreamy
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "A minor to D minor"
+    text: "The whole hand slides up from A to D. Keep the shape the same."
+    abc: |
+      X:1
+      T:A minor to D minor
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [A,,C,E,]4 | [D,F,A,]4 | [A,,C,E,]2 [D,F,A,]2 | [A,,C,E,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A2, note:C3, note:D3, note:E3, note:F3, note:A3, role:lh, chord:Am, chord:Dm]
+    stars: [0.6, 0.8, 0.95]
+  - kind: ear
+    title: "Major or minor?"
+    text: "First C major, then A minor. Hear the change in mood, then play both."
+    abc: |
+      X:1
+      T:Major or minor?
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      [C,E,G,]4 | [A,,C,E,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A2, note:C3, note:E3, note:G3, role:lh, chord:C, chord:Am]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "All three minors"
+    abc: |
+      X:1
+      T:All three minors
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 | [A,,C,E,]2 [D,F,A,]2 | [E,G,B,]2 [A,,C,E,]2 | [D,F,A,]2 [E,G,B,]2 | [A,,C,E,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:A2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:lh, chord:Am, chord:Dm, chord:Em]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Rainy Day"
+    text: "Raindrops on the window. Let the minor chords set the mood."
+    abc: |
+      X:1
+      T:Rainy Day
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !5!A G E2 | F E D2 | E D C D | E4 | A G E2 | F E D2 | C D E G | A4 |]
+      V:LH
+      [!5!A,,!3!C,!1!E,]4 | [!5!D,!3!F,!1!A,]4 | [A,,C,E,]4 | [!5!E,!3!G,!1!B,]4 | [A,,C,E,]4 | [D,F,A,]4 | [E,G,B,]4 | [A,,C,E,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:A2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:rh, role:lh, chord:Am, chord:Dm, chord:Em]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

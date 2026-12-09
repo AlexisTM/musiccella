@@ -1,0 +1,99 @@
+id: rhythm-three-four
+title: "Waltz time"
+summary: "Count in threes and feel the swing of three-four time."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "ONE two three"
+    text: "In three-four time each bar has three beats. The first beat is the strong one, like a waltz."
+    abc: |
+      X:1
+      T:ONE two three
+      M:3/4
+      L:1/4
+      Q:1/4=84
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      z [EG] [EG] | z [EG] [EG] | z [FG] [FG] | z [EG] [EG] |]
+      V:LH
+      C,3 | C,3 | G,,3 | C,3 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Count to three"
+    text: "Count '1, 2, 3' in every bar. The dotted half note lasts all three beats. Any key works."
+    abc: |
+      X:1
+      T:Count to three
+      M:3/4
+      L:1/4
+      Q:1/4=84
+      K:C
+      B B B | B2 B | B B B | B3 | B2 B | B B B | B2 B | B3 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Notes in threes"
+    abc: |
+      X:1
+      T:Notes in threes
+      M:3/4
+      L:1/4
+      Q:1/4=80
+      K:C
+      !1!C D E | F2 E | D2 C | D3 | E F G | G2 E | D E D | C3 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:quarters, rhythm:halves, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Strong first beat"
+    text: "Lean a little on beat one of each bar."
+    abc: |
+      X:1
+      T:Strong first beat
+      M:3/4
+      L:1/4
+      Q:1/4=88
+      K:C
+      !1!C2 E | G2 E | F2 D | E3 | G2 F | E2 D | C D E | C3 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:quarters, rhythm:halves, rhythm:dotted, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Little Waltz"
+    text: "Sway along. The app plays the oom-pah-pah underneath."
+    abc: |
+      X:1
+      T:Little Waltz
+      M:3/4
+      L:1/4
+      Q:1/4=92
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C E G | G2 E | F D F | E3 | E F G | F E D | E D D | C3 |]
+      V:LH
+      C, [E,G,] [E,G,] | C, [E,G,] [E,G,] | B,, [D,G,] [D,G,] | C, [E,G,] [E,G,] | C, [E,G,] [E,G,] | B,, [D,G,] [D,G,] | B,, [D,G,] [D,G,] | C, [E,G,] [E,G,] |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:quarters, rhythm:halves, rhythm:dotted, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

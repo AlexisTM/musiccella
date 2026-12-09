@@ -1,0 +1,96 @@
+id: chords-c-f-g
+title: "C, F and G chords"
+summary: "Move between the three main chords without lifting your hand far."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Three chords, one hand shape"
+    text: "C, F and G are the three chords that carry most simple songs. Each one is only a small move away from C."
+    abc: |
+      X:1
+      T:Three chords, one hand shape
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "C to F and back"
+    text: "Pinky stays on C. Fingers 2 and 1 each step up one key to make F."
+    abc: |
+      X:1
+      T:C to F and back
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [C,E,G,]4 | [C,F,A,]4 | [C,E,G,]2 [C,F,A,]2 | [C,E,G,]2 [C,F,A,]2 | [C,E,G,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:E3, note:F3, note:G3, note:A3, role:lh, chord:C, chord:F]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "C to G and back"
+    text: "Thumb stays on G. Pinky slides down to B and finger 3 moves to D."
+    abc: |
+      X:1
+      T:C to G and back
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C clef=bass
+      [!5!C,!3!E,!1!G,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 | [B,,D,G,]4 | [C,E,G,]2 [B,,D,G,]2 | [C,E,G,]2 [B,,D,G,]2 | [C,E,G,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:B2, note:C3, note:D3, note:E3, note:G3, role:lh, chord:C, chord:G]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "All three in time"
+    abc: |
+      X:1
+      T:All three in time
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:C clef=bass
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 | [C,E,G,]2 [C,F,A,]2 | [C,E,G,]2 [B,,D,G,]2 | [C,F,A,]2 [B,,D,G,]2 | [C,E,G,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:lh, chord:C, chord:F, chord:G]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Three Friends"
+    text: "Your right hand sings, your left hand changes chords. C, F, C, G and around again."
+    abc: |
+      X:1
+      T:Three Friends
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E G E C | !4!F2 C2 | E G E C | D4 | E G E C | F E F2 | D E F D | C4 |]
+      V:LH
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [C,E,G,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 | [C,F,A,]4 | [B,,D,G,]4 | [C,E,G,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

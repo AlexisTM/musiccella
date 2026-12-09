@@ -39,6 +39,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/curriculum/
+    - assets/curriculum/courses/
     - assets/curriculum/lessons/
     - assets/library/
     - assets/sounds/

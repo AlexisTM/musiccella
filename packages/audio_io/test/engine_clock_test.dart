@@ -79,7 +79,7 @@ void main() {
     const delay = Duration(milliseconds: 23);
     final e = await AudioEngine.start(testBackend: const AudioTestBackend(loopbackDelay: delay, loopbackGain: 0.8));
     addTearDown(e.dispose);
-    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf2');
+    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf3');
     final result = await const LoopbackCalibrator(clicks: 6, bands: [3, 5]).run(e);
     expect(result.clicksHeard, 6);
     expect(result.micLatency.inMicroseconds, closeTo(delay.inMicroseconds, 1000));
@@ -93,7 +93,7 @@ void main() {
     const delay = Duration(milliseconds: 15);
     final e = await AudioEngine.start(testBackend: const AudioTestBackend(loopbackDelay: delay));
     addTearDown(e.dispose);
-    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf2');
+    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf3');
     final mic = await e.openMic(micLatency: delay);
     mic.setExpected({60});
     final notes = <NoteInput>[];

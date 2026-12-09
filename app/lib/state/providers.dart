@@ -23,7 +23,16 @@ final instrumentRepoProvider = Provider((ref) => InstrumentRepository(ref.watch(
 final latencyRepoProvider = Provider((ref) => LatencyRepository(ref.watch(databaseProvider)));
 final progressRepoProvider = Provider((ref) => ProgressRepository(ref.watch(databaseProvider)));
 
-final courseProvider = FutureProvider<Course>((ref) => CurriculumLoader().course());
+final coursesProvider = FutureProvider<List<Course>>((ref) => CurriculumLoader().courses());
+
+/// A course by id; the first listed course when [id] is null.
+final courseByIdProvider = FutureProvider.family<Course, String?>((ref, id) async {
+  final all = await ref.watch(coursesProvider.future);
+  return id == null ? all.first : all.firstWhere((c) => c.id == id);
+});
+
+/// The course a new learner starts with.
+final courseProvider = FutureProvider<Course>((ref) => ref.watch(courseByIdProvider(null).future));
 final lessonProvider = FutureProvider.family<Lesson, String>((ref, id) => CurriculumLoader().lesson(id));
 
 final piecesProvider = StreamProvider<List<Piece>>((ref) async* {
@@ -36,20 +45,35 @@ final lessonStarsProvider = StreamProvider<Map<String, int>>(
   (ref) => ref.watch(progressRepoProvider).watchLessonStars(),
 );
 
-/// Every lesson and check-up on the course path, by id.
-final courseLessonsProvider = FutureProvider<Map<String, Lesson>>((ref) async {
-  final course = await ref.watch(courseProvider.future);
+/// Every lesson and check-up of one course (the first when null), by id.
+final courseLessonsForProvider = FutureProvider.family<Map<String, Lesson>, String?>((ref, id) async {
+  final course = await ref.watch(courseByIdProvider(id).future);
   final ids = [...course.lessonIds, ...course.checkupIds];
   final lessons = await Future.wait([for (final id in ids) ref.watch(lessonProvider(id).future)]);
   return {for (final l in lessons) l.id: l};
 });
 
-final courseProgressProvider = FutureProvider<CourseProgress>((ref) async {
-  final course = await ref.watch(courseProvider.future);
-  final lessons = await ref.watch(courseLessonsProvider.future);
+final courseLessonsProvider = FutureProvider<Map<String, Lesson>>(
+  (ref) => ref.watch(courseLessonsForProvider(null).future),
+);
+
+/// Lessons of every course, by id, for showing titles anywhere.
+final allLessonsProvider = FutureProvider<Map<String, Lesson>>((ref) async {
+  final courses = await ref.watch(coursesProvider.future);
+  final maps = await Future.wait([for (final c in courses) ref.watch(courseLessonsForProvider(c.id).future)]);
+  return {for (final m in maps) ...m};
+});
+
+final courseProgressForProvider = FutureProvider.family<CourseProgress, String?>((ref, id) async {
+  final course = await ref.watch(courseByIdProvider(id).future);
+  final lessons = await ref.watch(courseLessonsForProvider(id).future);
   final stars = await ref.watch(lessonStarsProvider.future);
   return CourseProgress.of(course, stars, {for (final l in lessons.values) l.id: l.steps.length});
 });
+
+final courseProgressProvider = FutureProvider<CourseProgress>(
+  (ref) => ref.watch(courseProgressForProvider(null).future),
+);
 
 final recentSessionsProvider = StreamProvider<List<Session>>((ref) => ref.watch(progressRepoProvider).watchRecent());
 

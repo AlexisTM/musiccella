@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../curriculum/names.dart';
 import '../curriculum/course.dart';
 import '../session/play_request.dart';
 import '../state/providers.dart';
@@ -43,7 +44,7 @@ class LessonScreen extends ConsumerWidget {
                     autofocus: i == firstOpen,
                     leading: Icon(stepIcons[s.kind]),
                     title: Text(s.title.isEmpty ? s.kind.name : s.title),
-                    subtitle: Text(s.kind.name),
+                    subtitle: Text(stepKindName(s.kind.name)),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

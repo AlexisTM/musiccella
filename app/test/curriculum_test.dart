@@ -10,14 +10,33 @@ import 'package:yaml/yaml.dart';
 
 void main() {
   final root = Directory('assets/curriculum');
-  final course = CurriculumLoader.parseCourse(File('${root.path}/course.yaml').readAsStringSync());
-  final lessonIds = [...course.lessonIds, ...course.checkupIds];
+  final courseIds = [
+    for (final id in (loadYaml(File('${root.path}/courses.yaml').readAsStringSync()) as YamlMap)['courses'] as YamlList)
+      id as String,
+  ];
+  final courses = [
+    for (final id in courseIds) CurriculumLoader.parseCourse(File('${root.path}/courses/$id.yaml').readAsStringSync()),
+  ];
+  final course = courses.first;
+  final lessonIds = [
+    for (final c in courses) ...[...c.lessonIds, ...c.checkupIds],
+  ];
+
+  test('courses start with Basics and each has a title and summary', () {
+    expect(courseIds.first, 'basics');
+    expect(courses.length, greaterThanOrEqualTo(5));
+    for (final c in courses) {
+      expect(c.title, isNotEmpty);
+      expect(c.summary, isNotEmpty, reason: c.id);
+      expect(c.lessonIds, isNotEmpty, reason: c.id);
+    }
+  });
 
   test('course has six lanes, three check-ups and every lesson file', () {
     expect([for (final l in course.lanes) l.id], ['notes', 'rh', 'lh', 'both', 'rhythm', 'chords']);
     expect(course.checkupIds, hasLength(3));
     expect(course.lessonIds, hasLength(36));
-    expect(lessonIds.toSet(), hasLength(lessonIds.length), reason: 'no lesson appears twice');
+    expect(lessonIds.toSet(), hasLength(lessonIds.length), reason: 'no lesson appears twice, in any course');
     expect(course.lessonIds.first, 'geo-middle-c', reason: 'Continue starts here on a fresh install');
     final onDisk = root.listSync(recursive: true).whereType<File>().where((f) => f.path.contains('/lessons/'));
     expect({for (final f in onDisk) f.uri.pathSegments.last.replaceAll('.yaml', '')}, lessonIds.toSet());

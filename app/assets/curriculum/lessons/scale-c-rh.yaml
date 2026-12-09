@@ -1,0 +1,94 @@
+id: scale-c-rh
+title: "C major scale, right hand"
+summary: "Play all eight notes from C to C by tucking your thumb under."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Eight notes, five fingers"
+    text: "A scale has eight notes but you only have five fingers. After E, your thumb slides under to play F."
+    abc: |
+      X:1
+      T:Eight notes, five fingers
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C
+      !1!C !2!D !3!E !1!F | !2!G !3!A !4!B !5!c | c4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Thumb under"
+    text: "Play 1, 2, 3, then tuck the thumb under for F. Coming down, finger 3 crosses over to E."
+    abc: |
+      X:1
+      T:Thumb under
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C
+      !1!C !2!D !3!E !1!F | !3!E !2!D !1!C2 | !1!C !2!D !3!E !1!F | !2!G !3!A !4!B !5!c | c4 | !5!c !4!B !3!A !2!G | !1!F !3!E !2!D !1!C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Smooth scale"
+    text: "Keep it even. The thumb tuck should make no bump in the sound."
+    abc: |
+      X:1
+      T:Smooth scale
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      K:C
+      !1!C2 !2!D2 !3!E2 !1!F2 | !2!G2 !3!A2 !4!B2 !5!c2 | c2 B2 A2 G2 | !1!F2 !3!E2 D2 C2 | !1!CD !3!E!1!F GA Bc | cB AG F!3!E DC | C2 E2 G2 c2 | c8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, role:rh, interval:second, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: ear
+    title: "Up or down?"
+    text: "Listen to which way the notes go, then play them back."
+    abc: |
+      X:1
+      T:Up or down?
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C
+      G A B c | c B A G |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, note:C5, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Joy to the World"
+    text: "This carol starts with a C scale going all the way down. Finger 3 crosses over after F."
+    abc: |
+      X:1
+      T:Joy to the World
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !5!c4 !4!B3 !3!A | !2!G6 !1!F2 | !3!E4 !2!D4 | !1!C6 !1!G2 | !2!A6 A2 | !3!B6 B2 | !4!c8 |]
+      V:LH
+      [C,E,G,]8 | [B,,D,G,]8 | [C,E,G,]4 [B,,D,G,]4 | [C,E,G,]8 | [C,F,A,]8 | [B,,D,G,]8 | [C,E,G,]8 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, role:rh, interval:second, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

@@ -131,7 +131,7 @@ void main() {
   });
 
   test('the bundled piano SoundFont loads and plays middle C', () async {
-    final presets = await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf2');
+    final presets = await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf3');
     expect(presets, isNotEmpty);
     expect(presets.first.bank, 0);
     e.synth.selectPreset(bank: presets.first.bank, program: presets.first.program);

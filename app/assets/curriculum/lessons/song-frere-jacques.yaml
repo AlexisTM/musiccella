@@ -1,0 +1,99 @@
+id: song-frere-jacques
+title: "Frère Jacques"
+summary: "The famous French round, with a left hand drone underneath."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Are you sleeping?"
+    text: "Frère Jacques is a round: each line is played twice. It is also known as Are You Sleeping, Brother John."
+    abc: |
+      X:1
+      T:Are you sleeping?
+      M:4/4
+      L:1/4
+      Q:1/4=84
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E C | C D E C | E F G2 | E F G2 |]
+      V:LH
+      [C,G,]4 | [C,G,]4 | [C,G,]4 | [C,G,]4 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Lines one and two"
+    text: "Thumb on C. Both lines repeat, so you learn four bars for the price of two."
+    abc: |
+      X:1
+      T:Lines one and two
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      K:C
+      !1!C !2!D !3!E !1!C | C D E C | !3!E !4!F !5!G2 | E F G2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Morning bells"
+    text: "Line three has quick eighth notes. Tap it first. Any key works."
+    abc: |
+      X:1
+      T:Morning bells
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      K:C
+      BB BB B2 B2 | BB BB B2 B2 | B2 B2 B4 | B2 B2 B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:eighths, rhythm:quarters, rhythm:halves]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Lines three and four"
+    text: "Shift your hand up so finger 5 lands on A. For ding, dang, dong, move back down and reach the low G with your thumb."
+    abc: |
+      X:1
+      T:Lines three and four
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      K:C
+      !4!G!5!A !4!G!3!F !2!E2 !1!C2 | GA GF E2 C2 | !2!C2 !1!G,2 !2!C4 | C2 G,2 C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G3, note:C4, note:E4, note:F4, note:G4, note:A4, role:rh, rhythm:eighths, interval:fourth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Frère Jacques"
+    text: "All four lines. The left hand hums a low drone like a sleepy bell."
+    abc: |
+      X:1
+      T:Frère Jacques
+      M:4/4
+      L:1/8
+      Q:1/4=84
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C2 D2 E2 C2 | C2 D2 E2 C2 | !3!E2 F2 G4 | E2 F2 G4 | !4!G!5!A !4!G!3!F !2!E2 !1!C2 | GA GF E2 C2 | !2!C2 !1!G,2 !2!C4 | C2 G,2 C4 |]
+      V:LH
+      [!5!C,!1!G,]8 | [C,G,]8 | [C,G,]8 | [C,G,]8 | [C,G,]8 | [C,G,]8 | !5!C,8 | C,8 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:G3, note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:C3, role:rh, role:lh, rhythm:eighths, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

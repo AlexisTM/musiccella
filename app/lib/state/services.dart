@@ -33,7 +33,7 @@ class ClockHub implements MasterClock {
 final monotonicClockProvider = Provider<MasterClock>((ref) => MonotonicClock());
 final clockHubProvider = Provider<ClockHub>((ref) => ClockHub(ref.watch(monotonicClockProvider)));
 
-const bundledSoundAsset = 'assets/sounds/piano.sf2';
+const bundledSoundAsset = 'assets/sounds/piano.sf3';
 
 /// Starts the native engine once and loads the selected sound.
 class AudioService {
@@ -62,6 +62,7 @@ class AudioService {
           )
         : await _bundled();
     await engine.synth.loadInstrument(source);
+    engine.synth.setReverb(0.3);
     final correction = await _ref.read(latencyRepoProvider).get(outputDeviceKey, LatencyDirection.correction);
     if (correction != null) engine.setLatencyCorrection(correction);
     _engine = engine;
@@ -70,12 +71,12 @@ class AudioService {
 
   Future<SoundSource> _bundled() async {
     final dir = Directory(p.join(_ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
-    final file = File(p.join(dir.path, 'piano.sf2'));
+    final file = File(p.join(dir.path, 'piano.sf3'));
     if (!file.existsSync()) {
       final data = await rootBundle.load(bundledSoundAsset);
       await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
     }
-    return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf2, path: file.path);
+    return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path);
   }
 
   Future<void> reloadSound(SoundSource s) async => (await ensure()).synth.loadInstrument(s);

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../curriculum/course.dart';
 import '../curriculum/progress.dart';
 import '../state/providers.dart';
+import '../views/progress_ring.dart';
 import 'lesson_screen.dart';
 
 const _laneIcons = {
@@ -16,11 +17,15 @@ const _laneIcons = {
   'both': Icons.sign_language_rounded,
   'rhythm': Icons.av_timer_rounded,
   'chords': Icons.queue_music_rounded,
+  'songs': Icons.library_music_rounded,
 };
 
 /// The course as a left to right path: one lane per skill, check-ups across all lanes.
 class CourseMapScreen extends ConsumerStatefulWidget {
-  const CourseMapScreen({super.key});
+  const CourseMapScreen({super.key, this.courseId});
+
+  /// The first listed course when null.
+  final String? courseId;
 
   @override
   ConsumerState<CourseMapScreen> createState() => _CourseMapScreenState();
@@ -60,9 +65,9 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final course = ref.watch(courseProvider);
-    final lessons = ref.watch(courseLessonsProvider);
-    final progress = ref.watch(courseProgressProvider);
+    final course = ref.watch(courseByIdProvider(widget.courseId));
+    final lessons = ref.watch(courseLessonsForProvider(widget.courseId));
+    final progress = ref.watch(courseProgressForProvider(widget.courseId));
     final c = course.value, l = lessons.value, p = progress.value;
     if (c != null && !identical(c, _course)) {
       _course = c;
@@ -76,15 +81,42 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
     return Scaffold(
       key: const Key('course-map'),
       appBar: AppBar(
-        toolbarHeight: compact ? 48 : null,
-        title: Text(c?.title ?? 'Course'),
+        toolbarHeight: compact ? 52 : 64,
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            if (p != null) ...[
+              ProgressRing(value: p.completion, colour: Theme.of(context).colorScheme.primary, size: compact ? 38 : 46),
+              const SizedBox(width: 12),
+            ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    c?.title ?? 'Course',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  if (c != null && c.summary.isNotEmpty && !compact)
+                    Text(
+                      c.summary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
         actions: [
           ValueListenableBuilder<String?>(
             valueListenable: _focused,
             builder: (context, id, _) => id == null || p == null
                 ? const SizedBox.shrink()
                 : ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.55),
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
                     child: Padding(
                       padding: const EdgeInsets.only(right: 16),
                       child: Text(
@@ -707,8 +739,8 @@ class _CheckupNode extends StatelessWidget {
         ? Colors.amber
         : tested
         ? Color.lerp(cs.surface, Colors.amber, 0.45)!
-        : cs.tertiaryContainer;
-    final fg = passed || tested ? Colors.black87 : cs.onTertiaryContainer;
+        : Color.lerp(cs.surface, Colors.amber, 0.14)!;
+    final fg = passed || tested ? Colors.black87 : Color.lerp(cs.onSurface, Colors.amber.shade900, 0.55)!;
     final icon = passed
         ? Icons.emoji_events_rounded
         : tested
@@ -750,7 +782,7 @@ class _CheckupNode extends StatelessWidget {
                         color: fill,
                         shape: RoundedRectangleBorder(
                           borderRadius: radius,
-                          side: passed || tested ? BorderSide.none : BorderSide(color: cs.tertiary, width: 2),
+                          side: passed || tested ? BorderSide.none : BorderSide(color: Colors.amber.shade600, width: 2),
                         ),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(

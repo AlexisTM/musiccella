@@ -1,0 +1,97 @@
+id: chords-waltz
+title: "Waltz chords"
+summary: "Bass note, then chord, chord: the oom-pah-pah of a waltz."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Oom-pah-pah"
+    text: "A waltz has three beats. The pinky plays a low note on beat one, then the top of the chord on beats two and three."
+    abc: |
+      X:1
+      T:Oom-pah-pah
+      M:3/4
+      L:1/4
+      Q:1/4=88
+      K:C clef=bass
+      !5!C, [!3!E,!1!G,] [E,G,] | C, [E,G,] [E,G,] |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Waltz on C"
+    text: "Pinky first, then thumb and finger 3 together, twice."
+    abc: |
+      X:1
+      T:Waltz on C
+      M:3/4
+      L:1/4
+      Q:1/4=84
+      K:C clef=bass
+      !5!C, [!3!E,!1!G,] [E,G,] | C, [E,G,] [E,G,] | C, [E,G,] [E,G,] | [C,E,G,]3 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:E3, note:G3, role:lh, chord:C, rhythm:quarters]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Waltz through C, F and G"
+    text: "Same pattern on every chord. The pinky moves only for G."
+    abc: |
+      X:1
+      T:Waltz through C, F and G
+      M:3/4
+      L:1/4
+      Q:1/4=88
+      K:C clef=bass
+      !5!C, [!3!E,!1!G,] [E,G,] | C, [E,G,] [E,G,] | !5!C, [!2!F,!1!A,] [F,A,] | C, [F,A,] [F,A,] | !5!B,, [!3!D,!1!G,] [D,G,] | B,, [D,G,] [D,G,] | C, [E,G,] [E,G,] | [C,E,G,]3 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:lh, chord:C, chord:F, chord:G, rhythm:quarters, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Feel the three"
+    text: "Long note, short, short. Any key works."
+    abc: |
+      X:1
+      T:Feel the three
+      M:3/4
+      L:1/4
+      Q:1/4=88
+      K:C
+      B B B | B B B | B2 B | B3 | B B B | B2 B | B B B | B3 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Carousel Waltz"
+    text: "Round and round the carousel goes. Both hands play, sway as you go."
+    abc: |
+      X:1
+      T:Carousel Waltz
+      M:3/4
+      L:1/4
+      Q:1/4=88
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E3 | G2 E | F3 | A2 F | G2 E | F2 D | C3 | C3 |]
+      V:LH
+      !5!C, [!3!E,!1!G,] [E,G,] | C, [E,G,] [E,G,] | !5!C, [!2!F,!1!A,] [F,A,] | C, [F,A,] [F,A,] | C, [E,G,] [E,G,] | !5!B,, [!3!D,!1!G,] [D,G,] | C, [E,G,] [E,G,] | [C,E,G,]3 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

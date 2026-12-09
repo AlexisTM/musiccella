@@ -1,0 +1,78 @@
+id: scale-g-rh
+title: "G major scale"
+summary: "A new scale from G to G with one black key, F sharp."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "One black key"
+    text: "G major uses the same fingers as C major. The only change is F sharp, the black key just right of F."
+    abc: |
+      X:1
+      T:One black key
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:G
+      !1!G !2!A !3!B !1!c | !2!d !3!e !4!f !5!g | g4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Meet F sharp"
+    text: "The sharp sign at the start means every F is F sharp. Finger 4 plays it."
+    abc: |
+      X:1
+      T:Meet F sharp
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:G
+      !2!d !3!e !4!f !5!g | g f e d | !1!G !2!A !3!B !1!c | !2!d !3!e !4!f !5!g | g4 | g f e d | !1!c !3!B !2!A !1!G | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, note:E5, note:F#5, note:G5, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "G scale in eighths"
+    abc: |
+      X:1
+      T:G scale in eighths
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      K:G
+      !1!G2 A2 B2 !1!c2 | d2 e2 f2 !5!g2 | g2 f2 e2 d2 | !1!c2 !3!B2 A2 G2 | !1!GA B!1!c de fg | gf ed c!3!B AG | G2 B2 d2 g2 | g8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, note:E5, note:F#5, note:G5, role:rh, interval:second, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Up the Stairs"
+    text: "A happy tune in G. Watch for F sharp each time you pass it."
+    abc: |
+      X:1
+      T:Up the Stairs
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      !1!G A B !1!c | d2 d2 | !3!e f g e | d4 | g f e d | c e d B | A B c A | G4 |]
+      V:LH
+      G,,4 | G,,4 | E,4 | G,,4 | G,,4 | C,2 G,,2 | D,4 | G,,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, note:E5, note:F#5, note:G5, role:rh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

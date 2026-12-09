@@ -1,0 +1,97 @@
+id: chords-melody
+title: "Melody over chords"
+summary: "Right hand tune, left hand chords: C, F, G and home to C."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Tune on top, chords below"
+    text: "Most songs work like this. The right hand sings the tune while the left hand changes chords underneath."
+    abc: |
+      X:1
+      T:Tune on top, chords below
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E D C2 | F E D2 | D E F D | C4 |]
+      V:LH
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Change on beat one"
+    text: "The chord changes right at the start of each bar. Get the left hand there first, then play the tune."
+    abc: |
+      X:1
+      T:Change on beat one
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !3!E D C2 | F E D2 | D E F D | C4 |]
+      V:LH
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Two chords a bar"
+    text: "Now the chords change every two beats. Keep the tune smooth."
+    abc: |
+      X:1
+      T:Two chords a bar
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !5!G E F A | G F E D | E C F D | C4 |]
+      V:LH
+      [!5!C,!3!E,!1!G,]2 [!5!C,!2!F,!1!A,]2 | [!5!B,,!3!D,!1!G,]2 [!5!C,!3!E,!1!G,]2 | [C,E,G,]2 [B,,D,G,]2 | [C,E,G,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Evening Song"
+    text: "A gentle song in two lines. Listen for how the G chord pulls you home to C."
+    abc: |
+      X:1
+      T:Evening Song
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C E G2 | A G F2 | F E D G | E4 | G E C E | F A G F | E D D2 | C4 |]
+      V:LH
+      [!5!C,!3!E,!1!G,]4 | [!5!C,!2!F,!1!A,]4 | [!5!B,,!3!D,!1!G,]4 | [C,E,G,]4 | [C,E,G,]4 | [C,F,A,]4 | [B,,D,G,]4 | [C,E,G,]4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

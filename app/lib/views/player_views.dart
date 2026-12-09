@@ -9,7 +9,7 @@ import 'keyboard.dart';
 import 'pitch_meter.dart';
 
 /// The stacked practice views for one resolved config: staff, falling notes,
-/// tap pad, and the keys, key ruler or pitch meter.
+/// and the keys, key ruler or pitch meter.
 class PlayerViewStack extends StatelessWidget {
   const PlayerViewStack({
     super.key,
@@ -26,8 +26,6 @@ class PlayerViewStack extends StatelessWidget {
     this.visualizer = VisualizerKind.keyboard,
     this.appPlays = const {},
     this.hideNotes = false,
-    this.tapPad = false,
-    this.onTap,
     this.onKey,
     this.expected,
     this.heard,
@@ -47,8 +45,6 @@ class PlayerViewStack extends StatelessWidget {
   final VisualizerKind visualizer;
   final Set<NoteEventId> appPlays;
   final bool hideNotes;
-  final bool tapPad;
-  final VoidCallback? onTap;
   final void Function(int pitch, bool down)? onKey;
   final ValueNotifier<Set<int>>? expected;
   final ValueNotifier<int?>? heard;
@@ -89,34 +85,15 @@ class PlayerViewStack extends StatelessWidget {
           flex: 4,
           child: ValueListenableBuilder(
             valueListenable: noteColours,
-            builder: (context, colours, _) => FallingNotesView(
-              model: FallingNotesModel(score, part: part, played: played, shown: shownRoles),
-              layout: keys,
-              position: position,
-              roleColour: roleColour,
-              noteColours: colours,
-              appPlays: appPlays,
-              hidden: hideNotes,
-            ),
-          ),
-        ),
-      );
-    }
-    if (tapPad && onTap != null) {
-      final scheme = Theme.of(context).colorScheme;
-      views.add(
-        Padding(
-          padding: const EdgeInsets.all(8),
-          child: Material(
-            color: scheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(16),
-            child: Listener(
-              onPointerDown: (_) => onTap!(),
-              child: SizedBox(
-                height: 80,
-                child: Center(
-                  child: Text('Tap the beat', style: TextStyle(color: scheme.onSecondaryContainer)),
-                ),
+            builder: (context, colours, _) => rangeBar(
+              FallingNotesView(
+                model: FallingNotesModel(score, part: part, played: played, shown: shownRoles),
+                layout: keys,
+                position: position,
+                roleColour: roleColour,
+                noteColours: colours,
+                appPlays: appPlays,
+                hidden: hideNotes,
               ),
             ),
           ),
@@ -135,10 +112,10 @@ class PlayerViewStack extends StatelessWidget {
     } else if (cfg.visualizer) {
       views.add(
         Expanded(
-          flex: views.isEmpty ? 1 : 2,
+          flex: views.isEmpty ? 1 : 3,
           child: Column(
             children: [
-              rangeBar(const SizedBox(height: 10)),
+              if (!cfg.fallingNotes) rangeBar(const SizedBox(height: 10)),
               Expanded(
                 child: KeyboardView(
                   layout: keys,

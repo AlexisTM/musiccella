@@ -1,0 +1,97 @@
+id: scale-c-together
+title: "Scales with both hands"
+summary: "Play the same notes in both hands, one octave apart."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Same notes, two hands"
+    text: "Both hands play the same note names, an octave apart. Right thumb and left pinky both start on a C."
+    abc: |
+      X:1
+      T:Same notes, two hands
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | !5!G4 |]
+      V:LH
+      !5!C, D, E, F, | !1!G,4 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Five fingers together"
+    text: "Your hands are mirrors. Right goes 1 to 5, left goes 5 to 1, on the same notes."
+    abc: |
+      X:1
+      T:Five fingers together
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | !5!G4 | G F E D | C4 |]
+      V:LH
+      !5!C, D, E, F, | !1!G,4 | G, F, E, D, | C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:C3, note:D3, note:E3, note:F3, note:G3, role:rh, role:lh, interval:octave]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Full scale together"
+    text: "The hands cross at different places. Right thumb tucks after E, left finger 3 crosses after G. Go slowly."
+    abc: |
+      X:1
+      T:Full scale together
+      M:4/4
+      L:1/4
+      Q:1/4=60
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C !2!D !3!E !1!F | !2!G !3!A !4!B !5!c | !5!c !4!B !3!A !2!G | !1!F !3!E !2!D !1!C |]
+      V:LH
+      !5!C, !4!D, !3!E, !2!F, | !1!G, !3!A, !2!B, !1!C | !1!C !2!B, !3!A, !1!G, | !2!F, !3!E, !4!D, !5!C, |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:rh, role:lh, interval:octave, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Climb the Ladder"
+    text: "Up the ladder and back down, both hands side by side."
+    abc: |
+      X:1
+      T:Climb the Ladder
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C !2!D !3!E !1!F | !2!G2 G2 | !3!A !4!B !5!c2 | c4 | !5!c !4!B !3!A !2!G | !1!F2 F2 | !3!E !2!D !1!C2 | C4 |]
+      V:LH
+      !5!C, !4!D, !3!E, !2!F, | !1!G,2 G,2 | !3!A, !2!B, !1!C2 | C4 | !1!C !2!B, !3!A, !1!G, | !2!F,2 F,2 | !3!E, !4!D, !5!C,2 | C,4 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, role:rh, role:lh, interval:octave, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

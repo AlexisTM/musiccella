@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
+import '../curriculum/names.dart';
 import '../session/play_request.dart';
 import '../state/providers.dart';
 import 'player_screen.dart';
@@ -49,7 +50,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       items.add(
         DrillRequest(
           score: score,
-          title: 'Drill ${i + 1}',
+          title: d.skills.isEmpty ? 'Drill ${i + 1}' : 'Drill: ${skillName(d.skills.keys.first)}',
           skills: [...d.skills.keys, 'role:${role.id}'],
           role: role.id,
         ),
@@ -94,7 +95,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                     child: ListTile(
                       leading: Icon(r is DrillRequest ? Icons.fitness_center : Icons.music_note),
                       title: Text(r.title),
-                      subtitle: r is DrillRequest ? Text(r.skills.take(4).join(', ')) : const Text('Song'),
+                      subtitle: r is DrillRequest
+                          ? Text(r.skills.take(4).map(skillName).join(', '))
+                          : const Text('Song'),
                       onTap: () => _open(i),
                     ),
                   ),

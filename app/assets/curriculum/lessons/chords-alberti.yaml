@@ -1,0 +1,82 @@
+id: chords-alberti
+title: "Alberti bass"
+summary: "Low, high, middle, high: the rolling left hand pattern loved by Mozart."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Low, high, middle, high"
+    text: "Alberti bass breaks a chord in a special order: bottom, top, middle, top. It keeps the music rolling."
+    abc: |
+      X:1
+      T:Low, high, middle, high
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      K:C clef=bass
+      !5!C,!1!G,!3!E,!1!G, C,G,E,G, | [C,E,G,]8 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Alberti on C"
+    text: "Fingers 5, 1, 3, 1. The thumb plays every other note, so keep it light."
+    abc: |
+      X:1
+      T:Alberti on C
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      !5!C, !1!G, !3!E, !1!G, | C, G, E, G, | C, G, E, G, | [C,E,G,]4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:E3, note:G3, role:lh, chord:C, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Alberti on F and G"
+    text: "For F it is 5, 1, 2, 1. For G the pinky drops to B and finger 3 plays D."
+    abc: |
+      X:1
+      T:Alberti on F and G
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      K:C clef=bass
+      !5!C,!1!G,!3!E,!1!G, C,G,E,G, | !5!C,!1!A,!2!F,!1!A, C,A,F,A, | !5!B,,!1!G,!3!D,!1!G, B,,G,D,G, | C,G,E,G, C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:lh, chord:C, chord:F, chord:G, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Little Sonata"
+    text: "A calm tune over rolling eighths, in the style of Mozart. Keep the left hand soft."
+    abc: |
+      X:1
+      T:Little Sonata
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!E4 !3!G4 | !2!F4 !4!A4 | !3!G4 !2!F4 | !1!E8 | E2 F2 G4 | A2 G2 F4 | D4 F4 | !1!C8 |]
+      V:LH
+      !5!C,!1!G,!3!E,!1!G, C,G,E,G, | !5!C,!1!A,!2!F,!1!A, C,A,F,A, | !5!B,,!1!G,!3!D,!1!G, B,,G,D,G, | C,G,E,G, C,G,E,G, | C,G,E,G, C,G,E,G, | C,A,F,A, C,A,F,A, | B,,G,D,G, B,,G,D,G, | [C,E,G,]8 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B2, note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, role:rh, role:lh, chord:C, chord:F, chord:G, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

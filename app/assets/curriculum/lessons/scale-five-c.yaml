@@ -1,0 +1,94 @@
+id: scale-five-c
+title: "Five fingers on C"
+summary: "Walk your right hand up and down the five keys from C to G."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "One finger per key"
+    text: "Thumb on middle C, then one finger on each white key up to G. That is the C five-finger position."
+    abc: |
+      X:1
+      T:One finger per key
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C !2!D !3!E !4!F | !5!G4 | G F E D | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Up and down"
+    text: "Go up the hill and back down. Keep each finger resting on its own key."
+    abc: |
+      X:1
+      T:Up and down
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C D E F | !5!G4 | G F E D | C4 | C D E F | G F E D | C2 E2 | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Steps and skips"
+    text: "Mostly steps, with a few skips. Your hand stays still, only the fingers move."
+    abc: |
+      X:1
+      T:Steps and skips
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:C
+      !1!C D E F | G F E D | C E D F | E G F D | C D E F | G2 E2 | F D E C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: rhythm
+    title: "Even fingers"
+    text: "Tap these evenly, like a clock ticking. Any key works."
+    abc: |
+      X:1
+      T:Even fingers
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:C
+      B B B B | B B B2 | B B B B | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Up the Hill"
+    text: "Climb up, look around, and walk back home. The app plays the low notes."
+    abc: |
+      X:1
+      T:Up the Hill
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C D E F | !5!G2 G2 | G F E D | C2 C2 | E F G E | F D E2 | D E F D | C4 |]
+      V:LH
+      C,4 | C,4 | G,,4 | C,4 | C,4 | G,,4 | G,,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

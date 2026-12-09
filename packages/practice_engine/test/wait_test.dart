@@ -217,12 +217,12 @@ void main() {
     );
     h.start();
     h.play(60, 100, 200);
-    h.press(64, 300);
-    h.runTo(310);
+    h.press(64, 480);
+    h.runTo(490);
     expect(h.session.state, TransportState.waiting);
     expect(h.session.positionTicks, closeTo(480, 1e-6));
-    h.press(67, 330);
-    h.runTo(340);
+    h.press(67, 510);
+    h.runTo(520);
     expect(h.feedback<GroupSatisfied>().map((e) => e.firstTry), [true, true]);
   });
 
@@ -240,8 +240,8 @@ void main() {
     h.runTo(300);
     expect(h.feedback<WrongNote>().single.pitch, 65);
     expect(h.session.positionTicks, closeTo(192, 1e-6));
-    h.play(62, 400, 500);
-    h.runTo(400);
+    h.play(62, 500, 550);
+    h.runTo(500);
     expect(h.session.positionTicks, closeTo(480, 1e-6));
     expect(h.feedback<GroupSatisfied>().map((e) => e.firstTry), [true, false]);
   });
@@ -272,5 +272,25 @@ void main() {
     h.runTo(200);
     expect(h.feedback<WrongNote>().single.certainty, InputCertainty.guessed);
     expect(h.feedback<GroupSatisfied>(), isEmpty);
+  });
+
+  test('a right note played far ahead of the transport is a miss and does not jump', () {
+    final h = Harness(
+      buildScore((b) {
+        b.note(60, 1);
+        b.note(62, 1);
+      }),
+      mode: Mode.wait,
+    );
+    h.start();
+    h.play(60, 100, 150);
+    h.play(62, 200, 250);
+    h.runTo(200);
+    expect(h.feedback<WrongNote>().single.pitch, 62);
+    expect(h.session.positionTicks, closeTo(96, 1e-6));
+    h.play(62, 550, 600);
+    h.runTo(550);
+    expect(h.session.positionTicks, closeTo(480, 1e-6));
+    expect(h.feedback<GroupSatisfied>().map((e) => e.firstTry), [true, false]);
   });
 }

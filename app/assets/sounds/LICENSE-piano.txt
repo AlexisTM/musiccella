@@ -1,153 +1,50 @@
-piano.sf2: "Upright Piano KW (small)", version 2019-07-03, by the FreePats project.
-Recorded from a Kawai upright piano by Gonzalo and Roberto (zenvoid.org).
-Source: https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html#UprightKW
-Archive: https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SF2-20190703.7z
-Licence: Creative Commons CC0 1.0 Universal public domain dedication
-(https://creativecommons.org/publicdomain/zero/1.0/). The file is unmodified.
+piano.sf3: built from "Grand Piano (Yamaha Disklavier Pro)", release 2016-08-04, by the FreePats project.
+Source: https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+Archive: https://freepats.zenvoid.org/Piano/YDP-GrandPiano/YDP-GrandPiano-SF2-20160804.tar.bz2
+Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Modified: three of the five velocity layers kept, samples trimmed to 9 s with a fade-out,
+stored as Ogg Vorbis (SF3). Rebuild with app/tool/build_piano_sf3.py.
 
-=== readme.txt (shipped in UprightPianoKW-small-SF2-20190703.7z) ===
-Upright piano KW
-----------------
+=== YDP-GrandPiano-20160804.txt (shipped in the archive) ===
+Grand piano soundfont (Yamaha Disklavier Pro)
+---------------------------------------------
 
-Version 2019-07-03
+Release 2016-08-04
 
-This sound bank has been created from a Kawai upright piano, located in a
-living room. Thanks to Inma Martínez de Miguel for kindly letting us access to
-her home to play and record the piano.
+The grand piano YDP soundfont is free. It is built from the Zenph Studios
+Yamaha Disklavier Pro Piano Multisamples for OLPC. The soundfont and
+modifications to the original sound samples are produced by
+roberto@zenvoid.org for the FreePats project and published under a Creative
+Commons Attribution 3.0 license.
 
-It was recorded by Gonzalo <humanogonzalo@gmail.com> and Roberto
-<roberto@zenvoid.org> on January 2017, using a Zoom H1 portable recorder
-mounted on a tripod in front of the piano, approximately at the place where
-the head of a piano player would be.
+  http://creativecommons.org/licenses/by/3.0/
 
-The raw recordings were cropped, edited, and processed by Roberto, using free
-software programs. This sound bank, in several formats and qualities, is
-available on the FreePats project web pages:
-http://freepats.zenvoid.org/Piano/acoustic-grand-piano.html#UprightKW
+Zenph Studios Yamaha Disklavier Pro Piano Multisamples for OLPC
 
+  A collection of Grand Piano samples played by a Yamaha Disklavier Pro.
+  Performed by computer and specifically recorded for OLPC by Dr. Mikhail
+  Krishtal, Director of Music Research and Production, and his team at Zenph
+  Studios. They are included in the OLPC sound sample library.
 
-Published under the terms of Creative Commons CC0 public domain dedication:
-https://creativecommons.org/publicdomain/zero/1.0/
+  How is it being done: "The Disklavier Pro has an internal
+  electronically-controlled mechanism that allows it to play sounds with very
+  precise specifications. It has its own file format known as XP MIDI, an
+  extension of standard midi. I [Mikhail Krishtal] prepare the files for it to
+  play -- in this case, representing notes of different registers, durations,
+  and dynamic levels."
 
-=== cc0.txt (shipped in the same archive) ===
-Creative Commons Legal Code
+  Produced by Zenph Studios in Chapel Hill, North Carolina. The main studio
+  location is in Raleigh, North Carolina. http://zenph.com/
 
-CC0 1.0 Universal
+Samples from the OLPC sound sample library
 
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
-    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
-    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
-    HEREUNDER.
+  This huge collection of new and original samples have been donated to Dr.
+  Richard Boulanger @ cSounds.com specifically to support the OLPC developers,
+  students, XO users, and computer and electronic musicians everywhere. They
+  are FREE and are offered under a CC-BY license.
 
-Statement of Purpose
+    http://wiki.laptop.org/go/Sound_samples
+    http://csounds.com/boulanger
 
-The laws of most jurisdictions throughout the world automatically confer
-exclusive Copyright and Related Rights (defined below) upon the creator
-and subsequent owner(s) (each and all, an "owner") of an original work of
-authorship and/or a database (each, a "Work").
-
-Certain owners wish to permanently relinquish those rights to a Work for
-the purpose of contributing to a commons of creative, cultural and
-scientific works ("Commons") that the public can reliably and without fear
-of later claims of infringement build upon, modify, incorporate in other
-works, reuse and redistribute as freely as possible in any form whatsoever
-and for any purposes, including without limitation commercial purposes.
-These owners may contribute to the Commons to promote the ideal of a free
-culture and the further production of creative, cultural and scientific
-works, or to gain reputation or greater distribution for their Work in
-part through the use and efforts of others.
-
-For these and/or other purposes and motivations, and without any
-expectation of additional consideration or compensation, the person
-associating CC0 with a Work (the "Affirmer"), to the extent that he or she
-is an owner of Copyright and Related Rights in the Work, voluntarily
-elects to apply CC0 to the Work and publicly distribute the Work under its
-terms, with knowledge of his or her Copyright and Related Rights in the
-Work and the meaning and intended legal effect of CC0 on those rights.
-
-1. Copyright and Related Rights. A Work made available under CC0 may be
-protected by copyright and related or neighboring rights ("Copyright and
-Related Rights"). Copyright and Related Rights include, but are not
-limited to, the following:
-
-  i. the right to reproduce, adapt, distribute, perform, display,
-     communicate, and translate a Work;
- ii. moral rights retained by the original author(s) and/or performer(s);
-iii. publicity and privacy rights pertaining to a person's image or
-     likeness depicted in a Work;
- iv. rights protecting against unfair competition in regards to a Work,
-     subject to the limitations in paragraph 4(a), below;
-  v. rights protecting the extraction, dissemination, use and reuse of data
-     in a Work;
- vi. database rights (such as those arising under Directive 96/9/EC of the
-     European Parliament and of the Council of 11 March 1996 on the legal
-     protection of databases, and under any national implementation
-     thereof, including any amended or successor version of such
-     directive); and
-vii. other similar, equivalent or corresponding rights throughout the
-     world based on applicable law or treaty, and any national
-     implementations thereof.
-
-2. Waiver. To the greatest extent permitted by, but not in contravention
-of, applicable law, Affirmer hereby overtly, fully, permanently,
-irrevocably and unconditionally waives, abandons, and surrenders all of
-Affirmer's Copyright and Related Rights and associated claims and causes
-of action, whether now known or unknown (including existing as well as
-future claims and causes of action), in the Work (i) in all territories
-worldwide, (ii) for the maximum duration provided by applicable law or
-treaty (including future time extensions), (iii) in any current or future
-medium and for any number of copies, and (iv) for any purpose whatsoever,
-including without limitation commercial, advertising or promotional
-purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
-member of the public at large and to the detriment of Affirmer's heirs and
-successors, fully intending that such Waiver shall not be subject to
-revocation, rescission, cancellation, termination, or any other legal or
-equitable action to disrupt the quiet enjoyment of the Work by the public
-as contemplated by Affirmer's express Statement of Purpose.
-
-3. Public License Fallback. Should any part of the Waiver for any reason
-be judged legally invalid or ineffective under applicable law, then the
-Waiver shall be preserved to the maximum extent permitted taking into
-account Affirmer's express Statement of Purpose. In addition, to the
-extent the Waiver is so judged Affirmer hereby grants to each affected
-person a royalty-free, non transferable, non sublicensable, non exclusive,
-irrevocable and unconditional license to exercise Affirmer's Copyright and
-Related Rights in the Work (i) in all territories worldwide, (ii) for the
-maximum duration provided by applicable law or treaty (including future
-time extensions), (iii) in any current or future medium and for any number
-of copies, and (iv) for any purpose whatsoever, including without
-limitation commercial, advertising or promotional purposes (the
-"License"). The License shall be deemed effective as of the date CC0 was
-applied by Affirmer to the Work. Should any part of the License for any
-reason be judged legally invalid or ineffective under applicable law, such
-partial invalidity or ineffectiveness shall not invalidate the remainder
-of the License, and in such case Affirmer hereby affirms that he or she
-will not (i) exercise any of his or her remaining Copyright and Related
-Rights in the Work or (ii) assert any associated claims and causes of
-action with respect to the Work, in either case contrary to Affirmer's
-express Statement of Purpose.
-
-4. Limitations and Disclaimers.
-
- a. No trademark or patent rights held by Affirmer are waived, abandoned,
-    surrendered, licensed or otherwise affected by this document.
- b. Affirmer offers the Work as-is and makes no representations or
-    warranties of any kind concerning the Work, express, implied,
-    statutory or otherwise, including without limitation warranties of
-    title, merchantability, fitness for a particular purpose, non
-    infringement, or the absence of latent or other defects, accuracy, or
-    the present or absence of errors, whether or not discoverable, all to
-    the greatest extent permissible under applicable law.
- c. Affirmer disclaims responsibility for clearing rights of other persons
-    that may apply to the Work or any use thereof, including without
-    limitation any person's Copyright and Related Rights in the Work.
-    Further, Affirmer disclaims responsibility for obtaining any necessary
-    consents, permissions or other rights required for any use of the
-    Work.
- d. Affirmer understands and acknowledges that Creative Commons is not a
-    party to this document and has no duty or obligation with respect to
-    this CC0 or use of the Work.
+  Creative Commons Attribution 3.0
+  http://creativecommons.org/licenses/by/3.0/

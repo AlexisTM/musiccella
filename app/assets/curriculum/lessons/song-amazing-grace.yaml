@@ -1,0 +1,101 @@
+id: song-amazing-grace
+title: "Amazing Grace"
+summary: "A slow, beloved hymn in three-four time, in the key of F."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "A gentle hymn"
+    text: "Amazing Grace counts in three. It starts with one note before the first full bar, so you wait two beats."
+    abc: |
+      X:1
+      T:A gentle hymn
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:F
+      V:RH
+      z4 !1!C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !2!F4 !1!D2 | C6 |]
+      V:LH
+      z6 | F,6 | F,6 | D,6 | F,6 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Long, short in three"
+    text: "Most bars are a long note then a short one. Some split the short one in two. Any key works."
+    abc: |
+      X:1
+      T:Long, short in three
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      z4 B2 | B4 BB | B4 B2 | B4 B2 | B4 B2 | B4 BB | B4 B2 | B6 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:halves, rhythm:quarters, rhythm:eighths, rhythm:dotted, rhythm:rests]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "The first line"
+    text: "Thumb on C, finger 2 on F. Reach finger 5 up to the high C at the end."
+    abc: |
+      X:1
+      T:The first line
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      K:F
+      z4 !1!C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !2!F4 !1!D2 | C4 C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !5!c6 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:F4, note:G4, note:A4, note:C5, role:rh, interval:third, interval:fourth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "The second line"
+    text: "It starts up high on C and walks back down home to F."
+    abc: |
+      X:1
+      T:The second line
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      K:F
+      !5!c4 !4!A2 | !5!c4 !4!A!2!F | !4!A4 !3!G2 | !2!F4 !1!D2 | C4 C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !2!F6 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:F4, note:G4, note:A4, note:C5, role:rh, interval:third]
+    stars: [0.6, 0.8, 0.95]
+  - kind: song
+    title: "Amazing Grace"
+    text: "The whole hymn. Let it breathe, there is no hurry."
+    abc: |
+      X:1
+      T:Amazing Grace
+      M:3/4
+      L:1/8
+      Q:1/4=76
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:F
+      V:RH
+      z4 !1!C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !2!F4 !1!D2 | C4 C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !5!c6 |
+      c4 !4!A2 | !5!c4 !4!A!2!F | !4!A4 !3!G2 | !2!F4 !1!D2 | C4 C2 | !2!F4 !4!A!2!F | !4!A4 !3!G2 | !2!F6 |]
+      V:LH
+      z6 | !5!F,6 | F,6 | D,6 | F,6 | F,6 | D,6 | C,6 |
+      C,6 | F,6 | F,6 | D,6 | F,6 | F,6 | C,6 | F,6 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:F4, note:G4, note:A4, note:C5, note:C3, note:D3, note:F3, role:rh, role:lh, interval:third, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

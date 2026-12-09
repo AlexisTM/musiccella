@@ -1,0 +1,94 @@
+id: rhythm-steady-beat
+title: "Feel the beat"
+summary: "Keep a steady pulse with quarter, half and whole notes."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Music has a heartbeat"
+    text: "The beat goes on like footsteps. Quarter notes get one beat, half notes two, whole notes four."
+    abc: |
+      X:1
+      T:Music has a heartbeat
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C C C C | C2 C2 | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Tap the beat"
+    text: "Count 1, 2, 3, 4 out loud while you tap. Any key works."
+    abc: |
+      X:1
+      T:Tap the beat
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B B B B | B B B B | B2 B2 | B4 | B B B2 | B2 B B | B2 B2 | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Beats on C, D and E"
+    text: "Same beats, now with real notes. Hold the long ones for their full count."
+    abc: |
+      X:1
+      T:Beats on C, D and E
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C C D D | E2 D2 | C D E C | D4 | E E D D | C2 D2 | E D C D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "March in time"
+    text: "The music won't wait now. Keep the beat steady like a march."
+    abc: |
+      X:1
+      T:March in time
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:C
+      !1!C E G2 | F D E2 | C D E F | G4 | G F E D | E2 C2 | D E D C | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Au Clair de la Lune"
+    text: "An old French song about the moonlight. Steady quarters and halves all the way."
+    abc: |
+      X:1
+      T:Au Clair de la Lune
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C C C D | E2 D2 | C E D D | C4 | C C C D | E2 D2 | C E D D | C4 |]
+      V:LH
+      C,4 | C,2 G,,2 | C,2 G,,2 | C,4 | C,4 | C,2 G,,2 | C,2 G,,2 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, role:rh, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

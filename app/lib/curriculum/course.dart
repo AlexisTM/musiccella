@@ -5,9 +5,10 @@ import 'package:yaml/yaml.dart';
 enum StepKind { intro, discover, drill, song, rhythm, ear }
 
 class Course {
-  Course(this.id, this.title, this.lanes, this.stages);
+  Course(this.id, this.title, this.lanes, this.stages, {this.summary = ''});
   final String id;
   final String title;
+  final String summary;
   final List<Lane> lanes;
   final List<Stage> stages;
 
@@ -136,12 +137,19 @@ class LessonStep {
   );
 }
 
-/// Loads `assets/curriculum/course.yaml` and the lesson files it names.
+/// Loads the courses listed in `assets/curriculum/courses.yaml` and their lessons.
 class CurriculumLoader {
   CurriculumLoader([AssetBundle? bundle]) : _bundle = bundle ?? rootBundle;
   final AssetBundle _bundle;
 
-  Future<Course> course() async => parseCourse(await _bundle.loadString('assets/curriculum/course.yaml'));
+  Future<List<String>> courseIds() async {
+    final y = loadYaml(await _bundle.loadString('assets/curriculum/courses.yaml')) as YamlMap;
+    return [for (final id in y['courses'] as YamlList) id as String];
+  }
+
+  Future<Course> course(String id) async => parseCourse(await _bundle.loadString('assets/curriculum/courses/$id.yaml'));
+
+  Future<List<Course>> courses() async => Future.wait([for (final id in await courseIds()) course(id)]);
 
   static Course parseCourse(String text) {
     final y = loadYaml(text) as YamlMap;
@@ -151,12 +159,12 @@ class CurriculumLoader {
     for (final s in y['stages'] as YamlList) {
       final lessons = <String, List<String>>{};
       for (final MapEntry(:key, :value) in (s['lessons'] as YamlMap? ?? YamlMap()).entries) {
-        if (!laneIds.contains(key)) throw FormatException('Unknown lane "$key" in course.yaml');
+        if (!laneIds.contains(key)) throw FormatException('Unknown lane "$key" in ${y['id']}');
         lessons[key as String] = [for (final l in value as YamlList) l as String];
       }
       stages.add(Stage(lessons, checkup: s['checkup'] as String?));
     }
-    return Course(y['id'] as String, y['title'] as String, lanes, stages);
+    return Course(y['id'] as String, y['title'] as String, lanes, stages, summary: y['summary'] as String? ?? '');
   }
 
   Future<Lesson> lesson(String id) async => parseLesson(await _bundle.loadString('assets/curriculum/lessons/$id.yaml'));

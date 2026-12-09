@@ -403,4 +403,14 @@ void main() {
       expect(dropped.single.id, 1);
     });
   });
+
+  test('keys are cued for the first half beat of a note only', () {
+    final h = Harness(buildScore((b) => b.note(60, 2)));
+    h.start();
+    h.runTo(100);
+    expect(h.session.cuedPitches, {60});
+    h.runTo(400);
+    expect(h.session.cuedPitches, isEmpty);
+    expect(h.session.expectedPitches, {60});
+  });
 }

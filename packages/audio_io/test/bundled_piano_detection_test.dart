@@ -14,7 +14,7 @@ void main() {
 
   setUpAll(() async {
     final e = AudioEngine.offline();
-    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf2');
+    await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf3');
     for (var i = 0; i < notes.length; i++) {
       e.synth.frames
         ..scheduleNoteOn(notes[i], 90, spacing ~/ 2 + i * spacing)

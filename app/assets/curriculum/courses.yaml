@@ -1,0 +1,2 @@
+# Courses in the order the app lists them; the first is where a new learner starts.
+courses: [basics, scales, rhythm, chords, songs]

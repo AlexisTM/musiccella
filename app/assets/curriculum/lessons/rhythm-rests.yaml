@@ -1,0 +1,93 @@
+id: rhythm-rests
+title: "Quiet beats"
+summary: "Rests are beats where you play nothing. Learn to count through them."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Silence counts too"
+    text: "A quarter rest looks like a little squiggle. It lasts one beat, and you lift your finger."
+    abc: |
+      X:1
+      T:Silence counts too
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C z C z | C C C z | C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Tap and wait"
+    text: "Tap on the notes, stay still on the rests. Keep counting in your head."
+    abc: |
+      X:1
+      T:Tap and wait
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      B z B z | B B B z | z B z B | B2 z2 | B B z B | z B B z | B z B B | B4 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:quarters, rhythm:rests, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Rests between notes"
+    text: "Play the note, then lift. The rest is a tiny breath."
+    abc: |
+      X:1
+      T:Rests between notes
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      K:C
+      !1!C D E z | E D C z | C E G z | G4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:G4, role:rh, rhythm:rests, rhythm:quarters]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Count the gaps"
+    abc: |
+      X:1
+      T:Count the gaps
+      M:4/4
+      L:1/4
+      Q:1/4=76
+      K:C
+      !1!C z E z | G z E z | F E D z | C2 z2 | z D E F | G z G z | F D E D | C4 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:rests, rhythm:quarters, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Knock Knock"
+    text: "Knock, knock, who's there? The rests are where you wait for an answer."
+    abc: |
+      X:1
+      T:Knock Knock
+      M:4/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !1!C E G z | G E C z | D F E D | C2 z2 | E E G z | F F D z | E D C D | C4 |]
+      V:LH
+      C,4 | C,4 | G,,4 | C,4 | C,4 | G,,4 | G,,4 | C,4 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:rests, rhythm:quarters, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

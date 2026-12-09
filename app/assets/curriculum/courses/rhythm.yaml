@@ -1,0 +1,9 @@
+id: rhythm
+title: "Rhythm"
+summary: "Feel the beat: rests, eighths, dotted notes and waltz time."
+lanes:
+  - id: rhythm
+    title: "Rhythm"
+stages:
+  - lessons:
+      rhythm: [rhythm-steady-beat, rhythm-rests, rhythm-eighths, rhythm-dotted, rhythm-three-four, rhythm-syncopation]

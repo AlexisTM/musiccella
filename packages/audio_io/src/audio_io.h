@@ -70,6 +70,8 @@ AI_API int32_t ai_engine_render(ai_engine* e, float* out, int32_t frames);
 AI_API int32_t ai_engine_set_font(ai_engine* e, void* font);
 AI_API void ai_engine_collect(ai_engine* e);
 AI_API void ai_engine_set_gain(ai_engine* e, float gain);
+// Wet level of the room reverb on the synth; 0 (the default) bypasses it.
+AI_API void ai_engine_set_reverb(ai_engine* e, float wet);
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain);
 AI_API int32_t ai_engine_mic_open(ai_engine* e);
 AI_API void ai_engine_mic_close(ai_engine* e);

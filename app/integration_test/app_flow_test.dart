@@ -91,16 +91,26 @@ void main() {
         ),
       ),
     );
-    await _waitFor(tester, find.text('Continue'));
+    await _waitFor(tester, find.text('Start learning'));
     await _settle(tester);
+    expect(find.text('Continue'), findsNothing, reason: 'nothing to continue on a fresh install');
     await _screenshot(tester, 'home');
 
     if (device.tv) {
+      // Right from the tall hero lands on the middle tile.
       await _press(tester, LogicalKeyboardKey.arrowRight);
-      await _press(tester, LogicalKeyboardKey.arrowRight);
+      await _press(tester, LogicalKeyboardKey.arrowUp);
       await _press(tester, LogicalKeyboardKey.enter);
     } else {
-      await tester.tap(find.text('Course'));
+      await tester.tap(find.text('Courses'));
+    }
+    await _waitFor(tester, find.byKey(const ValueKey('course-basics')));
+    await _settle(tester);
+    await _screenshot(tester, 'courses');
+    if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.enter);
+    } else {
+      await tester.tap(find.byKey(const ValueKey('course-basics')));
     }
     await _waitFor(tester, find.byKey(const ValueKey('course-node-geo-middle-c')));
     await _settle(tester);
@@ -111,8 +121,11 @@ void main() {
     }
     await tester.binding.handlePopRoute();
     await _settle(tester);
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
 
     if (device.tv) {
+      await _press(tester, LogicalKeyboardKey.arrowDown);
       await _press(tester, LogicalKeyboardKey.arrowDown);
       await _press(tester, LogicalKeyboardKey.enter);
     } else {
@@ -123,11 +136,7 @@ void main() {
     await _screenshot(tester, 'tuner');
     await tester.binding.handlePopRoute();
     await _settle(tester);
-    if (device.tv) {
-      await _press(tester, LogicalKeyboardKey.arrowUp);
-      await _press(tester, LogicalKeyboardKey.arrowLeft);
-      await _press(tester, LogicalKeyboardKey.arrowLeft);
-    }
+    if (device.tv) await _press(tester, LogicalKeyboardKey.arrowLeft);
 
     if (device.tv) {
       await _press(tester, LogicalKeyboardKey.enter);
@@ -151,12 +160,17 @@ void main() {
       return;
     }
 
-    await tester.tap(find.text('Continue'));
+    await tester.tap(find.text('Start learning'));
     await _waitFor(tester, find.text('Play middle C'));
     await _settle(tester);
     await _screenshot(tester, 'lesson');
 
     await tester.tap(find.text('Play middle C'));
+    await _waitFor(tester, find.text('Start'));
+    await _settle(tester);
+    expect(find.textContaining('right thumb on middle C'), findsOneWidget, reason: 'the instruction comes first');
+    await _screenshot(tester, 'brief');
+    await tester.tap(find.text('Start'));
     await _waitFor(tester, find.byType(KeyboardView));
     await _settle(tester, const Duration(seconds: 2));
     await _screenshot(tester, 'player');
@@ -167,7 +181,8 @@ void main() {
     final c4 = Offset(rect.left + keys.key(60).centre * rect.width, rect.bottom - 20);
     for (var i = 0; i < 4; i++) {
       await tester.tapAt(c4);
-      await _settle(tester, const Duration(milliseconds: 350));
+      // Wait mode counts a tap far ahead of the music as a miss, so keep to the beat.
+      await _settle(tester, const Duration(milliseconds: 850));
     }
     await _settle(tester);
     final judged = tester.widget<PlayerViewStack>(find.byType(PlayerViewStack)).noteColours.value;

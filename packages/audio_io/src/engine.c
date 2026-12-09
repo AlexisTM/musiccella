@@ -35,6 +35,24 @@ typedef struct ai_click {
   int remaining;
 } ai_click;
 
+// Freeverb-style room, tunings at 44.1 kHz scaled to the device rate.
+#define AI_REV_COMBS 8
+#define AI_REV_ALLPASS 4
+#define AI_REV_MAX 3700
+static const int rev_comb_len[AI_REV_COMBS] = {1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617};
+static const int rev_ap_len[AI_REV_ALLPASS] = {556, 441, 341, 225};
+#define AI_REV_SPREAD 23
+
+typedef struct ai_reverb {
+  float comb[2][AI_REV_COMBS][AI_REV_MAX];
+  float comb_lp[2][AI_REV_COMBS];
+  int comb_n[2][AI_REV_COMBS];
+  int comb_i[2][AI_REV_COMBS];
+  float ap[2][AI_REV_ALLPASS][AI_REV_MAX];
+  int ap_n[2][AI_REV_ALLPASS];
+  int ap_i[2][AI_REV_ALLPASS];
+} ai_reverb;
+
 typedef struct ai_stamp {
   double smoothed;
   int init;
@@ -73,6 +91,8 @@ struct ai_engine {
 
   ai_click clicks[AI_CLICKS];
   _Atomic uint32_t gain_bits;
+  _Atomic uint32_t reverb_bits;
+  ai_reverb* reverb;
 
   int64_t frame;
 
@@ -243,6 +263,51 @@ static void mix_clicks(ai_engine* e, float* out, uint32_t n) {
   }
 }
 
+static void reverb_init(ai_reverb* r, int32_t rate) {
+  double k = (double)rate / 44100.0;
+  for (int c = 0; c < 2; c++) {
+    int spread = c ? AI_REV_SPREAD : 0;
+    for (int i = 0; i < AI_REV_COMBS; i++) {
+      int n = (int)((rev_comb_len[i] + spread) * k);
+      r->comb_n[c][i] = n < 1 ? 1 : (n > AI_REV_MAX ? AI_REV_MAX : n);
+    }
+    for (int i = 0; i < AI_REV_ALLPASS; i++) {
+      int n = (int)((rev_ap_len[i] + spread) * k);
+      r->ap_n[c][i] = n < 1 ? 1 : (n > AI_REV_MAX ? AI_REV_MAX : n);
+    }
+  }
+}
+
+static void reverb_process(ai_reverb* r, float* out, uint32_t n, float wet) {
+  const float feedback = 0.84f, damp = 0.3f, in_gain = 0.015f;
+  for (uint32_t k = 0; k < n; k++) {
+    float in = (out[2 * k] + out[2 * k + 1]) * in_gain;
+    for (int c = 0; c < 2; c++) {
+      float acc = 0;
+      for (int i = 0; i < AI_REV_COMBS; i++) {
+        float* buf = r->comb[c][i];
+        int at = r->comb_i[c][i];
+        float y = buf[at];
+        r->comb_lp[c][i] = y * (1 - damp) + r->comb_lp[c][i] * damp;
+        buf[at] = in + r->comb_lp[c][i] * feedback;
+        if (++at >= r->comb_n[c][i]) at = 0;
+        r->comb_i[c][i] = at;
+        acc += y;
+      }
+      for (int i = 0; i < AI_REV_ALLPASS; i++) {
+        float* buf = r->ap[c][i];
+        int at = r->ap_i[c][i];
+        float b = buf[at];
+        buf[at] = acc + b * 0.5f;
+        acc = b - acc;
+        if (++at >= r->ap_n[c][i]) at = 0;
+        r->ap_i[c][i] = at;
+      }
+      out[2 * k + c] += acc * wet;
+    }
+  }
+}
+
 static void synth_render(ai_engine* e, float* out, uint32_t n) {
   if (n == 0) return;
   if (e->font != NULL) {
@@ -250,6 +315,8 @@ static void synth_render(ai_engine* e, float* out, uint32_t n) {
   } else {
     memset(out, 0, sizeof(float) * 2 * n);
   }
+  float wet = u2f(atomic_load_explicit(&e->reverb_bits, memory_order_relaxed));
+  if (wet > 0 && e->reverb != NULL) reverb_process(e->reverb, out, n, wet);
   mix_clicks(e, out, n);
 }
 
@@ -568,6 +635,8 @@ AI_API ai_engine* ai_engine_create(int32_t sample_rate, int32_t period_frames, i
   e->period_frames = period_frames;
   e->flags = flags;
   e->cap_ring = (float*)calloc(AI_CAPTURE_CAP, sizeof(float));
+  e->reverb = (ai_reverb*)calloc(1, sizeof(ai_reverb));
+  if (e->reverb) reverb_init(e->reverb, e->sample_rate);
   e->loop_len = e->sample_rate;
   e->loop_line = (float*)calloc((size_t)e->loop_len, sizeof(float));
   if (e->cap_ring == NULL || e->loop_line == NULL) {
@@ -664,6 +733,7 @@ AI_API void ai_engine_destroy(ai_engine* e) {
   if (r) tsf_close(r);
   free(e->cap_ring);
   free(e->loop_line);
+  free(e->reverb);
   free(e);
 }
 
@@ -758,6 +828,10 @@ AI_API void ai_engine_collect(ai_engine* e) {
 
 AI_API void ai_engine_set_gain(ai_engine* e, float gain) {
   if (e) atomic_store_explicit(&e->gain_bits, f2u(gain), memory_order_relaxed);
+}
+
+AI_API void ai_engine_set_reverb(ai_engine* e, float wet) {
+  if (e) atomic_store_explicit(&e->reverb_bits, f2u(wet < 0 ? 0 : wet), memory_order_relaxed);
 }
 
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain) {

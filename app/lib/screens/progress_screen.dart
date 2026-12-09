@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart';
 
+import '../curriculum/names.dart';
+import '../data/db.dart';
 import '../state/providers.dart';
 
 class ProgressScreen extends ConsumerWidget {
@@ -13,6 +15,8 @@ class ProgressScreen extends ConsumerWidget {
     final sessions = ref.watch(recentSessionsProvider).value ?? const [];
     final mastery = ref.watch(masteryProvider).value ?? const {};
     final stars = ref.watch(lessonStarsProvider).value ?? const {};
+    final lessons = ref.watch(courseLessonsProvider).value ?? const {};
+    final pieces = <String, String>{for (final p in ref.watch(piecesProvider).value ?? const <Piece>[]) p.id: p.title};
     final now = DateTime.now();
     final skills = mastery.entries.toList()
       ..sort((a, b) => Mastery.current(a.value, now).compareTo(Mastery.current(b.value, now)));
@@ -41,7 +45,7 @@ class ProgressScreen extends ConsumerWidget {
             Focus(
               child: ListTile(
                 dense: true,
-                title: Text(e.key),
+                title: Text(skillName(e.key)),
                 subtitle: LinearProgressIndicator(value: Mastery.current(e.value, now)),
                 trailing: Text('${(Mastery.current(e.value, now) * 100).round()}%'),
               ),
@@ -58,9 +62,9 @@ class ProgressScreen extends ConsumerWidget {
                     Icon(i < s.stars ? Icons.star : Icons.star_border, size: 18, color: Colors.amber),
                 ],
               ),
-              title: Text(s.lessonId ?? s.pieceId ?? 'Drill'),
+              title: Text(lessons[s.lessonId]?.title ?? pieces[s.pieceId] ?? 'Drill'),
               subtitle: Text(
-                '${s.mode}, ${(s.tempoScale * 100).round()}% tempo, '
+                '${modeName(s.mode)}, ${(s.tempoScale * 100).round()}% tempo, '
                 '${s.startedAt.toLocal().toString().substring(0, 16)}',
               ),
               trailing: Text('${(s.accuracy * 100).round()}%'),

@@ -7,6 +7,7 @@ import 'package:instrument_kit/instrument_kit.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
+import '../curriculum/names.dart';
 import '../curriculum/course.dart';
 import '../session/play_request.dart';
 import '../session/session_controller.dart';
@@ -29,7 +30,7 @@ class PlayerScreen extends ConsumerStatefulWidget {
 class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerProviderStateMixin {
   late final SessionController c = SessionController(ref, widget.request);
   bool _built = false;
-  bool _introShown = false;
+  bool _briefed = false;
   bool _toolbarVisible = false;
   PitchRange? _visible;
   Tick? _loopA;
@@ -71,6 +72,19 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     _ => null,
   };
 
+  /// Steps that explain themselves before they start.
+  bool get _needsBrief {
+    final step = _step;
+    if (step == null || _briefed) return false;
+    return step.kind == StepKind.intro || step.kind == StepKind.rhythm || step.text.isNotEmpty;
+  }
+
+  String get _briefText {
+    final step = _step!;
+    if (step.text.isNotEmpty) return step.text;
+    return step.kind == StepKind.rhythm ? 'Tap the beat on any key.' : '';
+  }
+
   Future<void> _buildFor(Size size) async {
     _lastSize = size;
     c.layoutClass = size.height < 480 ? LayoutClass.compact : LayoutClass.regular;
@@ -79,8 +93,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     c.keyWidthMm = device.mmFromLogical(size.width * kb.whiteKeyWidth);
     await c.build();
     _built = true;
-    final intro = _step?.kind == StepKind.intro;
-    if (!intro || _introShown) c.start();
+    if (!_needsBrief) c.start();
   }
 
   PitchRange _visibleRange() {
@@ -120,7 +133,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
       );
     }
     if (!c.ready) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
     return CallbackShortcuts(
       bindings: {
@@ -148,7 +164,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                 return const Center(child: CircularProgressIndicator());
               }
               final compact = c.layoutClass == LayoutClass.compact;
-              final overlay = (_step?.kind == StepKind.intro && !_introShown) || c.result != null;
+              final overlay = _needsBrief || c.result != null;
               final playing =
                   c.transport.value == TransportState.running || c.transport.value == TransportState.waiting;
               final showToolbar = !compact || !playing || _toolbarVisible;
@@ -174,7 +190,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                       ],
                     ),
                   ),
-                  if (_step?.kind == StepKind.intro && !_introShown) _introCard(context),
+                  if (_needsBrief) _briefCard(context),
                   if (c.result != null) _resultCard(context),
                 ],
               );
@@ -201,8 +217,6 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
       visualizer: c.profile.visualizer,
       appPlays: s.appPlays,
       hideNotes: c.piece.step.hideNotes && c.earPhase == 2,
-      tapPad: _step?.kind == StepKind.rhythm && c.config.touch,
-      onTap: c.tapPad,
       onKey: c.touchKey,
       expected: c.expectedNotifier,
       heard: c.heardNotifier,
@@ -236,8 +250,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     );
   }
 
-  Widget _introCard(BuildContext context) {
+  Widget _briefCard(BuildContext context) {
     final step = _step!;
+    final text = _briefText;
     return Positioned.fill(
       child: ColoredBox(
         color: Colors.black54,
@@ -250,18 +265,21 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(step.title, style: Theme.of(context).textTheme.headlineSmall),
-                    const SizedBox(height: 12),
-                    Text(step.text, textAlign: TextAlign.center),
+                    Text(step.title, style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
+                    if (text.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+                    ],
                     const SizedBox(height: 20),
-                    FilledButton(
+                    FilledButton.icon(
                       autofocus: true,
                       onPressed: () {
-                        setState(() => _introShown = true);
+                        setState(() => _briefed = true);
                         c.start();
                         WidgetsBinding.instance.addPostFrameCallback((_) => _playFocus.requestFocus());
                       },
-                      child: const Text('Listen'),
+                      icon: Icon(step.kind == StepKind.intro ? Icons.hearing : Icons.play_arrow),
+                      label: Text(step.kind == StepKind.intro ? 'Listen' : 'Start'),
                     ),
                   ],
                 ),
@@ -281,6 +299,21 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     if (listen && req is LessonStepRequest) c.markWatched();
     final buckets = r.timingHistogram.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
     final maxCount = buckets.fold<int>(1, (a, e) => math.max(a, e.value));
+    final actions = _resultActions(context, listen: listen, hasNext: hasNext);
+    // Listening needs no verdict, just a way on.
+    if (listen) {
+      return Positioned(
+        left: 0,
+        right: 0,
+        bottom: 24,
+        child: Center(
+          child: Card(
+            elevation: 6,
+            child: Padding(padding: const EdgeInsets.all(12), child: actions),
+          ),
+        ),
+      );
+    }
     return Positioned.fill(
       child: ColoredBox(
         color: Colors.black54,
@@ -293,72 +326,38 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (!listen) ...[
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (var i = 0; i < 3; i++)
-                            Icon(i < r.stars ? Icons.star : Icons.star_border, size: 48, color: Colors.amber),
-                        ],
-                      ),
-                      Text('${(r.accuracy * 100).round()}% accuracy', style: Theme.of(context).textTheme.titleLarge),
-                      Text('at ${tempoPercent(c.tempoScale)} tempo'),
-                      if (r.extras > 0) Text('${r.extras} extra notes'),
-                      if (buckets.length > 1)
-                        SizedBox(
-                          height: 56,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              for (final b in buckets)
-                                Expanded(
-                                  child: Tooltip(
-                                    message: '${b.key} ms: ${b.value}',
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(horizontal: 1),
-                                      height: 52 * b.value / maxCount,
-                                      color: b.key.abs() <= 30 ? Colors.green : Colors.amber,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                    ] else
-                      Text('Well listened.', style: Theme.of(context).textTheme.titleLarge),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      spacing: 12,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        OutlinedButton(
-                          onPressed: () async {
-                            await c.restart();
-                            WidgetsBinding.instance.addPostFrameCallback((_) => _playFocus.requestFocus());
-                          },
-                          child: const Text('Again'),
-                        ),
-                        if (hasNext)
-                          FilledButton(
-                            autofocus: true,
-                            onPressed: () {
-                              if (widget.onNext != null) {
-                                widget.onNext!();
-                              } else if (req is LessonStepRequest) {
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute<void>(builder: (_) => PlayerScreen(request: req.next)),
-                                );
-                              }
-                            },
-                            child: const Text('Next'),
-                          )
-                        else
-                          FilledButton(
-                            autofocus: true,
-                            onPressed: () => Navigator.of(context).pop(),
-                            child: const Text('Done'),
-                          ),
+                        for (var i = 0; i < 3; i++)
+                          Icon(i < r.stars ? Icons.star : Icons.star_border, size: 48, color: Colors.amber),
                       ],
                     ),
+                    Text('${(r.accuracy * 100).round()}% accuracy', style: Theme.of(context).textTheme.titleLarge),
+                    Text('at ${tempoPercent(c.tempoScale)} tempo'),
+                    if (r.extras > 0) Text('${r.extras} extra notes'),
+                    if (buckets.length > 1)
+                      SizedBox(
+                        height: 56,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            for (final b in buckets)
+                              Expanded(
+                                child: Tooltip(
+                                  message: '${b.key} ms: ${b.value}',
+                                  child: Container(
+                                    margin: const EdgeInsets.symmetric(horizontal: 1),
+                                    height: 52 * b.value / maxCount,
+                                    color: b.key.abs() <= 30 ? Colors.green : Colors.amber,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    const SizedBox(height: 20),
+                    actions,
                   ],
                 ),
               ),
@@ -366,6 +365,37 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
           ),
         ),
       ),
+    );
+  }
+
+  Widget _resultActions(BuildContext context, {required bool listen, required bool hasNext}) {
+    final req = widget.request;
+    return Wrap(
+      spacing: 12,
+      children: [
+        OutlinedButton(
+          onPressed: () async {
+            await c.restart();
+            WidgetsBinding.instance.addPostFrameCallback((_) => _playFocus.requestFocus());
+          },
+          child: Text(listen ? 'Listen again' : 'Again'),
+        ),
+        if (hasNext)
+          FilledButton(
+            autofocus: true,
+            onPressed: () {
+              if (widget.onNext != null) {
+                widget.onNext!();
+              } else if (req is LessonStepRequest) {
+                Navigator.of(context)
+                    .pushReplacement(MaterialPageRoute<void>(builder: (_) => PlayerScreen(request: req.next)));
+              }
+            },
+            child: const Text('Next'),
+          )
+        else
+          FilledButton(autofocus: true, onPressed: () => Navigator.of(context).pop(), child: const Text('Done')),
+      ],
     );
   }
 
@@ -440,7 +470,7 @@ class _Toolbar extends StatelessWidget {
                 SegmentedButton<String>(
                   showSelectedIcon: false,
                   segments: [
-                    for (final r in roles) ButtonSegment(value: r, label: Text(r.toUpperCase())),
+                    for (final r in roles) ButtonSegment(value: r, label: Text(roleName(r))),
                     const ButtonSegment(value: '*', label: Text('Both')),
                   ],
                   selected: {c.played.length == roles.length ? '*' : c.played.first},
@@ -485,6 +515,13 @@ class _ToolbarHandle extends StatelessWidget {
       height: 32,
       child: Row(
         children: [
+          IconButton(
+            tooltip: 'Back',
+            iconSize: 18,
+            padding: EdgeInsets.zero,
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
           Expanded(
             child: InkWell(
               onTap: onTap,

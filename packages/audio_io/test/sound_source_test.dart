@@ -80,7 +80,7 @@ void main() {
   tearDown(() => dir.deleteSync(recursive: true));
 
   test('SF2 is detected, validated and stored with its presets', () async {
-    final bytes = File('../../app/assets/sounds/piano.sf2').readAsBytesSync();
+    final bytes = File('test/fixtures/upright_small.sf2').readAsBytesSync();
     expect(SoundSourceImporter.detect(bytes), SoundSourceKind.sf2);
     final s = await SoundSourceImporter.import(bytes, 'piano.sf2', dir);
     expect(s.kind, SoundSourceKind.sf2);

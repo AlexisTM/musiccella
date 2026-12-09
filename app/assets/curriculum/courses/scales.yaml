@@ -1,0 +1,16 @@
+id: scales
+title: "Scales"
+summary: "Five-finger patterns and your first major scales."
+lanes:
+  - id: rh
+    title: "Right hand"
+  - id: lh
+    title: "Left hand"
+  - id: both
+    title: "Both hands"
+stages:
+  - lessons:
+      rh: [scale-five-c, scale-c-rh, scale-g-rh]
+      lh: [scale-five-lh, scale-c-lh]
+  - lessons:
+      both: [scale-c-together]

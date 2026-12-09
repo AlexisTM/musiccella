@@ -1,0 +1,94 @@
+id: rhythm-dotted
+title: "Long, short"
+summary: "A dotted quarter and an eighth make a lilting long, short rhythm."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "The dot adds half"
+    text: "A dot makes a note half as long again. A dotted quarter lasts a beat and a half, and an eighth fills the gap."
+    abc: |
+      X:1
+      T:The dot adds half
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!C3 D E4 | E3 D C4 |]
+    play: []
+    accompany: [rh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: rhythm
+    title: "Long, short, long"
+    text: "Count '1, 2 and'. The short note lands on the 'and'. Any key works."
+    abc: |
+      X:1
+      T:Long, short, long
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      B3 B B4 | B3 B B2 B2 | B2 B2 B3 B | B8 | B3 B B3 B | B2 BB B4 | B3 B B2 B2 | B8 |]
+    play: [rh]
+    accompany: []
+    skills: [rhythm:dotted, rhythm:eighths, rhythm:quarters, rhythm:halves, rhythm:wholes]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: discover
+    title: "Dotted steps"
+    abc: |
+      X:1
+      T:Dotted steps
+      M:4/4
+      L:1/8
+      Q:1/4=72
+      K:C
+      !1!C3 D E3 F | G8 | G3 F E3 D | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:dotted, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Rocking Horse"
+    text: "Rock forward on the long note, back on the short one."
+    abc: |
+      X:1
+      T:Rocking Horse
+      M:4/4
+      L:1/8
+      Q:1/4=76
+      K:C
+      !1!C3 D E2 C2 | E3 F G4 | G3 F E2 D2 | C8 | E3 F G2 E2 | F3 E D4 | E3 D C2 D2 | C8 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, role:rh, rhythm:dotted, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "London Bridge"
+    text: "A playground classic. Stretch your pinky up to A for the first note pair."
+    abc: |
+      X:1
+      T:London Bridge
+      M:4/4
+      L:1/8
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      !4!G3 !5!A !4!G2 !3!F2 | !2!E2 F2 G4 | !1!D2 E2 F4 | E2 F2 G4 | G3 A G2 F2 | E2 F2 G4 | !1!D4 !4!G4 | !2!E2 !1!C6 |]
+      V:LH
+      C,8 | C,8 | G,,8 | C,8 | C,8 | C,8 | G,,8 | C,8 |]
+    play: [rh]
+    accompany: [lh]
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, role:rh, rhythm:dotted, interval:second]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

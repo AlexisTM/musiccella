@@ -1,0 +1,9 @@
+id: songs
+title: "Songs"
+summary: "Well-known tunes to play from start to finish."
+lanes:
+  - id: songs
+    title: "Songs"
+stages:
+  - lessons:
+      songs: [song-ode-to-joy, song-frere-jacques, song-jingle-bells, song-amazing-grace, song-minuet-in-g, song-scarborough-fair]

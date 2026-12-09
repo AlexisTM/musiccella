@@ -102,11 +102,10 @@ void main() {
       final h = Harness(_bar(), mode: Mode.wait, loop: _loop);
       h.session.setSpeedTrainer(spy);
       h.start();
-      for (final (i, p) in [60, 61, 64, 65].indexed) {
-        h.play(p, 100 + i * 200, 150 + i * 200);
+      for (final (p, at) in [(60, 100), (61, 1100), (62, 1150), (64, 2150), (65, 3150)]) {
+        h.play(p, at, at + 50);
       }
-      h.play(62, 350, 380);
-      h.runTo(1000);
+      h.runTo(4000);
       expect(spy.seen, [0.75]);
     });
 

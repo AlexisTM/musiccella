@@ -1,0 +1,13 @@
+id: chords
+title: "Chords"
+summary: "Accompany a tune with block, broken and waltz chords."
+lanes:
+  - id: lh
+    title: "Left hand"
+  - id: both
+    title: "Both hands"
+stages:
+  - lessons:
+      lh: [chords-c-f-g, chords-broken, chords-waltz, chords-minor]
+  - lessons:
+      both: [chords-alberti, chords-melody]

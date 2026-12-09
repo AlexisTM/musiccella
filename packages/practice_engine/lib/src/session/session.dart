@@ -339,6 +339,25 @@ class PracticeSession {
     return out;
   }
 
+  /// What to light on the keys: like [expectedPitches], but in tempo mode only
+  /// for the first half beat of each note, so a long note does not keep
+  /// pointing at its key after the moment to play it.
+  Set<int> get cuedPitches {
+    if (mode == Mode.wait) return expectedPitches;
+    if (step.hideNotes || _phase == _Phase.stopped || _phase == _Phase.finished) return const {};
+    final pos = positionTicks;
+    final cue = presentedScore.ticksPerQuarter / 2;
+    final out = <int>{};
+    for (var i = _firstGroupAfter(pos) - 1; i >= 0; i--) {
+      final g = groups[i];
+      if (g.start + cue < pos) break;
+      for (final n in g.notes) {
+        if (n.start <= pos && pos < math.min(n.end, n.start + cue)) out.add(n.pitch);
+      }
+    }
+    return out;
+  }
+
   Set<int> get pressedPitches {
     final now = clock.now();
     return {
@@ -839,6 +858,7 @@ class PracticeSession {
     final g = run.group;
     if (step.anyPitch) {
       if (_absorbedChordOnset(e)) return;
+      if (_tooEarly(e.at, caps)) return _wrong(run, e);
       for (final p in g.pitches) {
         run.fresh[p] = _Onset(e.at, e.source, releases: false, pitch: e.pitch);
       }
@@ -859,7 +879,7 @@ class PracticeSession {
           }
         }
       }
-      if (target == null) return;
+      if (target == null || _tooEarly(e.at, caps)) return;
       run.fresh[target] = _Onset(e.at, e.source, releases: false, ambiguous: true, pitch: p);
       _catchUp(e.at);
       _checkWait(run, e.at);
@@ -867,6 +887,7 @@ class PracticeSession {
     }
     if (p == null) return;
     if (e.certainty == InputCertainty.certain && g.pitches.contains(p)) {
+      if (_tooEarly(e.at, caps)) return _wrong(run, e);
       run.fresh[p] = _Onset(e.at, e.source, releases: caps.releaseDetected, pitch: p);
       _catchUp(e.at);
       _checkWait(run, e.at);
@@ -874,6 +895,18 @@ class PracticeSession {
     }
     if (_ignorableNearGroup(p, g)) return;
     _wrong(run, e);
+  }
+
+  /// Right notes may come a little ahead of the transport, but not further
+  /// than a tempo-mode miss.
+  bool _tooEarly(Timestamp at, InputCapabilities caps) {
+    final h = _transport.holdU;
+    if (h == null) return false;
+    final ahead = (h - _transport.uAt(at)) / _transport.scale;
+    if (ahead <= 0) return false;
+    final occ = _currentOcc;
+    final quarter = _transport.quarterAt(occ == null ? 0 : _groupOf(occ).start);
+    return ahead * 1e6 > TimingWindows.forSource(quarter, caps).outer.inMicroseconds;
   }
 
   /// The user plays the current group before the transport reaches it: the

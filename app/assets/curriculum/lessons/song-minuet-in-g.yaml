@@ -1,0 +1,102 @@
+id: song-minuet-in-g
+title: "Minuet in G"
+summary: "A simplified version of the famous minuet by Christian Petzold."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "A court dance"
+    text: "A minuet is an elegant dance in three. This one, by Christian Petzold, is one of the most loved pieces for young players."
+    abc: |
+      X:1
+      T:A court dance
+      M:3/4
+      L:1/8
+      Q:1/4=84
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      !5!d2 !1!G A B c | !5!d2 G2 G2 | e2 c d e f | g2 G2 G2 |]
+      V:LH
+      G,6 | B,6 | C6 | B,6 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Bars one to four"
+    text: "Start with finger 5 on D, then drop your thumb to G. In bar three, shift up so finger 5 can reach high G."
+    abc: |
+      X:1
+      T:Bars one to four
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      K:G
+      !5!d2 !1!G !2!A !3!B !4!c | !5!d2 !1!G2 G2 | !3!e2 !1!c !2!d !3!e !4!f | !5!g2 !1!G2 G2 |]
+    play: [rh]
+    accompany: []
+    skills: [note:G4, note:A4, note:B4, note:C5, note:D5, note:E5, note:F#5, note:G5, role:rh, rhythm:eighths, interval:fifth]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Bars five to eight"
+    text: "Gentle steps down the hill. F sharp comes back near the end."
+    abc: |
+      X:1
+      T:Bars five to eight
+      M:3/4
+      L:1/8
+      Q:1/4=72
+      K:G
+      !4!c2 !5!d !4!c !3!B !2!A | !3!B2 !4!c !3!B !2!A !1!G | !1!F2 G A B G | !2!A6 |]
+    play: [rh]
+    accompany: []
+    skills: [note:F#4, note:G4, note:A4, note:B4, note:C5, note:D5, role:rh, rhythm:eighths, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Left hand alone"
+    text: "One long note per bar. Fingers 5 to 1 cover G up to D."
+    abc: |
+      X:1
+      T:Left hand alone
+      M:3/4
+      L:1/4
+      Q:1/4=84
+      K:G clef=bass
+      !5!G,3 | !3!B,3 | !2!C3 | !3!B,3 | !4!A,3 | !5!G,3 | !1!D3 | D3 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:G3, note:A3, note:B3, note:C4, note:D4, role:lh, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Minuet in G"
+    text: "The whole first section, both hands. Light and graceful, like dancing on tiptoe."
+    abc: |
+      X:1
+      T:Minuet in G
+      M:3/4
+      L:1/8
+      Q:1/4=84
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:G
+      V:RH
+      !5!d2 !1!G A B c | !5!d2 G2 G2 | !3!e2 !1!c d e f | !5!g2 G2 G2 | !4!c2 d c B A | !3!B2 c B A G | !1!F2 G A B G | !2!A6 |
+      !5!d2 !1!G A B c | !5!d2 G2 G2 | !3!e2 !1!c d e f | !5!g2 G2 G2 | !4!c2 d c B A | !3!B2 c B A G | !3!A2 !4!B !3!A !2!G !1!F | !2!G6 |]
+      V:LH
+      !5!G,6 | !3!B,6 | !2!C6 | !3!B,6 | !4!A,6 | !5!G,6 | !1!D6 | D6 |
+      G,6 | B,6 | C6 | B,6 | A,6 | G,6 | D6 | G,6 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:F#4, note:G4, note:A4, note:B4, note:C5, note:D5, note:E5, note:F#5, note:G5, note:G3, note:A3, note:B3, note:C4, note:D4, role:rh, role:lh, rhythm:eighths, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

@@ -147,5 +147,17 @@ class CourseProgress {
   final String? next;
 
   NodeProgress operator [](String id) => nodes[id] ?? const NodeProgress(NodeState.locked);
+
+  /// Share of lesson steps with a star; tested-out lessons count as done.
+  double get completion {
+    var done = 0, total = 0;
+    for (final n in nodes.values) {
+      total += n.steps;
+      done += n.state == NodeState.done || n.state == NodeState.testedOut ? n.steps : n.stepsDone;
+    }
+    return total == 0 ? 0 : done / total;
+  }
+
+  bool get started => nodes.values.any((n) => n.stepsDone > 0);
   bool passed(String checkupId) => passedCheckups.contains(checkupId);
 }

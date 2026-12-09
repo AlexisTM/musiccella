@@ -139,6 +139,9 @@ class NativeSynth implements SoundSink {
 
   void setGain(double gain) => aiEngineSetGain(_engine, gain);
 
+  /// Room reverb wet level; 0 turns it off.
+  void setReverb(double wet) => aiEngineSetReverb(_engine, wet);
+
   void noteOnAtFrame(int pitch, int velocity, int atFrame, {int channel = 0}) {
     if (velocity <= 0) {
       noteOffAtFrame(pitch, atFrame, channel: channel);

@@ -1,0 +1,102 @@
+id: song-scarborough-fair
+title: "Scarborough Fair"
+summary: "An old English ballad in three-four time with a haunting, modal sound."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "An old ballad"
+    text: "Scarborough Fair uses only white keys but feels mysterious. It is built around D, in a mode called Dorian."
+    abc: |
+      X:1
+      T:An old ballad
+      M:3/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:Ddor
+      V:RH
+      !1!D2 D | !5!A2 A | !2!E F E | !1!D3 |]
+      V:LH
+      [D,A,]3 | [D,A,]3 | [D,A,]3 | [D,A,]3 |]
+    play: []
+    accompany: [rh, lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "First and second lines"
+    text: "Thumb on D. For the second line, move your hand up so finger 2 plays A."
+    abc: |
+      X:1
+      T:First and second lines
+      M:3/4
+      L:1/4
+      Q:1/4=76
+      K:Ddor
+      !1!D2 D | !5!A2 A | !2!E !3!F !2!E | !1!D3 | z !2!A !4!c | !5!d2 !4!c | !2!A !3!B !1!G | !2!A3 |]
+    play: [rh]
+    accompany: []
+    skills: [note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, note:D5, role:rh, interval:fifth, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Third and fourth lines"
+    text: "Start up high on D and wander back down. The song ends where it began."
+    abc: |
+      X:1
+      T:Third and fourth lines
+      M:3/4
+      L:1/4
+      Q:1/4=76
+      K:Ddor
+      z2 !5!d | d2 d | !4!c2 !2!A | A !1!G !3!F | !2!E !1!C2 | !1!D2 !5!A | !4!G2 !3!F | !3!E !2!D !1!C | !2!D3 |]
+    play: [rh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:C5, note:D5, role:rh, interval:second, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Open fifth drone"
+    text: "Your left hand holds D and A together. Pinky on D, thumb on A."
+    abc: |
+      X:1
+      T:Open fifth drone
+      M:3/4
+      L:1/4
+      Q:1/4=80
+      K:Ddor clef=bass
+      [!5!D,!1!A,]3 | [D,A,]3 | [D,A,]2 [D,A,] | [D,A,]3 | [!5!C,!1!G,]3 | [D,A,]3 | [C,G,]2 [C,G,] | [D,A,]3 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, note:G3, note:A3, role:lh, interval:fifth, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+  - kind: song
+    title: "Scarborough Fair"
+    text: "Parsley, sage, rosemary and thyme. Play it slow and let it ring."
+    abc: |
+      X:1
+      T:Scarborough Fair
+      M:3/4
+      L:1/4
+      Q:1/4=80
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:Ddor
+      V:RH
+      !1!D2 D | !5!A2 A | !2!E !3!F !2!E | !1!D3 | z !2!A !4!c | !5!d2 !4!c | !2!A !3!B !1!G | !2!A3 |
+      z2 !5!d | d2 d | !4!c2 !2!A | A !1!G !3!F | !2!E !1!C2 | !1!D2 !5!A | !4!G2 !3!F | !3!E !2!D !1!C | !2!D3 |]
+      V:LH
+      [!5!D,!1!A,]3 | [D,A,]3 | [D,A,]3 | [D,A,]3 | [D,A,]3 | [D,A,]3 | [!5!C,!1!G,]3 | [D,A,]3 |
+      [D,A,]3 | [D,A,]3 | [D,A,]3 | [D,A,]3 | [C,G,]3 | [D,A,]3 | [C,G,]3 | [C,G,]3 | [D,A,]3 |]
+    play: [rh, lh]
+    accompany: []
+    skills: [note:C4, note:D4, note:E4, note:F4, note:G4, note:A4, note:B4, note:C5, note:D5, note:C3, note:D3, note:G3, note:A3, role:rh, role:lh, interval:fifth, rhythm:dotted]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1

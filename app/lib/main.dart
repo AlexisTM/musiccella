@@ -11,6 +11,8 @@ import 'state/providers.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+  // Bars come back on an edge swipe and hide again by themselves.
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   final device = await DeviceInfo.load();
   // No touch on TV, so focus must always be visible.
   if (device.tv) FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;

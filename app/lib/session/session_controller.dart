@@ -413,12 +413,6 @@ class SessionController extends ChangeNotifier {
     }
   }
 
-  void tapPad() {
-    final now = _ref.read(clockHubProvider).now();
-    _userInput(NoteInput.onset(at: now, source: touchSource));
-    _sound.scheduleClick(now);
-  }
-
   void _onFeedback(FeedbackEvent e) {
     switch (e) {
       case NoteJudged(:final verdict):
@@ -520,7 +514,7 @@ class SessionController extends ChangeNotifier {
         !(piece.step.hideNotes && earPhase == 2) && (hv == HighlightVirtual.expected || hv == HighlightVirtual.both);
     final showPressed = hv == HighlightVirtual.pressed || hv == HighlightVirtual.both;
     final next = KeyHighlights(
-      expected: showExpected ? {for (final p in expected) p: roleColour(_roleOfExpected(p))} : const {},
+      expected: showExpected ? {for (final p in s.cuedPitches) p: roleColour(_roleOfExpected(p))} : const {},
       pressed: showPressed ? {...s.pressedPitches, ..._touchDown} : const {},
       flash: {for (final e in _flash.entries) e.key: e.value.$1},
     );

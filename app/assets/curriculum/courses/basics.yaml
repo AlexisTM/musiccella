@@ -1,5 +1,6 @@
-id: piano-basics
-title: "Piano Basics"
+id: basics
+title: "Basics"
+summary: "Notes, both hands, first rhythms and chords."
 lanes:
   - id: notes
     title: "Notes"

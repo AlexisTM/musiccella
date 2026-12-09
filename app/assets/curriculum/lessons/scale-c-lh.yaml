@@ -1,0 +1,82 @@
+id: scale-c-lh
+title: "C major scale, left hand"
+summary: "Climb from low C to middle C with your left hand, crossing finger 3 over."
+config:
+  staff: true
+  fallingNotes: true
+  visualizer: true
+  noteNames: letters
+  fingering: true
+steps:
+  - kind: intro
+    title: "Left hand scale"
+    text: "Pinky starts on low C and walks up to the thumb on G. Then finger 3 crosses over to A."
+    abc: |
+      X:1
+      T:Left hand scale
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      !5!C, !4!D, !3!E, !2!F, | !1!G, !3!A, !2!B, !1!C | C4 |]
+    play: []
+    accompany: [lh]
+    staffRoles: [lh]
+    skills: []
+    stars: [0.6, 0.8, 0.95]
+  - kind: discover
+    title: "Finger 3 crosses over"
+    text: "Going up, 3 hops over the thumb. Going down, the thumb tucks under after A."
+    abc: |
+      X:1
+      T:Finger 3 crosses over
+      M:4/4
+      L:1/4
+      Q:1/4=66
+      K:C clef=bass
+      !5!C, !4!D, !3!E, !2!F, | !1!G,4 | !1!G, !3!A, !2!B, !1!C | C4 | !1!C !2!B, !3!A, !1!G, | G,4 | !1!G, !2!F, !3!E, !4!D, | !5!C,4 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, note:C4, role:lh, interval:second]
+    stars: [0.6, 0.8, 0.95]
+  - kind: drill
+    title: "Left hand runs"
+    text: "Slow and even first. The crossing should sound just like the other notes."
+    abc: |
+      X:1
+      T:Left hand runs
+      M:4/4
+      L:1/8
+      Q:1/4=66
+      K:C clef=bass
+      !5!C,2 !4!D,2 !3!E,2 !2!F,2 | !1!G,2 !3!A,2 !2!B,2 !1!C2 | C2 B,2 A,2 !1!G,2 | F,2 E,2 D,2 C,2 | !5!C,D, E,F, !1!G,!3!A, B,C | CB, A,!1!G, F,E, D,C, | C,2 E,2 G,2 C2 | C,8 |]
+    play: [lh]
+    accompany: []
+    staffRoles: [lh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, note:C4, role:lh, interval:second, rhythm:eighths]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
+    tempoScale: 0.8
+  - kind: song
+    title: "Climbing Bass"
+    text: "Your scale becomes the bass line. The app sings the tune on top."
+    abc: |
+      X:1
+      T:Climbing Bass
+      M:4/4
+      L:1/4
+      Q:1/4=72
+      %%score {RH | LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      K:C
+      V:RH
+      e4 | d2 e2 | c4 | d2 c2 | e2 g2 | e2 c2 | d4 | c4 |]
+      V:LH
+      !5!C, D, E, F, | !1!G, !3!A, B, C | !1!C B, A, !1!G, | F, E, D, C, | C, E, G, C | C G, E, C, | D, F, E, D, | C,4 |]
+    play: [lh]
+    accompany: [rh]
+    skills: [note:C3, note:D3, note:E3, note:F3, note:G3, note:A3, note:B3, note:C4, role:lh, interval:second, interval:third]
+    stars: [0.6, 0.8, 0.95]
+    countInBars: 1
