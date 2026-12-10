@@ -204,6 +204,7 @@ abstract final class ScoreCodec {
       if (e.beam != BeamRole.none) 'beam': e.beam.name,
       if (e.tuplet != null) 'tup': e.tuplet!.toJson(),
       if (e.stem != null) 'stem': e.stem!.name,
+      if (e.lyrics.isNotEmpty) 'lyr': [for (final l in e.lyrics) l.toJson()],
     },
     Rest() => {
       'rest': true,
@@ -252,6 +253,7 @@ abstract final class ScoreCodec {
       beam: j['beam'] == null ? BeamRole.none : BeamRole.values.byName(j['beam'] as String),
       tuplet: tup,
       stem: j['stem'] == null ? null : StemDirection.values.byName(j['stem'] as String),
+      lyrics: [for (final l in (j['lyr'] as List? ?? const []).cast<JsonMap>()) Lyric.fromJson(l)],
     );
   }
 

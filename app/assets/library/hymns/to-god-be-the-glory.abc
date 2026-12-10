@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/To_God_Be_the_Glory-To_God_Be_the_Glory.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:To God Be the Glory
 C:William Howard Doane
 M:3/4
@@ -13,15 +13,24 @@ V:RH clef=treble
 V:LH clef=bass
 K:Ab
 V:RH
-[CE] | [CE-] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] [DE] [EB] |
+[CE] | [CE] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] [DE] [EB] |
+w: To God * be the glor- y, great things He has
 [Ec]2 [Ec] | [Fd] [DF] [Ed] | [Ec] [EA] [Ec] | [=Dc] [DB] [DF] |
-[EB]2 [DE] | [CE-] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] E [EB] |
+w: done; So loved He the world that He gave us His
+[EB]2 [DE] | [CE] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] E [EB] |
+w: Son Who yield- * ed His life an a- tone- ment for
 [Ec]2 [_Gc] | [Fe] [Fd] [FB] | [EA] [EG] [EA] | [Ec] [Ec] [DB] |
+w: sin, And o- pened the life gate that all may go
 [CA]2 [Ec]3/4 [Ed]/4 | [Ee]2 [Ac]3/4 [Gd]/4 | [Ae]2 [Ee]3/4 [Ec]/4 | [EA] [EB] [Ec] |
+w: in. Praise the Lord, praise the Lord, Let the earth hear His
 [EB]2 [EB]3/4 [Ec]/4 | [Ed]2 [EB]3/4 [Ec]/4 | [Ed]2 [Ed]/2 [EA]/2 | [Ee] [Ee] [Ed] |
-[Ec]2 [DE] | [CE-] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] E [EB] |
+w: voice! Praise the Lord, praise the Lord, Let the peo- ple re-
+[Ec]2 [DE] | [CE] E [DF]/2 [DG]/2 | [CA] [CE] [EA] | [EB] E [EB] |
+w: joice! O come * to the Fa- ther, through Je- sus the
 [Ec]2 [_Gc] | [Fe] [Fd] [FB] | [EA] [EG] [EA] | [Ec] [Ec] [DB] |
+w: Son, And give Him the glor- y, great things He has
 [CA]2 |]
+w: done.
 V:LH
 [A,,A,] | [A,,A,-] [C,A,] [E,G,]/2 E,/2 | [A,,E,] [A,,A,] [C,E,] | [E,G,] [E,G,] [E,G,] |
 [A,,A,]2 [A,,A,] | [D,A,] [D,A,] [D,A,] | [A,,A,] [C,A,] [A,,A,] | [B,,F,] [B,,F,] [B,,-B,]/2 [B,,A,]/2 |

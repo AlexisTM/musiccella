@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/48", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/48&oldid=15114241).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/48&oldid=15114241
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Pussy Cat, Pussy Cat
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+cAF cAF | ccc c3 | GEC GEC | GGG G3 |
+w: Pus-sy cat, pus-sy cat, where have you been? I've been to Lon-don to vis-it the Queen.
+FGA FGA | ABc d2d | dcB AGF | EDC Azz |]
+w: Pus-sy cat, pus-sy cat, what did you there? I fright-en'd a lit-tle mouse un-der the chair.
+V:LH
+[F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [F,,C,A,]3 | [C,E,G,]3 [C,E,G,]3 | [C,E,G,]3 [C,E,G,]3 |
+[F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [B,,D,F,]3 | [B,,D,F,]3 [F,,C,A,]3 | [F,,C,A,]6 |]

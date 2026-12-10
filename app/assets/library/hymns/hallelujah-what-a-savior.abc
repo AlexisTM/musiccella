@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Hallelujah_What_a_Savior-Hallelujah_What_a_Savior.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Hallelujah, What a Savior
 C:Philip Paul Bliss
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:C
 V:RH
 [EG] [EG] [EG] [CE] | [Ec] [Ec] [EB-] [DB] | [CA] [CA] G [Ac] | [GB] [^FA] G2 |
+w: Man of Sor- rows! what a name * For the Son of God, who came
 [EG] [EG] [EG] [CE] | [Ec] [Fc] [Ec] [Gc]3/4 [Gd]/4 | [Ge]2 [Fd] [Ec]3/4 [EA]/4 | [FA]2 [EG]2 |]
+w: Ru- ined sin- ners to re- claim. Hal- le- lu- jah! What a Sa- vior!
 V:LH
 [C,C] [C,C] [C,C] [C,G,] | A, A, [E,^G,]2 | [F,A,] [F,C] [E,C] [C,E] | [D,D] [D,C] [G,,B,]2 |
 [C,C] [C,C] [C,C] [C,G,] | [C,G,] [C,A,] [C,G,] [E,C]3/4 [G,B,]/4 | C2 [G,B,] [A,C]3/4 [A,C]/4 | [F,C]2 [C,C]2 |]

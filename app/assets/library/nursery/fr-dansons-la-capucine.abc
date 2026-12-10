@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Dansons la capucine" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Dansons_la_capucine&oldid=241728621).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Dansons_la_capucine&oldid=241728621
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Dansons la capucine (French, Let Us Dance the Capucine)
+C:Traditional (words by Jean-Baptiste Clément)
+M:2/4
+L:1/8
+Q:1/4=90
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 G G | c c A A | F2 G G | c c A2 |
+w: Dan-sons la ca-pu-ci-ne Y'a pas de pain chez nous!
+F2 G G | c c A A | F2 G G | c c F2 | c4 |]
+w: Y'en a chez la voi-si-ne Mais ce n'est pas pour nous. Youh!
+V:LH
+[F,,C,]4 | [F,,C,]4 | [F,,C,]4 | [F,,C,]4 |
+[F,,C,]4 | [F,,C,]4 | [F,,C,]4 | [F,,C,]4 | [F,,C,]4 |]

@@ -1,0 +1,31 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXXXVIII, p. 230; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=248
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Engeltje Gabriel (Flemish, Little Angel Gabriel)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c d c B A B | c2 c G2 z | c2 c B A B | c2 c G2 z |
+w: En-gel-tje en-gel-tje Ga-bri-ël, gij woont zoo ver van mijn kas-teel,
+c2 c B2 B | c3 G3 | c2 c B2 c | c3 G3 |
+w: mijn kas-teel al-lee-ne. Breng m'een koek-je klee-ne
+c2 c B2 c | d3 z3 | c c c B A B | d3 z3 |
+w: en een koek-je groot, leg het in Ma-ri-as schoot.
+c c c B2 B | c2 c G2 z | c c c B2 B | c2 c G2 G |
+w: Ma-ri-a zal het beu-te-ren, Je-su-tje zal het sneu-ke-len en
+f2 f e f e | e f e/2 e/2 d d d | c3 |]
+w: al de klee-ne kin-ders gaan er een beet-tje van hen.
+V:LH
+C,3 G,,3 | C,6 | C,3 G,,3 | C,6 |
+C,3 G,,3 | C,6 | C,3 G,,3 | C,6 |
+C,3 G,,3 | G,,6 | C,3 G,,3 | G,,6 |
+C,3 G,,3 | C,6 | C,3 G,,3 | C,6 |
+F,,3 C,3 | C,3 G,,3 | C,3 |]

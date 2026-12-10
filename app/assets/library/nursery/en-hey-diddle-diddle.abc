@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Hey Diddle Diddle" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Hey_Diddle_Diddle&oldid=1390387398).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Hey_Diddle_Diddle&oldid=1390387398
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Hey Diddle Diddle
+C:James William Elliott
+M:6/8
+L:1/8
+Q:3/8=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+AAA ABc | GGG GFG | A2A ABc | G3- GzA |
+w: Hey! did-dle, did-dle, the cat and the fidd-le, the cow jumped o-ver the moon; the
+BBB Bcd | c2A FGA | C2C CDE | F3- Fzz |]
+w: lit-tle dog laughed _ to see such sport, and the dish ran af-ter the spoon.
+V:LH
+F,,3 F,,3 | C,3 C,3 | F,,3 F,,3 | C,3 C,3 |
+B,,3 B,,3 | F,,3 F,,3 | F,,3 C,3 | [F,,C,A,]6 |]

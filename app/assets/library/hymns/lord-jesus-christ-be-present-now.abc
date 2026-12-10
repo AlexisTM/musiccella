@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Gospel_Shows_The_Fathers_Grace-Herr_Jesu_Christ_Dich_Zu_Uns_Wend.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Lord Jesus Christ, Be Present Now (Herr Jesu Christ, dich zu uns wend)
 C:Cantionale Germanicum
 M:6/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:F
 V:RH
 [CF]2 | [FA]2 [Gc] [FA]2 [EG] | [FA] [F=B] [Ec]2 [Fd]2 | [Fc]2 [FA] [EG]2 [CF] |
+w: The Gos- pel shows the Fa- ther's grace, Who sent his Son to
 [DF] [CE] [CF]2 [EG]2 | [FA]2 [FA] [EG]2 [Ec] | [Dc] [D=B] [Ec]2 [CA]2 | [DB]2 [FA] [EG]2 [DF] |
+w: save our race, Pro- claims how Je- sus lived and died That man might thus be
 [DF] [CE] [CF]2 |]
+w: jus- ti- fied.
 V:LH
 [F,A,]2 | [F,C]2 [E,C] [F,C]2 [C,C] | [F,C] [D,F,] [C,G,]2 [B,,B,]2 | [F,A,]2 [F,C] [C,C]2 [A,,F,] |
 [B,,B,] [C,G,] [F,,A,]2 [C,C]2 | [F,C]2 [F,C] [C,C]2 [C,G,] | G, [G,,G,] [C,G,]2 F,2 | [B,,F,]2 [F,,C] [C,C]2 [D,A,] |

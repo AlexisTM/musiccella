@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Loup y es-tu ? (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Loup_y_es-tu_%3F_%28chanson%29&oldid=236129952).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Loup_y_es-tu_%3F_%28chanson%29&oldid=236129952
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Promenons-nous dans les bois (French, Wolf, Are You There?)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A A | F2 A A | F2 A A | F C A A | F2 F F |
+w: Prom'-nons-nous dans les bois, pen-dant que le loup y'est pas. Si le
+F2 F2 | G2 F F | G2 c2 | F2 F F |
+w: loup y'é-tait, il nous man-ge-rait, mais comm'
+F2 F2 | G2 F F | G2 c2 | F2 c c |
+w: il y'est pas, il nous mang'-ra pas. Loup, y'es-
+c2 c c | c2 c c | c2 z2 |]
+w: tu? Que fais-tu? M'en-tends-tu?
+V:LH
+z2 | F,,4 | F,,4 | F,,4 | F,,4 |
+F,,4 | C,4 | C,4 | F,,4 |
+F,,4 | C,4 | C,4 | F,,4 |
+F,,4 | C,4 | F,,4 |]

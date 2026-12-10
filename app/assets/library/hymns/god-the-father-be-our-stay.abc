@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/God_The_Father_Be_Our_Stay-Gott_Der_Vater_Wohn_uns_bei.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:God the Father, Be Our Stay (Gott der Vater wohn uns bei)
 C:Traditional German
 M:4/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:D
 V:RH
 [FA] [FA] [FB] [Ac] | [Dd] [B,d] [Cc] [EB] | [Fd] [FA] [DF] [DG] | [DF] [CE] D2 |
+w: God the Fa- ther, be our Stay, When hell's dread pow'rs as- sail * us;
 [FA] [FA] [FB] [Ac] | [Dd] [B,d] [Cc] [EB] | [Fd] [FA] [DF] [DG] | [DF] [CE] D2 |
+w: Cleanse us from our sins, we pray, Nor in our last hour fail * us.
 [A,D] [A,E] [A,F] [B,F] | [M:6/4] [B,D] [CE] [DF]3/2 [Fd]/2 [Ac] [Ad] | [Ge]3/2 [Dd]/2 [E-c] [EB] [CA]3/2 [A,D]/2 | [M:4/4] [DA] [Fd] [Fc] [CA] |
+w: Keep us from the E- vil One; Firm in the faith a- bid- * ing, In Christ our Sa- vior
 [M:6/4] [E-B]3/4 [E-A]/4 [EG] [^DF]3/2 [B,E]/2 [=DF] [DF] | [M:4/4] [CA]3/2 [EG]/2 [DF] [CE] | [M:3/4] [A,D]2 z | [M:4/4] [B,D] [B,E] [DF] [A,F] |
+w: hid- * * ing, And heart- i- ly con- fid- * ing. Let us put God's
 [M:6/4] [B,D] [B,E] [DF]3/2 [Ad]/2 [Ac] [Fd] | [Ge-]3/4 [Ae-]/4 [B-e]/2 [Bd]/2 [A-c] [AB-]/2 [^GB]/2 [EA]3/2 D/2 | [M:4/4] [FA] [Dd] [A,c] [DA] | [M:6/4] [E-B]3/4 [EA]/4 [CG] [DF]3/2 [CE]/2 [DF] [DF] |
+w: ar- mor on: With all true Christ- * * ians run- * * ning Our heav'n- ly race and shun- * * ning The de- vil's
 [M:4/4] [CA-] [A,-A]/2 [A,G]/2 [A,-F] [A,E] | [M:3/4] [A,D]2 z | [M:4/4] [A,D] [A,E] [A,F] [B,F] | [M:6/4] [B,D] [CE] [DF]3/2 [B,G]/2 [A,A-] [A,-A]/2 [A,G]/2 |
+w: wiles * and cun- * ning. A- men, A- men, this be done, So sing * we,
 [M:4/4] [A,F] [B,G] [A,F] [A,E] | [A,D]4 |]
+w: Hal- le- lu- * jah!
 V:LH
 [D,D] [D,D] [B,,D] [A,,C] | [G,,B,] [B,,F,] [A,,A,] [E,G,] | [B,,F,] [D,F,] [D,A,] [G,,B,] | [A,,A,]2 [D,F,]2 |
 [D,D] [D,D] [B,,D] [A,,C] | [G,,B,] [B,,F,] [A,,A,] [E,G,] | [B,,F,] [D,F,] [D,A,] [G,,B,] | [A,,A,]2 [D,F,]2 |

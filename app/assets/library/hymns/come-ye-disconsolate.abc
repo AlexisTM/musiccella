@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Come_Ye_Disconsolate-Consolator_Webbe.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Come, Ye Disconsolate (Consolator)
 C:Samuel Webbe
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 [CG]2 [CE] C | [CA]3/2 [CG]/2 [CG]2 | [C-F]3/2 [CG]/2 [CA] [FB] | [Ec]2 [CG] z |
+w: Come, ye dis- con- so- late, wher- * 'er ye lan- guish;
 [CE]2 [CE] [CE] | [CF]3/2 [CF]/2 [CA]2 | [B,G]2 [C^F] [CF] | [B,G]2 z2 |
+w: Come to the mer- cy seat, fer- vent- ly kneel.
 [Ec]2 [^DB] [DA] | [EG]3/2 [CF]/2 [CE]2 | [Ec]2 [F-d]/2 [Fc]/2 [C-B]/2 [CA]/2 | [CG]2 [CE] z |
+w: Here bring your woun- ded hearts, here tell * your * an- guish;
 [E-G] [Ee] [Ce] [Cc] | [Cc] [FA]2 [DF] | [CE]2 [B,D]3/2 C/2 | C4 |]
+w: Earth * has no sor- row that Heav'n can- not heal.
 V:LH
 [C,E,]2 [C,G,] [C,E,] | [C,F,]3/2 [C,E,]/2 [C,E,]2 | [C,-A,]3/2 [C,E,]/2 [C,F,] [C,D,] | [C,G,]2 [C,E,] z |
 [C,G,]2 [C,G,] [_B,,G,] | [A,,F,]3/2 [A,,F,]/2 [F,,F,]2 | D,2 [D,A,] [D,A,] | [G,,G,]2 z2 |

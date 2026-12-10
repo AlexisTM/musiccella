@@ -102,6 +102,26 @@ List<String> check(String path) {
       }
     }
   }
+  var placed = 0;
+  for (final p in score.parts) {
+    for (final st in p.staves) {
+      for (final m in st.measures) {
+        for (final v in m.voices) {
+          for (final e in v.elements) {
+            if (e is Chord) placed += e.lyrics.length;
+          }
+        }
+      }
+    }
+  }
+  if (abc) {
+    final written = RegExp(r'^w:(.*)$', multiLine: true)
+        .allMatches(text)
+        .expand((m) => m[1]!.replaceAll(r'\-', 'x').split(RegExp(r'[\s\-|_*]+')))
+        .where((t) => t.trim().isNotEmpty)
+        .length;
+    if (written > placed) problems.add('$name: ${written - placed} lyric syllables found no note to sit on');
+  }
   final notes = [for (final p in score.parts) ...p.notes];
   if (notes.isEmpty) problems.add('$name: no notes');
   for (final n in notes) {
@@ -116,7 +136,8 @@ List<String> check(String path) {
   _stats[name] = (bpm: bpm, complexity: c.score);
   stdout.writeln(
     '${problems.isEmpty ? 'ok  ' : 'BAD '} $name: ${score.measures.length} bars, ${score.parts.length} parts, $staves staves, '
-    '${notes.length} notes, ${bpm.round()} bpm, complexity ${c.score} (${c.difficulty.name})',
+    '${notes.length} notes${placed > 0 ? ', $placed syllables' : ''}, ${bpm.round()} bpm, '
+    'complexity ${c.score} (${c.difficulty.name})',
   );
   return problems;
 }

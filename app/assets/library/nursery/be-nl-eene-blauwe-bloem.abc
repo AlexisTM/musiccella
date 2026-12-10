@@ -1,0 +1,31 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLIX; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=259-260
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Eene blauwe bloem (Flemish, A Blue Flower (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G G G G | d d d d2 d | d2 d e2 e | d3 B z2 |
+w: 'k~Heb hier een' blau-we bloem in mijn hand, aan wien zal ik ze ge-ven?
+G A G G A G | d d d d2 d | d2 d e2 e | d3 B z2 |
+w: Geef z'aan de doch-ter die nef-fens u staat, op dat ze lang zou le-ven.
+B3 G3 | B3 G3 | G2 A B2 c | d d d e2 c |
+w: Dans en spring, en ga daar uit de mid-del en kus daar
+B3 A3 | G3 B2 B | B2 A B2 c | d3 g2 d |
+w: ee-_ ne, kus daar een' die u aan-staat, dat ze
+d2 c B B A | G3 z3 |]
+w: naar de rech-ter-hand gaat.
+V:LH
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, |
+G,, D, B, D, A, F, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, |
+D, A, F, G,, D, B, | G,, D, B, [G,,D,]3 |]

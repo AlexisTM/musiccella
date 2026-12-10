@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLIV, p. 236; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=254
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De goddelijken boom (Flemish, The Holy Tree (a ring dance round a tree))
+C:Traditional
+M:2/2
+L:1/8
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G G | c2 c c c2 B c | d c B A G2 A B | c2 c2 c2 B c | d4 G2 A B |
+w: En de boom en de boom en de god-de-lij-ke boom, en de boom die staat in _ d'eer-de, en er
+c2 c2 d c B c | d4 G2 G G | c2 c c c2 B c | d c B A G2 A B |
+w: rijd een man-ne-tje te peer-de. En de boom en de boom en de god-de-lij-ke boom, en de
+c2 c2 c2 B c | d4 G2 A B | c2 c2 d c B c | d4 G2 z2 |]
+w: boom die staat in _ d'eer-de, en er rijd een man-ne-tje te peer-de.
+V:LH
+z2 | C, G, E, G, C, G, E, G, | G,, D, B, D, G,, D, B, D, | C, G, E, G, C, G, E, G, | G,, D, B, D, G,, D, B, D, |
+C, G, E, G, G,, D, B, D, | G,, D, B, D, C, G, E, G, | C, G, E, G, C, G, E, G, | G,, D, B, D, G,, D, B, D, |
+C, G, E, G, C, G, E, G, | G,, D, B, D, G,, D, B, D, | C, G, E, G, G,, D, B, D, | G,, D, B, D, [C,G,]4 |]

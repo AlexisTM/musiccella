@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Come_Holy_Spirit_Lord_Our_God-Komm_Heiliger_Geist_Herre_Gott.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Come, Holy Spirit, Lord Our God (Komm, Heiliger Geist)
 C:Traditional, Erfurt Enchiridion
 M:4/4
@@ -13,16 +13,26 @@ V:RH clef=treble
 V:LH clef=bass
 K:G
 V:RH
-[Gd]2 [Ge] [Gd] | [GB] [Fd] [FA]2 | [G-B] G- [GB] [G^c] | [Fd]2 G- [Gd] |
-[Ge]2 [G-d] [GB] | [F-d] [FA] G- [Gc] | [GB] [FA] [B,-G]/2 [B,E]/2 [DF] | [DG]2 G- G |
-[GA-] [F-A]/2 [FB]/2 [Gc]2 | [G-B]3/2 [G^c]/2 [Fd-] [Ed-]/2 [Dd]/2 | [EA] [D-F] [DG] [^CE] | D D D- D |
+[Gd]2 [Ge] [Gd] | [GB] [Fd] [FA]2 | [GB] G- [GB] [G^c] | [Fd]2 G- [Gd] |
+w: Come, Ho- ly Spi- * rit, Lord * * our God, * And
+[Ge]2 [G-d] [GB] | [F-d] [FA] G- [Gc] | [GB] [FA] [B,-G]/2 [B,E]/2 [DF] | [DG]2 G G |
+w: pour Thy * gifts * of * grace * * * a- broad; * Thy
+[GA-] [F-A]/2 [FB]/2 [Gc]2 | [G-B]3/2 [G^c]/2 [Fd-] [Ed-]/2 [Dd]/2 | [EA] [D-F] [DG] [^CE] | D D D D |
+w: faith- * * ful peo- * ple * * fill * with * bles- sing, * Love's
 [B,G-] [C-G] [CA-] [DA] | [D-B] [Dd]2 [Ec] | [D-B] [D-G] [DA]2 | [DB]4 |
-[Gd]2 [Ge] [Gd] | [GB] [Fd] [FA]2 | [G-B] G- [GB] [G^c] | [Fd]2 G- [Gd] |
-[Ge]2 [G-d] [GB] | [F-d] [FA] G- [Gc] | [GB] [FA] [B,-G]/2 [B,E]/2 [DF] | [DG]2 G- G |
-[GA-] [F-A]/2 [FB]/2 [Gc]2 | [G-B]3/2 [G^c]/2 [Fd-] [Ed-]/2 [Dd]/2 | [EA] [D-F] [DG] [^CE] | D D D- D |
+w: fire * their * hearts * po- ssess- * * ing.
+[Gd]2 [Ge] [Gd] | [GB] [Fd] [FA]2 | [GB] G- [GB] [G^c] | [Fd]2 G- [Gd] |
+w: O Lord, Thou by * Thy heav'n- * * ly Light * Dost
+[Ge]2 [G-d] [GB] | [F-d] [FA] G- [Gc] | [GB] [FA] [B,-G]/2 [B,E]/2 [DF] | [DG]2 G G |
+w: ga- ther * and * in * faith * * * u- nite * Through
+[GA-] [F-A]/2 [FB]/2 [Gc]2 | [G-B]3/2 [G^c]/2 [Fd-] [Ed-]/2 [Dd]/2 | [EA] [D-F] [DG] [^CE] | D D D D |
+w: all * * the world * a * * ho- * ly * na- tion * To
 [B,G-] [C-G] [CA-] [DA] | [D-B] [Dd]2 [Ec] | [DB-] [GB] [EA-] [CA] | [C-E] [CF] [B,G]2 |
+w: sing * to * Thee * with ex- * ul- * ta- * tion,
 z2 [DA]2 | [DB] [FA] [D-G]3/4 [DF]/4 [^CE] | D2 [FA]2 | [GB] [FA-]/2 [EA]/2 [DG]/2 E/2 [DF] |
+w: Hal- le- * lu- * * jah! Hal- le- * * lu-
 [DG]4 |]
+w: jah!
 V:LH
 [G,B,]2 [C,C] [G,B,] | [G,D-] [D,D] [D,D]2 | [G,-D] [G,-B,] [G,D] [E,E] | [D,A,]2 [G,B,]2 |
 [C,C]2 [G,-B,] [G,D] | [D,-D]3/2 [D,C]/2 [E,-B,] [E,E-]/2 [F,E]/2 | [G,D-] [D,-D]/2 [D,C]/2 [E,-B,]/2 [E,G,]/2 [D,A,] | [G,,B,]2 [G,B,]2 |

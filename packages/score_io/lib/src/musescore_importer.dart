@@ -797,6 +797,19 @@ class _StaffReader {
     if (stem == 'up') e.stem = StemDirection.up;
     if (stem == 'down') e.stem = StemDirection.down;
     if (rest) return e;
+    for (final l in c.kids('Lyrics')) {
+      final text = _flatText(l.child('text')).trim();
+      final verse = (l.intOf('no') ?? 0) + 1;
+      if (text.isEmpty || e.lyrics.any((x) => x.verse == verse)) continue;
+      e.lyrics.add(
+        Lyric(
+          text,
+          verse: verse,
+          syllabic: Syllabic.values.asNameMap()[l.txt('syllabic')] ?? Syllabic.single,
+          extend: l.has('ticks') || l.has('ticks_f'),
+        ),
+      );
+    }
     for (final n in c.kids('Note')) {
       final pitch = n.intOf('pitch');
       if (pitch == null) continue;

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Lords_My_Shepherd-Marosa-Brother_James_Air.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Lord's My Shepherd (Brother James' Air)
 C:James Leith Macbeth Bain
 M:3/2
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 D2 | [DF] [FA] [Fd]2 [FA]2 | [GB] [Gd] [FA]2 [CG]2 | [DF] [B,D] [A,D]2 [A,C]2 |
+w: The Lord's my shep- herd I'll not want, He makes me down to
 [A,D]4 D2 | [DF] [FA] [Fd]2 [FA]2 | [GB] [Gd] [FA]2 [CG]2 | [DF] [B,D] [A,D]2 [A,C]2 |
+w: lie In pas- tures green He lead- eth me The qui- et wa- ters
 [A,D]4 [CE]2 | [DF] [B,D] !fermata![A,D]2 [CE]2 | [DF] [B,D] !fermata![A,D]2 [CE]2 | [DF] [CA] [Dd]2 [DGd]2 |
+w: by. He lead- eth me, He lead- eth me, The qui- et wa- ters
 [Fd]4 D2 | [DF] [FA] [Fd]2 [FA]2 | [GB] [Gd] [FA]2 [CG]2 | [DF] [B,D] [A,D]2 [A,C]2 |
+w: by, In pas- tures green He lead- eth me The qui- et wa- ters
 [A,D]6 |]
+w: by.
 V:LH
 [D,F,]2 | [D,A,] [D,D] [D,D]2 [D,D]2 | [G,,D] [B,,D] [D,D]2 [E,A,]2 | [D,A,] [G,,B,] [A,,F,]2 [A,,G,]2 |
 [D,F,]4 [D,F,]2 | [D,A,] [D,D] [D,D]2 [D,D]2 | [G,,D] [B,,D] [D,D]2 [E,A,]2 | [D,A,] [G,,B,] [A,,F,]2 [A,,G,]2 |

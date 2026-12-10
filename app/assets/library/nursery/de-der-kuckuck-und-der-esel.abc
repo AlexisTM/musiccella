@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Der Kuckuck und der Esel" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Der_Kuckuck_und_der_Esel&oldid=262888666).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Der_Kuckuck_und_der_Esel&oldid=262888666
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Der Kuckuck und der Esel (German, The Cuckoo and the Donkey)
+C:Carl Friedrich Zelter
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c2 | A2 c2 A2 c2 | B2 B2 z2 B2 | G2 B2 G2 B2 | A4 z2 c B |
+w: Der Ku-ckuck und der E-sel, die hat-ten gro-ßen Streit, wer _
+A2 A2 A2 A2 | B2 B2 z2 B A | G2 G2 G2 G2 | A2 A2 z2 F2 |
+w: wohl am bes-ten sän-ge, wer _ wohl am bes-ten sän-ge zur
+F2 G2 A2 B2 | c3 d c2 B2 | A2 A2 G2 G2 | F4 z2 |]
+w: schö-nen Mai-en-zeit, _ _ zur schö-nen Mai-en-zeit.
+V:LH
+z2 | [F,,C,]8 | [B,,F,]8 | [C,G,]8 | [F,,C,]4 [C,G,]4 |
+[F,,C,]8 | [B,,F,]4 [F,,C,]4 | [C,G,]8 | [F,,C,]8 |
+[F,,C,]8 | [F,,C,]4 [C,G,]4 | [F,,C,]4 [C,G,]4 | [F,,C,]4 F,,2 |]

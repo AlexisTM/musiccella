@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/My_Faith_Looks_Up_To_Thee-Olivet.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:My Faith Looks Up to Thee (Olivet)
 C:Lowell Mason
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:D
 V:RH
 [A,D]2 [DF] [DA] | [EA]3/2 [EG]/2 [DF]2 | [CE]2 [CE] [EG] | [EG]3/2 [DF]/2 [CE]2 |
+w: My faith looks up to Thee, Thou Lamb of Cal- va- ry,
 [DF]2 [CE] [DB] | [CA]4 | [DA]2 [DF] [DG] | [DA]3/2 [DB]/2 [DA]2 |
+w: Sa- vior di- vine! Now hear me while I pray,
 [DA]2 [DF] [DG] | [DA]3/2 [DB]/2 [DA-] [EA] | [Dd]2 [Ec] [EB] | [FA]3/2 [CG]/2 [DF] D |
+w: take all my guilt a- way, * O let me from this day be
 [DE]2 [CA]2 | D4 |]
+w: whol- ly Thine!
 V:LH
 [D,F,]2 [D,A,] [D,F,] | [C,A,]3/2 [C,A,]/2 [D,A,]2 | [A,,A,]2 [A,,A,] [A,,A,] | [C,A,]3/2 [D,A,]/2 [A,,A,]2 |
 [D,A,]2 [E,A,] [E,^G,] | [A,,G,]4 | [D,F,]2 D, [D,E,] | [D,F,]3/2 [D,G,]/2 [D,F,]2 |

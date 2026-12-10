@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Kingdom_Satan_Founded-Au_Meines_Herzens_Grunde-I_Doden_Jesus_Blunded-Jeg_Vil_Din_Pris_Udsjunge.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Kingdom Satan Founded (Auf meines Herzens Grunde)
 C:David Wolder
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [CF] | [CF] [Ec] [FA] [DF] | [C-F] [CA] [CG] [CA] | [Gc] [FB] [FA] [EG] |
+w: The king- dom Sa- tan foun- * ded Shall now be o- ver-
 [CF]2 z [CF] | [DF] [Cc] [CA] [CF-]/2 [=B,F]/2 | [CF] [DA] [EG] [EA] | [Fc] [GB-]/2 [FB]/2 [EA] [EG] |
+w: thrown, For Christ its fall hath * soun- * ded, And through His * pow'r a-
 F2 z [FA] | [EA] [Ec] [Fc] [FA] | [EG]2 z [DF] | [CA] [FB] [Ec] [DG] |
+w: lone Shall Sa- tan meet his doom, And be for aye con-
 [^CA-] [EA] [DF] [DA] | [Ec] [DB] [CA] [CF-]/2 [=B,F]/2 | [C-F] [CA] [CG] [CA] | [Cc] [DB-]/2 [EB]/2 [FA] [EG] |
+w: foun- * ded; He from the souls he * woun- * ded Shall flee in * fear and
 [CF]2 z |]
+w: gloom.
 V:LH
 [F,,A,] | [A,,A,] [G,,B,] [A,,C] [B,,B,] | [C,-A,] [C,F,] [C,E,] F, | [E,-G,]/2 [E,A,]/2 [D,B,] [C,C] [C,B,] |
 [F,A,]2 z [F,A,] | [D,A,] [E,G,] F, [D,-F,]/2 [D,G,]/2 | [C,A,] [=B,,F,] [C,E,] [C,C] | [A,,C] [B,,D] [C,C] [C,B,] |

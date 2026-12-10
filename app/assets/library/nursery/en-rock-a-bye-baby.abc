@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/30", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/30&oldid=15102880).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/30&oldid=15102880
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Rock-a-bye Baby
+C:Effie I. Canning
+M:6/8
+L:1/8
+Q:3/8=50
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E3/2G/e d2c | E3/2G/c B3 | F3/2G/f e2d | dcA G3 |
+w: Rock-a-bye, ba-by on the tree-top, When the wind blows the cra-dle will rock;
+E3/2G/e d2c | E3/2G/c B2A | Gcf ec2 | dAB c2z |]
+w: When the bough breaks the cra-dle will fall, _ Down will come ba-by, cra-dle and all.
+V:LH
+C, E, G, G,, B,, D, | C, E, G, G,, B,, D, | F,, A,, C, C, E, G, | G,, B,, D, G,, B,, D, |
+C, E, G, G,, B,, D, | C, E, G, G,, B,, D, | C, E, G, C, E, G, | [C,E,G,]6 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Hark_The_Voice_Of_Jesus_Calling-Galilean.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Hark, the Voice of Jesus Calling (Galilean)
 C:Joseph Barnby
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 [GB] A [GB] [Dd] | [Ec] [EA] [DG] [DF] | [B,G] [CE] D [DB] | [^CA] [CG] [DA]2 |
+w: Hark, the voice of Je- sus cal- ling, "Who will go and work to- day?
 [DB] [DA] [DB] [Gd-]/2 [Fd]/2 | [Ec] [EA] [DG] [CF] | [B,G] [CE] [CD] [B,B] | [CA-] [C-A]/2 [CG]/2 [B,G]2 |
+w: Fields are ripe and * har- vests wait- ing, Who will bear the sheaves * a- way?"
 [^CA-] [C-A]/2 [CB]/2 [DB] [EA] | [DA] [Dd] [E^c] [DB] | [^CA-] [G-A]/2 [GB]/2 [FA] [^Gd] | [Ad] [Ge] [Fd]2 |
+w: Long * and loud the Mas- ter calls us, Rich * re- ward He of- fers free;
 [GB] [FA] [GB] [_Fd] | [Ec] [EA] [DG] [CF] | [B,G] [A,E] [B,D] [GB] | [GA-] [FA]/2 G/2 G2 |]
+w: Who will an- swer, glad- ly say- ing, "Here am I, send me, * send me?"
 V:LH
 [G,D] [F,D] [G,D] [B,,G,] | [C,G,] [C,C] [D,B,] [D,A,] | [E,G,] [C,G,] [F,A,] G, | [E,G,] [A,,A,] [D,F,]2 |
 G, [D,F,] G, [B,,G,] | [C,G,] [C,C] [D,B,] [D,A,] | [E,G,] [C,G,] [F,A,] G, | [D,G,] [D,F,] G,2 |

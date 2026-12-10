@@ -1,0 +1,48 @@
+import 'notation.dart';
+import 'score.dart';
+import 'time.dart';
+
+/// One syllable at its performance time.
+class LyricEvent {
+  const LyricEvent(this.start, this.end, this.text, this.syllabic);
+  final Tick start;
+
+  /// Where the next syllable starts, or the end of the last note.
+  final Tick end;
+  final String text;
+  final Syllabic syllabic;
+
+  /// Begins a new word.
+  bool get wordStart => syllabic == Syllabic.single || syllabic == Syllabic.begin;
+
+  @override
+  String toString() => 'LyricEvent($start, $text)';
+}
+
+/// The syllables of [part] in playing order. A repeated passage takes the verse
+/// of its pass, and verse 1 when it has no other.
+List<LyricEvent> lyricEvents(Score score, PartId part) {
+  final notes = [...score.part(part).notes]..sort((a, b) => a.start - b.start);
+  final seen = <(Chord, int)>{};
+  final found = <(Tick, Tick, Lyric)>[];
+  for (final n in notes) {
+    final head = n.head;
+    if (head == null || n.ornament) continue;
+    final chord = score.index.chordOf(head);
+    if (chord == null || chord.lyrics.isEmpty || !seen.add((chord, n.pass))) continue;
+    final lyric =
+        chord.lyrics.where((l) => l.verse == n.pass).firstOrNull ??
+        (chord.lyrics.any((l) => l.verse > 1) ? null : chord.lyrics.first);
+    if (lyric == null || lyric.text.isEmpty) continue;
+    found.add((n.start, n.start + n.duration, lyric));
+  }
+  return [
+    for (var i = 0; i < found.length; i++)
+      LyricEvent(
+        found[i].$1,
+        i + 1 < found.length ? found[i + 1].$1 : found[i].$2,
+        found[i].$3.text,
+        found[i].$3.syllabic,
+      ),
+  ];
+}

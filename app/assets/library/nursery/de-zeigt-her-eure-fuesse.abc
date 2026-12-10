@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Zeigt her eure Füße" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Zeigt_her_eure_F%C3%BC%C3%9Fe&oldid=259522262).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Zeigt_her_eure_F%C3%BC%C3%9Fe&oldid=259522262
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Zeigt her eure Füße (German, Show Me Your Feet)
+C:Albert Methfessel
+M:4/4
+L:1/8
+Q:1/2=90
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D2 | G4 G2 B2 | G4 G2 D2 | G4 G2 B2 | A6 B2 |
+w: Zeigt her eu-re Fü-ße, zeigt her eu-re Schuh und
+A4 B2 ^c2 | d4 A2 B2 | A2 G2 F2 E2 | D6 D2 |
+w: se-het den flei-ßi-gen Wasch-_ frau-en zu. Sie
+G4 G2 B2 | G4 G2 D2 | G2 G2 G2 B2 | A6 B2 |
+w: wa-schen, sie wa-schen, sie wasch’n den gan-zen Tag. Sie
+A4 B2 ^c2 | d4 A2 B2 | A2 G2 F2 E2 | D6 |]
+w: wa-schen, sie wa-schen, sie wasch’n den gan-zen Tag.
+V:LH
+z2 | G,,2 [B,D]2 G,,2 [B,D]2 | G,,2 [B,D]2 G,,2 [B,D]2 | G,,2 [B,D]2 G,,2 [B,D]2 | D,2 [F,A,]2 G,,2 [B,D]2 |
+D,2 [F,A,]2 G,,2 [B,D]2 | G,,2 [B,D]2 D,2 [F,A,]2 | D,2 [F,A,]2 D,2 [F,A,]2 | G,,2 [B,D]2 G,,2 [B,D]2 |
+G,,2 [B,D]2 G,,2 [B,D]2 | G,,2 [B,D]2 G,,2 [B,D]2 | G,,2 [B,D]2 G,,2 [B,D]2 | D,2 [F,A,]2 G,,2 [B,D]2 |
+D,2 [F,A,]2 G,,2 [B,D]2 | G,,2 [B,D]2 D,2 [F,A,]2 | D,2 [F,A,]2 D,2 [F,A,]2 | D,2 [F,A,]2 D,2 |]

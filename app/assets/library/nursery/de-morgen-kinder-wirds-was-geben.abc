@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Morgen, Kinder, wird’s was geben" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Morgen%2C_Kinder%2C_wird%E2%80%99s_was_geben&oldid=272246378).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Morgen%2C_Kinder%2C_wird%E2%80%99s_was_geben&oldid=272246378
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Morgen, Kinder, wird’s was geben (German, Tomorrow, Children, Presents Come)
+C:Carl Gottlieb Hering
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G D E D | E/2 G/2 F/2 A/2 G D | B B/2 c/2 d B | c B A2 |
+w: Mor-gen, Kin-der, wird’s _ was _ ge-ben, mor-gen _ wer-den wir uns freu’n!
+G D E D | E/2 G/2 F/2 A/2 G D | B B/2 c/2 d B | c B A2 |
+w: Wel-che Won-ne, welch _ ein _ Le-ben wird in _ un-serm Hau-se sein!
+c c e e | A A d2 | G G c c | B/2 A/2 G/2 F/2 G2 |]
+w: Ein-mal wer-den wir noch wach, hei-ßa, dann ist Weih-_ nachts-_ tag!
+V:LH
+G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | A,,2 [C,E,]2 |
+C,2 [E,G,]2 | D,2 [F,A,]2 | C,2 [E,G,]2 | [G,,D,]4 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/I_Know_Whom_I_Have_Believed-I_Know_Whom_I_Have_Believed.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:I Know Whom I Have Believed
 C:James McGranahan
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Eb
 V:RH
 E | [EG]3/2 [EG]/2 [E-A]/2 [EG]/2 [B,-F]/2 [B,E]/2 | [Ec] [EB] [EB] [EG] | [GB]3/2 [GB]/2 [Ac]/2 [GB]/2 [FA]/2 [EG]/2 |
+w: I know not why * God's * won- drous grace To me He hath * made
 [DF]3 [FA] | [EG]3/2 [EG]/2 [E-A]/2 [EG]/2 [B,-F]/2 [B,E]/2 | [Ec] [EB] [EB] [EG] | [DB]3/2 [DB]/2 [D-c]/2 [DB]/2 [D-A]/2 [DF]/2 |
+w: known, Nor why, un- wor- * thy, * Christ in love Re- deemed me for * His
 E3 E/2 E/2 | [ce] [ce]3/2 [ce]/2 [Bd]/2 [Ac]/2 | [Ac] [GB]3/2 [GB]/2 [Ac]/2 [GB]/2 | [GB] [FA]3/2 [FA]/2 [GB]/2 [FA]/2 |
+w: own. But I know Whom I have be- liev- èd, And am per- sua- ded that He is
 [FA] [EG]2 E | [ce] [ce]3/2 [ce]/2 [Bd]/2 [Ac]/2 | [Ac] [GB]2 [GB]/2 [GB]/2 | [Fd]3/2 [Ac]/2 [Ad] [AB] |
+w: ab- le To keep that which I've com- mit- ted Un- to Him a- gainst that
 [Ge]3 |]
+w: day.
 V:LH
 [E,G,] | [E,B,]3/2 [E,B,]/2 [E,-C]/2 [E,B,]/2 [E,-A,]/2 [E,G,]/2 | [E,A,] [E,G,] [E,G,] [E,B,] | [E,E]3/2 [E,E]/2 [E,E] [D,B,-]/2 [E,B,]/2 |
 [B,,B,]3 [B,,B,] | [E,B,]3/2 [E,B,]/2 [E,-C]/2 [E,B,]/2 [E,-A,]/2 [E,G,]/2 | [E,A,] [E,G,] [E,G,] [E,B,] | [B,,B,]3/2 [B,,F,]/2 [B,,F,] [B,,-F,]/2 [B,,A,]/2 |

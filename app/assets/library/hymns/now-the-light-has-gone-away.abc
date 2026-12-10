@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Now_The_Light_Has_Gone_Away-Mude_Bin_Ich_Geh_Zur_Ruh.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Now the Light Has Gone Away (Müde bin ich)
 C:Traditional German
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:F
 V:RH
 [CF]3/2 [CF]/2 [CF] [CF] | [CE] [CF] [EG]2 | [EG] [EG] [EG] [EG] | F [EG] [FA]2 |
+w: Now the light has gone a- way; Fa- ther, lis- ten while I pray,
 [FA-] [F-A]/2 [FA]/2 [FA] [FA] | [EG] [_EF] [Dd]2 | [Fc] [FA] [Fc] [FB] | D [CE] [CF]2 |]
+w: Ask- * ing Thee to watch and keep And to send me qui- et sleep.
 V:LH
 [F,A,]3/2 [F,A,]/2 [F,A,] [A,C] | [G,B,] [F,A,] [C,C]2 | [C,C] [C,C] [C,C] [B,C] | [A,C] [G,C] [F,C]2 |
 [F,C] [F,C] [F,C] [F,C] | [F,B,] [F,A,] [B,,F,B,]2 | [C,A,] [C,C] [C,A,] [C,D] | [C,B,] [C,B,] [F,,A,]2 |]

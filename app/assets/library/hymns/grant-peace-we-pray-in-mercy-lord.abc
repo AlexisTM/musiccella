@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/In_These_Our_Days_So_Perilous-Verleih_uns_Frieden_Gnaediglich.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Grant Peace, We Pray, in Mercy, Lord (Verleih uns Frieden)
 C:Martin Luther
 M:4/4
@@ -14,11 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [DG]2 [DG] [DG] | [DF] [EG] [FB-]/4 [DB-]/4 [G-B]/2 [GA-]/2 [^FA]/2 | !fermata!G2 [GB]2 | [Ac] [Ec] [GB] [Gc] |
+w: In these our days so per- * * il- * ous, Lord, peace in mer- cy
 [Gd-] [^Fd-]/2 [Ed]/2 !fermata![Fd]2 | [Fd] [F-d] [Fc-]/2 [Fc]/2 [Fd] | [GB] [G-c] [GB] [^FA] | !fermata!G2 [DG] [DF] |
-[DG] [GB-]3/4 [FB]/4 [_Ec-]3/4 [Dc]/4 [CG] | [D-^F] [DG] !fermata![DG]2 | [F-c]2 [Fd] [Ac] | [G-B] G [DB] [_E-A]/2 [EG]/2 |
+w: send * * us; No God but * Thee can fight for * us, No God
+[DG] [GB-]3/4 [FB]/4 [_Ec-]3/4 [Dc]/4 [CG] | [D-^F] [DG] !fermata![DG]2 | [F-c]2 [Fd] [Ac] | [GB] G [DB] [_E-A]/2 [EG]/2 |
+w: but Thee * * * de- fend * us; Thou our * on- ly God and
 [DB]2 [_EG]2 | [DG]4 |]
+w: Sa- * vior.
 V:LH
 [G,B,]2 [G,B,] [B,,B,] | [D,A,] [C,C] [B,,D-]3/4 [C,D]/4 [D,D-]/2 [D,D]/2 | [G,,B,]2 [G,D]2 | [F,F] [A,C] [G,D] [_E,G,] |
 [D,-B,] [D,-A,]/2 [D,G,]/2 [D,A,]2 | [D,A,] [B,,B,] [F,A,] [D,A,] | [E,G,] [C,_E] [D,-D]3/2 [D,C]/2 | [G,,B,]2 [G,B,] [D,A,] |
 [G,-B,]3/4 [G,A,]/4 [_E,G,-]3/4 [D,G,]/4 [C,G,-]3/4 [D,G,]/4 [E,G,] | [D,A,] [G,,B,] [G,,B,]2 | [F,,A,]2 [B,,-B,]/2 [B,,-A,]/4 [B,,G,]/4 [F,,A,] | [G,,D-] [G,-D]/2 [G,-C]/2 [G,B,] [C,C] |
-G,- G,/2 [F,A,]/2 [_E,B,-]/2 [D,B,]/2 [C,C] | [G,,=B,]4 |]
+G, G,/2 [F,A,]/2 [_E,B,-]/2 [D,B,]/2 [C,C] | [G,,=B,]4 |]

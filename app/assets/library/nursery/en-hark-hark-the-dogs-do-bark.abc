@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/50", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/50&oldid=15108107).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/50&oldid=15108107
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Hark! Hark! The Dogs Do Bark
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c3 G2G | E2E G3 | ccc dcd | e3- e2z |
+w: Hark! hark! the dogs do bark, Beg-gars are com-ing to town;
+c2c G3 | E2E G2c | GAG ^F2G | E3 G3 |
+w: Some in jags, Some in rags, And some _ in vel-vet gowns; _
+G2G G3 | A2B c2d | edc BAB | c3- c2z |]
+w: Some in jags, Some in rags, And some _ in vel-_ vet gowns.
+V:LH
+C,3 C,3 | C,3 C,3 | C,3 G,,3 | C,3 C,3 |
+C,3 C,3 | C,3 C,3 | C,3 C,3 | C,3 C,3 |
+C,3 C,3 | F,,3 F,,3 | C,3 G,,3 | [C,E,G,]6 |]

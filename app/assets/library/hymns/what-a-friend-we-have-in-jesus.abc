@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/What_A_Friend_We_Have_In_Jesus-untitled.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:What a Friend We Have in Jesus (Converse)
 C:Charles Crozat Converse
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [Fc]3/2 [Fc]/2 [Fd]/2 [Fc]/2 [FA]/2 [CF]/2 | [DF]2 [B,D]2 | C3/2 [CF]/2 [CA]/2 [CF]/2 [Fc]/2 [FA]/2 | [EG]3 z |
+w: What a Friend we have in Je- sus, all our sins and griefs to bear!
 [Fc]3/2 [Fc]/2 [Fd]/2 [Fc]/2 [FA]/2 [CF]/2 | [DF]2 [B,D]2 | [A,C]3/2 [CF]/2 [FA]/2 [CG]/2 [CF]/2 [CE]/2 | [CF]3 z |
+w: What a priv- i- lege to car- ry ev- ery- thing to God in prayer!
 [EG]3/2 [^D^F]/2 [EG]/2 [=FA]/2 [GB]/2 [EG]/2 | [FA]2 [Fc]2 | [Fd]3/2 [Fd]/2 [Fc]/2 [FA]/2 [GB]/2 [FA]/2 | [EG]3 z |
+w: O what peace we of- ten for- feit, O what need- less pain we bear,
 [Fc]3/2 [Fc]/2 [Fd]/2 [Fc]/2 [FA]/2 [CF]/2 | [DF]2 [B,D]2 | [A,C]3/2 [CF]/2 [FA]/2 [CG]/2 [CF]/2 [CE]/2 | [CF]3 z |]
+w: All be- cause we do not ca- rry ev- ery- thing to God in prayer.
 V:LH
 [F,A,]3/2 [F,A,]/2 [F,B,]/2 [F,A,]/2 [F,C]/2 [F,A,]/2 | [B,,B,]2 [B,,F,]2 | [F,A,]3/2 [F,A,]/2 [F,A,]/2 [F,A,]/2 [F,A,]/2 [F,C]/2 | [C,C]3 z |
 [F,A,]3/2 [F,A,]/2 [F,B,]/2 [F,A,]/2 [F,C]/2 [F,A,]/2 | [B,,B,]2 [B,,F,]2 | [C,F,]3/2 [C,A,]/2 [C,C]/2 [C,B,]/2 [C,A,]/2 [C,G,]/2 | [F,A,]3 z |

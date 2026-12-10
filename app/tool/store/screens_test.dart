@@ -126,6 +126,18 @@ void main() {
         await container
             .read(presetRepoProvider)
             .saveLastUsed(
+              'lib:twinkle-twinkle',
+              SessionConfig.defaults.copyWith(
+                autoplay: AutoplayMode.playedRoles,
+                sound: SoundOutput.none,
+                midiIn: false,
+                touch: TouchMode.off,
+                sounding: const {},
+              ),
+            );
+        await container
+            .read(presetRepoProvider)
+            .saveLastUsed(
               'lib:ode-to-joy',
               SessionConfig.defaults.copyWith(
                 autoplay: AutoplayMode.playedRoles,
@@ -178,6 +190,13 @@ void main() {
         await t.pump(const Duration(milliseconds: 20));
       }
       await shoot(t, '$form-player');
+
+      await show(PlayerScreen(key: UniqueKey(), request: const PieceRequest(pieceId: 'lib:twinkle-twinkle', title: 'Twinkle, Twinkle')));
+      for (var i = 0; i < 230; i++) {
+        clock.advance(const Duration(milliseconds: 20));
+        await t.pump(const Duration(milliseconds: 20));
+      }
+      await shoot(t, '$form-lyrics');
 
       if (form != 'tv') {
         await show(const FreeplayScreen());

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/In_His_Temple_Now_Behold_Him-Westminster_Abbey.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:In His Temple Now Behold Him (Westminster Abbey)
 C:Henry Purcell
 M:6/8
@@ -14,15 +14,21 @@ V:LH clef=bass
 K:G
 V:RH
 [DB]2 [Dd] | [DB]2 [DG] | [Ec]2 [EA] | [DF]2 [A,D] |
+w: In His tem- ple now be- hold Him,
 [DG]2 [CA] | [B,B-] [D-B]/2 [DA]/2 [^CG] | [D-F] [DE-] [^CE] | D3 |
+w: See the long * * ex- pect- ed * Lord;
 [DF]2 [EA] | [DF]2 [A,D] | [B,G]2 [CA] | [DB]2 [DG] |
+w: An- cient pro- phets had fore- told Him;
 [Ec-] [Fc-]/2 [Gc]/2 [FB] | [EA-]/2 [DA-]/2 [E-A]/2 [EB]/2 [B,G] | [C-G]/2 [CF]/2 [B,F]2 | [B,E]3 |
+w: God * * has now * * * ful- filled * His word.
 [E^G]2 [EG] | [EA]2 [EA] | [DF]2 [DF] | [DG]2 [DG] |
+w: Now to praise Him, His re- deem- èd
 [CE]2 [CE] | [DF-] [CF] [B,G] | [A,G]2 [A,F-]/2 [B,F-]/4 [CF]/4 | [B,G]3 |]
+w: Shall break forth * with one ac- * * cord.
 V:LH
 G,2 [F,A,] | [G,B,]2 [G,B,]/2 [F,A,]/2 | [E,G,]2 [C,A,] | [D,A,]2 [D,F,-]/2 [C,F,]/2 |
 [B,,B,]2 [A,,F,] | [G,,G,]3/2 [D,F,]/2 E, | [D,-F,]/2 [D,G,]/2 [A,,-A,] [A,,G,] | [D,F,]3 |
 [D,A,]2 [^C,A,] | [D,A,]2 [D,F,-]/2 [C,F,]/2 | [B,,-D,]3/2 [B,,G,]/2 [A,,F,] | [G,,G,]2 [G,B,] |
 [E,G,]2 [D,-A,]/2 [D,B,]/2 | [C,-C] [C,E,] [B,,^D,] | [A,,E,-] [B,,-E,] [B,,^D,] | E,3 |
 [E,B,]2 [D,B,] | [^C,A,]2 [C,A,] | [D,A,]2 [C,A,] | [B,,G,]2 [B,,G,] |
-[C,G,]2 [A,,A,] | [D,A,]2 G, | [D,-F,]/2 [D,-E,]/2 D, D, | [G,,D,]3 |]
+[C,G,]2 [A,,A,] | [D,A,]2 G, | [D,-F,]/2 [D,E,]/2 D, D, | [G,,D,]3 |]

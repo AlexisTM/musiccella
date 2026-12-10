@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/When_I_Survey_The_Wondrous_Cross-Hamburg.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:When I Survey the Wondrous Cross (Hamburg)
 C:Lowell Mason
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [CF]2 [CF] [EG] | [FA]2 G [^FA] | [GB]2 [FA] [EG] | [FA]4 |
+w: When I sur- vey the * won- drous * cross
 [FA]2 [FA] [FA] | [FB]2 [FA] [EG] | F2 [C-E] [CF] | [EG]4 |
+w: On which the Prince of * Glo- ry * died,
 [CF]2 [CF] [EG] | [FA]2 G [^FA] | [GB]2 [FA] [EG] | [FA]4 |
+w: My rich- est gain I * count but * loss,
 [FA]2 [FA] [FA] | [EG]2 F2 | [FG]2 [E-A] [EF] | F4 |]
+w: And pour con- tempt on all my * pride.
 V:LH
 [F,A,]2 [F,A,] [C,C] | [F,C]2 [B,D] [A,C] | [G,D]2 [C,C]2 | [F,C]4 |
 [F,C]2 [F,C] [F,C] | [F,D]2 [F,C-] [B,C] | [A,C]2 [G,B,] [F,A,] | [C,C]4 |

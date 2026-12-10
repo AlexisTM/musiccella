@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Love_How_Deep-Deo_Gracias-Agincourt.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O Love, How Deep (Deo Gracias)
 C:Traditional English
 M:3/4
@@ -14,13 +14,18 @@ V:LH clef=bass
 K:E
 V:RH
 [Ec] | [Ec]2 [EB] | [Ec]2 [DB] | [EB] [EA]2 |
-[EG]2 [Ec] | [E-c] [EB] [EG] | [C-F] [CG] [C-F]/2 C/2 | [C-E] [CD-] [^B,D] |
+w: O love, how deep, how broad, how
+[EG]2 [Ec] | [E-c] [EB] [EG] | [C-F] [CG] [CF]/2 C/2 | [C-E] [CD-] [^B,D] |
+w: high, How pass- * ing thought * and * fan- ta-
 C2 [EG] | [DB-] [E-B] [EB] | [E-c] [EB] [FA] | [E-G] [EF-] [DF] |
+w: sy, That God, * the Son * of God, should
 [B,E]2 [CE] | [B,G-] [C-G] [CG] | [CF-] [^B,F] [CE] | [C-E] [CD-] [^B,D] |
+w: take Our mor- * tal form * for mor- tals'
 C2 |]
+w: sake!
 V:LH
 [C,G,] | [C,G,]2 [E,G,] | [A,,A,]2 [G,,G,] | [G,,G,] [A,,C-]3/2 [B,,C]/2 |
-[E,C]2 [A,,C] | A, [G,B,] [E,B,] | [F,A,] [E,G,] A, | [E,G,-]/2 [F,G,-]/2 G, [G,,-G,]/2 [G,,F,]/2 |
-[C,E,]2 [C,C] | [G,B,]2 [E,G,] | A, [G,B,] [F,C] | [G,B,-]/2 [A,B,-]/2 B, [B,,B,] |
+[E,C]2 [A,,C] | A, [G,B,] [E,B,] | [F,A,] [E,G,] A, | [E,G,-]/2 [F,G,]/2 G, [G,,-G,]/2 [G,,F,]/2 |
+[C,E,]2 [C,C] | [G,B,]2 [E,G,] | A, [G,B,] [F,C] | [G,B,-]/2 [A,B,]/2 B, [B,,B,] |
 [E,G,]2 [E,A,] | [E,-B,] [E,G,] [C,E,] | [D,-A,] [D,G,] [E,G,] | [F,A,]/2 G,/2 [F,A,] G, |
 [C,E,]2 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Pass_Me_Not_O_Gentle_Savior-Pass_Me_Not_O_Gentle_Savior.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Pass Me Not, O Gentle Savior
 C:William Howard Doane
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:Ab
 V:RH
 [Ec]3/2 [EB]/2 [FA]3/4 [=EG]/4 [FA]3/4 [DF]/4 | [CE]2 [EA]2 | [EB]3/2 [EB]/2 [EA] [EB] | [Ec]3 z |
+w: Pass me not, O gen- tle Sa- vior, Hear my hum- ble cry;
 [Ec]3/2 [EB]/2 [FA]3/4 [=EG]/4 [FA]3/4 [DF]/4 | [CE]2 [EA]2 | [EB]3/2 [EA]/2 [Ec] [DB] | [CA]3 z |
+w: While on o- thers Thou art call- ing, Do not pass me by.
 [Ae]2 [Ac]2 | [F-B]3/2 [FA]/2 [DF]2 | [CE] [CA] [Ec] [EA] | [EB]3 z |
+w: Sa- vior, Sa- * vior, Hear my hum- ble cry;
 [Ec]3/2 [EB]/2 [FA]3/4 [=EG]/4 [FA]3/4 [DF]/4 | [CE]2 [EA]2 | [EB]3/2 [EA]/2 [Ec] [DB] | [CA]3 z |]
+w: While on o- thers Thou art call- ing, Do not pass me by.
 V:LH
 [A,,A,]3/2 [C,A,]/2 [D,A,]3/4 [D,A,]/4 [D,D]3/4 [D,A,]/4 | [A,,A,]2 [A,,C]2 | [E,D]3/2 [E,D]/2 [E,C] [E,G,] | [A,,A,]3 z |
 [A,,A,]3/2 [C,A,]/2 [D,A,]3/4 [D,A,]/4 [D,D]3/4 [D,A,]/4 | [A,,A,]2 [A,,C]2 | [E,D]3/2 [E,C]/2 [E,A,] [E,G,] | [A,,A,]3 z |

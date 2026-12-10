@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/My_Soul_Now_Praise_Thy_Maker-Non_Lob_Mein_Seel.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:My Soul, Now Praise Thy Maker (Nun lob, mein Seel)
 C:Johann Kugelmann
 M:3/4
@@ -14,17 +14,29 @@ V:LH clef=bass
 K:G
 V:RH
 E | [EG]2 [DF] | [CE]2 [B,D] | [B,G]2 [EA] |
+w: My soul, now praise thy ma-
 [^DB]2 [EB] | [EB]2 [DB] | [EB]2 [EA] | [DG-] [EG] [DF] |
+w: ker! Let all with- in me bless * His
 !fermata![DG]2 E | [EG]2 [DF] | [CE]2 [B,D] | [B,G]2 [EA] |
+w: name Who mak- eth thee par- ta-
 [^DB]2 [EB] | [EB]2 [DB] | [EB]2 [EA] | [DG-] [EG] [DF] |
+w: ker Of mer- cies more than thou * dar'st
 !fermata![DG]2 [DG] | [EG]2 [GB] | [FA]2 [FB] | [E-G] [EF-] [^DF] |
+w: claim. For- get Him not whose meek-
 E2 E | [EA]2 [EA] | [D-F] [DG] [^CE] | !fermata!D2 D |
+w: ness Still bears with all * thy sin, Who
 [DG]2 [B,G] | [EA]2 [DA] | [DB]3 | [EG]2 [DG] |
+w: heal- eth all thy weak- ness, Re-
 [Cc]2 [Ec] | [EB]2 [EB] | !fermata![^CA]2 [DA] | [DB]2 [DB] |
+w: news thy life with- in. Whose grace and
 [Ec]2 [Gc] | [=Fd]3 | [EG]2 [GB] | [FA]2 D |
+w: care are end- less And saved thee
 [D-F] [DE-] [^CE] | !fermata!D2 D | [B,G]2 [^CG] | [DF]2 E |
+w: through the * past; Who leaves no suf- f'rer
 [DA-]2 [^CA] | [DA]2 [DB] | [Ec]2 [DB] | [B,G] [DB] [DA] |
+w: friend- * less, But rights the wronged * at
 !fermata![DG]2 |]
+w: last.
 V:LH
 [E,B,] | [E,B,]2 [B,,B,] | [C,G,]2 [D,F,] | [E,G,]2 [C,E,] |
 [B,,F,]2 [E,G,] | [E,G,]2 [B,,F,] | [E,G,]2 [A,,C] | [B,,B,] [C,A,-] [D,A,] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/I_Heard_The_Bells_On_Christmas_Day-Waltham_Calkin.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:I Heard the Bells on Christmas Day (Waltham)
 C:John Baptiste Calkin
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Eb
 V:RH
 E | [EG]3/2 [E^F]/2 [EG] [_DG] | [DA]3/2 [DG]/2 [DA] [E=A] | [EB] [Ge] [Gd] [Ec] |
+w: I heard the bells on Christ- mas day Their old fa- mil- iar
 [Fc]3/2 [FB]/2 [FB] [EB] | [EB]3/2 [EA]/2 [EG] [AB] | [=B,G]3/2 [B,F]/2 [CE] [EF] | [EG] [EA] [EB] [Ec] |
+w: car- ols play, And wild and sweet the words re- peat Of peace on earth, good
 D3/2 [DF]/2 !fermata!E |]
+w: will to men.
 V:LH
 [E,G,] | [E,B,-] [B,,-B,]/2 [B,,B,]/2 [E,B,] [=E,B,] | [F,B,-] [B,,-B,]/2 [B,,B,]/2 [F,B,] [^F,C] | [G,B,] [B,,B,] [E,B,] [G,E] |
 [A,D]3/2 [A,D]/2 [A,D] [G,E] | [A,C]3/2 [A,C]/2 [E,B,] E, | [D,G,]3/2 [D,G,]/2 [C,G,] [F,,A,] | [B,,B,] [A,,C] [G,,B,] [A,,F,] |

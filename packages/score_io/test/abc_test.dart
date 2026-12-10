@@ -238,13 +238,13 @@ void main() {
     }, skip: root.existsSync() ? false : 'app assets not present');
 
     test('two-staff lessons map RH and LH voices to treble and bass staves', () {
-      final s = abc(files['minuet-in-g.abc']!);
+      final s = abc(files['twinkle-twinkle.abc']!);
       final p = s.parts.single;
       expect(p.staves.map((st) => st.clef), [Clef.treble, Clef.bass]);
-      expect(s.measures.first.key, const KeySignature(1));
-      expect(s.tempoMap.changes.single.bpm, closeTo(104, 1e-3));
+      expect(s.measures.first.key, const KeySignature(0));
+      expect(s.tempoMap.changes.single.bpm, closeTo(96, 1e-3));
       final first = p.staves[0].measures[0].voices.single.elements.first as Chord;
-      expect(first.heads.single.finger, 5);
+      expect(first.heads.single.finger, 1);
     }, skip: root.existsSync() ? false : 'app assets not present');
   });
 }

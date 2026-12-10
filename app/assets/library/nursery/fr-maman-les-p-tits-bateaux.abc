@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Maman les p'tits bateaux" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Maman_les_p%27tits_bateaux&oldid=241089497).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Maman_les_p%27tits_bateaux&oldid=241089497
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Maman les p'tits bateaux (French, Mummy, the Little Boats)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=88
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | D c B A | G D E G | F D E F | G2 G D |
+w: Ma-man les p'tits ba-teaux Qui vont sur l'eau Ont-ils des jam-bes~? Mais
+D c B A | G D/2 D/2 E G | F D E F | G2 z d |
+w: oui, mon gros bê-ta S'ils n'en a-vaient pas Ils n'march'-raient pas~! Al-
+d B B G | G3 B | d d d d | B2 G d |
+w: lant droit de-vant eux, Ils font le tour du mon-de, Mais
+d B B G | G2 G B | d d d d | G3 |]
+w: comme la Terre est ron-de, Ils re-vien-nent chez eux.
+V:LH
+z | D,4 | G,,4 | D,4 | G,,4 |
+D,4 | G,,4 | D,4 | G,,4 |
+G,,4 | G,,4 | G,,4 | G,,4 |
+G,,4 | G,,4 | D,4 | G,,3 |]

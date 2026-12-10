@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "This Old Man" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=This_Old_Man&oldid=1390415021)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=This_Old_Man&oldid=1390415021
+% Changes: Words of verse 1 from the Wikipedia article “This Old Man”. These changes are shared under the same licence.
 T:This Old Man
 C:Traditional
 M:4/4
@@ -10,7 +14,9 @@ V:LH clef=bass
 K:C
 V:RH
 !5!G E G2 | G E G2 | A G F E | D E F2 |
+w: This old man, he played one, He played knick-knack on my thumb.
 E/F/ G C C/C/ | C C/D/ E/F/ G | G D D F | E D C2 |]
+w: With a knick-knack pad-dy-whack, Give a dog a bone. This old man came roll-ing home.
 V:LH
 !5!C,/G,/E,/G,/ C,/G,/E,/G,/ | C,/G,/E,/G,/ C,/G,/E,/G,/ | F,/C/A,/C/ C,/G,/E,/G,/ | G,,/D,/F,/D,/ G,,/D,/F,/D,/ |
 C,/G,/E,/G,/ C,/G,/E,/G,/ | C,/G,/E,/G,/ C,/G,/E,/G,/ | G,,/D,/F,/D,/ G,,/D,/F,/D,/ | C,/G,/E,/G,/ C,2 |]

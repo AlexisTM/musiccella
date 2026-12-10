@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Go_to_Dark_Gethsemane-Gethsemane-Petra.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Go to Dark Gethsemane (Petra)
 C:Richard Redhead
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Eb
 V:RH
 [B,E] [B,E] [DF] [EG] | [EA]3/2 [EA]/2 [EG]2 | [B,E] [CE] [DF] [EG] | [EF] [DF] E2 |
+w: Go to dark Geth- se- ma- ne, ye that feel the temp- ter's pow'r;
 E [EG] [FB] [GB] | [Ec] [Fc] [GB]2 | E [EG] [FB] [DB] | [Gc] [Fc-]/2 [Ec]/2 [DB]2 |
+w: Your Re- deem- er's con- flict see, watch with Him one bit- ter * hour,
 E E [DF] [EG] | [EA]3/2 [EA]/2 [EG]2 | E [DF] [EG] [CF] | [B,E] [B,D] [B,E]2 |]
+w: Turn not from His griefs a- way; learn from Je- sus Christ to pray.
 V:LH
 [E,G,] [E,G,] [B,,B,] [E,B,] | [A,,C]3/2 [A,,C]/2 [E,B,]2 | [E,G,] [C,G,] [B,,B,] [E,B,] | [A,,C] [B,,B,] [E,G,]2 |
 [E,G,] [C,C] [B,,D] [E,E] | [A,C] [A,D] [E,E]2 | [G,B,] [E,B,] [D,B,] [G,B,] | [E,B,] [F,=A,] [B,,B,]2 |

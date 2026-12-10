@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the Wikipedia article "Old King Cole" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Old_King_Cole&oldid=1390386256).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Old_King_Cole&oldid=1390386256
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Old King Cole
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Am
+V:RH
+E2 E2 c2 cB | BA ^GA E2 GG | AA B2 c2 d2 | e6 cd |
+w: Old King Cole was a mer-ry old _ soul, and a mer-ry old soul was he; he _
+e2 fe d2 ed | c2 dc B2 cd | e2 AA cB A^G | A4 z4 |
+w: called for his pipe, and he called for his bowl, and he called for his fid-_ dlers _ three.
+A^G AB c2 Bc | dc BA ^GG EE | A^G AB cB cd | e6 cd |
+w: Ev-_ 'ry _ fid-dler _ had _ a _ fid-dle, and a ve-_ ry fine fid-_ dle had he; oh, there's
+e2 fe d2 ed | c2 dc B2 cd | e2 AA cB A^G | A8 |]
+w: none so _ rare, as _ can com-_ pare, with King Cole and his fid-_ dlers _ three.
+V:LH
+A,,2 [C,E,]2 A,,2 [C,E,]2 | E,2 [^G,B,]2 E,2 [G,B,]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 |
+A,,2 [C,E,]2 E,2 [^G,D]2 | A,,2 [C,E,]2 E,2 [^G,D]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 |
+A,,2 [C,E,]2 A,,2 [C,E,]2 | E,2 [^G,D]2 E,2 [G,B,]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 |
+A,,2 [C,E,]2 E,2 [^G,D]2 | A,,2 [C,E,]2 E,2 [^G,D]2 | A,,2 [C,E,]2 A,,2 [C,E,]2 | [A,,C,E,]8 |]

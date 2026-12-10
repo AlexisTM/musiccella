@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/In_The_Bleak_MidWinter-Cranham.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:In the Bleak Midwinter (Cranham)
 C:Gustav Holst
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 A | [FA]3/2 [FB]/2 [Fc] [CA] | [DG] [DG] [DF]2 | [DG-] [D-G]/2 [DA]/2 [DG] [CD] |
+w: In the bleak mid- win- * ter, frost- y * wind made moan,
 [B,G]4 | [CA]3/2 [FB]/2 [Fc] [CA] | [DG] [DG] [DF] [DF] | [FG] [FA] [EG]3/2 F/2 |
+w: * Earth stood hard as i- * ron, * wa- ter like a
 F3 F | [FB]3/2 [FA]/2 [FB] [_Ec] | [Dd] [Dd] [FA] [FA] | [Fc] [EA] [D-G] [DF] |
+w: stone; * Snow had fall- en, snow on snow, * snow on snow on
 [CE]4 | [CA]3/2 [FB]/2 [Fc] [CA] | [DG]2 [DF]2 | [F-G] [FA] [EG]3/2 F/2 |
+w: snow, In the bleak mid- win- ter, long * * a-
 F3 |]
+w: go.
 V:LH
 z | [F,C]3/2 [G,C]/2 [A,C] F, | [D,A,] [D,A,] [D,A,]2 | [B,,G,]3/2 [C,D,]/2 [B,,D,] [A,,F,] |
 [G,,F,]2 [C,E,]2 | F,3/2 [G,C]/2 [A,C] F, | [D,A,] [D,A,] [D,A,] [D,A,] | [B,,D] [B,,D] [C,B,]3/2 [F,A,]/2 |

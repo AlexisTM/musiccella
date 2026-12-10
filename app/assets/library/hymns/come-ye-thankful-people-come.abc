@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Songs_Of_Thankfulness_And_Praise-St_Georges_Windsor.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Come, Ye Thankful People, Come (St. George's Windsor)
 C:George Job Elvey
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 [DB]3/2 [DB]/2 | [Dd] [DB] [EG] [FA] | [GB]2 [DB]3/2 [DB]/2 | [Dd] [DB] [EG] [EA] |
+w: Songs of thank- ful- ness and praise, Je- sus, Lord, to Thee we
 [^DB]2 [EB]3/2 [EB]/2 | [Ec] [Ec] [DA-] [D-A]/2 [DA]/2 | [DB]2 [DB] [E^c] | [Dd] [EG] [DF] [^CE] |
+w: raise, Man- i- fest- ed by * the star To the sa- ges from a-
 D2 [DF]3/2 [DF]/2 | [DA] [DF] [DG] [CA] | [DB]2 [DB]3/2 [DB]/2 | [Gd] [GB] [Gc] [=Fd] |
+w: far; Branch of ro- yal Da- vid's stem In Thy birth at Beth- le-
 [Ee]2 [Ee-] [^G-e]/2 [Ge]/2 | [Ac] [EA] [Dd-] [F-d]/2 [Fd]/2 | [GB]2 [Gc] [Ge] | [Gd] G [GB] [FA] |
+w: hem; An- * thems be to Thee * add- ressed, God in man made man- i-
 G2 |]
+w: fest.
 V:LH
 G,3/2 G,/2 | [F,A,] [G,B,] [E,B,] [D,D] | [G,D]2 G,3/2 G,/2 | [F,A,] G, [E,B,] [C,C] |
 [B,,F,]2 [E,G,]3/2 [E,G,]/2 | [A,,A,] [A,,A,] [D,F,] [D,F,] | [G,,G,]2 G, [E,G,] | [F,A,] [G,B,] A,- [A,,-A,]/2 [A,,G,]/2 |

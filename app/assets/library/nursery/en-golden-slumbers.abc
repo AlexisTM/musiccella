@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/39", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/39&oldid=10835644).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/39&oldid=10835644
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Golden Slumbers (I Will Sing a Lullaby)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=50
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+GEF G2e | d2c A3 | GEF G2e | d2c d3 |
+w: Gold-_ en slum-bers kiss your eyes, Smiles _ a-wake you when you rise;
+def gfe | fed cBG | ce2 A2d | GB2 c2z |
+w: Sleep, pret-ty lov'd _ ones, do _ not cry, _ And I will sing a lul-la-by,
+Gd2 G2z | Gd2 G2z | d3- dAB | c3- c2z |]
+w: Lu-la-by, lul-la-by, lul-_ la-by.
+V:LH
+C, E, G, C, E, G, | G,, B,, D, F,, A,, C, | C, E, G, C, E, G, | G,, B,, D, G,, B,, D, |
+G,, B,, D, G,, B,, D, | G,, B,, D, G,, B,, D, | C, E, G, F,, A,, C, | G,, B,, D, C, E, G, |
+G,, B,, D, G,, B,, D, | G,, B,, D, G,, B,, D, | G,, B,, D, G,, B,, D, | [C,E,G,]6 |]

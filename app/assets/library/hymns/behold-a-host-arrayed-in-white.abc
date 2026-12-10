@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Behold_A_Host_Arrayed_In_White-Den_Store_Hvide_Flok-Great_White_Host.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; lyrics removed (composite translation of unknown date).
 T:Behold a Host Arrayed in White (Den store hvide flok)
 C:Traditional Norwegian
 M:6/4
@@ -13,12 +13,12 @@ V:RH clef=treble
 V:LH clef=bass
 K:Eb
 V:RH
-[B,-E]/2 [B,G]/2 | [B,B]2 [GB] [^Fc]2 [GB] | [E-G]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] F E3/2- [EF]/2 [E-G]/2 [EA]/2 |
-[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [A-c]/2 [AB]/2 [FB]2 [Ac] | [F-B]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [DF-] [C-F]/2 [CG]/2 [DF] |
-[B,-E-]3 [B,E]2 [B,-E]/2 [B,G]/2 | [B,B]2 [GB] [^Fc]2 [GB] | [E-G]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] F E3/2- [EF]/2 [E-G]/2 [EA]/2 |
-[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [A-c]/2 [AB]/2 [FB]2 [Ac] | [F-B]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [DF-] [C-F]/2 [CG]/2 [DF] |
-[B,-E-]3 [B,E]2 E/2- [EG]/2 | [Gc]2 [Gc] [Gc]2 [GB] | [E-G]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] [DF] E3/2- [EF]/2 [E-G]/2 [EA]/2 |
-[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [Ac] [FB]2 [Ac] | [F-B]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [EF-] [C-F]/2 [CG]/2 [DF] |
+[B,-E]/2 [B,G]/2 | [B,B]2 [GB] [^Fc]2 [GB] | [EG]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] F E3/2- [EF]/2 [E-G]/2 [EA]/2 |
+[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [A-c]/2 [AB]/2 [FB]2 [Ac] | [FB]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [DF-] [C-F]/2 [CG]/2 [DF] |
+[B,-E-]3 [B,E]2 [B,-E]/2 [B,G]/2 | [B,B]2 [GB] [^Fc]2 [GB] | [EG]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] F E3/2- [EF]/2 [E-G]/2 [EA]/2 |
+[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [A-c]/2 [AB]/2 [FB]2 [Ac] | [FB]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [DF-] [C-F]/2 [CG]/2 [DF] |
+[B,-E-]3 [B,E]2 E/2- [EG]/2 | [Gc]2 [Gc] [Gc]2 [GB] | [EG]3/2 E/2 [E-G]/2 [EB]/2 [EF]2 [E-F]/2 [EG]/2 | [EA-] [FA] [DF] E3/2- [EF]/2 [E-G]/2 [EA]/2 |
+[EB-] [CB] D [B,E]2 [E-G]/2 [EA]/2 | [FB]3/2 G/2 [Ac] [FB]2 [Ac] | [FB]3/2 F/2 [FA] [DG]2 E/2- [EF]/2 | [EG-] [B,-G]/2 [B,A]/2 [CG] [EF-] [C-F]/2 [CG]/2 [DF] |
 [B,-E-]3 [B,E]2 |]
 V:LH
 [E,G,] | [E,G,]2 [E,B,] [E,=A,]2 [E,B,] | [_D,B,]2 [D,B,] [C,=A,]2 [C,A,] | [B,,-A,] [B,,D] [A,C] [G,C]2 [C,B,] |

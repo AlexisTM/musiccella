@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Open_Now_Thy_Gates_Of_Beauty-Unser_Herrscher-Neander.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Open Now Thy Gates of Beauty (Unser Herrscher)
 C:Joachim Neander
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Bb
 V:RH
 B,3/2 [A,C]/2 [B,D] B, | [B,D] [B,E] [CF] [CF] | [B,B] [B,-A]/2 [B,G]/2 [B,F] [Fd] | [Gc] [Fc-]/2 [Ec]/2 [DB]2 |
+w: Op- en now thy gates of beau- ty, Zi- on, * let me en- ter * there,
 B,3/2 [A,C]/2 [B,D] B, | [B,D] [B,E] [CF] [CF] | [B,B] [B,-A]/2 [B,G]/2 [B,F] [Fd] | [Gc] [Fc-]/2 [Ec]/2 [DB]2 |
+w: Where my soul in joy- ful du- ty Waits for * Him Who an- swers * prayer.
 [Fd]3/2 [Fd]/2 [Fc] [Fc] | [DB] [DB] [DA]2 | [B,G]3/2 [EG]/2 [DF] [DB] | [Cc] [CA] [DB]2 |]
+w: Oh, how bless- èd is this place, Filled with so- lace, light and grace!
 V:LH
 [B,,D,]3/2 [F,,F,]/2 [B,,F,] [D,F,] | [B,,F,] [G,,G,] [F,,A,] [F,A,] | [G,B,] [F,B,-]/2 [E,B,]/2 [D,B,] [B,,B,] | [E,B,] [F,A,] [B,,F,]2 |
 [B,,D,]3/2 [F,,F,]/2 [B,,F,] [D,F,] | [B,,F,] [G,,G,] [F,,A,] [F,A,] | [G,B,] [F,B,-]/2 [E,B,]/2 [D,B,] [B,,B,] | [E,B,] [F,A,] [B,,F,]2 |

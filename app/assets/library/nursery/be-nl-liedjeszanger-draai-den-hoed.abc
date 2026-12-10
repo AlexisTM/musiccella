@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXXVIII, p. 222; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=240
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Liedjeszanger, draai den hoed (Flemish, Song singer, turn your hat)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+A2 B | c2 B c2 d | e3 e2 e | f2 e e2 d | c2 B A2 B |
+w: Lied-jes-zan-ger, draai den hoed. Weet j'het niet wij zul-len~'t zeg-gen: Koe-ke-
+c B c d2 d | e3 e2 e | e f e d2 d | c2 B B2 d |
+w: loe-re, de ha-ne kraait, hee-te koe-ken en zijn geen weg-gen, kra-mers
+c3 B c A | B3 E2 A | G2 A B2 c | A3 |]
+w: kans, stee-ke de gans, Kol-le-moeie die kan wel fransch.
+V:LH
+z3 | C,2 [E,G,] C,2 [E,G,] | C,2 [E,G,] C,2 [E,G,] | F,,2 [A,C] C,2 [E,G,] | C,2 [E,G,] F,,2 [A,C] |
+C,2 [E,G,] G,,2 [B,D] | C,2 [E,G,] C,2 [E,G,] | C,2 [E,G,] G,,2 [B,D] | C,2 [E,G,] G,,2 [B,D] |
+C,2 [E,G,] F,,2 [A,C] | G,,2 [B,D] A,,2 [C,E,] | G,,2 [B,D] G,,2 [B,D] | [C,G,]3 |]

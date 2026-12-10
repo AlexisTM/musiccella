@@ -9,8 +9,10 @@ V:RH clef=treble
 V:LH clef=bass
 K:G
 V:RH
-z2 !1!D | G2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | d3 |
+z2 !1!D | G2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | d3- |
+w: A-ma-zing _ grace! how sweet the sound! That saved a _ wretch like me!
 d2 B | d2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | G3 |]
+w: I once was _ lost, but now am found,— Was blind, but _ now I see.
 V:LH
 z3 | !5!G,,2 D, | G,,2 D, | C,2 E, | G,,2 D, | G,,2 D, | E,2 B,, | D,2 A, |
 D,2 F, | G,,2 D, | G,,2 D, | C,2 E, | G,,2 D, | E,2 B,, | D,2 F, | G,,3 |]

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLVI, p. 248; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=266
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Langs een groen heidetje (Flemish, Along a Green Heath)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+d B c | d3/2 e/2 d c B A | B2 B d B c | d3/2 e/2 d c B A | B2 z G A B |
+w: Langs een groen hei-de-tje kwam ik ge-tre-den, langs een groen hei-de-tje kwam ik ge-gaan. 'k Was in
+c3/2 d/2 c B A B | G/2 A/2 G/2 F/2 E G A B | c3/2 d/2 c B A B | G z2 |]
+w: mijn hem-detje, van tik tak, tik tak, hem-detje, 'k was in mijn hem-de-tje, van tik tak tak.
+V:LH
+z3 | [D,A,]6 | [G,,D,]6 | [D,A,]6 | [G,,D,]6 |
+[D,A,]6 | [E,,B,,]6 | [D,A,]6 | G,,3 |]

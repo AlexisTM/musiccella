@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Singing games.djvu/17", a transcription of Singing Games (Josephine Pollard, 1890), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/17&oldid=15148326).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/17&oldid=15148326
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Go Round and Round the Valley
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 | D2 G2 B3c | B2 A2 z2 A2 | D2 F2 A3c | B2 G2 z2 G2 |
+w: Go round and round the val-ley, Go round and round the val-ley, Go
+D2 G2 B3c | B2 A2 z2 zA | d2 d2 c2 A2 | G6 z2 |]
+w: round and round the val-ley, As we are all so gay.
+V:LH
+z2 | G,,4 G,,4 | G,,4 G,,4 | D,4 D,4 | G,,4 G,,4 |
+G,,4 G,,4 | G,,4 G,,4 | G,,4 D,4 | G,,8 |]

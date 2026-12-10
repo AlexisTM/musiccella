@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/How_Blest_the_Hearts-Holy_Matrimony.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:How Blest the Hearts (Holy Matrimony)
 C:Henry Williams Baker
 M:4/4
@@ -13,10 +13,14 @@ V:RH clef=treble
 V:LH clef=bass
 K:G
 V:RH
-[B,D] | [DG]3/2 [DG]/2 [DB] [DG-]/2 G/2 | [GA] [FA] [GB] [CE] | [CE] [CE] D [DG] |
+[B,D] | [DG]3/2 [DG]/2 [DB] [DG]/2 G/2 | [GA] [FA] [GB] [CE] | [CE] [CE] D [DG] |
+w: How blest are hearts, which * Christ the Lord Cou- ples as with a
 [D-F] [DG-]/2 [^CG]/2 [DA] [DA] | [DA] [DG] [DF] [^CE] | D3 D | [DF]3/2 [DG]/2 [DA] [Dc] |
+w: sil- ver * cord, In nu- ptial u- ni- ty: That a- ni- ma- ted
 [DB] [DG] [DA] E | [DF]3/2 [DA]/2 [Ec] [DB] | [DG] [DB] [DA] [Ec] | [DB] [CE] [CF] [CF] |
+w: are by love And a- spi- ra- tions from a- bove, O Ho- ly Ghost, by
 [B,G]3 |]
+w: Thee!
 V:LH
 [G,,G,] | [G,,B,]3/2 [G,,B,]/2 [G,,G,] [B,,D] | [D,D] [D,D] [G,,D] [C,G,] | [C,G,] [C,G,] [B,,G,] [G,,G,] |
 [D,A,] [E,G,] [D,F,] [D,F,] | [F,,A,] [G,,B,] [A,,A,-] [A,,-A,]/2 [A,,G,]/2 | [D,F,]3 [D,F,] | [D,A,]3/2 [G,B,]/2 [F,A,] [D,F,] |

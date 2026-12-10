@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Praise_To_The_Lord_The_Almighty-Lobe_Den_Herren.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Praise to the Lord, the Almighty (Lobe den Herren)
 C:Stralsund Gesangbuch
 M:3/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:G
 V:RH
 [DG] [EG] [Dd] | [GB]3/2 [FA]/2 [EG] | [DF] [CE] [B,D] | [B,E] [DF] [DG] |
+w: Praise to the Lord, the Al- might- y, the King of cre-
 [DA]3 | [DG]3 | [DG] [EG] [Dd] | [GB]3/2 [FA]/2 [EG] |
+w: a- tion! O my soul, praise Him, for
 [DF] [CE] [B,D] | [B,E] [DF] [DG] | [DA]3 | [DG]3 |
+w: He is thy health and sal- va- tion!
 [Gd] [Dd] [Gd] | [Ge]3 | [GB]3/2 [Gc]/2 [Fd] | [Gd]3/2 [Ec]/2 [GB] |
+w: All ye who hear, now to His tem- ple draw
 [FA]3 | [A,D] [CE] [CF] | [DG] [DA] [DB] | [EA-]2 [DA-]/2 [CA]/2 |
+w: near; Praise Him in glad a- dor- a-
 [B,G]3 |]
+w: tion.
 V:LH
 [G,B,] [E,B,] [F,A,] | [G,D]3/2 [D,C]/2 [E,B,] | [B,,B,] [C,G,] [G,,G,] | [E,G,] [D,F,] [G,,G,] |
 [D,-G,] [D,-F,]/2 [D,-E,]/2 [D,F,] | [G,,B,]3 | [G,B,] [E,B,] [F,A,] | [G,D]3/2 [D,C]/2 [E,B,] |

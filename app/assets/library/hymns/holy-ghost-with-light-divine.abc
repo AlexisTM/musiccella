@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Holy_Ghost_With_Light_Divine-Canterbury-Song_13.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Holy Ghost, with Light Divine (Canterbury)
 C:Orlando Gibbons
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:Eb
 V:RH
 [EG] [EA] [EB] [Ec] | [EF] [DF] [EG]2 | [FB] [Fc] [Fd] [Ee] | [Gc] [Fc-]/2 [Ec]/2 [DB]2 |
+w: Ho- ly Ghost, with light di- vine Shine up- on this heart of * mine;
 [EG] [EA] [EB] [Ec] | [FA] [=EG] F2 | [F-B] [FA]/2 [EG]/2 [DF] E | [EF] [DF] E2 |]
+w: Chase the shades of night a- way, Turn the * dark- ness in- to day.
 V:LH
 [E,B,] [C,C] [G,,B,] [A,,-A,]/2 [A,,G,]/2 | [B,,F,] [B,,B,] [E,B,]2 | [D,B,] [F,=A,] B, [G,B,] | [E,B,] [F,=A,] [B,,B,]2 |
 [E,B,] [C,A,] [B,,G,] [A,,E,] | [C,C] [C,-C]/2 [C,B,]/2 [F,A,]2 | [D,-B,] [D,B,-]/2 [E,B,]/2 [B,,A,] [C,G,] | [A,,C] [B,,-B,]/2 [B,,A,]/2 [E,G,]2 |]

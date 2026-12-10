@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Blessed_Assurance-Blessed_Assurance-Assurance.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Blessed Assurance
 C:Phoebe Palmer Knapp
 M:9/8
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 [DF]/2 [DE]/2 D/2 | [FA]3/2 [FA]3/2 [DG]/2 [DA]/2 [DB]/2 | [DA]3 [FA]/2 [DF]/2 [FA]/2 | [Fd]3/2 [Ec] [Ec]/2 [EB]/2 [EA]/2 [E^G]/2 |
+w: Bless- èd a- ssu- rance, Je- sus is mine! O what a fore- taste of glo- ry di-
 [EA]3 [DF]/2 [DE]/2 D/2 | [FA]3/2 [FA]3/2 [DG]/2 [DA]/2 [DB]/2 | [DA]3 D/2 [DE]/2 [DF]/2 | [EG]3/2 [B,E]3/2 D/2 [CE]/2 [A,C]/2 |
+w: vine! Heir of sal- va- tion, pur- chase of God, Born of His Spi- rit, washed in His
 [A,D]3 [FA]/2 [FA]/2 [FA]/2 | [Fd]3/2 [FA]3/2 [GB]/2 [GB]/2 [GB]/2 | [FA]3 [FA]/2 [FA]/2 [FA]/2 | [GB]3/2 [Ad]3/2 [Ac]/2 [Ac]/2 [^GB]/2 |
+w: blood. This is my stor- y, this is my song, Prais- ing my Sa- vior, all the day
 [Ac]3 [Gc]/2 [Gd]/2 [Ge]/2 | [Fd]3/2 [FA]3/2 [GB]/2 [FA]/2 [GB]/2 | [FA]3 D/2 [CE]/2 [DF]/2 | [EG]3/2 [B,E]3/2 D3/4 [CE]/4 [A,C]/2 |
+w: long; This is my stor- y, this is my song, Prais- ing my Sa- vior, all the day
 [A,D]3 |]
+w: long.
 V:LH
 [D,A,]/2 [D,G,]/2 [D,F,]/2 | [D,A,]3/2 [D,A,]3/2 [D,B,]/2 [D,F,]/2 [D,G,]/2 | [D,F,]3 [D,A,]/2 [D,A,]/2 [D,A,]/2 | [D,A,]3/2 [E,A,] [E,A,]/2 [E,D]/2 [E,C]/2 [E,B,]/2 |
 [A,,C]3 [D,A,]/2 [D,G,]/2 [D,F,]/2 | [D,A,]3/2 [D,A,]3/2 [D,B,]/2 [D,F,]/2 [D,G,]/2 | [D,F,]3 [D,F,]/2 [D,G,]/2 [D,A,]/2 | [G,,B,]3/2 [G,,G,]3/2 [A,,F,]/2 [A,,G,]/2 [A,,G,]/2 |

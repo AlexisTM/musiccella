@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Every_Morning_Mercies_New-Kelso.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Every Morning Mercies New (Kelso)
 C:Edward John Hopkins
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Bb
 V:RH
 [DB] [EB] [DB] [Ge] | [Fd]3/2 [Ec]/2 [DB]2 | [FB] [EG] [DF] [FB] | [=Ed-] [E-d]/2 [Ec]/2 [Fc]2 |
+w: Ev- 'ry morn- ing mer- cies new Fall as fresh as morn- * ing dew;
 [FB] [FB] [GB] [Ge] | [Dd]3/2 [Dc]/2 [DB]2 | [=EG] [E-A]/2 [EB]/2 [Fd-] [_E-d]/2 [Ec]/2 | [DB] [=EG] F2 |
+w: Ev- 'ry morn- ing let us pay Tri- bute * with * the ear- ly day:
 [Fe] [Fe] [Fd] [GB] | [^Fd]3/2 [Fc]/2 [GB]2 | [CA]3/2 [^CG]/2 [DF] [FB] | [FG-] [E-G]/2 [EA]/2 [DB]2 |]
+w: For Thy mer- cies, Lord, are sure; Thy com- pas- sion doth * en- dure.
 V:LH
 [B,,F,] [B,,G,] [B,,F,] B, | [F,B,]3/2 [F,A,]/2 B,2 | [D,B,] [E,B,] [B,,B,] [D,B,] | [G,B,] [C,B,] [F,A,]2 |
 [D,B,] [D,B,] [E,B,] [G,B,] | [^F,A,]3/2 [F,A,]/2 [G,B,]2 | [C,C] [B,,C] [A,,-F,] [A,,^F,-]/2 [A,,F,]/2 | [B,,G,] [C,B,] [F,A,]2 |

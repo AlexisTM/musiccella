@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Hosanna_Loud_Hosanna-Ellacombe.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Hosanna, Loud Hosanna (Ellacombe)
 C:Traditional German
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Bb
 V:RH
 F | B A/2 G/2 F [FB] | D [CE-]/2 [B,E]/2 [CF] [DF] | [E-G]/2 [EA]/2 [FB] [Gc] [Fc] |
+w: Ho- san- na, * loud ho- san- * * na, the lit- * tle child- ren
 [Fd]3 F | B A/2 G/2 F [FB] | D [CE-]/2 [B,E]/2 [CF] [DF] | [E-G]/2 [EA]/2 [DB-]/2 [EB]/2 [FB] [FA] |
+w: sang; Through pil- lared * court and tem- * * ple the love- * ly * an- them
 [FB]3 [DB]/2 [Ec]/2 | [Fd] [Fc] [Fd] [Ge] | [Fc] [F-A]/2 [FB]/2 [Fc] [DB]/2 [Ec]/2 | [Fd] [Fc] [Fd] [Ge] |
+w: rang. To * Je- sus, Who had blessed * * them close * fold- ed to His
 [Fc]3 F | B A/2 G/2 F [FB] | D [CE-]/2 [B,E]/2 [CF] [DF] | [E-G]/2 [EA]/2 [DB-]/2 [EB]/2 [FB] [FA] |
+w: breast, The child- ren * sang their prais- * * es, the simp- * lest * and the
 [FB]3 |]
+w: best.
 V:LH
 F, | B, A,/2 G,/2 F, [D,B,] | [G,B,] [G,B,] [F,A,] [B,,B,] | [E,B,] [D,B,] [E,B,] [F,A,] |
 [B,,B,]3 F, | B, A,/2 G,/2 F, [D,B,] | [G,B,] [G,B,] [F,A,] [B,,B,] | [E,B,] [G,B,] [F,C] [F,C] |

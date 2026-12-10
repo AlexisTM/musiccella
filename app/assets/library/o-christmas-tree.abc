@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "O Tannenbaum" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=O_Tannenbaum&oldid=1390506389)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=O_Tannenbaum&oldid=1390506389
+% Changes: German words of verse 1 (Anschütz, 1824) from the Wikipedia article “O Tannenbaum”. These changes are shared under the same licence.
 T:O Christmas Tree
 C:Traditional
 M:3/4
@@ -10,6 +14,8 @@ V:LH clef=bass
 K:G
 V:RH
 D2 | G>G G3 A | B>B B3 B | A B c2 F2 | A2 G2 z d | d B e3 d | d c c3 c |
+w: O Tan-nen-baum, o Tan-nen-baum! Wie treu sind dei-ne Blät-ter; Du grünst nicht nur zur Som-mer-zeit, Nein,
 c A d3 c | c B B2 z D | G>G G3 A | B>B B3 B | A B c2 F2 | A2 G4 |]
+w: auch im Win-ter, wenn es schneit. O Tan-nen-baum, o Tan-nen-baum, Wie treu sind dei-ne Blät-ter!
 V:LH
 z2 | [G,,B,,D,]6 | [G,,B,,D,]6 | [D,F,A,]6 | [D,G,B,]6 | [G,,C,E,]6 | [D,F,A,]6 | [D,F,A,]6 | [G,,B,,D,]6 | [G,,B,,D,]6 | [G,,B,,D,]6 | [D,F,A,]6 | [G,,D,G,]6 |]

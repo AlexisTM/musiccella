@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the Wikisource page "Page:Singing games.djvu/19", a transcription of Singing Games (Josephine Pollard, 1890), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/19&oldid=15148346).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/19&oldid=15148346
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Oats, Peas, Beans
+C:Traditional
+M:12/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A2G A2G F2F F2G | B2A B2A G2G G2A | B2c d2B AAB c2A | G2B A2G F2F F3 |
+w: Oats, pease, beans and bar-ley grows, _ Oats, pease, beans and bar-ley grows; _ You, nor I, nor no-bod-y knows How oats, pease, beans and bar-ley grows.
+c2c c2A d2d d3 | B2B B2G c2c c3 | F2G A2B c2c f2d | c2B A2G F2F F2G |
+w: Thus the far-mer sows his seed, Thus he stands and takes his ease; Stamps his foot and claps his hands, And turns a-round to view his lands: A-
+A2A A2G F3 F2A | B2B B2A G3 G2A | BBc d2B A2B c2A | G2B A2G F2F F3 |]
+w: wait-ing for a part-ner, A-wait-ing for a part-ner; So o-pen the ring, and choose one in, And kiss her when you get her in.
+V:LH
+F,,3 [C,A,]3 F,,3 [C,A,]3 | B,,3 [D,F,]3 C,3 [E,G,]3 | B,,3 [D,F,]3 F,,3 [C,A,]3 | C,3 [E,B,]3 F,,3 [C,A,]3 |
+F,,3 [C,A,]3 B,,3 [D,F,]3 | B,,3 [D,F,]3 F,,3 [C,A,]3 | F,,3 [C,A,]3 F,,3 [C,A,]3 | F,,3 [C,A,]3 F,,3 [C,A,]3 |
+F,,3 [C,A,]3 F,,3 [C,A,]3 | B,,3 [D,F,]3 C,3 [E,G,]3 | B,,3 [D,F,]3 F,,3 [C,A,]3 | [F,,C,A,]12 |]

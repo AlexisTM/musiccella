@@ -68,6 +68,9 @@ class DraftElement {
   bool wholeMeasure;
   StemDirection? stem;
 
+  /// Syllables sung on this chord.
+  final lyrics = <Lyric>[];
+
   bool get isRest => heads.isEmpty;
 }
 
@@ -509,6 +512,7 @@ class DraftScore {
                     beam: e.beam ?? beams[e] ?? BeamRole.none,
                     tuplet: tupletRefs[e],
                     stem: e.stem,
+                    lyrics: List.of(e.lyrics),
                   ),
                 );
               }

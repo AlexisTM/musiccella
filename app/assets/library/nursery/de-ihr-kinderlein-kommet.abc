@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Ihr Kinderlein, kommet" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Ihr_Kinderlein%2C_kommet&oldid=272334847).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Ihr_Kinderlein%2C_kommet&oldid=272334847
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ihr Kinderlein, kommet (German, O Come, Little Children)
+C:Johann Abraham Peter Schulz
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G | G2 E G | G2 E G | F2 D F | E2 z G |
+w: Ihr Kin-der-lein, kom-met, o kom-met doch all! Zur
+G2 E G | G2 E G | F2 D F | E2 z E |
+w: Krip-pe her kom-met in Beth-le-hems Stall und
+D2 D D | F2 F F | E2 E E | A2 z A |
+w: seht, was in die-ser hoch-hei-li-gen Nacht der
+G2 G G | c2 G E | F2 D B, | C3 |]
+w: Va-ter im Him-mel für Freu-de uns macht!
+V:LH
+z | [C,G,]4 | [C,G,]4 | [D,A,]4 | [C,G,]4 |
+[C,G,]4 | [C,G,]4 | [D,A,]4 | [C,G,]4 |
+[D,A,]4 | [F,,C,]4 | [C,G,]4 | [F,,C,]4 |
+[C,G,]4 | [C,G,]4 | [G,,D,]4 | C,3 |]

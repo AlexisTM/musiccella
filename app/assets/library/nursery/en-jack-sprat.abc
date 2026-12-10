@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/62", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/62&oldid=13862115).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/62&oldid=13862115
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Jack Sprat
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c2 G3/2F/ | ED Cz/C/ | E3/2C/ E^F | G3G |
+w: Jack Spratt could eat no fat, His wife could eat no lean; And
+G3/2C/ AA | B3/2E/ cz/A/ | G3/2A/ ED | C4 |]
+w: so be-twixt them both, you see They made the plat-ter clean.
+V:LH
+C,4 | C,4 | C,4 | C,4 |
+C,4 | G,,4 | G,,4 | C,4 |]

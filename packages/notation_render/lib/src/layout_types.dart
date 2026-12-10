@@ -66,6 +66,37 @@ class PlacedHead {
   final double y;
 }
 
+/// One syllable under its chord, on the unrolled timeline.
+class PlacedLyric {
+  const PlacedLyric({
+    required this.tick,
+    required this.dx,
+    required this.staff,
+    required this.y,
+    required this.text,
+    required this.syllabic,
+    required this.extend,
+  });
+
+  /// Performance tick of the chord it is sung on.
+  final Tick tick;
+
+  /// Centre in staff spaces right of `xOfTick(tick)`.
+  final double dx;
+  final int staff;
+
+  /// Baseline in staff spaces below the layout top.
+  final double y;
+  final String text;
+  final Syllabic syllabic;
+
+  /// Held over the next notes, drawn as a line.
+  final bool extend;
+
+  /// The word goes on in the next syllable, joined by a hyphen.
+  bool get hyphenAfter => syllabic == Syllabic.begin || syllabic == Syllabic.middle;
+}
+
 /// Clefs, key and time signature pinned at the left edge from [at] on.
 class HeaderState {
   const HeaderState({

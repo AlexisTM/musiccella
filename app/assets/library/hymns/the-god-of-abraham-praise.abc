@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_God_Of_Abraham_Praise-Yigdal-Leoni.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The God of Abraham Praise (Leoni)
 C:Traditional Hebrew
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Ab
 V:RH
 C | F [CG] [CA] [FB] | [=Ec]3 [CA] | [FB] [Ec] [Fd] [Ee] |
+w: The God of Ab- r'ham praise, Who reigns en- throned a-
 [Ec]3 [EG] | [EA] [DB] [Cc] [Fd] | [Ee] [DG] [CA] [Fd] | [Ec]2 [EB-] [DB] |
+w: bove; An- cient of e- ver- last- ing days, and God of
 [CA]3 [EA] | [Ec] [Cc] [Ec] [Fc] | [GB]3 [E-A]/2 [EG]/2 | [D-F]/2 [DG]/2 [D-A]/2 [DB]/2 [Cc] [DF] |
+w: Love; Je- ho- vah, great I AM! by * earth * and * Heav'n con-
 [C-F] [C=E]2 C | [CF] [CG] [CA] [EB] | [Ec] [F-B]/2 [Fc]/2 [Fd] [F-c]/2 [FB]/2 | [FA]2 [=EG]2 |
+w: fessed; * I bow and bless the sa- cred * Name for- * ev- er
 F3 |]
+w: blessed.
 V:LH
 C, | F, [C,=E,] F, [D,F,] | [C,G,]3 [F,A,] | [D,F,] [C,A,] [B,,A,] [E,G,] |
 [A,,A,]3 [E,B,] | [C,A,] [B,,G,] [A,,A,] [D,A,] | [C,A,] [E,B,] [F,A,] [B,,A,] | [E,A,]2 [E,G,]2 |

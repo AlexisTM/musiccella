@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/68", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/68&oldid=13862118).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/68&oldid=13862118
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ride a Cock-Horse to Banbury Cross
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+CEG GzG | A3/2B/A GzG | FAc cBc | ded c2z |
+w: Ride a Cock-horse to Ban-bu-ry Cross, To see a fine la-dy up-on a white horse,
+cBA AGF | EFG G3 | GGG GBd | eAA A3 |]
+w: Rings on her fin-gers, and bells on her toes. She shall have mu-sic wher-e-ver she goes.
+V:LH
+C, E, G, C, E, G, | F,, A,, C, C, E, G, | F,, A,, C, F,, A,, C, | G,, B,, D, C, E, G, |
+F,, A,, C, F,, A,, C, | C, E, G, C, E, G, | C, E, G, G,, B,, D, | [C,E,G,]6 |]

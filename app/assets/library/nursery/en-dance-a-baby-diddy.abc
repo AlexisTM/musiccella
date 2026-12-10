@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/34", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/34&oldid=10835633).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/34&oldid=10835633
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Dance a Baby Diddy
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2A B2d | cf2- fzz | D2F GGB | AG2- Gzz |
+w: Dance a ba-by did-dy, What can mam-my do wid-'e?
+AGA F3 | cBc A2c | d2e f2F | GF2- Fzz |]
+w: Sit in her lap. Give it some pap, And dance a ba-by did-dy.
+V:LH
+F,,3 B,,3 | F,,3 F,,3 | B,,3 C,3 | F,,3 F,,3 |
+F,,3 F,,3 | C,3 F,,3 | B,,3 B,,3 | [F,,C,A,]6 |]

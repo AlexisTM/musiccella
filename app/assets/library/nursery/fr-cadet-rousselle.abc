@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Cadet Rousselle (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Cadet_Rousselle_%28chanson%29&oldid=233224425).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Cadet_Rousselle_%28chanson%29&oldid=233224425
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Cadet Rousselle (French, Cadet Rousselle)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=92
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D E F | G2 G G2 B | G3 A A A | A2 G F2 E | D3 D E F |
+w: Ca-det Rous-selle a trois mai-sons, Ca-det Rous-selle a trois mai-sons, Qui n’ont ni
+G2 G G2 B | G3 A A A | A2 G F2 E | D3 A A A |
+w: pou-tres, ni che-vrons, Qui n’ont ni pou-tres, ni che-vrons, C’est pour lo-
+A2 B c2 d | c2 B A A A | A2 A B2 c | c2 B G3 |
+w: ger les hi-ron-del\-les, _ Que di-rez-vous d’Ca-det Rous-sel\-le? _ Ah!
+G3 G F E | D3 G F G | A2 A G2 F | G3 |]
+w: Ah! Ah! Oui, vrai-ment, Ca-det Rous-selle est bon en-fant!
+V:LH
+z3 | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] D,2 [F,A,] | D,2 [F,A,] D,2 [F,A,] | D,2 [F,A,] D,2 [F,A,] |
+G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] D,2 [F,A,] | D,2 [F,A,] D,2 [F,A,] | D,2 [F,A,] D,2 [F,A,] |
+D,2 [F,A,] D,2 [F,A,] | D,2 [F,A,] D,2 [F,A,] | D,2 [F,A,] G,,2 [B,D] | C,2 [E,G,] G,,2 [B,D] |
+G,,2 [B,D] C,2 [E,G,] | G,,2 [B,D] G,,2 [B,D] | D,2 [F,A,] G,,2 [B,D] | [G,,D,]3 |]

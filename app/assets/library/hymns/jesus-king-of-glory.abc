@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Jesus_King_Of_Glory-St_Alban.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Jesus, King of Glory (St. Alban)
 C:Franz Joseph Haydn
 M:4/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:G
 V:RH
 [GB] [GB] [FA] [FA] | [DG]2 D2 | [Gd] [Gd] [Ge] [Ge] | [FA]4 |
+w: Je- sus, King of glo- ry, throned a- bove the sky,
 [Ec] [Dc] [DB] [DB] | [EA]2 E2 | [DG] [B,G] [EA] [FA] | G4 |
+w: Je- sus, ten- der Sa- vior, hear Thy child- ren cry.
 [Gd] [Gd] [Gc] [=Fc] | [=FB-] [DB] E2 | [Ec] [Ec] [Ee] [Ee] | [D-G]2 [DF]2 |
+w: Par- don our trans- gres- * sions, cleanse us from our sin,
 [Ec] [Ec] [DA] [DA] | [Dd]2 [GB]2 | [EA] [EA] [DF] [DF] | [DG-]2 [EG]2 |
+w: By Thy Spi- rit help us heav'n- ly life to win.
 [DB] [DB] [DA] [DA] | [DG-] [CG] [B,D-] [CD] | [Dd] [Gd] [Ge] [Ge] | [FA]4 |
+w: Je- sus, King of glo- * ry, * throned a- bove the sky,
 [Ec] [Dc] [DB] [DB] | [CA-] [EA] [DE-] [CE] | [B,G] [B,G] [CA] [CA] | [B,G]4 |]
+w: Je- sus, ten- der Sa- * vior, * hear Thy child- ren cry.
 V:LH
 [G,D] [G,D] [D,C] [D,C] | [G,B,]2 [G,B,]2 | [G,,B,] [G,,B,] [C,A,] [C,A,] | [D,D]4 |
 [E,G,] [F,A,] [G,B,] [G,B,] | [C,C]2 [C,C]2 | [D,B,] [E,G,] [C,C] [D,C] | [G,B,]4 |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/No_Not_One-No_Not_One.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:No, Not One
 C:George Crawford Hugg
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [FA]2 [FA]3/2 [FG]/2 F2 [CF]3/2 [CE]/2 | [B,D]2 [B,F]2 [B,D] [A,C] z2 | [FA]2 [FA]2 [EG]2 z2 | [FA]2 [EG]2 F2 z2 |
+w: There's not a friend like the low- ly Je- sus, No, not one! no, not one!
 [FA]2 [FA]3/2 [FG]/2 F2 [CF]3/2 [CE]/2 | [B,D]2 [B,F]2 [B,D] [A,C] z2 | [FA]2 [FA]2 [EG]2 z2 | [EA]2 [EG]2 F2 z2 ||
+w: None else could heal all our soul's dis- eas- es, No, not one! no, not one!
 [FA]2 [Fc]2 [Fc]2 [Fd]3/2 [Fc]/2 | [FA]2 [FA]2 [EG] F z2 | [FA]2 [Fc]2 [Fc]2 [Fd]3/2 [Fc]/2 | [FA]2 [FA]2 [EG]4 |
+w: Je- sus knows all a- bout our strug- gles, He will guide till the day is done;
 [FA]2 [FA]3/2 [FG]/2 F2 [CF]3/2 [CE]/2 | [B,D]2 [B,F]2 [B,D] [A,C] z2 | [FA]2 [FA]2 [EG]2 z2 | [EA]2 [EG]2 F2 z2 |]
+w: There's not a friend like the low- ly Je- sus, No, not one! no, not one!
 V:LH
 [F,C]2 [F,C]3/2 [F,B,]/2 [F,A,]2 [A,,F,]3/2 [A,,F,]/2 | [B,,F,]2 [D,F,]2 F, F, z2 | [F,C]2 [F,C]2 [C,C]2 z2 | [F,C]2 [C,B,]2 [F,A,]2 z2 |
 [F,C]2 [F,C]3/2 [F,B,]/2 [F,A,]2 [A,,F,]3/2 [A,,F,]/2 | [B,,F,]2 [D,F,]2 F, F, z2 | [F,C]2 [F,C]2 [C,C]2 z2 | [C,C]2 [C,B,]2 [F,A,]2 z2 ||

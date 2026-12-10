@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Old MacDonald Had a Farm" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Old_MacDonald_Had_a_Farm&oldid=1390442332)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Old_MacDonald_Had_a_Farm&oldid=1390442332
+% Changes: Words of the first verse from the Wikipedia article “Old MacDonald Had a Farm”. These changes are shared under the same licence.
 T:Old MacDonald Had a Farm
 C:Traditional
 M:4/4
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 !1!G G G D | E E D2 | B B A A | G3 D |
+w: Old Mac-Don-ald had a farm, E-I-E-I-O! And
 G G G D | E E D2 | B B A A | G3 D/D/ |
+w: on his farm he had a cow, E-I-E-I-O! With a
 G G G D/D/ | G G G2 | G/G/ G G/G/ G | G/G/G/G/ G G |
+w: moo-moo here and a moo-moo there, Here a moo, there a moo, Ev-ery-where a moo-moo,
 G G G D | E E D2 | B B A A | G4 |]
+w: Old Mac-Don-ald had a farm, E-I-E-I-O!
 V:LH
 !5!G,,/D,/B,,/D,/ G,,/D,/B,,/D,/ | C,/G,/E,/G,/ G,,/D,/B,,/D,/ | G,,/D,/B,,/D,/ D,/A,/F,/A,/ | G,,/D,/B,,/D,/ G,,2 |
 G,,/D,/B,,/D,/ G,,/D,/B,,/D,/ | C,/G,/E,/G,/ G,,/D,/B,,/D,/ | G,,/D,/B,,/D,/ D,/A,/F,/A,/ | G,,/D,/B,,/D,/ G,,2 |

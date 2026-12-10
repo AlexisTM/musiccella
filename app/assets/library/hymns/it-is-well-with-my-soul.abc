@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/It_Is_Well_With_My_Soul-It_Is_Well-Ville_Du_Havre.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:It Is Well with My Soul (Ville du Havre)
 C:Philip Paul Bliss
 M:4/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:Db
 V:RH
 [FA] | [FA]2 [EG] [DF] | [DF]2 [CE] [DF] | [C-G] [CB] [CA] [EG] |
+w: When peace, like a ri- ver, at- ten- * deth my
 [DF]3 [FA] | [Fd]2 [Ec] [DB] | [FB]2 [EA] [E=G] | [EA]3 [GA] |
+w: way, When sor- rows like sea bil- lows roll; What-
 [Fd]2 [Fd] [Ac] | [GB]2 B [AB] | [=Ge]2 [Ge] [Gd] | [Ac]2 [AB] A |
+w: ev- er my lot, Thou has taught me to say, It is
 [Ad]2 [Dd] [Dd] | [Fd]2 [Ec]3/2 [Fd]/2 | !fermata![Fd]2 A A | A2- [FA-] [FA-] |
+w: well, it is well, with my soul. It is well,
 [EA]2 A A | A2- [EA-] [GA-] | [FA]2 [DF] [FA] | [GB]2 [GB] [Gd] |
+w: * with my soul, * * * It is well, it is
 [Fd]2 [Ec]3/2 [Fd]/2 | [Fd]3 |]
+w: well with my soul.
 V:LH
 [D,A,] | [D,A,]2 [D,A,] [D,A,-]/2 [F,A,]/2 | A,2 [G,A,] [F,A,] | [E,A,]2 [A,,A,] [A,,C] |
 [D,D]3 [D,A,] | [B,,B,]2 [C,=A,] [D,B,] | [D,D]2 [E,C] [E,B,] | [A,,C]3 [A,C] |

@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Es tanzt ein Bi-Ba-Butzemann" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Es_tanzt_ein_Bi-Ba-Butzemann&oldid=265684641).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Es_tanzt_ein_Bi-Ba-Butzemann&oldid=265684641
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Es tanzt ein Bi-Ba-Butzemann (German, The Bogeyman Dances)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | G G d d | B B G G | A A D D | G G/2 B/2 d D |
+w: Es tanzt ein Bi-Ba-But-ze-mann in un-serm Haus her-um, fi-de-bum, es
+G G d d | B B G G | A A D D | G2 z B |
+w: tanzt ein Bi-Ba-But-ze-mann in un-serm Haus her-um. Er
+A3/2 B/2 c A | B3/2 c/2 d B | A3/2 B/2 c A | B3/2 c/2 d D |
+w: rüt-telt sich, er schüt-telt sich, er wirft sein Säck-lein hin-ter sich. Es
+G G d d | B B G G | A A D D | G2 z |]
+w: tanzt ein Bi-Ba-But-ze-mann in un-serm Haus her-um.
+V:LH
+z | G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,3 |]

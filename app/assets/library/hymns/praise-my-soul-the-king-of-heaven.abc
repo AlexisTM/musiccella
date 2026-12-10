@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Praise_My_Soul_The_King_Of_Heaven-Praise_My_Soul-Lauda_Anima.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Praise, My Soul, the King of Heaven (Lauda Anima)
 C:John Goss
 M:2/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:Eb
 V:RH
 [EB] [EB] | [DB] [DB] | [Ee] [Bd] | [Bc-] [Ac] |
+w: Praise, my soul, the King of hea-
 [GB]2 | [EA] [EG] | [Ec] [DB] | [EG] [FA] |
+w: ven; To His feet thy tri- bute
 [DF]2 | [DG] [FG] | [EG] [DG] | [Cc] [CB] |
+w: bring. Ran- somed, healed, re- stored, for-
 [EB] [E=A] | [DB] [Ec] | [Fd] [Ee] | [EG] [E=A] |
+w: giv- en, Ev- er- more His pra- ises
 [DB]2 | [E-e] [Ed-]/2 [Ed]/2 | [Ec] [DB] | [Ee] [Fd-]/2 [Gd]/2 |
+w: sing: A- lle- * lu- ia! A- lle-
 [Ac] [AB] | [Gc] [FB] | [EA] [CF] | [B,E] [B,D] |
+w: lu- ia! Praise the ev- er- last- ing
 [B,E]2 |]
+w: King.
 V:LH
 [E,G,] [E,G,] | [F,A,] [F,A,] | [G,B,] [G,B,] | [A,-C] [A,D] |
 [E,E]2 | [C,A,] [E,B,] | [A,,A,] [B,,F,] | [C,E,] [F,,C] |

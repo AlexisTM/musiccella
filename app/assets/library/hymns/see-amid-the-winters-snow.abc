@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/See_Amid_The_Winters_Snow-Humility.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:See Amid the Winter's Snow (Humility)
 C:John Goss
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 [B,-G]3/2 [B,A]/2 [CG] [DF] | [G,E-] [A,-E]/2 [A,D]/2 [B,D-] [CD] | [D-G] [DA] [G-c] [GB] | [G-B]3/2 [GA]/2 [FA]2 |
+w: See a- mid the win- * ter's snow, * Born for us on earth be- low,
 [DG-] [B,-G]/2 [B,A]/2 [CG] [DF] | [G,E-] [A,-E]/2 [A,D]/2 [B,D-] [A,D] | [B,G] [CA] [DB] [Ec] | [C-A]3/2 [CG]/2 [B,G]2 |
+w: See, * the gen- tle Lamb * ap- pears, * Pro- mised from e- ter- nal years.
 [Gd]3/2 [Gd]/2 [Gc] [GB] | [DA] [DG] [DF]2 | [Dd]3/2 [Gd]/2 [Gc] [GB] | [EA] [DG] [DF]2 |
+w: Hail that ev- er bles- sèd morn, Hail re- demp- tion's hap- py dawn,
 [B,G]3/2 [B,A]/2 [^CG] [DF] | [DE-] [^C-E]/2 [CD]/2 D2 | [Dd]3/2 [DB]/2 [EG] [Gc] | [FB] [FA] G2 |]
+w: Sing through all Jer- u- * sa- lem: Christ is born in Beth- le- hem.
 V:LH
 [G,,G,]2 [A,,G,] [B,,D,] | [C,-E,] [C,F,] [G,,-G,] [G,,A,] | [G,B,-] [F,B,] [E,E] [G,D] | [D,-D] [D,^C] [D,D-] [=C,D] |
 [B,,G,-] [G,,G,] [A,,G,] [B,,D,] | [C,-E,] [C,F,] G, [F,A,] | [E,G,]2 [D,G,-] [C,G,] | [D,-G,] [D,F,] [G,,G,]2 |

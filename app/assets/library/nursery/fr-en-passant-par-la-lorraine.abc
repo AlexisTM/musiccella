@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "En passant par la Lorraine" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=En_passant_par_la_Lorraine&oldid=232326774).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=En_passant_par_la_Lorraine&oldid=232326774
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:En passant par la Lorraine (French, Passing Through Lorraine)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=90
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 F | c2 c c2 c | d2 B c2 c | d2 d c3- | c z z F2 F |
+w: En pas-sant par la Lor-rai-ne, A-vec mes sa-bots En pas-
+c2 c c2 c | d2 B c2 c | d2 d c3- | c z z c2 c |
+w: sant par la Lor-rai-ne, A-vec mes sa-bots Ren-con-
+f2 c c2 B | A2 G A2 A | A2 c c2 B | A2 G F2 A |
+w: trai trois ca-pi-tai-nes, A-vec mes sa-bots, Don-dai-ne, oh! Oh!
+c3- c z z | d2 B G2 E | F6- | F z z |]
+w: Oh! A-vec mes sa-bots
+V:LH
+z3 | F,,2 [A,C] F,,2 [A,C] | B,,2 [D,F,] F,,2 [A,C] | B,,2 [D,F,] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] |
+F,,2 [A,C] F,,2 [A,C] | B,,2 [D,F,] F,,2 [A,C] | B,,2 [D,F,] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] |
+F,,2 [A,C] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] |
+F,,2 [A,C] F,,2 [A,C] | B,,2 [D,F,] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] | [F,,C,]3 |]

@@ -336,6 +336,7 @@ class _PartReader {
           if (chord && last != null && head != null) {
             last.heads.add(head);
             _decorate(last, c, notations, mi, staff);
+            _lyrics(last, c);
             continue;
           }
           final start = chord ? lastStart : cursor;
@@ -422,6 +423,7 @@ class _PartReader {
           }
           if (_measureRepeat == null) part.staff(staff).elements.add(e);
           _decorate(e, c, notations, mi, staff);
+          _lyrics(e, c);
 
           if (ratio != null && !grace) {
             Object? key;
@@ -945,4 +947,22 @@ Set<int> parsePasses(String s) {
     }
   }
   return out.isEmpty ? {1} : out;
+}
+
+/// `<lyric>` syllables of a note, one per verse.
+void _lyrics(DraftElement e, XmlElement note) {
+  for (final l in note.kids('lyric')) {
+    final text = l.kids('text').map((t) => t.innerText).join(' ').trim();
+    if (text.isEmpty) continue;
+    final verse = int.tryParse(RegExp(r'\d+').firstMatch(l.attr('number') ?? '1')?[0] ?? '1') ?? 1;
+    if (e.lyrics.any((x) => x.verse == verse)) continue;
+    e.lyrics.add(
+      Lyric(
+        text,
+        verse: verse,
+        syllabic: Syllabic.values.asNameMap()[l.txt('syllabic')] ?? Syllabic.single,
+        extend: l.has('extend'),
+      ),
+    );
+  }
 }

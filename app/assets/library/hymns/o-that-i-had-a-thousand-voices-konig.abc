@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/By_Grace_Im_Saved-O_Dass_Ich_Tansend_Zungen.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O That I Had a Thousand Voices (König)
 C:Johann Balthasar König
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 z [Fc] [FA] [Fc] | [Fd] [Ec] [FB] [FA] | [FG-] [EG] F2 | [M:3/4] [FA] [EG] [DF] |
+w: By grace I'm saved\- grace free and bound- * less! My heart, be-
 [M:4/4] [EG] [FA] [FB] [FA] | [M:2/4] [EG]2 | [M:3/4] [Fc] [FA] [Fc] | [M:4/4] [Fd] [Ec] [FB] [FA] |
+w: liev'st thou this or not? Why tremb- lest thou with ter- ror
 [FG-] [EG] F2 | [M:3/4] [FA] [EG] [DF] | [M:4/4] [EG] [FA] [FB] [FA] | [M:2/4] [EG]2 |
+w: ground- * less? Has ev- er God a false- hood taught?
 [M:3/4] [EG] [DG] [CG] | [M:4/4] [CA] [Gc] [Fc] [D=B] | [M:3/4] [Ec]2 [Gc] | [M:4/4] [FA] F [Fd] [GB] |
+w: His Word is true- then this must be: By grace there is a
 [GA-] [FA] [FG-] [EG] | [CF]4 |]
+w: crown * for * thee.
 V:LH
 z [F,,A,] [F,C] [A,,C] | [B,,B,] [C,G,] [D,D] [F,C] | [C,C]2 [F,,A,]2 | [M:3/4] [F,C] [C,C] [D,A,] |
 [M:4/4] [G,B,] [F,C] [B,,D] [F,C] | [M:2/4] [C,C]2 | [M:3/4] [F,,A,] [F,C] [A,,C] | [M:4/4] [B,,B,] [C,G,] [D,D] [F,C] |

@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Alle meine Entchen" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Alle_meine_Entchen&oldid=271445921)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Alle_meine_Entchen&oldid=271445921
+% Changes: Words of verse 1 from the German Wikipedia article “Alle meine Entchen”. These changes are shared under the same licence.
 T:Alle meine Entchen
 C:Traditional
 M:4/4
@@ -10,8 +14,11 @@ V:LH clef=bass
 K:C
 V:RH
 !1!C D E F | G2 G2 | A A A A | G4 |
+w: Al-le mei-ne Ent-chen schwim-men auf dem See,
 A A A A | G4 | F F F F | E2 E2 |
+w: schwim-men auf dem See, Köpf-chen in das Was-ser,
 D D D D | C4 |]
+w: Schwänz-chen in die Höh.
 V:LH
 !5!C,2 G,2 | C,2 E,2 | F,2 A,2 | C,4 |
 F,2 A,2 | C,4 | G,,2 B,,2 | C,2 E,2 |

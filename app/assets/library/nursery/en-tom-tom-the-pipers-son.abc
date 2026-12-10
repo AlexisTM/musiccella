@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Tom, Tom, the Piper's Son" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Tom,_Tom,_the_Piper's_Son&oldid=1390457206).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Tom,_Tom,_the_Piper's_Son&oldid=1390457206
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Tom, Tom, the Piper's Son
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=104
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G3/2A/ | BG G2 | DE/F/ GA/B/ | cA A3/2A/ |
+w: Tom, Tom, the pi-per's son, stole a _ pig, and a-way did run. The
+AA AB | cA AD | DE/F/ GA | BG G2 |]
+w: pig was eat, and Tom was beat, and Tom went _ roa-ring down the street.
+V:LH
+G,,2 [D,B,]2 | G,,2 [D,B,]2 | G,,2 [D,B,]2 | D,2 [F,C]2 |
+D,2 [F,A,]2 | D,2 [F,C]2 | D,2 [F,C]2 | [G,,D,B,]4 |]

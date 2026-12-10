@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Mouth_of_Fools_Doth_God_Confess-Es_spricht_der_Unweisen_Mund.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Mouth of Fools Doth God Confess (Es spricht der Unweisen Mund)
 C:Johann Walter
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 [B,G]2 [B,G] [A,E] | [B,D] [B,G] [DA] [DB] | [EG]2 z [DG] | [EG] [EA] [DB] [Ec] |
+w: The mouth of fools doth God con- fess, But while their lips draw
 [DA]2 [B,G]2 | [B,G]2 [B,G] [A,E] | [B,D] [B,G] [DA] [DB] | [EG]2 z [DG] |
+w: nigh Him, Their heart is full of wick- ed- ness, And
 [EG] [EA] [DB] [Ec] | [DA]2 [B,G]2 | z [DG] [CE] [A,F] | [EG] [CE] [B,D] [A,^C] |
+w: all their deeds de- ny Him. Co- rrupt are they, and ev- ery
 [A,D]2 z [B,D] | [EG] [EA] [DB] [Ec] | [E-B] [EA-]/2 [FA]/2 [GB]2 | z [DA] [GB] [Ec] |
+w: one A- bom- in- ab- le works hath * done; There is not
 [Dd] [DB] [E-A]/2 [EG]/2 [FA] | [DG]4 |]
+w: one well- do- * * er.
 V:LH
 [G,,D,]2 [G,,D,] [C,E,] | [B,,F,] [E,G,] [D,F,] [G,,G,] | [C,G,]2 z [G,B,] | [E,B,] [C,E,] [B,,F,] [A,,A,] |
 [D,F,]2 [G,,G,]2 | [G,,D,]2 [G,,D,] [C,E,] | [B,,F,] [E,G,] [D,F,] [G,,G,] | [C,G,]2 z [G,B,] |

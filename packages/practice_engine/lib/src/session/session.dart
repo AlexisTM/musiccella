@@ -341,11 +341,26 @@ class PracticeSession {
 
   /// What to light on the keys: like [expectedPitches], but in tempo mode only
   /// for the first half beat of each note, so a long note does not keep
-  /// pointing at its key after the moment to play it.
+  /// pointing at its key after the moment to play it. In Listen mode, the
+  /// whole note.
   Set<int> get cuedPitches {
     if (mode == Mode.wait) return expectedPitches;
     if (step.hideNotes || _phase == _Phase.stopped || _phase == _Phase.finished) return const {};
     final pos = positionTicks;
+    if (mode == Mode.listen) {
+      // The keys show what is played: down for the whole note, up for an instant
+      // before its end so a repeated note shows twice.
+      final out = <int>{};
+      final lift = presentedScore.ticksPerQuarter / 16;
+      for (var i = _firstGroupAfter(pos) - 1; i >= 0; i--) {
+        final g = groups[i];
+        if (g.start + _groupMaxLength < pos) break;
+        for (final n in g.notes) {
+          if (n.start <= pos && pos < n.end - math.min(lift, (n.end - n.start) / 8)) out.add(n.pitch);
+        }
+      }
+      return out;
+    }
     final cue = presentedScore.ticksPerQuarter / 2;
     final out = <int>{};
     for (var i = _firstGroupAfter(pos) - 1; i >= 0; i--) {

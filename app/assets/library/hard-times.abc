@@ -1,4 +1,8 @@
 X:1
+% Typeset by Stan Sanderson for the Mutopia Project (Mutopia-2014/03/24-371). Placed in the public domain by the typesetter. Words from the Wikipedia article "Hard Times Come Again No More" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Hard_Times_Come_Again_No_More&oldid=1390489486)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=371
+% Changes: Melody checked against this edition and transcribed to ABC for Musiccella in the same key, with a new left hand of simple chords; the edition's accompaniment and vocal harmony were not used. Words of verse 1 and the chorus from the Wikipedia article “Hard Times Come Again No More”. These changes are shared under the same licence.
 T:Hard Times Come Again No More
 C:Stephen Foster
 M:4/4
@@ -10,10 +14,15 @@ V:LH clef=bass
 K:Eb
 V:RH
 E F | G2 G G G B2 G | F E E F G2 c>B | B2 G2 G E F>F |
+w: Let us pause in life's plea-sures and count its ma-ny tears, While we all sup sor-row with the
 E4 z2 E F | G2 G G G B2 G | F E E F G2 c2 | B2 G2 G E F>F |
+w: poor; There's a song that will lin-ger for-ev-er in our ears; Oh! Hard times come a-gain no
 E4 z2 G A | B2 z B B2 =A B | c4 B2 z2 | e2 B2 c2 B2 |
+w: more. 'Tis the song, the sigh of the wea-ry, Hard Times, hard times,
 G G F>E F2 E F | G2 G G G B2 G | F>E E F G2 c2 | B2 G2 G E F>F |
+w: come a-gain no more. Ma-ny days you have lin-gered a-round my cab-in door; Oh! Hard times come a-gain no
 E6 z2 |]
+w: more.
 V:LH
 z2 | E,2 [E,G,B,]2 B,,2 [E,G,B,]2 | B,,2 [D,F,A,]2 E,2 [E,G,B,]2 | E,2 [E,G,B,]2 B,,2 [D,F,A,]2 |
 E,2 [E,G,B,]2 B,,2 [E,G,B,]2 | E,2 [E,G,B,]2 B,,2 [E,G,B,]2 | [B,,,D,F,A,]2 [B,,,D,F,A,]2 [E,,E,G,B,]2 [A,,,E,A,C]2 | E,2 [E,G,B,]2 B,,2 [D,F,A,]2 |

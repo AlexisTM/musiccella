@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Dear_Christians_One_And_All_Rejoice-Nun-Freut-Euch.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Dear Christians, One and All, Rejoice (Nun freut euch)
 C:Martin Luther
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 [DG]2 [DG] [A,D] | [B,G] [Ec] [DB] [DA] | [B,DG]2 z [DG] | [FA] [Ac] [GB] [FA] |
+w: Dear Christ- ians, one and all re- joice, With ex- ul- ta- tion
 E [DF] [DG]2 | [DG]2 [DG] [A,D] | [B,G] [Ec] [DB] [DA] | [B,DG]2 z [DG] |
+w: spring- * ing, And with u- ni- ted heart and voice And
 [FA] [Ac] [GB] [FA] | E [DF] [DG]2 | z [DG] [Ec] [DB] | [Gc] [Fd] [Ed] [E^c] |
+w: ho- ly rap- ture sing- * ing, Pro- claim the won- ders God hath
 [Fd]2 z [Gd] | [Ge] [=Fc] [Fd-] [E-d]/2 [Ec]/2 | [DB] [DA] [B,DG]2 | z [DB] [DA] D |
+w: done, How his right arm * the vic- t'ry won; Right dear- ly
 [EG] [CA] [D-B] [DA] | [B,DG]4 |]
+w: it hath cost * him.
 V:LH
 [G,B,]2 [G,B,] [F,A,] | [E,G,] [C,G,] [D,G,] [D,F,] | [G,,G,]2 z [G,B,] | [D,D] [A,,E] [B,,D] [D,A,] |
 [C,A,-] [D,A,] [G,,B,]2 | [G,B,]2 [G,B,] [F,A,] | [E,G,] [C,G,] [D,G,] [D,F,] | [G,,G,]2 z [G,B,] |

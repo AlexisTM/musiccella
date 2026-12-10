@@ -36,7 +36,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   late final SessionController c = SessionController(ref, widget.request);
   bool _built = false;
   bool _briefed = false;
-  bool _toolbarVisible = false;
+  bool _toolbarVisible = true;
   PitchRange? _visible;
   Tick? _loopA;
   Size? _lastSize;
@@ -47,7 +47,6 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     super.initState();
     c.attachTicker(this);
     c.addListener(_changed);
-    c.transport.addListener(_hideToolbarOnPlay);
     c.load();
   }
 
@@ -55,18 +54,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     if (mounted) setState(() {});
   }
 
-  void _hideToolbarOnPlay() {
-    final playing =
-        c.transport.value == TransportState.running ||
-        c.transport.value == TransportState.waiting ||
-        c.transport.value == TransportState.countIn;
-    if (playing && _toolbarVisible && mounted) setState(() => _toolbarVisible = false);
-  }
-
   @override
   void dispose() {
     c.removeListener(_changed);
-    c.transport.removeListener(_hideToolbarOnPlay);
     c.dispose();
     _playFocus.dispose();
     super.dispose();
@@ -177,9 +167,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
               }
               final compact = c.layoutClass == LayoutClass.compact;
               final overlay = _needsBrief || c.result != null;
-              final playing =
-                  c.transport.value == TransportState.running || c.transport.value == TransportState.waiting;
-              final showToolbar = !compact || !playing || _toolbarVisible;
+              final showToolbar = !compact || _toolbarVisible;
               return Stack(
                 children: [
                   ExcludeFocus(
@@ -193,6 +181,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                             onLoop: _loopTap,
                             onSettings: _openSettings,
                             playFocus: _playFocus,
+                            onHide: compact ? () => setState(() => _toolbarVisible = false) : null,
                           )
                         else
                           _ToolbarHandle(c: c, onTap: () => setState(() => _toolbarVisible = true)),
@@ -430,7 +419,11 @@ class _Toolbar extends StatelessWidget {
     required this.onLoop,
     required this.onSettings,
     required this.playFocus,
+    this.onHide,
   });
+
+  /// Folds the toolbar into a thin handle, on small screens.
+  final VoidCallback? onHide;
   final SessionController c;
   final Tick? loopA;
   final VoidCallback onLoop;
@@ -446,89 +439,109 @@ class _Toolbar extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         height: 52,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
-              Text(c.request.title, style: theme.textTheme.titleSmall),
-              const SizedBox(width: 12),
-              ValueListenableBuilder(
-                valueListenable: c.transport,
-                builder: (_, state, _) => IconButton(
-                  autofocus: true,
-                  focusNode: playFocus,
-                  tooltip: 'Play or pause',
-                  icon: Icon(switch (state) {
-                    TransportState.running || TransportState.waiting || TransportState.countIn => Icons.pause,
-                    TransportState.finished => Icons.replay,
-                    _ => Icons.play_arrow,
-                  }),
-                  onPressed: c.togglePlay,
-                ),
+        child: Row(
+          children: [
+            Expanded(child: _scroller(context, roles, theme)),
+            // Kept out of the scrolling row so it is always one tap away.
+            if (onHide != null)
+              IconButton(tooltip: 'Hide toolbar', icon: const Icon(Icons.expand_less), onPressed: onHide),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _scroller(BuildContext context, List<RoleId> roles, ThemeData theme) {
+    return SizedBox(
+      height: 52,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
+            Text(c.request.title, style: theme.textTheme.titleSmall),
+            const SizedBox(width: 12),
+            ValueListenableBuilder(
+              valueListenable: c.transport,
+              builder: (_, state, _) => IconButton(
+                autofocus: true,
+                focusNode: playFocus,
+                tooltip: 'Play or pause',
+                icon: Icon(switch (state) {
+                  TransportState.running || TransportState.waiting || TransportState.countIn => Icons.pause,
+                  TransportState.finished => Icons.replay,
+                  _ => Icons.play_arrow,
+                }),
+                onPressed: c.togglePlay,
               ),
-              TextButton.icon(
-                onPressed: onLoop,
-                icon: const Icon(Icons.repeat),
-                label: Text(c.loop != null ? 'A-B on' : (loopA != null ? 'Set B' : 'Loop A-B')),
+            ),
+            TextButton.icon(
+              onPressed: onLoop,
+              icon: const Icon(Icons.repeat),
+              label: Text(c.loop != null ? 'A-B on' : (loopA != null ? 'Set B' : 'Loop A-B')),
+            ),
+            if (c.loop != null)
+              IconButton(
+                tooltip: 'Speed trainer',
+                isSelected: c.trainer != null,
+                icon: const Icon(Icons.trending_up),
+                onPressed: () => showSpeedTrainerDialog(context, c),
               ),
-              if (c.loop != null)
-                IconButton(
-                  tooltip: 'Speed trainer',
-                  isSelected: c.trainer != null,
-                  icon: const Icon(Icons.trending_up),
-                  onPressed: () => showSpeedTrainerDialog(context, c),
-                ),
-              if (roles.length > 1)
-                SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    for (final r in roles) ButtonSegment(value: r, label: Text(roleName(r))),
-                    const ButtonSegment(value: '*', label: Text('Both')),
-                  ],
-                  selected: {c.played.length == roles.length ? '*' : c.played.first},
-                  onSelectionChanged: (s) => c.setPlayed(s.first == '*' ? roles.toSet() : {s.first}),
-                ),
-              if (c.request is PieceRequest) ...[
-                const SizedBox(width: 8),
-                DropdownButton<Mode>(
-                  value: c.mode,
-                  underline: const SizedBox(),
-                  items: const [
-                    DropdownMenuItem(value: Mode.wait, child: Text('Wait for me')),
-                    DropdownMenuItem(value: Mode.tempo, child: Text('In tempo')),
-                    DropdownMenuItem(value: Mode.listen, child: Text('Listen')),
-                  ],
-                  onChanged: (m) => c.setMode(m!),
-                ),
-              ],
-              TempoControl(c: c),
-              const MetronomeButton(),
-              if (c.request case PieceRequest(:final pieceId))
-                Consumer(
-                  builder: (context, ref, _) => IconButton(
-                    key: const Key('scoreInfo'),
-                    tooltip: 'About this score',
-                    icon: const Icon(Icons.info_outline),
-                    onPressed: () async {
-                      c.pause();
-                      final db = ref.read(databaseProvider);
-                      final piece = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingleOrNull();
-                      if (piece == null || !context.mounted) return;
-                      await showModalBottomSheet<void>(
-                        context: context,
-                        isScrollControlled: true,
-                        showDragHandle: true,
-                        builder: (_) => ScoreInfoSheet(piece: piece),
-                      );
-                    },
+            if (roles.length > 1)
+              SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: [
+                  for (final r in roles) ButtonSegment(value: r, label: Text(roleName(r))),
+                  const ButtonSegment(value: '*', label: Text('Both')),
+                ],
+                selected: {c.played.length == roles.length ? '*' : c.played.first},
+                onSelectionChanged: (s) => c.setPlayed(s.first == '*' ? roles.toSet() : {s.first}),
+              ),
+            if (c.request is PieceRequest) ...[
+              const SizedBox(width: 8),
+              SegmentedButton<Mode>(
+                key: const Key('mode'),
+                showSelectedIcon: false,
+                style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                segments: const [
+                  ButtonSegment(
+                    value: Mode.wait,
+                    label: Text('Wait'),
+                    tooltip: 'Wait for me: the music waits for the right note',
                   ),
-                ),
-              if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
-                IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
-              IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),
+                  ButtonSegment(value: Mode.tempo, label: Text('In tempo'), tooltip: 'In tempo: the music keeps going'),
+                  ButtonSegment(value: Mode.listen, label: Text('Listen'), tooltip: 'Listen: hear the piece played'),
+                ],
+                selected: {c.mode},
+                onSelectionChanged: (m) => c.setMode(m.single),
+              ),
             ],
-          ),
+            TempoControl(c: c),
+            const MetronomeButton(),
+            if (c.request case PieceRequest(:final pieceId))
+              Consumer(
+                builder: (context, ref, _) => IconButton(
+                  key: const Key('scoreInfo'),
+                  tooltip: 'About this score',
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () async {
+                    c.pause();
+                    final db = ref.read(databaseProvider);
+                    final piece = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingleOrNull();
+                    if (piece == null || !context.mounted) return;
+                    await showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      showDragHandle: true,
+                      builder: (_) => ScoreInfoSheet(piece: piece),
+                    );
+                  },
+                ),
+              ),
+            if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
+              IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
+            IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),
+          ],
         ),
       ),
     );

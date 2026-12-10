@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Thou_Who_At_Thy_First_Eucharist-Unde_Et_Memores.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Thou Who at Thy First Eucharist (Unde et Memores)
 C:William Henry Monk
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 [DF] | [DF]3/2 D/2 D [DE] | [DF]3/2 [DF]/2 [DF] [CG] | [DA]3 [DF] |
+w: Thou, who at Thy first Eu- cha- rist didst pray That
 [CE] [DF] [EG]3/2 [EG]/2 | [EG] [DF] [DA] [DF] | [CE]3 [DF] | [DF]3/2 D/2 D [DE] |
+w: all Thy Church might be for- ev- er one, Grant us at ev- 'ry
 [DF]3/2 [DF]/2 [DF] [DG] | [DA]3 [DF] | [DB] [DA] [D^G]3/2 [DG]/2 | [CA] [FB] [Ec] [DB] |
+w: Eu- cha- rist to say With long- ing heart and soul, "Thy will be
 [CA]3 [CA] | [Dd] [DA] [CG] [DF] | [DB] [DB] [Dd] [GB] | [FA]3 [DA] |
+w: done." O may we all one bread, one bo- dy be, Through
 [CG] [DF] [CE] D | [DB]3/2 [EG]/2 [DF] [CE] | D3 |]
+w: this blest sac- ra- ment of un- i- ty.
 V:LH
 [D,A,] | [D,A,]3/2 [D,F,]/2 [D,F,] [D,G,] | [D,A,]3/2 [D,A,]/2 [D,A,] [E,A,] | [F,A,]3 [D,A,] |
 [G,A,] [F,A,] [E,B,]3/2 [D,B,]/2 | [C,A,] [D,A,] [F,,-A,] [F,,A,-]/2 [G,,A,]/2 | [A,,A,]3 [D,A,] | [D,A,]3/2 [D,F,]/2 [D,F,] [D,G,] |

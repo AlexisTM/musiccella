@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/84", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/84&oldid=15770179).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/84&oldid=15770179
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Kitty White
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G2 A2 A2 | B3A G2 d2 | B2 G2 A2 F2 | G6 D2 |
+w: Kit-ty white so sly-ly comes, To catch the mou-sie gray; But
+G2 G2 A2 A2 | B3A G2 d2 | B2 G2 A2 F2 | G6 z2 |]
+w: mou-sie hears her soft-ly creep, And quick-ly runs-a-way!
+V:LH
+[G,,D,B,]4 [D,F,A,]4 | [G,,D,B,]4 [G,,D,B,]4 | [G,,D,B,]4 [D,F,A,]4 | [G,,D,B,]4 [G,,D,B,]4 |
+[G,,D,B,]4 [D,F,A,]4 | [G,,D,B,]4 [G,,D,B,]4 | [G,,D,B,]4 [D,F,C]4 | [G,,D,B,]8 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Tis_Good_Lord_To_Be_Here-Potsdam.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:'Tis Good, Lord, to Be Here (Potsdam)
 C:Johann Sebastian Bach
 M:2/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:E
 V:RH
 [B,E] | [B,F] [EA] | [EG] [DF] | !fermata!E [FB] |
+w: 'Tis good, Lord, to be here, Thy
 [Ec] [Ge] | [Fd] [Fc-]/2 [Ec]/2 | !fermata![DB] [EG] | [EA] [Ec] |
+w: glo- ry fills the * night; Thy face and
 [FB] [DA] | [EG] [E^A] | [DB] E | [CF] [CA-]/2 [DA]/2 |
+w: gar- ments, like the sun, Shine with un-
 [EG] [DF] | !fermata!E |]
+w: bor- rowed light.
 V:LH
 [E,G,] | [D,F,] [C,-E,]/2 [C,F,]/2 | [B,,-G,]/2 [B,,A,]/2 [B,,-B,]/2 [B,,A,]/2 | [E,G,] [D,F,] |
 [E,G,] [C,-G,]/2 [C,^A,]/2 | [D,B,-]/2 [E,B,]/2 [F,^A,] | [B,,B,] [E,B,] | [E,C] [E,-A,]/2 [E,G,]/2 |

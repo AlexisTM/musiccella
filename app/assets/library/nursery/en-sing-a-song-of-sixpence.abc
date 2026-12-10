@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Sing a Song of Sixpence" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Sing_a_Song_of_Sixpence&oldid=1390402396).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Sing_a_Song_of_Sixpence&oldid=1390402396
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Sing a Song of Sixpence
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+cB AG c2 EE | GA GE G4 | cB AG c2 E2 | D2 AA A4 |
+w: Sing a song of six-pence, a poc-ket full of rye. Four and twen-ty black-birds baked in a pie.
+Gc cc c2 cc | Bd dd d4 | ed cB cB AG | Ac Bd c4 |]
+w: When the pie was o-pened, the birds be-gan to sing. Was-n't that a dain-ty dish to set be-fore the king?
+V:LH
+C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | G,,2 [D,B,]2 F,,2 [C,A,]2 |
+C,2 [E,G,]2 C,2 [E,G,]2 | G,,2 [D,B,]2 G,,2 [D,B,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | [C,E,G,]8 |]

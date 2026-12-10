@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Here we go Loop de Loop" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Here_we_go_Loop_de_Loop&oldid=1360450429).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Here_we_go_Loop_de_Loop&oldid=1360450429
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Here We Go Looby Loo
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+FFF A2F | c6 | FFF A2F | G6 |
+w: Here we go loo-by loo here we go loo-by light,
+FFF A2F | c6 | cdc BAG | F6 |]
+w: here we go loo-by loo, all on a Sa-tur-day night.
+V:LH
+[F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [F,,C,A,]3 | [C,E,G,]3 [C,E,G,]3 |
+[F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [F,,C,A,]3 | [F,,C,A,]3 [C,E,B,]3 | [F,,C,A,]6 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Christ_The_Lord_Is_Risen_Today-Orientis_Partibus-Redhead_45.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Christ the Lord Is Risen Today (Orientis Partibus)
 C:Traditional French
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:G
 V:RH
 [DG]3/2 [DA]/2 [DB] [DG] | [EA] [DF] [DG]2 | [Gd] [Gd] [Ge] [G-B]/2 [Gc]/2 | [Gd] [Fd] [GB]2 |
+w: "Christ, the Lord, is risen to- day!" Sons of men and * an- gels say,
 [GB] [DA] [Gc] [GB] | [EA] [E-G]/2 [EA]/2 [FB]2 | [Gd]3/2 [Gc]/2 [FB] [EG] | [EA] [DF] [DG]2 |]
+w: Raise your joys and tri- umphs * high, Sing, ye heavens, and earth, re- ply!
 V:LH
 [G,B,]3/2 [G,C]/2 [G,D] [B,,D] | [C,C] [D,A,] [G,,B,]2 | [G,B,] [G,B,] [C,C] [E,G,] | [D,A,] [D,A,] [G,B,]2 |
 [G,D] [F,D] [E,C] [D,D] | [C,E] [C,E] [B,,^D]2 | [B,,D]3/2 [C,E]/2 [D,D] [E,B,] | [C,C] [D,A,] [G,,B,]2 |]

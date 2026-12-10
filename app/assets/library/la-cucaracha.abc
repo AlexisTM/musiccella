@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "La Cucaracha" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=La_Cucaracha&oldid=1383788036)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=La_Cucaracha&oldid=1383788036
+% Changes: Spanish words of the chorus from the Wikipedia article “La Cucaracha”, sung on both passes of the tune. These changes are shared under the same licence.
 T:La Cucaracha
 C:Traditional
 M:4/4
@@ -10,7 +14,9 @@ V:LH clef=bass
 K:F
 V:RH
 C C C F2 A2 z | C C C F2 A2 z | F F E E D D C2 | z8 | C C C E2 G2 z | C C C E2 G2 z | c2 d c B A G F- | F4 z4 |
+w: La cu-ca-ra-cha, la cu-ca-ra-cha, ya no pue-de ca-mi-nar, por-que no tie-ne, por-que le fal-ta las dos pa-ti-tas de~a-trás.
 C C C F2 A2 z | C C C F2 A2 z | F F E E D D C2 | z8 | C C C E2 G2 z | C C C E2 G2 z | c2 d c B A G F- | F4 z4 |]
+w: La cu-ca-ra-cha, la cu-ca-ra-cha, ya no pue-de ca-mi-nar, por-que no tie-ne, por-que le fal-ta las dos pa-ti-tas de~a-trás.
 V:LH
 F,,2 [A,,C,]2 C,,2 [A,,C,]2 | F,,2 [A,,C,]2 C,,2 [A,,C,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,_B,]2 C,,2 [E,B,]2 | C,2 [E,G,]2 G,,2 [E,G,]2 | C,2 [E,_B,]2 G,,2 [E,B,]2 | C,2 [E,G,]2 C,2 [E,B,]2 | F,,2 [A,,C,]2 F,,4 |
 F,,2 [A,,C,]2 C,,2 [A,,C,]2 | F,,2 [A,,C,]2 C,,2 [A,,C,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,_B,]2 C,,2 [E,B,]2 | C,2 [E,G,]2 G,,2 [E,G,]2 | C,2 [E,_B,]2 G,,2 [E,B,]2 | C,2 [E,G,]2 C,2 [E,B,]2 | [F,,C,F,]8 |]

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/65", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/65&oldid=12292260).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/65&oldid=12292260
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:There Was a Crooked Man
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G | cB cA G2 EG | cB cA G2 zG | FG AF E2 GE | DE DC G2 zG |
+w: There was a crook-ed man, and he went a crook-ed mile, He found a crook-ed six-pence up-on a crook-ed stile: He
+GA BG A2 zA | Bc dB c2 GG | c2 BA GA FD | CE GG C2 z2 |]
+w: bought a crook-ed cat, Which caught a crook-ed mouse, And they all liv'd to-geth-er in a crook-ed lit-tle house.
+V:LH
+z | C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | F,, C, A, C, C, G, E, G, | G,, D, B, D, G,, D, B, D, |
+G,, D, B, D, F,, C, A, C, | G,, D, B, D, C, G, E, G, | C, G, E, G, G,, D, B, D, | [C,E,G,]8 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Did_You_Think_To_Pray-Stockbridge.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Did You Think to Pray (Stockbridge)
 C:William Oscar Perkins
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [FA]3/2 [FA]/2 [FB]/2 [FA]/2 [CG]/2 [CF]/2 | C2 [CF]2 | [EG]3/2 [EG]/2 [GB] [FA] | [EG]4 |
+w: Ere you left your room this morn- ing, Did you think to pray?
 [EG]3/2 [EG]/2 [EG]/2 [EG]/2 F/2 [EG]/2 | [FA]2 [Fc]2 | [FA]3/2 [FA]/2 [FB]/2 [FA]/2 [CG]/2 [CF]/2 | D2 [DF]2 |
+w: In the name of Christ our Sa- vior, Did you sue for lov- ing fa- vor,
 [CE]3/2 [CF]/2 [EG]3/2 [EA]/2 | F4 | [Ac]3/2 [Ac]/2 [Bd]/2 [Ac]/2 [^G=B]/2 [Ac]/2 | [Af]2 [Ac]2 |
+w: As a shield to- day? O how pray- ing rests the wea- ry!
 [FA]3/2 [Ac]/2 [Bd]/2 [Ac]/2 [GB]/2 [FA]/2 | [EG]4 | [FA]3/2 [FA]/2 [FB]/2 [FA]/2 [CG]/2 [CF]/2 | D2 [DF]2 |
+w: Prayer will change the night to day; So when life seems dark and drea- ry,
 [CE]3/2 [CF]/2 [EG]3/2 [FA]/2 | F4 |]
+w: Don't for- get to pray.
 V:LH
 [F,C]3/2 [F,C]/2 [F,D]/2 [F,C]/2 [F,B,]/2 [F,A,]/2 | [F,A,]2 [F,A,]2 | [C,C]3/2 [C,C]/2 [E,C] [F,C] | [C,C]4 |
 [C,C]3/2 [C,C]/2 [C,C]/2 [C,C]/2 [A,,C]/2 [C,C]/2 | [F,C]2 [F,A,]2 | [F,C]3/2 [F,C]/2 [F,D]/2 [F,C]/2 [F,B,]/2 [F,A,]/2 | [B,,B,]2 [B,,B,]2 |

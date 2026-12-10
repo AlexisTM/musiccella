@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/58", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/58&oldid=13602084).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/58&oldid=13602084
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Fiddle-de-dee
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+AFF F2z | AFF F2F | G2G ccc | A2F F2F/F/ |
+w: Fid-dle-de-dee, Fid-dle-de-dee, The fly has mar-ried the bum-ble-bee. Says the
+d2d d2d/d/ | ddc c2c | BBB B2B | BBA A3 |
+w: fly says he Will you mar-_ ry me? And live _ with me, Sweet bum-_ ble bee?
+AFF F2z | AFF F2F | G2G ccc | A2F F2z |]
+w: Fid-dle de-dee, Fid-dle-de-dee, The fly has mar-ried the bum-ble-bee.
+V:LH
+F,, A,, C, F,, A,, C, | F,, A,, C, F,, A,, C, | C, E, G, C, E, G, | F,, A,, C, F,, A,, C, |
+B,, D, F, B,, D, F, | B,, D, F, F,, A,, C, | B,, D, F, B,, D, F, | B,, D, F, F,, A,, C, |
+F,, A,, C, F,, A,, C, | F,, A,, C, F,, A,, C, | C, E, G, C, E, G, | [F,,C,A,]6 |]

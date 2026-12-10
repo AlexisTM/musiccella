@@ -1,0 +1,46 @@
+X:1
+% Melody and words from Nicolas Bosret, Li bia bouquèt (sheet music, Pasque & Christiaens, Charleroi), public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Nicolas_Bosret_-_Li_bia_bouqu%C3%A8t.djvu&oldid=1178062844).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Nicolas_Bosret_-_Li_bia_bouqu%C3%A8t.djvu&oldid=1178062844
+% Changes: Transcribed complete from the scan to ABC as printed (refrain, first verse in G, refrain in C, with the original Walloon words); left hand arranged for Musiccella.
+T:Li bia bouquèt (Walloon, The Fine Bouquet)
+C:Nicolas Bosret
+M:4/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E3/2 F/2 | G2 A2 B2 c2 | e4- e d c A | G2 F2 D2 A2 | G3 E C2 E3/2 ^F/2 |
+w: C'est d'mwin li d'jou di m'ma-riadge A-prè-tez a-prè-tez tos vos bou-quets Vos lès
+^G2 A2 B2 c B | A4 A2 A c | c3 ^F F2 F2 | G4 z2 G G |
+w: met-trez au cwar-_ sa-gge Dès bau-chè-les do ban-quèt Mais c'est
+d2 B2 G2 A2 | G3 F E2 G G | d2 B2 G2 A2 | G3 F E2 c d |
+w: l'mèn' li pus djo-liy-_ e Os-si vrai-mint dji m'ra-fiy-_ e Di li
+_e2 e2 d2 c2 | e4 z2 f e | d2 e d A2 B2 | c4 z4 |
+w: do-ner li bou-quet Ele au-ré li _ bia bou-quet
+[K:G] d2 c B A2 B2 | A4 G2 D2 | G F A G B A c B | ^G4 A2 z2 |
+w: Ç'a sti on' sa qwé d'dro-le, L'aut' fiye _ dj'a-_ veûv' _ on' _ cro-le
+c2 c B A2 z2 | B2 B A G2 z2 | A2 B A E2 F2 | G4 z2 E3/2 =F/2 |
+w: Tot as-pou-yî Dj'a lais so-qui L'a-mour vint m'ré-wey-i C'est d'mwin
+[K:C] G2 A2 B2 c2 | e4- e d c A | G2 F2 D2 A2 | G3 E C2 E3/2 ^F/2 |
+w: li d'jou di m'ma-riadge A-prè-tez a-prè-tez tos vos bou-quets Vos lès
+^G2 A2 B2 c B | A4 A2 A c | c3 ^F F2 F2 | G4 z2 G G |
+w: met-trez au cwar-_ sa-gge Dès bau-chè-les do ban-quèt Mais c'est
+d2 B2 G2 A2 | G3 F E2 G G | d2 B2 G2 A2 | G3 F E2 c d |
+w: l'mèn' li pus djo-liy-_ e Os-si vrai-mint dji m'ra-fiy-_ e Di li
+_e2 e2 d2 c2 | e4 z2 f e | d2 e d A2 B2 | c4 z4 |]
+w: do-ner li bou-quet Ele au-ré li _ bia bou-quet
+V:LH
+z2 | [C,G,]4 [G,,D,]4 | [C,G,]4 [A,,E,]4 | [G,,D,]4 [D,A,]4 | [C,G,]8 |
+[F,,C,]4 [G,,D,]4 | [A,,E,]4 [F,,C,]4 | [C,G,]8 | [C,G,]8 |
+[G,,D,]8 | [G,,D,]4 [C,G,]4 | [G,,D,]8 | [G,,D,]4 [C,G,]4 |
+[C,G,]4 [G,,D,]4 | [C,G,]8 | [G,,D,]4 [A,,E,]4 | [C,G,]8 |
+[K:G] [G,,D,]4 [D,A,]4 | [D,A,]4 [G,,D,]4 | [G,,D,]8 | [G,,D,]4 [A,,E,]4 |
+[C,G,]4 [D,A,]4 | [G,,D,]8 | [D,A,]4 [E,,B,,]4 | [G,,D,]8 |
+[K:C] [C,G,]4 [G,,D,]4 | [C,G,]4 [A,,E,]4 | [G,,D,]4 [D,A,]4 | [C,G,]8 |
+[F,,C,]4 [G,,D,]4 | [A,,E,]4 [F,,C,]4 | [C,G,]8 | [C,G,]8 |
+[G,,D,]8 | [G,,D,]4 [C,G,]4 | [G,,D,]8 | [G,,D,]4 [C,G,]4 |
+[C,G,]4 [G,,D,]4 | [C,G,]8 | [G,,D,]4 [A,,E,]4 | [C,G,]4 [C,G,]4 |]

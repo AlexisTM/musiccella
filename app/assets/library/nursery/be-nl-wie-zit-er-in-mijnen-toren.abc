@@ -1,0 +1,22 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLX, p. 252; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=270
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Wie zit er in mijnen toren (Flemish, Who Sits in My Tower (a ring dance))
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G | c3/2 c/2 d d | e2 d2 | c2 d2 | e3/2 e/2 d G |
+w: Wie zit er in mijn tor-re? Rom, rom, fi-li-um. De
+c3/2 c/2 d d | e2 d2 | c2 d2 | e3/2 e/2 d z |]
+w: schoon-ste maagd van Brug-ge. Rom, rom, fi-li-um.
+V:LH
+z | [C,G,]4 | [C,G,]4 | [C,G,]4 | [C,G,]4 |
+[C,G,]4 | [C,G,]4 | [C,G,]4 | [C,G,]4 |]

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the German Wikipedia article "Alle Jahre wieder" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Alle_Jahre_wieder&oldid=269928115).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Alle_Jahre_wieder&oldid=269928115
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Alle Jahre wieder (German, Every Year Again)
+C:Friedrich Silcher
+M:4/4
+L:1/8
+Q:1/4=84
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G3 A G2 F2 | E4 D4 | C2 D E F2 E2 | D6 z2 |
+w: Al-le Jah-re wie-der kommt das _ Chris-tus-kind
+E2 G2 A2 G2 | c4 B2 A2 | G2 F E F2 G2 | E6 z2 |]
+w: auf die Er-de nie-der, _ wo wir _ Men-schen sind.
+V:LH
+C,4 G,,4 | C,4 G,,4 | C,4 F,,4 | G,,8 |
+C,4 F,,4 | C,4 G,,4 | C,4 G,,4 | C,8 |]

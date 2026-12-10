@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Galilean_Fishers_Toil-Old_137th.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Galilean Fishers' Toil (Old 137th)
 C:Day's Psalter
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 [DG] | [CF] [CE] D [B,G] | [DB] [DA] [B,G] [DG] | [EA] [DB] [Cc] [DA] |
+w: The Ga- li- le- an fish- ers toil all night, and no- thing
 [DB]3 [DB] | [DA] [B,G-]/2 [^CG]/2 [DF] [DG] | [DE] [^CE] D D | [B,G] [DA] [DB] [DA] |
+w: take; But Je- sus * comes,\- a won- drous spoil is lift- ed from the
 [B,G]3 D | [DG] [DA] [DB] G | [Ec] [Ec] [DB] [DG] | E [CF] [B,G] [DA] |
+w: lake. Lord, when our la- bors are in vain and vain the help of
 [B,G]3 [DG] | [GB] [Gc] [Fd] [Gd] | [Ge] [Ge] [Gd] [DB] | [DA] [DB] [Ec] [DA] |
+w: men, When fruit- less is our care and pain, Come bless- ed Je- sus
 [B,G]3 |]
+w: then!
 V:LH
 [G,,B,] | [A,,A,] [C,G,] [B,,G,] [E,G,] | [B,,G,] [D,F,] [G,,G,] [B,,G,] | [C,E,] [B,,G,] [A,,A,] [D,F,] |
 [G,,G,]3 [G,,G,] | [D,F,] [E,G,] [D,A,] [G,,B,] | [A,,A,] [A,,E,] [D,F,] [B,,F,] | E, [D,F,] [B,,G,] [D,F,] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Holy_Spirit_Enter_In-Wie_Schon_Leuchtet.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:How Brightly Beams the Morning Star (Wie schön leuchtet)
 C:Philipp Nicolai
 M:4/4
@@ -14,13 +14,21 @@ V:LH clef=bass
 K:Eb
 V:RH
 z2 [B,E]2 | [FB]2 [B,G]2 | [CE]2 [FB]2 | [Gc] [Fc] [DB]2 |
+w: O Ho- ly Spir- it, en- ter in,
 z [EB] [Ec] [Fd] | [Ge] [Fd] [Fc] [Ec] | [DB]2 z [EB] | [Ec]2 [EB]2 |
+w: And in our hearts Thy work be- gin Thy Tem- ple
 [CA] [B,G] [B,F]2 | [B,E]4 | z2 [B,E]2 | [FB]2 [B,G]2 |
+w: deign to make us; Sun of the
 [CE]2 [FB]2 | [Gc] [Fc] [DB]2 | z [EB] [Ec] [Fd] | [Ge] [Fd] [Fc] [Ec] |
+w: soul, Thou Light di- vine, A- round and in us bright- ly
 [DB]2 z [EB] | [Ec]2 [EB]2 | [CA] [B,G] [B,F]2 | [B,E]4 |
+w: shine, To joy and glad- ness wake us.
 [DB]2 [EG]2 | [DB]2 [EG]2 | [B,G] [EG] [EF] [DF] | [B,G] [EG] [EF] [DF] |
+w: That we to Thee Tru- ly liv- ing, To Thee giv- ing
 [B,G] [EG] [DF] !fermata!E | [Ge]2 [EB]2 | [Ec]2 [EB]2 | [CA] [B,G] [B,F]2 |
+w: Prayer un- ceas- ing May in love be still in- creas-
 [G,E]4 |]
+w: ing.
 V:LH
 z2 [E,G,]2 | [D,F,]2 [E,G,]2 | [C,G,]2 [D,-B,] [D,B,-] | [E,B,] [F,=A,] [B,,B,]2 |
 z [E,G,] [C,G,] [B,,B,] | [E,B,] [B,,B,] [F,B,] [F,,=A,] | [B,,B,]2 z [E,G,] | [A,,A,]2 [G,,B,]2 |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Sing_O_Sing_This_Blessed_Morn-Nativity.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Sing, O Sing, This Blessed Morn (Nativity)
 C:William Henry Monk
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:C
 V:RH
 [Ec] [DB] [Cc] [CE] | [CF] [CA] [CG]2 | [CA] [CA] [CG] [CA] | [DG] [B,F] [CE]2 |
+w: Sing, O sing, this bless- ed morn, Un- to us a Child is born,
 [Ec] [Ec] [DB] [EA] | [E^G] [EB] [CA]2 | [CA-] [E-A]/2 [EG]/2 [D^F] [B,G] | [DB] [DA] [B,G]2 |
+w: Un- to us a Son is giv'n, God * Him- self comes down from Heav'n.
 [CA] [CA] [Ec] [CE] | [CF] [CA] [CG]2 | [CE] [CE] [DG] [CG] | [CA] [FA] [Ec]2 |]
+w: Sing, O sing, this bless- ed morn, Je- sus Christ to- day is born.
 V:LH
 [C,G,] [D,F,] E, [C,G,] | [A,,F,] [F,,F,] [C,E,]2 | F, [F,,F,] [C,E,] [A,,E,] | [B,,G,] [G,,G,] [C,G,]2 |
 [A,,A,] [A,,A,] [B,,^G,] [C,A,] | [E,B,] [E,^G,] [A,,A,]2 | [A,,A,] [C,A,] [D,A,] [E,G,] | [D,G,] [D,^F,] [G,,G,]2 |

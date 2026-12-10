@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Lo_How_A_Rose_Eer_Blooming-Es_Ist_Ein_Ros_Entsprungen.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Lo, How a Rose E'er Blooming (Es ist ein Ros)
 C:Traditional German
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [Ac]2 | [Ac] [Fc] [Fd] [Fc] | [M:6/4] [Ec]2 [DA]2 [DB]2 | [C-A] [CG-] [DG] [A,F-] [C-F] [CE] |
+w: Lo, how a Rose e'er bloom- ing from ten- der * stem * hath
 [M:5/4] [CF]3 [Ac]2 | [M:4/4] [Ac] [Fc] [Fd] [Fc] | [M:6/4] [Ec]2 [DA]2 [DB]2 | [C-A] [CG-] [DG] [A,F-] [C-F] [CE] |
+w: sprung! Of Jes- se's lin- eage com- ing, as men of * old * have
 [M:4/4] [CF]3 [FA] | [DG] [CE] [CF] [=B,D] | C3 [Ec] | [Gc] [Fc] [Fd] [Fc] |
+w: sung. It came, a flow'r- et bright, a- mid the cold of
 [M:6/4] [Ec]2 [DA]2 [DB]2 | [FA] [DG-] [EG] F- [C-F] [CE] | [CF]3 |]
+w: win- ter, When half spent * was * the night.
 V:LH
 [F,C]2 | [F,C] [F,A,] B, [F,A,] | [M:6/4] [C,G,]2 [D,F,]2 [B,,F,]2 | [F,A,] [E,C] [D,-B,] [D,A,-] [C,-A,] [C,G,] |
 [M:5/4] [F,A,]3 [F,C]2 | [M:4/4] [F,C] [F,A,] B, [F,A,] | [M:6/4] [C,G,]2 [D,F,]2 [B,,F,]2 | [F,A,] [E,C] [D,-B,] [D,A,-] [C,-A,] [C,G,] |

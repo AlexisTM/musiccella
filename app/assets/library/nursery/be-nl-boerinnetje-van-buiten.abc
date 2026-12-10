@@ -1,0 +1,28 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CVIII; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=220-221
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Boerinnetje van buiten (Flemish, Little farm girl from outside town)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+A | A e e d | e2 e d | c B c d | e2 z A |
+w: Boe-rin-ne-tje van bui-ten, en koopt gij gee-nen visch? Bah,
+A e e d | e2 e d | c B c d | e2 z A |
+w: neen-ik, zus-ter Lu-te, 'ken weet niet wat dat is! 't~Is
+c2 B A | c2 B A | A e e d | e e e A |
+w: ha-ring, 't~is spa-ring, 't~is va-sche ka-bel-jouw jouw jouw, 't~is
+c2 B A | c2 B A | A e e d | e4 |]
+w: ha-ring, 't~is spa-ring, 't~is va-sche ka-bel-jouw.
+V:LH
+z | [A,,E,]4 | [C,G,]4 | [C,G,]4 | [A,,E,]4 |
+[A,,E,]4 | [C,G,]4 | [C,G,]4 | [A,,E,]4 |
+[F,,C,]4 | [F,,C,]4 | [A,,E,]4 | [A,,E,]4 |
+[F,,C,]4 | [F,,C,]4 | [A,,E,]4 | [C,G,]4 |]

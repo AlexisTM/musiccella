@@ -1,0 +1,40 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/27", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/27&oldid=10835617).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/27&oldid=10835617
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Baby Bye, Here's a Fly
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 F2 | F4 | G2 G2 | G4 |
+w: Ba-by bye, here's a fly,
+A2 B2 | c2 B2 | A2 A2 | G4 |
+w: We will watch him, you and I.
+F2 F2 | F4 | G2 G2 | G4 |
+w: How he crawls up the walls,
+A2 B2 | c2 BG | F4- | F2 z2 |
+w: Yet he nev-er _ falls!
+A2 B2 | c2 c2 | A2 B2 | c4 |
+w: I be-lieve, with those six legs;
+d2 d2 | c2 c2 | B2 A2 | G4 |
+w: You and I could walk on eggs!
+F2 F2 | F4 | G2 G2 | G4 |
+w: There he goes, on his toes,
+A2 B2 | A2 G2 | F4- | F2 z2 |]
+w: Tick-ling ba-by's nose.
+V:LH
+[F,,C,A,]4 | [F,,C,A,]4 | [C,E,G,]4 | [C,E,G,]4 |
+[F,,C,A,]4 | [C,E,B,]4 | [F,,C,A,]4 | [C,E,G,]4 |
+[F,,C,A,]4 | [F,,C,A,]4 | [C,E,G,]4 | [C,E,G,]4 |
+[F,,C,A,]4 | [C,E,B,]4 | [F,,C,A,]4 | [F,,C,A,]4 |
+[F,,C,A,]4 | [F,,C,A,]4 | [F,,C,A,]4 | [F,,C,A,]4 |
+[B,,D,F,]4 | [F,,C,A,]4 | [B,,D,F,]4 | [C,E,G,]4 |
+[F,,C,A,]4 | [F,,C,A,]4 | [C,E,G,]4 | [C,E,G,]4 |
+[F,,C,A,]4 | [F,,C,A,]4 | [F,,C,A,]4 | [F,,C,A,]4 |]

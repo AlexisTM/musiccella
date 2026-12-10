@@ -404,6 +404,25 @@ void main() {
     });
   });
 
+  test('in Listen mode keys stay down for the whole note, lifting just before a repeat of it', () {
+    final h = Harness(
+      buildScore((b) {
+        b.note(60, 2);
+        b.note(60, 1);
+      }),
+      mode: Mode.listen,
+    );
+    h.start();
+    h.runTo(100);
+    expect(h.session.cuedPitches, {60});
+    h.runTo(900);
+    expect(h.session.cuedPitches, {60}, reason: 'still held late in the half note');
+    h.runTo(995);
+    expect(h.session.cuedPitches, isEmpty, reason: 'lifted for an instant before the next C');
+    h.runTo(1010);
+    expect(h.session.cuedPitches, {60});
+  });
+
   test('keys are cued for the first half beat of a note only', () {
     final h = Harness(buildScore((b) => b.note(60, 2)));
     h.start();

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLXI, p. 253; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=271
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Servi sante (Flemish, Servi sante (a ring game in mock Latin))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c | c d c c2 c | f2 c c2 c | f2 c c2 c | f f e d2 c |
+w: Mijn hee-re,~'k wil dat j'aan ta-fel zaat, aan ta-fel zaat,~'k wil dat je mij de-zen
+c2 B A2 z | A2 A B2 A | d3 c3 | G2 B A2 A | F6 |]
+w: brief af-laast. Ser-vi ser-vi san-te, nos-ter do-mi-num.
+V:LH
+z | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] B,,2 [D,F,] |
+C,2 [E,G,] F,,2 [A,C] | F,,2 [A,C] B,,2 [D,F,] | B,,2 [D,F,] C,2 [E,G,] | C,2 [E,G,] F,,2 [A,C] | F,,2 [A,C] [F,,C,]3 |]

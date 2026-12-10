@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/On_What_Has_Now_Been_Sown-Darwalls_148th.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Rejoice, the Lord Is King (Darwall's 148th)
 C:John Darwall
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:D
 V:RH
 [A,D] | [DF] D [EA] F | [Fd]3 [Fc] | [GB] [DA] [CG] [DF] |
+w: On what has now been sown Thy bless- ing, Lord, be-
 [CE]3 [CE] | [DF] D [FB] [EA] | [E^G] E [Ee] [Fd] | [E-c]2 [EB-] [DB] |
+w: stow; The pow'r is Thine a- lone To make it spring and
 [CA]3 [DA] | [DB]2 [Gc]2 | [Fd]3 D | [CE] [DF] [DG] [DA] |
+w: grow. Do Thou in grace the har- vest raise, And
 [DB] [Gc] [Fd] [Ee] | [Fd]2 [Gc]2 | [Fd]3 |]
+w: Thou a- lone shalt have the praise.
 V:LH
 [D,F,] | [D,A,] [D,F,] [C,A,] [D,A,] | [B,D]3 [A,D] | [G,D] [F,A,] [E,A,] [D,A,] |
 [A,,A,]3 [A,,A,] | [D,A,] [D,F,] [B,,D] [C,C-]/2 [D,C]/2 | [E,B,] [D,^G,] [C,A,] [D,A,] | [E,A,]2 [E,^G,]2 |

@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Au feu, les pompiers ! (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Au_feu%2C_les_pompiers_%21_%28chanson%29&oldid=230088763).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Au_feu%2C_les_pompiers_%21_%28chanson%29&oldid=230088763
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Au feu, les pompiers ! (French, Fire! Firemen!)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G2 | B G D2 | D D D D | B2 G2 |
+w: Au feu, les pom-piers~! la mai-son qui brû-le,
+G2 G2 | B G D2 | D D D D | G4 |
+w: Au feu, les pom-piers~! la mai-son brû-lée.
+G G G G | B G D2 | D D D D | B2 G2 |
+w: C'est pas moi qui l'ai brû-lée, c'est mon onc-le Ju-les,
+G G G G | B G D2 | D D D D | G4 |]
+w: C'est pas moi qui l'ai brû-lée, c'est mon oncle An-dré.
+V:LH
+[G,,D,]4 | [G,,D,]4 | [G,,D,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [G,,D,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [G,,D,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [D,A,]4 | [G,,D,]4 |]

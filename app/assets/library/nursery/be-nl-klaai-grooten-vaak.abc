@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXXVI, p. 220; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=238
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Klaai grooten vaak (Flemish, Klaai, great Sandman (a lullaby))
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 d2 | c B A G/2 F/2 | A/2 G/2 F/2 E/2 D2 | A B/2 A/2 A G |
+w: Klaai, Klaai groo-ten vaak, mijn _ oog-jes val-len toe. Jan-tje gaat zoe-te
+F3/2 G/2 A G | F3/2 G/2 A G | F3/2 E/2 D2 | G2 G2 |
+w: melk-pap e-ten van zijn va-ders bon-te koe. Koe, koe,
+G/2 A/2 B/2 G/2 A z/2 D/2 | G3/2 A/2 B c | d3/2 e/2 d c | B3/2 B/2 A A | G4 |]
+w: luik uw oog-jes toe! 'k~Heb lie-ver gel-de-tj'in mijn zak, als wa-ter in mijn schoe.
+V:LH
+[G,,D,]4 | [D,A,]4 | [D,A,]4 | [D,A,]4 |
+[D,A,]4 | [D,A,]4 | [D,A,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [D,A,]4 | [G,,D,]4 | [G,,D,]4 |]

@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Hänschen klein" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=H%C3%A4nschen_klein&oldid=271769524)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=H%C3%A4nschen_klein&oldid=271769524
+% Changes: German words of verse 1 (Hänschen klein) from the German Wikipedia article “Hänschen klein”. These changes are shared under the same licence.
 T:Lightly Row
 C:Traditional
 M:4/4
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 !5!G E E2 | F D D2 | C D E F | G G G2 |
+w: Häns-chen klein geht al-lein In die wei-te Welt hin-ein,
 G E E2 | F D D2 | C E G G | C4 |
+w: Stock und Hut steht ihm gut, Ist auch wohl-ge-muth.
 D D D D | D E F2 | E E E E | E F G2 |
+w: A-ber Mut-ter wei-net sehr, Hat ja nun kein Häns-chen mehr.
 G E E2 | F D D2 | C E G G | C4 |]
+w: Wünsch dir Glück, sagt ihr Blick, Komm nur bald zu-rück!
 V:LH
 !5!C,2 G,2 | G,,2 G,2 | C,2 G,2 | C,2 E,2 |
 C,2 G,2 | G,,2 G,2 | C,2 G,,2 | C,4 |

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Dodo, l'enfant do" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Dodo%2C_l%27enfant_do&oldid=241854405).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Dodo%2C_l%27enfant_do&oldid=241854405
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Dodo, l'enfant do (French, Sleep, Little One)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=72
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E2 C2 | E E C2 | D E F E | D G E C |
+w: Do-do, l'en-fant do, l'en-fant dor-mi-ra bien vi-te,
+E2 C2 | E E C2 | D E F E | D G C2 |]
+w: Do-do, l'en-fant do, l'en-fant dor-mi-ra bien-tôt.
+V:LH
+C, G, E, G, | C, G, E, G, | C, G, E, G, | C, G, E, G, |
+C, G, E, G, | C, G, E, G, | G,, D, B, D, | [C,G,]4 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Jesus_Christ_Who_Came_To_Save-Jesus_Christus_Unser_Heiland_Der_Den_Tod_Klug_1535.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Jesus Christ, Who Came to Save (Jesus Christus, unser Heiland)
 C:Traditional German
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:C
 V:RH
 [CA] [EA] [EG] [DA] | [DB] [^FA] [EG] [^DF] | !fermata!E [EG] [DA] [FB] | [EA] [E^G] !fermata![EA] [Fd] |
+w: Je- sus Christ, who came to save, * * And o- ver- came the grave, Is
 [E-A]/2 [EB]/2 [Ec] [FB] [DA] | !fermata![B,B] [^CA] [DA] [DA] | [DB] [EA] [EG] [^D^F] | !fermata!E [EG] [CA] [DB] |
+w: now * a- ris- * en, And sin hath bound in pri- * son. Ky- ri' e-
 [EA] [E^G-]/2 [DG]/2 !fermata![^CA]2 |]
+w: lei- * * son.
 V:LH
 [A,,E,] [C,A,] [E,B,] [^F,A,] | G, [A,C] B, [B,,-B,]/2 [B,,A,]/2 | [E,G,] [C,C] [F,A,] [G,D] | [A,C] [E,B,] [A,,C] [B,,A,] |
 [C,A,] A, [D,A,] [F,B,] | [E,^G,] [A,,=G,] [D,F,] [D,^F,] | [G,,G,] [A,,C] [B,,-B,] [B,,-B,]/2 [B,,A,]/2 | [E,G,] [C,G,] [A,,^F,] [G,,G,] |

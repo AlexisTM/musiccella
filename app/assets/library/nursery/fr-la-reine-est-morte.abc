@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "La reine est morte (canon)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=La_reine_est_morte_%28canon%29&oldid=232789890).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=La_reine_est_morte_%28canon%29&oldid=232789890
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:La reine est morte (French round, The Queen Is Dead)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+D4 D2 D2 | A4 A2 G2 | F2 D2 E4 | D8 |
+w: La reine est morte et il faut la pleu-rer.
+A4 A2 G2 | F4 G4 | B4 G4 | A8 |
+w: Quatr' of-fi-ciers l'ont en-ter-rée.
+F8 | C8 | D4 G4 | F8 |]
+w: A-dieu c'en est fait.
+V:LH
+B,,8 | F,,8 | B,,4 C,4 | D,8 |
+F,,8 | F,,4 G,,4 | B,,4 C,4 | F,,8 |
+F,,8 | F,,8 | B,,4 C,4 | F,,8 |]

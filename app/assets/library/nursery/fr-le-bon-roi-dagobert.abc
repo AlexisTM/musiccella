@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Le Bon Roi Dagobert" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Le_Bon_Roi_Dagobert&oldid=241131973).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Le_Bon_Roi_Dagobert&oldid=241131973
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Le Bon Roi Dagobert (French, Good King Dagobert)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B | B2 A A2 G | G3 A3 | B c B A G A | G3 z G A |
+w: Le bon roi Da-go-bert a mis sa cu-lotte à l'en-vers~; le grand
+B2 B B c d | A2 A A G A | B2 B B c d | A2 A A2 B |
+w: saint É-loi lui dit~: Ô mon roi~! vo-tre Ma-jes-té est mal cu-lot-tée. c'est
+B2 A A2 G | G3 A3 | B c B A G A | G3- G2 |]
+w: vrai, lui dit le roi, je vais la re-mettre à l'en-droit.
+V:LH
+z | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] |
+G,,2 [B,D] G,,2 [B,D] | D,2 [F,A,] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] | D,2 [F,A,] D,2 [F,A,] |
+G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 |]

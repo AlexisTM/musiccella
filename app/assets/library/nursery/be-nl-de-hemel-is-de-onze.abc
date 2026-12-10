@@ -1,0 +1,28 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLIV, p. 246; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=264
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De hemel is de onze (Flemish, Heaven Is Ours (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c | c2 A A2 c | d e f c2 c | c2 A A2 A | G A B A2 c |
+w: Laat ons te-sa-men vroo-_ lijk zijn, de he-mel zal de on-_ ze zijn. De
+c2 c A F A | A3 G2 c | A2 A A F A | A3 G2 A |
+w: he-mel is _ de on-ze, de he-mel is _ de on-ze! En
+c d c c2 f | g f e f2 c | c d c c B A | G2 B A2 c |
+w: wa-ren wij dan zoo vroo-_ lijk niet, de he-mel en wa-re de on-ze niet, maar
+c3 c d e | f3 d2 d | d e f d2 B | c3 F3 |]
+w: nu is hij de on-ze, maar nu _ is hij de on-ze!
+V:LH
+z | F,,6 | G,,3 C,3 | F,,6 | G,,3 A,,3 |
+C,3 F,,3 | F,,3 C,3 | F,,6 | F,,3 C,3 |
+C,3 F,,3 | C,3 F,,3 | F,,6 | G,,3 A,,3 |
+C,6 | F,,3 G,,3 | G,,6 | C,6 |]

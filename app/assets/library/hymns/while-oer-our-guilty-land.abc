@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/While_Oer_Our_Guilty_Land-Federal_Street.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:While O'er Our Guilty Land (Federal Street)
 C:Henry Kemble Oliver
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [FA]2 [FA] [FA] | [FB]2 [F-A] [Fc] | [Gc]2 [EB]2 | [FA]4 |
+w: While o'er our guil- ty * land, O Lord,
 [EB]2 [GB] [EB] | [CA]3 [CA] | [D=B]2 [FB]2 | [Ec]4 |
+w: We view the terr- ors of Your sword,
 [Fc]2 [Gc] [EB] | [FA]2 [CF]2 | [C-E] [CF] [EG] [FA] | [EB]4 |
+w: O where can all the help- * less * fly?
 [CA]2 [Fd] [Fd] | [Fc]2 [FA]2 | F2 [EG]2 | F4 |]
+w: To whom but You di- rect their cry?
 V:LH
 [F,C]2 [F,C] [F,C] | [F,D]2 [F,-C] [F,A,] | [E,C]2 [C,C]2 | [F,C]4 |
 [C,G,]2 [E,C] [C,G,] | F,3 F, | [D,F,]2 [D,G,]2 | [C,G,]4 |

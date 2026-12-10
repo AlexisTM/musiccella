@@ -20,6 +20,7 @@ class StaffPalette {
     required this.muted,
     required this.faint,
     required this.playhead,
+    this.font,
   });
 
   final Color background;
@@ -32,6 +33,9 @@ class StaffPalette {
   /// Measure numbers.
   final Color faint;
   final Color playhead;
+
+  /// Font family of lyrics; null for the platform default.
+  final String? font;
 
   static const light = StaffPalette(
     background: Color(0xFFFFFFFF),
@@ -57,18 +61,27 @@ class StaffPalette {
       background: theme.colorScheme.surface,
       ink: theme.colorScheme.onSurface,
       playhead: theme.colorScheme.primary,
+      font: theme.textTheme.bodyMedium?.fontFamily,
     );
   }
 
-  StaffPalette copyWith({Color? background, Color? ink, Color? lines, Color? muted, Color? faint, Color? playhead}) =>
-      StaffPalette(
-        background: background ?? this.background,
-        ink: ink ?? this.ink,
-        lines: lines ?? this.lines,
-        muted: muted ?? this.muted,
-        faint: faint ?? this.faint,
-        playhead: playhead ?? this.playhead,
-      );
+  StaffPalette copyWith({
+    Color? background,
+    Color? ink,
+    Color? lines,
+    Color? muted,
+    Color? faint,
+    Color? playhead,
+    String? font,
+  }) => StaffPalette(
+    background: background ?? this.background,
+    ink: ink ?? this.ink,
+    lines: lines ?? this.lines,
+    muted: muted ?? this.muted,
+    faint: faint ?? this.faint,
+    playhead: playhead ?? this.playhead,
+    font: font ?? this.font,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -78,10 +91,11 @@ class StaffPalette {
       other.lines == lines &&
       other.muted == muted &&
       other.faint == faint &&
-      other.playhead == playhead;
+      other.playhead == playhead &&
+      other.font == font;
 
   @override
-  int get hashCode => Object.hash(background, ink, lines, muted, faint, playhead);
+  int get hashCode => Object.hash(background, ink, lines, muted, faint, playhead, font);
 }
 
 /// Laid-out glyph paragraphs keyed by code point, size and colour.
@@ -97,6 +111,29 @@ abstract final class _Glyphs {
       ..pushStyle(ui.TextStyle(color: colour, fontFamily: bravuraFontFamily, fontSize: fontSize))
       ..addText(g.char);
     final p = b.build()..layout(ui.ParagraphConstraints(width: fontSize * 8));
+    return _cache[key] = p;
+  }
+}
+
+/// Laid-out lyric syllables keyed by text, size, colour and weight.
+abstract final class _Words {
+  static final _cache = <(String, int, int, bool, String?), ui.Paragraph>{};
+
+  static ui.Paragraph of(String text, double fontSize, Color colour, {required bool bold, String? font}) {
+    final key = (text, (fontSize * 16).round(), colour.toARGB32(), bold, font);
+    final hit = _cache[key];
+    if (hit != null) return hit;
+    if (_cache.length > 4000) _cache.clear();
+    final style = ui.TextStyle(
+      color: colour,
+      fontSize: fontSize,
+      fontFamily: font,
+      fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+    );
+    final b = ui.ParagraphBuilder(ui.ParagraphStyle(fontSize: fontSize))
+      ..pushStyle(style)
+      ..addText(text);
+    final p = b.build()..layout(const ui.ParagraphConstraints(width: double.infinity));
     return _cache[key] = p;
   }
 }
@@ -225,6 +262,8 @@ class StaffPainter extends CustomPainter {
       }
     }
 
+    if (pxPerTick > 0 && e.lyrics.isNotEmpty) _lyrics(canvas, size, originX, pxPerTick, sp);
+
     final headerIndex = layout.headerIndexAt(position.value);
     final hw = e.headers[headerIndex].width * sp;
     _fill.color = palette.background;
@@ -243,6 +282,44 @@ class StaffPainter extends CustomPainter {
       ..strokeWidth = (sp * 0.2).clamp(1.5, 4.0);
     canvas.drawLine(Offset(playX, -top), Offset(playX, size.height - top), _stroke);
     canvas.restore();
+  }
+
+  /// Syllables under their notes: sung ones in the playhead colour, hyphens and
+  /// held lines up to the next syllable on the same staff.
+  void _lyrics(Canvas canvas, Size size, double originX, double pxPerTick, double sp) {
+    final lyrics = layout.engraving.lyrics;
+    final now = position.value;
+    final fontSize = (sp * 1.45).clamp(10.0, 26.0);
+    for (var i = 0; i < lyrics.length; i++) {
+      final l = lyrics[i];
+      final x = originX + l.tick * pxPerTick + l.dx * sp;
+      if (x > size.width + sp * 8) break;
+      final next = lyrics.skip(i + 1).where((n) => n.staff == l.staff).firstOrNull;
+      final nextX = next == null ? null : originX + next.tick * pxPerTick + next.dx * sp;
+      if ((nextX ?? x) < -sp * 8) continue;
+      final sungNow = l.tick <= now;
+      final colour = sungNow ? palette.playhead : palette.ink;
+      final text = _Words.of(l.text, fontSize, colour, bold: sungNow, font: palette.font);
+      final left = x - text.maxIntrinsicWidth / 2;
+      final y = l.y * sp;
+      canvas.drawParagraph(text, Offset(left, y - text.alphabeticBaseline));
+      final right = left + text.maxIntrinsicWidth;
+      if (nextX == null) continue;
+      final nextText = _Words.of(next!.text, fontSize, colour, bold: false, font: palette.font);
+      final nextLeft = nextX - nextText.maxIntrinsicWidth / 2;
+      if (l.hyphenAfter && nextLeft - right > fontSize * 0.5) {
+        final hyphen = _Words.of('-', fontSize, colour, bold: false, font: palette.font);
+        canvas.drawParagraph(
+          hyphen,
+          Offset((right + nextLeft - hyphen.maxIntrinsicWidth) / 2, y - hyphen.alphabeticBaseline),
+        );
+      } else if (l.extend && nextLeft - right > fontSize * 0.6) {
+        _stroke
+          ..color = colour
+          ..strokeWidth = (sp * 0.12).clamp(1.0, 2.0);
+        canvas.drawLine(Offset(right + 2, y), Offset(nextLeft - fontSize * 0.4, y), _stroke);
+      }
+    }
   }
 
   void _staffLines(Canvas canvas, double x0, double x1) {

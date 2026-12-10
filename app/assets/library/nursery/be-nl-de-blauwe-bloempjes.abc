@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLVII; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=257-258
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De blauwe bloempjes (Flemish, The Little Blue Flowers (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G | G3/2 A/2 G G3/2 A/2 G | d2 d d2 z | d2 d e2 e | d2 c B2 G |
+w: De blau-_ we bloemp-_ jes staan in~'t koorn, en de witt' al in het riet. Ik
+G3/2 A/2 G G3/2 A/2 G | d d d d2 d | d2 d e e e | d2 c B2 z |
+w: heb er mijn zoe-_ te lief in ver-lo-ren, en 'k~en vin-de ze nie-vers niet.
+B B B c2 B | A G A B2 G | B B B c2 B | A3 G2 z |]
+w: Ci-li-a, dans! Kat-to-tje, Kat-to-tje! Ci-li-a, dans! Kat-to-tje!
+V:LH
+z | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] G,,2 [B,D] |
+G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] G,,2 [B,D] |
+G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] G,,2 [B,D] | G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] [G,,D,]3 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Sacred_Head_Now_Wounded-Passion_Chorale-Herzlich_Tut_Mich_Verlangen.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O Sacred Head, Now Wounded (Passion Chorale)
 C:Hans Leo Hassler
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:C
 V:RH
 [CE] | [CA] [CG] [CF-]/2 [DF]/2 [DE-]/2 [CE]/2 | [CD-] [B,D] [CE] [DB] | [Cc-]/2 [Dc]/2 [Ec] [E-B]/2 [E-A]/2 [EB-]/2 [DB]/2 |
+w: O sac- red Head, * now * wound- * ed, with grief * and shame * weighed
 [CA]3 [CE] | [CA] [CG] [CF-]/2 [DF]/2 [DE-]/2 [CE]/2 | [CD-] [B,D] [CE] [DB] | [Cc-]/2 [Dc]/2 [Ec] [E-B]/2 [E-A]/2 [EB-]/2 [DB]/2 |
+w: down, Now scorn- ful- ly * sur- * round- * ed with thorns, * Thine on- * ly
 [CA]3 [Ec] | [DB]/2 [FA]/2 [EG-]/2 [DG]/2 [CA] [FB] | [Fc-] [Ec-]/2 [Dc]/2 [Ec] [EG] | [FA] [EG] [EF] [DF] |
+w: crown; O sac- * red * Head, what glo- * * ry, what bliss till now was
 [^CE]3 [D=c] | [D-B]/2 [Dc]/2 [Dd] [Ec-]/2 [^Fc]/2 [GB] | [GA-] [^FA] [GB] [CE-]/2 [B,E]/2 | [A,F-]/2 [B,F]/2 [CE] [CD-]/2 [A,D]/2 [B,G] |
+w: Thine! Yet, though * des- pised * and gor- * y, I * joy * to call * Thee
 [CE]3 |]
+w: mine.
 V:LH
 [C,G,] | F, [E,G,] [A,,A,]/2 [B,,G,]/2 [C,G,] | [F,,A,] [G,,G,] [C,G,] [B,,^G,] | [A,,A,-]/2 [B,,A,]/2 [C,A,-]/2 [D,A,]/2 [E,A,] [E,,^G,] |
 [A,,A,]3 [C,G,] | F, [E,G,] [A,,A,]/2 [B,,G,]/2 [C,G,] | [F,,A,] [G,,G,] [C,G,] [B,,^G,] | [A,,A,-]/2 [B,,A,]/2 [C,A,-]/2 [D,A,]/2 [E,A,] [E,,^G,] |

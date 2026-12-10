@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/47", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/47&oldid=15103895).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/47&oldid=15103895
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Mistress Mary, Quite Contrary
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+GG GG | GG GD | CD/E/ FA | G2 zc |
+w: Mis-tress Ma-ry, quite con-tra-ry, How does your gar-den grow? With
+B3/2c/ AA | A3/2B/ Gc | FE DE/D/ | C3z |]
+w: cock-le shells and sil-ver bells, And fair maids all in a row.
+V:LH
+C,4 | G,,4 | F,,4 | C,4 |
+G,,4 | F,,4 | G,,4 | C,4 |]

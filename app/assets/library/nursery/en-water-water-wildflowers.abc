@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the Wikisource page "Page:Singing games.djvu/23", a transcription of Singing Games (Josephine Pollard, 1890), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/23&oldid=15271146).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/23&oldid=15271146
+% Changes: Melody and words converted from the page's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Water, Water, Wildflowers
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c2 c2 A2 f2 | c4 F4 | G2 A2 B2 c2 | A6 z2 |
+w: Wa-ter, wa-ter, wild-flowers, Grow-ing up so high,
+c2 c2 A2 f2 | c4 F2 F2 | G2 B2 A2 G2 | F6 c2 |
+w: We are all young la-dies, And we are sure to die; Ex-
+c2 c2 c2 d2 | c4 F2 c2 | c2 c2 c2 d2 | c4 F4 |
+w: cept-ing An-nie How-ard, She is the fair-est flow-er:
+c4 F4 | c2 c2 F4 | G2 A2 B2 d2 | cc c2 F4 |]
+w: Fie, fie, fie for shame! Turn a-bout and tell your beau's name.
+V:LH
+[F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [C,E,G,]4 [C,E,B,]4 | [F,,C,A,]4 [F,,C,A,]4 |
+[F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [C,E,B,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 |
+[F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 |
+[F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [C,E,G,]4 [B,,D,F,]4 | [F,,C,A,]8 |]

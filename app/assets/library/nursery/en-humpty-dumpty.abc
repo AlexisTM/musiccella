@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Humpty Dumpty" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Humpty_Dumpty&oldid=1389422972).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Humpty_Dumpty&oldid=1389422972
+% Changes: Melody and words converted from the article's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Humpty Dumpty
+C:James William Elliott
+M:6/8
+L:1/8
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E2G F2A | GAB c3 | E2G F2A | GEC D3 |
+w: Hump-ty Dump-ty sat on a wall, Hump-ty Dump-ty had a great fall.
+EEG FFA | GAB c3 | eec ffe | dcB c3 |]
+w: All the king's hor-ses and all the king's men Could-n't put Hump-ty to-ge-ther a-gain.
+V:LH
+C,3 F,,3 | G,,3 C,3 | C,3 F,,3 | C,3 G,,3 |
+C,3 F,,3 | G,,3 C,3 | C,3 G,,3 | C,6 |]

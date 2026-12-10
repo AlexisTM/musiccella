@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/26", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/26&oldid=10835613).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/26&oldid=10835613
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Bye, Baby Bunting
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=52
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A2c G2B | A2c c3 | A2c G2B | A2G F2A |
+w: Bye, _ Ba-by Bunt-_ ing, Dad-dy's gone a-hunt-_ ing, To
+d2c d2=B | c2=B c2A | B2A G2c | A2G F3 |]
+w: get a lit-tle rab-bit skin, To wrap his Ba-by Bunt-ing in.
+V:LH
+F,,3 C,3 | F,,3 F,,3 | F,,3 C,3 | F,,3 F,,3 |
+B,,3 B,,3 | F,,3 F,,3 | B,,3 C,3 | F,,6 |]

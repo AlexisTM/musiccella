@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "L'Empereur, sa femme et le petit prince" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=L%27Empereur%2C_sa_femme_et_le_petit_prince&oldid=238706935).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=L%27Empereur%2C_sa_femme_et_le_petit_prince&oldid=238706935
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:L'Empereur, sa femme et le petit prince (French, The Emperor, His Wife and the Little Prince)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c2 B3/2 A/2 G3 A | G3 A G3/2 F/2 E D | E2 C2 c3/2 c/2 B A | G3 A G3/2 F/2 E D |
+w: Lun-di ma-tin, l'em-p'reur, sa femme et le p'tit prin-ce sont ve-nus chez moi pour me ser-rer la
+E2 C2 C E C E | G4 C E C E | G4 c c B A | G A G F E2 D2 | C8 |]
+w: pin-ce. Comme j'é-tais par-ti, le p'tit prince a dit: puis-que c'est ain-si nous re-vien-drons mar-di.
+V:LH
+C, G, E, G, C, G, E, G, | C, G, E, G, G,, D, B, D, | C, G, E, G, F,, C, A, C, | G,, D, B, D, G,, D, B, D, |
+C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | C, G, E, G, F,, C, A, C, | G,, D, B, D, C, G, E, G, | C, G, E, G, [C,G,]4 |]

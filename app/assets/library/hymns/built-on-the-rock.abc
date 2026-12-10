@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Built_On_The_Rock-Kirken_Den_Er_Et_Gammelt_Hus.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Built on the Rock (Kirken den er et gammelt hus)
 C:Ludvig Mathias Lindeman
 M:3/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:F
 V:RH
 D D [EA] | [DF]2 D | [DF]2 [DG] | [^CA]3 |
+w: Built on the Rock the church doth stand,
 [DA] [D=B] [Cc] | [CA] [DF] [DG] | [DE-] [^CE]2 | D3 |
+w: E- ven when stee- ples are fall- * ing;
 D [B,D] [DA] | [CF]2 [B,D] | [A,F]2 [CG] | [CA]3 |
+w: Crum- bled have spires in e- very land,
 [CA] [D=B] [Cc] | [CA] [DF] [DG] | [DE-] [^CE]2 | D3 |
+w: Bells still are chim- ing and cal- * ling;
 [Fd] [Ec] [E=B] | [Ec]2 [FA] | [FA]2 [EG] | F3 |
+w: Cal- ling the young and old to rest,
 [EA] [Ad] [^Gf] | [Ae]2 [=Bd] | [Ac]2 [^G=B] | A3 |
+w: But a- bove all the soul dis- tressed,
 [EA] [DA] [^CG] | [DF] [DG] [DF] | [DE-]2 [^CE] | D3 |]
+w: Long- ing for rest ev- er- last- * ing.
 V:LH
 [D,F,] [D,B,] [^C,A,] | [D,A,]2 [C,A,] | [B,,B,]2 [B,,D,] | [A,,E,]3 |
 [F,A,] [E,^G,] [A,,E,] | [A,,F,] [B,,D,] [G,,B,] | [A,,-A,]2 [A,,G,] | [D,F,]3 |

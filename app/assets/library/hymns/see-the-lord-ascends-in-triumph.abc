@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/See_The_Lord_Ascends_In_Triumph-Rex_Gloriae.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:See the Lord Ascends in Triumph (Rex Gloriae)
 C:Henry Smart
 M:4/4
@@ -14,13 +14,21 @@ V:LH clef=bass
 K:A
 V:RH
 [EA] [B,E] [CA] [EB] | [Ec-] [E-c]/2 [Ed]/2 [Ec] [EB] | [Ee] [CA] [FB] [F-c]/2 [Fd]/2 | [Ec] [EB] [Ec]2 |
+w: See, the Lord as- cends * in tri- umph; see the King in * ro- yal state,
 [Ec] [EB] [Ec] [Ee] | [CA-]/2 [^DA]/2 [EG] [EG] [DF] | [FB] [GB-]/2 [FB]/2 [Ee] [EG] | [EF] [^DF] E2 |
+w: Ri- ding on the clouds, * His char- iot, To His * heav'n- ly pal- ace gate.
 E3/2 [EF]/2 [EG] [FB] | [EA] [EG] [DF] [CE] | [CA] [EB] [E-c]/2 [Ed]/2 [Ee] | [Ed] [Ec] [EB]2 |
+w: Hark! the choirs of an- gel voi- ces Joy- ful al- * le- lu- ias sing,
 [EA] E [EA] [EB] | [Ec-] [A-c]/2 [Ad]/2 [Ec] [EB] | [Ee] [CA] [Fd] [Ec] | [E-B] [EB-]/2 [DB]/2 [CA]2 |]
+w: And the por- tals high * are lift- ed To re- ceive their heav'n- ly * King.
 [EA]3/2 A/2 [AB] [Ac] | [Be] [Gc] [FA] [FB] | E [EA] [EB] [Ec] | [E-B]/2 [Ec]/2 [^DA] [EG]2 |
+w: Ho- ly Ghost, Il- lum- in- a- tor, shed Thy beams up- on * our eyes,
 [EA]3/2 A/2 [AB] [Ac] | [Ge] [Gc] [FA] [^DB] | E3/2 [^DA]/2 [EG] E | [E-G]/2 [EA]/2 [^DF] [B,E]2 |
+w: Help us to look up with Ste- phen, and to see be- yond * the skies,
 [DF] [DA] [EG] E | [EF] [DA] [DE] [CE] | [CA] [DB] [Cc] F | [F-A]/2 [FB]/2 [^EG] F2 |
+w: Where the Son of Man in glo- ry Stand- ing is at God's * right hand,
 [B,G] [EA] [DF] [CE] | [CA] [EB] [Fd-]/2 [Gd]/2 [Ac] | [Ge] [Ec] [CA] [FB] | [E-c]/2 [EA]/2 [EG] [CA]2 |]
+w: Beck- 'ning on His mar- tyr ar- * my, suc- cor- ing His faith- * ful band.
 V:LH
 [A,C] [G,B,] [F,A,] [E,G,-]/2 [D,G,]/2 | [C,A,-] [A,,-A,]/2 [A,,B,]/2 [E,A,] [E,G,] | [C,A,] [F,A,] [D,A,] [C,A,-]/2 [B,,A,]/2 | [E,A,] [E,G,] [A,,A,]2 |
 A, [E,G,] A, [G,B,] | [F,C] [G,B,-]/2 [A,B,]/2 B, [B,,B,] | [^D,A,] [B,,-B,]/2 [B,,A,]/2 [C,G,] [B,,B,] | [B,,C] [B,,-B,]/2 [B,,A,]/2 [E,G,]2 |

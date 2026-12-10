@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Une poule sur un mur (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Une_poule_sur_un_mur_%28chanson%29&oldid=237286574).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Une_poule_sur_un_mur_%28chanson%29&oldid=237286574
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Une poule sur un mur (French, A Hen on a Wall)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F F | F F G G | C2 F F | F F G G | C2 F F |
+w: U-ne pou-le sur un mur qui pi-co-tait du pain dur, pi-co-
+F2 F F | G2 F F | G F G c | F2 |]
+w: ti pi-co-ta, lève la queue et puis s'en va~!
+V:LH
+z2 | F,,4 | F,,4 | F,,4 | F,,4 |
+F,,4 | C,4 | C,4 | F,,2 |]

@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Wenn ich ein Vöglein wär" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Wenn_ich_ein_V%C3%B6glein_w%C3%A4r&oldid=247987153).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Wenn_ich_ein_V%C3%B6glein_w%C3%A4r&oldid=247987153
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Wenn ich ein Vöglein wär (German, If I Were a Little Bird)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G2 G2 | B3 A G2 | B2 B2 B2 | d3 c B2 |
+w: Wenn ich ein Vög-lein wär und auch zwei Flü-gel hätt,
+d2 c2 B2 | A4 z2 | A4 G F | G2 A2 B2 |
+w: flög ich zu dir. Weil’s a-ber nicht kann sein,
+c4 B A | B2 c2 d2 | d c B2 A2 | G4 z2 |]
+w: weil’s a-ber nicht kann sein, bleib _ ich all-hier.
+V:LH
+G,, D, B, D, G,, D, | G,, D, B, D, G,, D, | G,, D, B, D, G,, D, | G,, D, B, D, G,, D, |
+G,, D, B, D, G,, D, | D, A, F, A, D, A, | D, A, F, A, D, A, | G,, D, B, D, G,, D, |
+A,, E, C, E, A,, E, | G,, D, B, D, G,, D, | D, A, F, A, D, A, | [G,,D,]6 |]

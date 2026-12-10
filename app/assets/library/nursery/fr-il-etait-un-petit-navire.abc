@@ -1,0 +1,34 @@
+X:1
+% Melody and words from the French Wikipedia article "Il était un petit navire" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Il_%C3%A9tait_un_petit_navire&oldid=242100289).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Il_%C3%A9tait_un_petit_navire&oldid=242100289
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Il était un petit navire (French, There Was a Little Ship)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B B B | D2 B2 c B | B2 A A A A | D2 A2 B A | A2 G B B B |
+w: Il é-tait un pe-tit na-vi-re, Il é-tait un pe-tit na-vi-re, Qui n'a-vait
+B2 B2 B d | c B A A A A | A2 A2 A c | B A G D G B |
+w: ja-ja-ja-mais na-vi-gué, Qui n'a-vait ja-ja-ja-mais na-vi-gué. O-hé, o-
+d4 B2 | [M:2/4] d2 B2 | d2 c3/2 B/2 | A4 |
+w: hé! O-hé, o-hé, ma-te-lot,
+A B c d | e2 d2 | e2 d2 | B4- |
+w: ma-te-lot na-vi-gue sur les flots.
+B2 B2 | d2 B2 | d2 c3/2 B/2 | A4 |
+w: O-hé, o-hé, ma-te-lot,
+A B c d | e2 d2 | e2 d2 | G4 |]
+w: ma-te-lot na-vi-gue sur les flots.
+V:LH
+z3 | [G,,D,]6 | [D,A,]6 | [D,A,]6 | [G,,D,]6 |
+[G,,D,]6 | [D,A,]6 | [D,A,]6 | [G,,D,]6 |
+[G,,D,]6 | [M:2/4] [G,,D,]4 | [D,A,]4 | [D,A,]4 |
+[D,A,]4 | [E,,B,,]4 | [C,G,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [D,A,]4 | [D,A,]4 |
+[D,A,]4 | [E,,B,,]4 | [C,G,]4 | [G,,D,]4 |]

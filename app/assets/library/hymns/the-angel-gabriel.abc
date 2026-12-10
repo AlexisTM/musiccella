@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Gabriels_Message-Gabriel.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Angel Gabriel (Gabriel's Message)
 C:Traditional Basque
 M:3/4
@@ -14,13 +14,21 @@ V:LH clef=bass
 K:C
 V:RH
 E | [CA]2 [Ec] | [DB]2 [Fd] | [Ec]2 [DB] |
+w: The an- gel Ga- bri- el from
 [EA]3 | [FB]3 | [D-E-]3 | [DE]2 [DE] |
+w: hea- ven came, his
 [CA]2 [Ec] | [DB]2 [Fd] | [Ec]2 [FB] | [E-A-]3 |
+w: wings as drift- ed snow, his eyes
 [E-A]2 [EG] | [E-A-]3 | [EA]2 [Ec] | [Ec]2 [Fd] |
+w: as flame; "All hail," said
 [Ec]2 [FB] | [Gc]2 [Fd] | [Ee]2 [Ee] | [Ad]3 |
+w: he, "thou low- ly mai- den, Ma-
 [Ac]3 | [AB]3 | [GB]2 [Gc] | [Dd]2 [Dc] |
+w: * ry, * most high- ly
 [DB]2 [DA] | [DB]3 | [DE]3 | [CA]3 |
+w: fa- vored la- dy," Glo-
 [F-c] [F-B] [Fc] | [EA]3 | [E-A]2 [EG] | [C-A-]3 |
+w: * * * * * ri- a!
 [CA]3 |]
 V:LH
 E, | [A,,E,]2 [A,,E,] | [A,,E,]2 [A,,E,] | [A,,E,]2 [A,,E,] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Lord_Keep_Us_Steadfast_In_Thy_Word-Erhalt_Uns_Herr_bei_Deinem_Wort.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Lord, Keep Us Steadfast in Thy Word (Erhalt uns, Herr)
 C:Martin Luther
 M:6/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:G
 V:RH
 [B,E]2 | [B,G] [A,E] [B,D] [CE] [EG] [^DF] | [M:4/4] [B,E]2 [EG]2 | [M:6/4] [EA] [FA] [GB] [EG] [EA] [FA] |
+w: Lord, keep us stead- fast in Thy Word; Curb those who fain by craft and
 [M:4/4] [GB]2 [DB]2 | [M:6/4] [Ec] [DB] [Fd] [GB] [EA] [FA] | [M:4/4] [DG]2 [DB]2 | [M:6/4] [EG] [EA] [DG] [DF] [B,E] [B,^D] |
+w: sword Would wrest the king- dom from Thy Son And set at naught all He hath
 [B,E]2 |]
+w: done.
 V:LH
 [E,G,]2 | E, [C,E,] [B,,F,] [A,,A,] [G,,B,-]/2 [A,,B,]/2 [B,,B,] | [M:4/4] [E,,G,]2 [C,C]2 | [M:6/4] [A,,C] [D,D] [G,,D] [C,C] [A,,C] [D,D] |
 [M:4/4] [G,,D]2 [G,,G,]2 | [M:6/4] [C,G,] [G,,G,] [D,A,] [E,G,] [C,C] [D,A,] | [M:4/4] [G,,B,]2 [G,,G,]2 | [M:6/4] [C,G,] [A,,C] [B,,B,] [D,A,] [E,G,] [B,,F,] |

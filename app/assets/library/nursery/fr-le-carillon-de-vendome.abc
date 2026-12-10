@@ -1,0 +1,31 @@
+X:1
+% Melody and words from the French Wikipedia article "Le Carillon de Vendôme" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Le_Carillon_de_Vend%C3%B4me&oldid=240253881).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Le_Carillon_de_Vend%C3%B4me&oldid=240253881
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Le Carillon de Vendôme (French, The Bells of Vendôme)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+A2 B2 | G3 G | A2 B2 | G4 |
+w: Mes a-mis, que res-te-t\-il
+A2 B2 | c2 B2 | A2 B2 | G4 |
+w: à ce Dau-phin si gen-til~?
+A2 B2 | G4 | A2 B2 | G4 |
+w: Or-lé-ans, Beau-gen-cy,
+A2 B2 | c2 B2 | A2 B2 | G2 B2 |
+w: No-tre-Da-me de Clé-ry, Ven-
+A4 | G2 B2 | A4 | G2 z2 |]
+w: dô-me, Ven-dô-me~!
+V:LH
+G,,4 | G,,4 | D,4 | G,,4 |
+D,4 | D,4 | D,4 | G,,4 |
+D,4 | G,,4 | D,4 | G,,4 |
+D,4 | D,4 | D,4 | G,,4 |
+D,4 | G,,4 | D,4 | G,,4 |]

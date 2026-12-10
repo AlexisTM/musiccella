@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Le roi a fait battre tambour" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Le_roi_a_fait_battre_tambour&oldid=240837368).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Le_roi_a_fait_battre_tambour&oldid=240837368
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Le roi a fait battre tambour (French, The King Had the Drum Beaten)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Dm
+V:RH
+d A B | A3 G F G | A3 d A B | A3 G F G | A3 G A B |
+w: Le roi a fait bat-tre tam-bour Le roi a fait bat-tre tam-bour Pour voir tou-
+c2 d c B A | G2 z A A B | A3 G F E | D3 F E F |
+w: tes ses da-_ _ mes Et la pre-miè-re qu'il a vue Lui a ra-
+G2 A F3 | E3 D3- | D2 z |]
+w: vi son â-_ me.
+V:LH
+z3 | [D,A,]3 [G,,D,]3 | [D,A,]6 | [D,A,]3 [G,,D,]3 | [D,A,]3 [G,,D,]3 |
+[F,,C,]6 | [G,,D,]3 [D,A,]3 | [D,A,]3 [A,,E,]3 | [D,A,]6 |
+[A,,E,]3 [D,A,]3 | [A,,E,]3 [D,A,]3 | [D,A,]3 |]

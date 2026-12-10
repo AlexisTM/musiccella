@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Häschen in der Grube" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=H%C3%A4schen_in_der_Grube&oldid=244590953).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=H%C3%A4schen_in_der_Grube&oldid=244590953
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Häschen in der Grube (German, Little Hare in the Hollow)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+C D E F | G2 G2 | A F c A | G2 z2 |
+w: Häs-chen in der Gru-be saß _ und _ schlief,
+A F c A | G2 z2 | G F F F | F E E2 |
+w: saß _ und _ schlief. Ar-mes Häs-chen, bist du krank,
+E D E D | C E G2 | G G c2 | G G c2 |
+w: dass du nicht mehr hüp-fen kannst? Häs-chen, hüpf! Häs-chen, hüpf!
+G2 G2 | C2 z2 |]
+w: Häs-chen, hüpf!
+V:LH
+C,4 | C,4 | F,,4 | C,4 |
+F,,4 | G,,4 | G,,4 | C,4 |
+C,4 | C,4 | C,4 | C,4 |
+G,,4 | C,4 |]

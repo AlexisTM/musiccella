@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Il était une bergère" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Il_%C3%A9tait_une_berg%C3%A8re&oldid=239810455).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Il_%C3%A9tait_une_berg%C3%A8re&oldid=239810455
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Il était une bergère (French, There Was a Shepherdess)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+z2 G | c2 d e2 d | c3 G2 G | A2 A G G G | A2 A G2 G |
+w: Il é-tait un' ber-gè-re, et ron, ron, ron, pe-tit pa-ta-pon, il
+c2 d e2 d | c3 G2 g | e2 c d2 B | c2 c c2 g |
+w: é-tait un' ber-gè-re, qui gar-dait ses mou-tons, ron, ron, qui
+e2 c d2 B | c3 |]
+w: gar-dait ses mou-tons.
+V:LH
+z3 | C,2 [E,G,] C,2 [E,G,] | C,2 [E,G,] C,2 [E,G,] | F,,2 [A,C] C,2 [E,G,] | F,,2 [A,C] C,2 [E,G,] |
+C,2 [E,G,] C,2 [E,G,] | C,2 [E,G,] C,2 [E,G,] | C,2 [E,G,] G,,2 [B,D] | C,2 [E,G,] C,2 [E,G,] |
+C,2 [E,G,] G,,2 [B,D] | [C,G,]3 |]

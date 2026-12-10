@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "For He's a Jolly Good Fellow" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=For_He's_a_Jolly_Good_Fellow&oldid=1388673432).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=For_He's_a_Jolly_Good_Fellow&oldid=1388673432
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:For He's a Jolly Good Fellow
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+FA- | AAA GAB- | B2A2AG- | GGG FGA- | A2F2FA- |
+w: For he's a jol-ly good fell-ow, for he's a jol-ly good fell-ow, for he's
+AAA GAB- | B2d2dc- | ccB2GF- | F4-F |]
+w: a jol-ly good fell-ow, and so say all of us!
+V:LH
+z2 | F,,3 F,,3 | B,,3 F,,3 | C,3 F,,3 | F,,3 F,,3 |
+F,,3 F,,3 | B,,3 B,,3 | C,3 C,3 | [F,,C,A,]4 z |]

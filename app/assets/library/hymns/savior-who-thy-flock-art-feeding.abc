@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Savior_Who_Thy_Flock_Art_Feeding-Batty-Ringe_Recht.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Savior, Who Thy Flock Art Feeding (Ringe recht)
 C:Johann Thommen
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:F
 V:RH
 [CF] [CG] [FA] [EG] | [M:6/4] [FA] [FB] [Ec]2 [CA]2 | [M:4/4] [Fd] [Fc] [DB] [FA] | [M:6/4] [DG] [DG] [EA]4 |
+w: Sa- vior, who Thy flock art feed- ing With the Shep- herd's kind- est care,
 [M:4/4] [Ec] [Ec] [Fc] A/2 [GB]/2 | [M:6/4] [Ac] [G-c]/2 [GB]/2 [GA-] [FA] [EG]2 | [M:4/4] [DF] [EG] [FA] [FB] | [M:6/4] [FA] [EG] F4 |]
+w: All the fee- ble * gent- ly * lead- * ing, While the lambs Thy bos- om share.
 V:LH
 [F,A,] [E,G,] [F,C] [G,B,] | [M:6/4] [F,C] [D,F,] [C,G,]2 [F,A,]2 | [M:4/4] [B,,B,] [F,,A,] [G,,B,] [A,,C] | [M:6/4] [B,,D] [B,,D] [A,,^C]4 |
 [M:4/4] [A,,A,] [G,,B,] [F,,A,] [F,-C]/2 [F,B,]/2 | [M:6/4] [F,A,] [E,C] [F,C]2 [C,C]2 | [M:4/4] [D,A,] [C,C] [F,C] [B,,D] | [M:6/4] [C,C] [C,B,] [F,,A,]4 |]

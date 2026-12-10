@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/All_Praise_To_Thee_My_God_This_Night-Tallis_Canon.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:All Praise to Thee, My God, This Night (Tallis' Canon)
 C:Thomas Tallis
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:G
 V:RH
 [DG] | [DG] [DF] [B,G] [DG] | [EA] [DA] [DB] G | [Ec] [Fc] [GB] [DB] |
+w: All praise to Thee, my God, this night, For all the bless- ings
 [EA] [DA] [DG] [Gd] | [Ec] [DA] [DB] [DB] | [EA] [FA] G [G,D] | E [DF] [B,G] [DB] |
+w: of the light! Keep me, O keep me, King of kings, Be- neath Thine own al-
 [CA] [A,A] [B,G] |]
+w: migh- ty wings.
 V:LH
 [G,B,] | [D,A,] [D,A,] [E,G,] [B,,G,] | [C,G,] [D,F,] [G,,G,] [B,,G,] | [A,,A,] [A,,A,] [G,,B,] G, |
 [G,C] [F,C] [G,B,] [G,B,] | A, [F,A,] G, [G,,D] | [C,C] [D,A,] [G,,B,] [B,,B,] | [C,A,] [D,A,] [E,G,] [B,,D,] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_First_Noel-The_First_Noel.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The First Noel
 C:Traditional English
 M:3/4
@@ -14,17 +14,24 @@ V:LH clef=bass
 K:D
 V:RH
 [D-F]/2 [DE]/2 | [A,-D]3/2 [A,E]/2 [D-F]/2 [DG]/2 | [EA]2 [E-B]/2 [Ec]/2 | [Ad] [Ac] [GB] |
+w: The * first * No- * el the * an- gel did
 [FA]2 [DB]/2 [Ec]/2 | [Ad] [Fc] [GB] | A [DB] [Gc] | [Fd] [FA] [EG] |
+w: say Was to cer- tain poor shep- herds in fields as they
 [DF]2 [C-F]/2 [CE]/2 | [A,-D]3/2 [A,E]/2 [DF]/2 [DG]/2 | [EA]2 [E-B]/2 [Ec]/2 | [Ad] [Ac] [GB] |
+w: lay; In * fields * where * they lay * tend- ing their
 [FA]2 [DB]/2 [Ec]/2 | [Ad] [Fc] [GB] | A [GB] [Gc] | [F-d] [FA] [EG] |
+w: sheep, On a cold win- ter's night * that was * so
 [DF]2 [C-F]/2 [CE]/2 | [A,-D]3/2 [A,E]/2 [D-F]/2 [DG]/2 | [CA]2 [F-d]/2 [Fc]/2 | [GB]2 [GB] |
+w: deep. No- * el, * No- * el, No- * el, No-
 [FA]2 A | [Fd] [Fc] [GB] | [F-A] [FB] [Gc] | [F-d] [FA] [EG] |
+w: el, * Born is the King * of Is- * ra-
 [DF]2 |]
+w: el.
 V:LH
 [D,-A,]/2 [D,G,]/2 | [D,F,]2 [B,,D] | [A,,C-] [A,C] [G,B,] | [F,A,] [F,A,] [G,-B,]/2 [G,C]/2 |
 [D,D]2 [G,B,]/2 [G,A,]/2 | [F,A,] [D,A,] [E,C] | [F,D] [G,B,] [E,G,] | [F,A,-]/2 [G,A,]/2 [A,D] A, |
 [D,A,]2 [A,,-A,]/2 [A,,G,]/2 | [D,F,]2 [B,,D]/2 [B,,D]/2 | [A,,D] [A,C] [G,B,] | [F,A,] [F,A,] [G,-B,]/2 [G,C]/2 |
 [D,D]2 [G,B,]/2 [G,A,]/2 | [F,A,] [D,A,] [E,C] | [F,D] [G,D] [E,E] | [F,A,-]/2 [G,A,]/2 [A,D] [A,,A,] |
 [D,A,]2 [A,,-A,]/2 [A,,G,]/2 | [D,F,]2 [B,,B,] | [F,A,]2 [D,A,] | [G,B,]3/2 [A,C]/2 [B,D]/2 [CE]/2 |
-[DF]2 [CE] | [B,D] [A,D] [G,D] | D- [D,D] [E,G,] | [F,A,-]/2 [G,A,-]/2 A, [A,,A,] |
+[DF]2 [CE] | [B,D] [A,D] [G,D] | D- [D,D] [E,G,] | [F,A,-]/2 [G,A,]/2 A, [A,,A,] |
 [D,A,]2 |]

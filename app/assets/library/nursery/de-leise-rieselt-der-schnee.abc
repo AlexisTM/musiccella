@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the German Wikipedia article "Leise rieselt der Schnee" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Leise_rieselt_der_Schnee&oldid=271323815).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Leise_rieselt_der_Schnee&oldid=271323815
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Leise rieselt der Schnee (German, Softly Falls the Snow)
+C:Traditional (often attributed to Eduard Ebel)
+M:6/8
+L:1/8
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B2 B A B A | G3- G2 z | G2 E G F E | D3- D2 z |
+w: Lei-se rie-selt der Schnee, still und starr liegt der See,
+A ^G A c B A | G3- G2 z | A3/2 E/2 E F E F | G3- G2 z |]
+w: weih-nacht-lich glän-zet der Wald: Freu-e dich, Christ-kind kommt bald.
+V:LH
+G,, D, B, D, A, F, | G,, D, B, G,, D, B, | C, G, E, C, G, E, | G,, D, B, G,, D, B, |
+D, A, F, D, A, F, | G,, D, B, G,, D, B, | A,, E, C, D, A, F, | G,, D, B, [G,,D,]3 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Blessed_Jesus_At_Thy_Word-Liebster_Jesu_wir_Sind_Hier.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Blessed Jesus, at Thy Word (Liebster Jesu)
 C:Johann Rudolph Ahle
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 [DB] [DG] [DA] [Fd] | [DB] [EG] [FA]2 | [DG] [DG] [EG] [DG] | [FA] [G-B] [GA-] [FA] |
+w: Bles- sed Je- sus, at Thy Word We are ga- thered all to hear
 G4 | [DB] [DG] [DA] [Fd] | [DB] [EG] [FA]2 | [DG] [DG] [EG] [DG] |
+w: Thee; Let our hearts and souls be stirred Now to seek and
 [FA] [G-B] [GA-] [FA] | G4 | D D [^CE] [DF] | [DG] [EA] [DF] D |
+w: love and fear * Thee, By Thy teach- ings sweet and ho- ly,
 [DG] [B,G] [DA] [DB] | [Ec] [DB] [DA]2 | [B,G]4 |]
+w: Drawn from earth to love Thee sole- ly.
 V:LH
 G, [G,B,] [F,A,] [D,A,] | G, [E,B,] [D,D]2 | [B,,G,] [G,,B,] [C,C] [B,,G,] | [A,,C] [G,,D] [D,D]2 |
 [G,,B,]4 | G, [G,B,] [F,A,] [D,A,] | G, [E,B,] [D,D]2 | [B,,G,] [G,,B,] [C,C] [B,,G,] |

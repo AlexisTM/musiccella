@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Fais dodo (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Fais_dodo_%28chanson%29&oldid=232483105).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Fais_dodo_%28chanson%29&oldid=232483105
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Fais dodo, Colas mon p'tit frère (French, Go to Sleep, Little Brother)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E2 D | C2 C D C D | E2 C E2 D | C2 C D E D | C2 G G F E |
+w: Fais do-do Co-las mon p'tit frè-re, Fais do-do t'au-ras du lo-lo. Ma-man est en
+D2 G G F E | D2 G G F E | D D D G F E | D3 E2 D |
+w: haut qui fait du gâ-teau, Pa-pa est en bas qui fait du cho-co-lat. Fais do-
+C2 C D C D | E2 C E2 D | C2 C D E D | C2 z |]
+w: do Co-las mon p'tit frè-re, Fais do-do t'au-ras du lo-lo.
+V:LH
+z3 | C, G, E, G,, D, B, | C, G, E, C, G, E, | C, G, E, G,, D, B, | C, G, E, C, G, E, |
+G,, D, B, C, G, E, | G,, D, B, C, G, E, | G,, D, B, C, G, E, | G,, D, B, C, G, E, |
+C, G, E, G,, D, B, | C, G, E, C, G, E, | C, G, E, G,, D, B, | [C,G,]3 |]

@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Adieu foulard, adieu Madras" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Adieu_foulard%2C_adieu_Madras&oldid=239813818).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Adieu_foulard%2C_adieu_Madras&oldid=239813818
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Adieu foulard, adieu Madras (Guadeloupe, Farewell Scarf, Farewell Madras)
+C:Traditional (attributed to François Claude de Bouillé)
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+C | F2 F F2 A | c2 c c2 c | d2 d d d d | c2 A c2 c |
+w: A-dieu fou-lard a-dieu ma-dras a-dieu grains d'or a-dieu col-lier-chou, Dou-
+B2 d G2 B | A2 c F2 A | G2 B E2 E | F2 A c2 c |
+w: dou an moin i ka pa-ti Hé-las, hé-las, cé pou tou-jou. Dou-
+B2 d G2 B | A2 c F2 A | G2 B E2 G | F2 E F2 |]
+w: dou an moin i ka pa-ti Hé-las, hé-las, cé pou tou-jou.
+V:LH
+z | F,, C, A, F,, C, A, | F,, C, A, F,, C, A, | B,, F, D, B,, F, D, | F,, C, A, F,, C, A, |
+B,, F, D, C, G, E, | F,, C, A, F,, C, A, | C, G, E, C, G, E, | F,, C, A, F,, C, A, |
+B,, F, D, C, G, E, | F,, C, A, F,, C, A, | C, G, E, C, G, E, | F,, C, A, F,,2 |]

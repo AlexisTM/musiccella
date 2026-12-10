@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/A_Child_of_The_King-Binghamton.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:A Child of the King (Binghamton)
 C:John Bunnell Sumner
 M:3/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:Eb
 V:RH
 [EG] | [EB]3/2 [E=A]/2 [EB] | [EG]2 [EG] | [EG]3/2 [E^F]/2 [EG] |
+w: My Fath- er is rich in hous- es and
 [B,E]2 E | [DF]3/2 [DF]/2 [DF] | [DF] [EG] [FA] | [FA] [EG] [DF] |
+w: lands, He hold- eth the wealth of the world in His
 [EG]2 [EG] | [GB]3/2 [^F=A]/2 [GB] | [EG] [EG] [EG] | [EA]3/2 [EA]/2 [EA] |
+w: hands! Of ru- bies and dia- monds of sil- ver and
 [Ec]2 [Ec]/2 [Ec]/2 | [EB]3/2 [EB]/2 [EB] | [EG]2 E/2 [EF]/2 | [EG] [DG]3/2 [B,F]/2 |
+w: gold His * cof- fers are full,\- He has rich- es un-
 [B,E]2 [B,E]3/4 [EG]/4 | [GB]3/2 [^F=A]/2 [GB] | [EG]2 [EG] | [EG]3/2 [E^F]/2 [EG] |
+w: told. I'm a child of the King, a child of the
 [GB]2 [GB] | [Ge]3/2 [Bd]/2 [Ac] | [GB]/2 [EG]3/2 !fermata![Ec]/2 [FA]/2 | [EG] [DG]3/2 [B,F]/2 |
+w: King: With Je- sus my Sav- ior I'm a child of the
 [B,E]2 |]
+w: King.
 V:LH
 [E,B,] | [E,G,]3/2 [E,^F,]/2 [E,G,] | [E,B,]2 [E,B,] | [E,B,]3/2 [E,=A,]/2 [E,B,] |
 [E,G,]2 [G,B,] | [A,B,]3/2 [A,B,]/2 [A,B,] | [A,B,] [G,B,] [F,B,] | [B,,B,] [B,,B,] [B,,B,] |

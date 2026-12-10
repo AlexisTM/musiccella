@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/How_Firm_A_Foundation-Foundation-Protection.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:How Firm a Foundation (Foundation)
 C:Joseph Funk
 M:2/2
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Ab
 V:RH
 E [DF] | [CA-] [EA] [DF] [DA] | [CE]2 [CA] [DB] | [Ec]2 [EB] [^Dc] |
+w: How * firm * a foun- da- tion, ye saints of the
 E2 [DE]2 | [CA]2 [DF] [FA] | E2 [CA] [DB] | [Ec]2 [DB] [DB] |
+w: Lord, Is laid for your faith in His ex- cel- lent
 [CA]2 [Ec]2 | [Ae]2 [Ec] [Ee] | [FA]2 [EA] [EB] | [Ec]2 [EB] [^Dc] |
+w: Word! What more can He say than to you He hath
 E2 [DE]2 | [CA]2 [DF] [FA] | E2 [CA] [DB] | [Ec]2 [DB] [DB] |
+w: said, You, who un- to Je- sus for re- fuge have
 [CA]2 |]
+w: fled?
 V:LH
 [A,,A,]2 | [A,,E,] [C,A,] [D,A,] [F,A,] | A,2 [A,,E,] [A,,E,] | [A,,A,]2 [B,,G,] [B,,F,] |
 [E,G,]2 E,2 | [A,,A,]2 [D,A,] [D,A,] | [C,A,]2 [F,A,] [F,A,] | [E,A,]2 [E,G,] [E,G,] |

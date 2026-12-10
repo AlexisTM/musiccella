@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Jesus_Tender_Shepherd_Hear_Me-Evening_Prayer.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Jesus, Tender Shepherd, Hear Me (Evening Prayer)
 C:John Stainer
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:F
 V:RH
 [Ac] [Ac] [Ac] [GB] | [FA] [FA] [FA] [EG] | F [EG] [FA] [FA] | [G-c]/2 [GB]/2 [FA] [EG]2 |
+w: Je- sus, ten- der Shep- herd, hear me; Bless Thy lit- tle la- mb to- night;
 [F-c] [Fc] [Gc] [EB] | [F-A] [F-A] [FA] [EG] | F- [F-G] [F-A] [FA] | [EB] [CE] [CF]2 |]
+w: Through the dark- ness be Thou near me; Watch my sleep till morn- ing light.
 V:LH
-[F,C]2 [E,C]2 | [F,C-] [A,C-] C- [B,C] | [A,C-] [G,C-] [F,C-] [F,C-] | [E,C-] [F,C-] C B, |
+[F,C]2 [E,C]2 | [F,C-] [A,C] C- [B,C] | [A,C-] [G,C-] [F,C-] [F,C-] | [E,C-] [F,C] C B, |
 [A,C] [F,A,] [E,G,-] [C,G,] | [F,A,-] [D,A,] [^C,A,-] [A,,A,] | [D,-A,] [D,=B,] [C,-C] [C,F,] | [C,-G,] [C,B,] [F,A,]2 |]

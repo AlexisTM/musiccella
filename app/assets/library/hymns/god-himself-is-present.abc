@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/God_Himself_Is_Present-Wunderbarer_Konig-Arnsberg-Groeningen.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:God Himself Is Present (Wunderbarer König)
 C:Joachim Neander
 M:4/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:G
 V:RH
 [GB] [GB] [GB] [GB] | [GA-] [FA-]/2 [EA]/2 [FA]2 | [EG] [EG] [EG] [EG] | [EF-] [^DF-]/2 [^CF]/2 [DF]2 |
+w: God Him- self is pre- * * sent: Let us now a- dore * * Him,
 E [CE] [B,D] [EG] | [FA] [GB] [GA-] [FA] | G4 | [GB] [GB] [GB] [GB] |
+w: And with awe ap- pear be- fore * Him. God is in His
 [GA-] [FA-]/2 [EA]/2 [FA]2 | [EG] [EG] [EG] [EG] | [EF-] [^DF-]/2 [^CF]/2 [DF]2 | E [CE] [B,D] [EG] |
+w: tem- * * ple, all with- in keep si- * * lence, Pro- strate lie with
 [FA] [GB] [GA-] [FA] | G4 | [DB]2 [DB]2 | [Ec]4 |
+w: deep- est rev- * erence. Him a- lone
 [FA]2 [FA]2 | [GB]4 | [Fd] [Gd] [Gc] [GB] | [GA-] [FA] [GB]2 |
+w: God we own, Him our God and Sa- * vior;
 [G-d] [Gd-]/2 [Fd]/2 [Ec] [GB] | [GA-] [FA] G2 |]
+w: Praise His * name for- ev- * er.
 V:LH
 [G,D] [G,D] [B,D] [G,D] | [D,D]2 [D,D]2 | [E,B,] [E,B,] [G,B,] [E,B,] | [B,,B,]2 [B,,B,]2 |
 [C,G,] [E,G,] G, [E,B,] | [D,D] [G,D] [D,D]2 | [G,,B,]4 | [G,D] [G,D] [B,D] [G,D] |

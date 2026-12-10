@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CVI; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=218-219
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Een wijf had een kabaas (Flemish, A woman had a basket)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+c3 | c2 G A2 B | c3 c3 | c2 G A2 B | c3 z2 d |
+w: Een wijf had een ka-baas, een wijf had een ka-baas, en
+d2 d d2 e | f3 e2 d | c2 c B2 A | G3 c3 |
+w: als ze naar de markt ging, ze kocht een vor-te kaas. Neh,
+e3 d/2 d/2 c A | G3 z2 G | G2 c B2 d | c3 |]
+w: neh, tu-re-lu-re-lu, ze kocht een vor-te kaas.
+V:LH
+z3 | [C,G,]3 [F,,C,]3 | [C,G,]6 | [C,G,]3 [F,,C,]3 | [C,G,]3 [G,,D,]3 |
+[G,,D,]6 | [G,,D,]3 [C,G,]3 | [C,G,]3 [G,,D,]3 | [C,G,]6 |
+[C,G,]3 [F,,C,]3 | [C,G,]6 | [C,G,]3 [G,,D,]3 | [C,G,]3 |]

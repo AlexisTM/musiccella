@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Jeu de la barbichette" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Jeu_de_la_barbichette&oldid=241221892).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Jeu_de_la_barbichette&oldid=241221892
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Je te tiens par la barbichette (French, I Hold You by the Chin)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=90
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G G G2 | G G G2 | G A B G | A2 D2 |
+w: Je te tiens, tu me tiens, par la bar-bi-chet-te,
+G G G2 | G G G2 | G G A2 | G G A2 | d2 G2 |]
+w: le pre-mier de nous deux qui ri-ra au-ra une ta-pette~!
+V:LH
+G,,4 | G,,4 | G,,4 | D,4 |
+G,,4 | G,,4 | G,,4 | G,,4 | G,,4 |]

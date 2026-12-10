@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Kein schöner Land in dieser Zeit" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Kein_sch%C3%B6ner_Land_in_dieser_Zeit&oldid=270747011).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Kein_sch%C3%B6ner_Land_in_dieser_Zeit&oldid=270747011
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Kein schöner Land in dieser Zeit (German, No Fairer Land)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=88
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D D D | G2 B2 A G | A2 z D D D | G2 B2 A G | A2 z B G A |
+w: Kein schö-ner Land in die-ser Zeit, als hier das uns-re weit und breit, Wo wir uns
+B d c B A G | A c B A G A | B2 z B G A | B d c B A G |
+w: fin-_ den wohl un-ter Lin-_ den zur A-bend-zeit! Wo wir uns fin-_ den wohl un-ter
+A c B A G F | G2 z |]
+w: Lin-_ den zur A-bend-zeit!
+V:LH
+z3 | G,, D, B, D, G,, D, | D, A, F, A, D, A, | G,, D, B, D, G,, D, | D, A, F, A, D, A, |
+G,, D, B, D, G,, D, | D, A, F, A, D, A, | G,, D, B, D, G,, D, | G,, D, B, D, G,, D, |
+D, A, F, A, D, A, | G,,3 |]

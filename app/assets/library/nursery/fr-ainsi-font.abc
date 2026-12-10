@@ -1,0 +1,40 @@
+X:1
+% Melody and words from the French Wikipedia article "Ainsi font" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Ainsi_font&oldid=240449217).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Ainsi_font&oldid=240449217
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ainsi font (French, The Little Puppets)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B B | G2 B2 | d2 c B | c A G F | G D B B |
+w: Ain-si font, font, font les pe-ti-tes ma-rion-net-tes, ain-si
+G2 B2 | d2 c B | c A G F | G2 B B |
+w: font, font, font trois p'tits tours et puis s'en vont. Les mains
+G2 B2 | A2 G F | E D E F | G D B B |
+w: aux cô-tés sau-tez sau-tez ma-rio-net-tes Les mains
+G2 B2 | A2 G F | E D E F | G2 B B |
+w: aux cô-tés ma-rio-nettes re-com-men-cez Ain-si
+G2 B2 | d2 c B | c A G F | G D B B |
+w: font font font les pe-ti-tes ma-rio-net-tes Ain-si
+G2 B2 | d2 c B | c A G F | G2 B B |
+w: font font font trois p'tits tours et puis s'en vont Et elles
+G2 B2 | A2 G F | E D E F | G2 B B |
+w: dan-se-ront les pe-tites ma-rio-net-tes Et elles
+G2 B2 | A2 G F | E D E F | G |]
+w: dan-se-ront quand les en-fants dor-mi-rons
+V:LH
+z2 | G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | E,,2 [G,B,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | E,,2 [G,B,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | E,,2 [G,B,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | D,2 [F,A,]2 | G,, |]

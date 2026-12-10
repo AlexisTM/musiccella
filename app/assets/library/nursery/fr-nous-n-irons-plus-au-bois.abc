@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Nous n'irons plus au bois" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Nous_n%27irons_plus_au_bois&oldid=241707895).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Nous_n%27irons_plus_au_bois&oldid=241707895
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Nous n'irons plus au bois (French, We Will Go to the Woods No More)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=104
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F A B | c2 f2 | c3/2 d/2 c B | A2 G2 | F F A B |
+w: Nous n’i-rons plus au bois, les lau-riers sont cou-pés, la bel-le
+c2 f2 | c3/2 d/2 c B | A2 G2 | F2 z2 |
+w: que voi-là, i-ra les ra-mas-ser.
+F3/2 F/2 F G | F2 C2 | F3/2 F/2 F G | F2 C2 |
+w: En-trez dans la dan-se, voy-ez com-me~on dan-se.
+c2 A2 | c2 A2 | G3/2 A/2 B A | G c F2 |]
+w: Sau-tez, dan-sez, em-bras-sez qui vous vou-drez.
+V:LH
+z3 | F,,2 [A,C]2 | C,2 [E,G,]2 | F,,2 [A,C]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | C,2 [E,G,]2 | F,,2 [A,C]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | F,,2 [A,C]2 | F,,2 [A,C]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | F,,2 [A,C]2 | C,2 [E,G,]2 | [F,,C,]4 |]

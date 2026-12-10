@@ -1,0 +1,31 @@
+X:1
+% Melody and words from the French Wikipedia article "Auprès de ma blonde" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Aupr%C3%A8s_de_ma_blonde&oldid=240276880).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Aupr%C3%A8s_de_ma_blonde&oldid=240276880
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Auprès de ma blonde (French, Beside My Fair One)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=102
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A | A2 B A2 G | F3 F z F | c2 c d2 d | c3- c z A |
+w: Dans les jar-dins d'mon pè-re, Les lau-riers sont fleu-ris. Dans
+A2 B A2 G | F3 F z F | c2 c d2 d | c3- c z c |
+w: les jar-dins d'mon pè-re, Les lau-riers sont fleu-ris. Tous
+d2 d d2 A | B3 B z B | c2 c c2 G | A3- A2 z |
+w: les oi-seaux du mon-de Vien-nent y fair' leurs nids.
+F3 G A B | A3 c3 | G2 B A2 G | F2 D C3 |
+w: Au-près de ma blon-de, Qu'il fait bon, fait bon, fait bon.
+F3 G A B | A3 c3 | G2 B A2 G | F3- F2 |]
+w: Au-près de ma blon-de, Qu'il fait bon dor-mir~!
+V:LH
+z | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] B,,2 [D,F,] | F,,2 [A,C] F,,2 [A,C] |
+F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] F,,2 [A,C] | F,,2 [A,C] B,,2 [D,F,] | F,,2 [A,C] F,,2 [A,C] |
+B,,2 [D,F,] D,2 [F,A,] | B,,2 [D,F,] B,,2 [D,F,] | C,2 [E,G,] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] |
+F,,2 [A,C] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] | C,2 [E,G,] F,,2 [A,C] | B,,2 [D,F,] F,,2 [A,C] |
+F,,2 [A,C] C,2 [E,G,] | F,,2 [A,C] F,,2 [A,C] | C,2 [E,G,] F,,2 [A,C] | F,,2 [A,C] F,,2 |]

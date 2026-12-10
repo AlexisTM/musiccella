@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Far_Far_Away_on_Judeas_Plains-Far_Far_Away_on_Judeas_Plains.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Far, Far Away on Judea's Plains
 C:John Menzies MacFarlane
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:F
 V:RH
 F F3/4 [EG]/4 [FA] [FA]3/4 [GB]/4 | [Ac] [Ac]3/4 [GB]/4 [FA]2 | [EG] [EG]3/4 [FA]/4 [GB] [FA]/2 [Ac]/2 | [Bd]/2 [Ac]/2 [GB]/2 [FA]/2 [FA] [EG] |
+w: Far, far a- way on Ju- de- a's * plains, Shep- herds of old heard the joy- * ous * strains:
 [CF] F3/4 [EG]/4 [FA-] A | [Ec] [Ec]3/4 [EB]/4 [FA-] A | [Fd] [Fd]3/4 [Fd]/4 [Fc] F/2 [CF]/2 | [DB-]/2 [EB]/2 [FA] [EG]2 |
+w: Glo- ry to God, glo- ry to God, Glo- ry to God in the high- * * est;
 [CF] [A,C] [B,D] [B,E] | [CF] [CG] [CA]2 | [Ec-]/2 [Fc-]/2 [Gc]/2 [Ec]/2 [Fc]3/2 [GB]/2 | [FA] [EG] F2 |]
+w: Peace on earth, good will to men; Peace * * on earth, good will to men.
 V:LH
 F, C, F, C, | A,, C, F,2 | C,3 F, | B,,2 C,2 |
 [F,A,] [A,C]3/4 [G,C]/4 [F,C] E,/2 D,/2 | [C,-G,] [C,-G,]3/4 [C,G,]/4 F, G,/2 A,/2 | [B,,B,-]3/4 [C,B,-]/4 [D,B,-]3/4 [E,B,]/4 [F,A,] [B,D]/2 [A,C]/2 | [G,B,] [F,C] [C,C]2 |

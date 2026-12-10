@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Glorious_Things_of_Thee_Are_Spoken-Austria_Haydn-Austrian_Hymn.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Glorious Things of Thee Are Spoken (Austria)
 C:Franz Joseph Haydn
 M:4/4
@@ -13,10 +13,14 @@ V:RH clef=treble
 V:LH clef=bass
 K:F
 V:RH
-[CF]3/2 [CG]/2 [FA] [EG] | [CB] [CA] [C-G]/2 [CE]/2 [CF] | [Fd] [Fc] [GB] [FA] | [DG] [F-A]/2 F/2 [Ec]2 |
-F3/2 [FG]/2 [FA] [EG] | [CB] [CA] [B,-G]/2 [B,E]/2 [A,F] | [Fd] [Fc] [DB-]/2 [EB]/2 [FA] | [DG] [F-A]/2 F/2 [Ec]2 |
+[CF]3/2 [CG]/2 [FA] [EG] | [CB] [CA] [C-G]/2 [CE]/2 [CF] | [Fd] [Fc] [GB] [FA] | [DG] [FA]/2 F/2 [Ec]2 |
+w: Glo- rious things of thee are spo- * ken, Zi- on ci- ty of our * God;
+F3/2 [FG]/2 [FA] [EG] | [CB] [CA] [B,-G]/2 [B,E]/2 [A,F] | [Fd] [Fc] [DB-]/2 [EB]/2 [FA] | [DG] [FA]/2 F/2 [Ec]2 |
+w: He, Whose Word can- not be bro- * ken Formed thee for * His Own a- * bode:
 [EG] [FA] [EG]/2 [CE]/2 C | [DB-]/2 [EB]/2 [FA] [EG]/2 [CE]/2 C | [Cc] [DB-]/2 [EB]/2 [FA]3/2 [FA]/2 | [F=B] [FB]/2 [Ec]/2 [Ec]2 |
+w: On the Rock * of A- * ges found- * ed, What can * shake thy sure re- * pose?
 [Ff]3/2 [Fe]/2 [Fd] [Fc] | [Fd]3/2 [Fc]/2 [Fc]/2 [CB]/2 [CA] | [CG] [C-A]/2 [CB]/2 [Fc]/2 [_Ed]/2 [D-B]/2 [DG]/2 | [CF] [E-A]/2 [EG]/2 F2 |]
+w: With sal- va- tion's walls sur- round- * ed, Thou mayst * smile * at * all thy * foes.
 V:LH
 [F,A,]3/2 [F,B,]/2 [F,C] [C,C] | [E,G,] [F,A,] [C,B,] [F,A,] | [F,B,] [F,A,] [E,C] [F,C] | [B,,D] [=B,,D] [C,C]2 |
 [D,-A,] [D,=B,-]/2 [D,B,]/2 [C,C] [C,C] | [E,G,] [F,A,] [C,-E,]/2 [C,G,]/2 F, | [B,,B,] [F,A,] [G,B,] [F,C] | [B,,D] [=B,,D] [C,G,]2 |

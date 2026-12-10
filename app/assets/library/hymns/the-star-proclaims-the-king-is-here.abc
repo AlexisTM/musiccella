@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Star_Proclaims_the_King_Is_Here-Wo_Gott_Zum_Haus_1533.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Star Proclaims the King Is Here (Wo Gott zum Haus)
 C:Traditional German
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Eb
 V:RH
 [B,E]2 [EB] [FB] | [EG] [DF] [B,G] [C=A] | [DB]3/2 [EB]/2 [EG] [FB] | [FA] [FB] [EG] [DF] |
+w: The star pro- claims the King is here; But, Her- od, why this sense- less
 E3/2 [EB]/2 [Ec] [Ec] | [EG] [FB] [FA] [FA] | [=EG]3/2 [_Ee]/2 [Gd] [Ec] | [EB] [Ec] [C-A]/2 [CG]/2 [DF] |
+w: fear? He takes no realms of earth a- way Who gives the realms of heav'n- * ly
 E4 |]
+w: day.
 V:LH
 [E,G,]2 [E,G,] [D,F,] | [E,B,] [B,,B,] [E,G,] [C,E,] | [B,,F,]3/2 [E,G,]/2 [E,B,] [B,,D] | [F,C] [D,B,] [E,B,] [B,,B,] |
 [E,G,]3/2 [E,G,]/2 [A,,A,] [C,A,] | [E,B,] [B,,D] [F,C] [F,,C] | [C,C]3/2 [C,G,]/2 [G,,B,] [A,,A,] | [E,G,] [C,G,] [F,A,] [B,,B,] |

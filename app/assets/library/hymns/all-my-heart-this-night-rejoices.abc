@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/All_My_Heart_This_Night_Rejoices-Ebeling-Bonn-Warum_Sollt_Ich-All_My_Heart_This_Night.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:All My Heart This Night Rejoices (Ebeling)
 C:Johann Georg Ebeling
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 [DG]2 [FA]2 | [GB]3 A | [GB] [Gd] [Ge]2 | [Gd]4 |
+w: All my heart this night re- joi- ces,
 [Gd] [Be] [Ac]2 | [Ec] [Ad] [GB]2 | [GB] [Gd] [Gc] [GB] | [FA]2 G2 |
+w: As I hear, Far and near, Sweet- est an- gel voi- ces;
 [Dd]2 [Ec-] [Fc] | [GB]3 A | [DG] [DF] [DE-] [^CE] | D4 |
+w: "Christ is * born," their choirs are sing- * ing,
 [Ad] [Be] [Ac]2 | [Gc] [Ad] [GB]2 | [GB] [FA] [Gc] [GB] | [GA-] [FA] G2 |]
+w: Till the air Ev'r- y- where Now with joy is ring- * ing.
 V:LH
 [G,B,]2 [D,D]2 | [G,D]3 [F,D] | [G,D] [B,D] C2 | [B,D]4 |
 [B,D] [G,B,] [A,E]2 | [A,C] [F,A,] [G,D]2 | [G,D] [G,B,] [E,C] [G,D] | [D,D]2 [G,B,]2 |

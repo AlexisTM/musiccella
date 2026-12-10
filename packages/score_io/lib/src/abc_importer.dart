@@ -261,8 +261,60 @@ class _AbcParser {
 
   int? _defaultProgram;
 
+  _Voice? _lyricVoice;
+  int _lyricLineStart = 0;
+  int _lyricVerse = 0;
+
+  /// `w:` under a music line: one syllable per note of that line, each further `w:` the next verse.
+  void _words(String text) {
+    final v = _lyricVoice;
+    if (v == null) return;
+    _lyricVerse++;
+    final notes = <DraftElement>[];
+    DraftElement? previous;
+    for (final (_, e) in v.items) {
+      if (e.isRest || e.grace) continue;
+      // Only a chord whose every note is held over from the last one takes no syllable.
+      final continues =
+          previous != null &&
+          e.heads.every((h) => previous!.heads.any((p) => p.tieStart && p.spelling.pitch == h.spelling.pitch));
+      previous = e;
+      if (continues || v.items.indexWhere((it) => identical(it.$2, e)) < _lyricLineStart) continue;
+      notes.add(e);
+    }
+    var n = 0;
+    Lyric? last;
+    DraftElement? lastNote;
+    for (final t in _syllables(text)) {
+      switch (t) {
+        case _Bar():
+          if (n > 0 && n < notes.length) {
+            final bar = notes[n - 1].measure;
+            while (n < notes.length && notes[n].measure == bar) {
+              n++;
+            }
+          }
+        case _Hold():
+          if (last != null && lastNote != null) {
+            final held = Lyric(last.text, verse: last.verse, syllabic: last.syllabic, extend: true);
+            lastNote.lyrics[lastNote.lyrics.indexOf(last)] = held;
+            last = held;
+          }
+          n++;
+        case _Skip():
+          n++;
+        case _Syllable(:final text, :final syllabic):
+          if (n >= notes.length) return;
+          last = Lyric(text, verse: _lyricVerse, syllabic: syllabic);
+          lastNote = notes[n++]..lyrics.add(last);
+      }
+    }
+  }
+
   void _field(String letter, String value) {
     switch (letter) {
+      case 'w':
+        if (!inHeader) _words(value);
       case 'T':
         if (inHeader && title.isEmpty) title = value;
       case 'C':
@@ -591,6 +643,9 @@ class _AbcParser {
   // Music body.
 
   void _music(String line) {
+    _lyricVoice = _current;
+    _lyricLineStart = _current.items.length;
+    _lyricVerse = 0;
     var v = _current;
     var i = 0;
     while (i < line.length) {
@@ -1439,5 +1494,66 @@ List<String> expandPartOrder(String spec) {
     out.addAll(group());
     if (i < spec.length) i++;
   }
+  return out;
+}
+
+sealed class _WordToken {}
+
+class _Syllable extends _WordToken {
+  _Syllable(this.text, this.syllabic);
+  final String text;
+  final Syllabic syllabic;
+}
+
+class _Skip extends _WordToken {}
+
+class _Hold extends _WordToken {}
+
+class _Bar extends _WordToken {}
+
+/// Splits an ABC 2.1 `w:` line: `-` between syllables, `_` holds, `*` skips, `~` joins words, `|` ends the bar.
+List<_WordToken> _syllables(String line) {
+  final out = <_WordToken>[];
+  final buf = StringBuffer();
+  var inWord = false;
+  void flush({required bool hyphen}) {
+    if (buf.isEmpty) return;
+    final syllabic = hyphen
+        ? (inWord ? Syllabic.middle : Syllabic.begin)
+        : (inWord ? Syllabic.end : Syllabic.single);
+    out.add(_Syllable(buf.toString(), syllabic));
+    buf.clear();
+    inWord = hyphen;
+  }
+
+  for (var i = 0; i < line.length; i++) {
+    final c = line[i];
+    switch (c) {
+      case '\\' when i + 1 < line.length:
+        buf.write(line[++i]);
+      case ' ' || '\t':
+        flush(hyphen: false);
+      case '-':
+        if (buf.isEmpty) {
+          out.add(_Skip());
+        } else {
+          flush(hyphen: true);
+        }
+      case '_':
+        flush(hyphen: false);
+        out.add(_Hold());
+      case '*':
+        flush(hyphen: false);
+        out.add(_Skip());
+      case '|':
+        flush(hyphen: false);
+        out.add(_Bar());
+      case '~':
+        buf.write(' ');
+      default:
+        buf.write(c);
+    }
+  }
+  flush(hyphen: false);
   return out;
 }

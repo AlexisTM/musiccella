@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Gentle_Mary_Laid_Her_Child-Tempus_Adest_Floridum.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Gentle Mary Laid Her Child (Tempus Adest Floridum)
 C:Traditional, Piae Cantiones
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:A
 V:RH
 [EA] [EA] [FA] [EB] | [EA] [FA] [B,E]2 | [DF] E [DF] [DG] | [EA]2 [EA]2 |
+w: Gen- tle Ma- ry laid her Child low- ly in a man- ger;
 [EA] [EA] [FA] [EB] | [EA] [FA] [B,E]2 | [DF] E [DF] [DG] | [EA]2 [EA]2 |
+w: There He lay, the un- de- filed, to the world a Stran- ger:
 [Ae] [Ad] [Ac] [GB] | [Ac] [GB] [FA]2 | [A,F] E [DF] [DG] | [EA]2 [EA]2 |
+w: Such a Babe in such a place, can He be the Sa- vior?
 E E [DF] [DG] | [CA] [CA] [EB]2 | [Ee] [Ad] [Ac] [GB] | A2 [Fd]2 |
+w: Ask the saved of all the race who have found His fa-
 [EA]4 |]
+w: vor.
 V:LH
 [A,C] [A,C] [F,C] [G,B,] | [A,C] [D,D] [E,G,]2 | [D,A,] [C,A,] [D,A,] [B,,B,] | [A,,C]2 [A,,C]2 |
 [A,C] [A,C] [F,C] [G,B,] | [A,C] [D,D] [E,G,]2 | [D,A,] [C,A,] [D,A,] [B,,B,] | [A,,C]2 [A,,C]2 |

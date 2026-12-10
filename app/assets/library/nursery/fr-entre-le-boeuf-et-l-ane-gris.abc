@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Entre le bœuf et l'âne gris" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Entre_le_b%C5%93uf_et_l%27%C3%A2ne_gris&oldid=239977253).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Entre_le_b%C5%93uf_et_l%27%C3%A2ne_gris&oldid=239977253
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Entre le bœuf et l'âne gris (French, Between the Ox and the Grey Donkey)
+C:Traditional
+M:2/2
+L:1/8
+Q:1/2=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+V:RH
+E4 E2 F2 | G4 E4 | B4 B4 | B8 |
+w: En-tre le bœuf et l'â-ne gris
+e8 | B8 | B2 A2 G2 A2 | B8 |
+w: Dort, dort, dort le pe-tit fils
+E2 F2 G2 A2 | A8 | B2 A2 G2 F2 | E8 |
+w: Mille an-ges di-vins Mil-le sé-ra-phins
+E2 F2 G2 A2 | B3 G A2 B2 | G4 F4 | E8 |]
+w: Vo-lent à l'en-tour De ce grand Dieu d'a-mour
+V:LH
+E,,8 | E,,8 | E,,8 | E,,8 |
+E,,8 | E,,8 | B,,4 E,,4 | E,,8 |
+E,,8 | A,,8 | B,,4 E,,4 | E,,8 |
+E,,8 | E,,4 B,,4 | E,,4 B,,4 | E,,8 |]

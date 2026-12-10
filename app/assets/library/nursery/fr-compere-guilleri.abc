@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Compère Guilleri" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Comp%C3%A8re_Guilleri&oldid=240786595).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Comp%C3%A8re_Guilleri&oldid=240786595
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Compère Guilleri (French, Neighbour Guilleri)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | G G G B | G2 G D | G G G B | G G/2 G/2 G G |
+w: Il é-tait un p’tit hom-me Qui s’appe-lait Gui-lle-ri Ca-ra-bi. Il
+d d d d | e2 c c | c c c e | e d/2 c/2 B d |
+w: s’en fut à la cha-sse, A la chasse aux per-drix, Ca-ra-bi, Ti-
+d c/2 B/2 A c | c B/2 A/2 G B | A/2 G/2 F/2 E/2 D2 | z3/2 G/2 G G |
+w: ti, Ca-ra-bi, To-to, Ca-ra-bo, Com-pè-re Gui-lle-ri. Te lai ’sra-
+A3/2 A/2 A A | B3/2 G/2 B d | c2 B A | G3 |]
+w: tu, te lai ’sra-tu, te lai ’sra-tu mou-_ ri~?
+V:LH
+z | G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | C,2 [E,G,]2 | C,2 [E,G,]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,3 |]

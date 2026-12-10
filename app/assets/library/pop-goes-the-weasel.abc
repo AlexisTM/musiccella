@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Pop Goes the Weasel" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Pop_Goes_the_Weasel&oldid=1390386883)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Pop_Goes_the_Weasel&oldid=1390386883
+% Changes: Words of verses 1 and 2 (one per pass of the tune) from the Wikipedia article “Pop Goes the Weasel”. These changes are shared under the same licence.
 T:Pop Goes the Weasel
 C:Traditional
 M:6/8
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 !1!C2 C D2 D | E G E C3 | C2 C D2 D | E3 C3 |
+w: Half a pound of tup-pen-ny rice, Half a pound of trea-cle.
 C2 C D2 D | E G E C3 | A3 D2 F | E3 C3 |
+w: That's the way the mo-_ ney goes, Pop! Goes the wea-sel.
 C2 C D2 D | E G E C3 | C2 C D2 D | E3 C3 |
+w: Up and down the Ci-ty Road, _ In and out the Ea-gle,
 C2 C D2 D | E G E C3 | A3 D2 F | E3 C3 |]
+w: That's the way the mo-_ ney goes, Pop! Goes the wea-sel.
 V:LH
 !5!C,6 | C,6 | G,,6 | C,6 |
 C,6 | C,6 | F,3 G,,3 | C,6 |

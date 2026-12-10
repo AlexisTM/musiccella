@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the Wikisource page "Page:Singing games.djvu/11", a transcription of Singing Games (Josephine Pollard, 1890), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/11&oldid=13137635).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/11&oldid=13137635
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Forty Ducks Are Riding
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2G G2B | d3 G2B | A2A A2B | A2F D3 |
+w: For-ty ducks are rid-ing, My dil-sey dul-sey of-fi-cer;
+G2G G2B | d3 G2B | A2A B2A | G3- G3 |
+w: For-ty ducks are rid-ing, My dil-sey dul-sey day.
+GGG G2B | d2B G2B | A2A A2B | A2F D3 |
+w: Which of the lot do you like best? Do you like best, do you like best?
+GGG G2B | d2B G2B | A2A B2A | G3- G3 |]
+w: Which of the lot do you like best, My dil-sey dul-sey day?
+V:LH
+G,,3 G,,3 | G,,3 G,,3 | D,3 D,3 | D,3 D,3 |
+G,,3 G,,3 | G,,3 G,,3 | D,3 G,,3 | G,,3 G,,3 |
+G,,3 G,,3 | G,,3 G,,3 | D,3 D,3 | D,3 D,3 |
+G,,3 G,,3 | G,,3 G,,3 | D,3 G,,3 | [G,,D,B,]6 |]

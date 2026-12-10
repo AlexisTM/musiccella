@@ -1,0 +1,25 @@
+X:1
+% Melody and words from a scan of an old Walloon carol book (about 1910), public-domain image on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:P%C3%A5rticion_Bondjo%C3%BB_m%C3%A5rene.jpg&oldid=644795037).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:P%C3%A5rticion_Bondjo%C3%BB_m%C3%A5rene.jpg&oldid=644795037
+% Changes: Transcribed from the scan to ABC; left hand arranged for Musiccella.
+T:Bondjoû, mårene (Walloon, Good Day, Godmother, a Walloon carol)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G | G2 D G2 B | A2 B G2 G | G2 D G2 B | A2 B G2 G |
+w: Bon djoû, må-rene, èt bon' san-té, Bon djoû, må-rène, èt bon' san-té: dji
+A2 B c2 B | A2 d c2 B | A2 G F2 E | E3 D z A |
+w: vin qwè-ri m'cou-gnou d'No-yé! Sav' bin, a çou qu'dj'ô di-re, qui
+A2 B G2 G | c2 B A2 d | d2 G c2 B | A3 G z |]
+w: l'Så-veûr dès åm' nos èst né, pus bê qu'ine andj' dè cî-re?
+V:LH
+z | G,, D, B, G,, D, B, | D, A, F, G,, D, B, | G,, D, B, G,, D, B, | D, A, F, G,, D, B, |
+D, A, F, D, A, F, | D, A, F, D, A, F, | D, A, F, D, A, F, | E,, B,, G, D, A, F, |
+D, A, F, G,, D, B, | C, G, E, D, A, F, | G,, D, B, C, G, E, | D, A, F, G,,2 |]

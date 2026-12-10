@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Itsy Bitsy Spider" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Itsy_Bitsy_Spider&oldid=1388753189)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Itsy_Bitsy_Spider&oldid=1388753189
+% Changes: Words from the Wikipedia article “Itsy Bitsy Spider”. These changes are shared under the same licence.
 T:The Itsy Bitsy Spider
 C:Traditional
 M:6/8
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 !1!G | c2 c c2 d | e3 e2 e | d2 c d2 e | c3 z3 |
+w: The it-sy bit-sy spi-der climbed up the wa-ter-spout.
 e3 e2 f | g3 z2 g | f2 e f2 g | e3 z3 |
+w: Down came the rain And washed the spi-der out.
 c3 c2 d | e3 z2 e | d2 c d2 e | c3 z G G |
+w: Out came the sun And dried up all the rain And the
 c2 c c2 d | e3 e2 e | d2 c d2 e | c3 z2 |]
+w: it-sy bit-sy spi-der climbed up the spout a-gain.
 V:LH
 z | !5!C,3 [E,G,]3 | C,3 [E,G,]3 | G,,3 [F,B,]3 | C,3 [E,G,]3 |
 C,3 [E,G,]3 | C,3 [E,G,]3 | G,,3 [F,B,]3 | C,3 [E,G,]3 |

@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Kling, Glöckchen, klingelingeling" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Kling%2C_Gl%C3%B6ckchen%2C_klingelingeling&oldid=245904513).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Kling%2C_Gl%C3%B6ckchen%2C_klingelingeling&oldid=245904513
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Kling, Glöckchen, klingelingeling (German, Ring, Little Bell)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=84
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c2 A B | c/2 d/2 c/2 d/2 c2 | B2 G c | A4 |
+w: Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling!
+G G A F | A2 G2 | B B c G | B2 A2 |
+w: Lasst mich ein, ihr Kin-der, ist so kalt der Win-ter,
+G G A =B | c2 G2 | A d c =B | d2 c2 |
+w: öff-net mir die Tü-ren, lasst mich nicht er-frie-ren!
+c2 A B | c/2 d/2 c/2 d/2 c2 | B2 G c | A4 |]
+w: Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling!
+V:LH
+F,,4 | F,,4 | C,4 | F,,4 |
+C,4 | F,,4 | C,4 | C,4 |
+C,4 | C,4 | F,,4 | B,,4 |
+F,,4 | F,,4 | C,4 | F,,4 |]

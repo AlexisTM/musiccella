@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/It_Came_Upon_A_Midnight_Clear-Carol.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:It Came Upon the Midnight Clear (Carol)
 C:Richard Storrs Willis
 M:6/8
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Bb
 V:RH
 [DF]/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] [DF]/2 | [E-G]/2 [EA]/2 [EB]/2 [=E-B]/2 [Ec]/2 [Ed]/2 |
+w: It came up- on * the mid- night clear, That glor- * ious song * of
 [F-c-]3/2 [Fc] F/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] F/2 | [EG] [EG]/2 [E-A]/2 [EG]/2 [EF]/2 |
+w: old, From an- gels bend- * ing near the earth, To touch their harps * of
 [D-B-]3/2 [DB] [Dd]/2 | [Dd] D/2 D/2- [D=E]/2 [D^F]/2 | [DG] [DA]/2 [DB] [Dd]/2 | [F-c]/2 [FB]/2 [FA]/2 [=E-G]/2 [EA]/2 [EG]/2 |
+w: gold; "Peace on the earth, * good will to men, From Heav- en's all gra- * cious
 F3/2- F [EF]/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] F/2 | [EG] [EG]/2 [E-A]/2 [EG]/2 [EF]/2 |
+w: King." The world in so- * lemn still- ness lay, To hear the an- * gels
 [D-B-]3/2 [DB] |]
+w: sing.
 V:LH
 [B,,F,]/2 | [B,,F,] [B,,^F,]/2 [B,,G,] [B,,A,]/2 | [B,,B,] [A,,F,]/2 [B,,F,] [B,,B,]/2 | [E,B,-]/2 [F,B,]/2 [G,B,]/2 [G,B,] [C,B,]/2 |
 [F,-A,-]3/2 [F,A,] F,/2 | [B,,F,] [B,,^F,]/2 [B,,G,] [B,,A,]/2 | [B,,B,] [A,,F,]/2 [B,,F,] [B,,B,]/2 | [E,B,] [C,C]/2 [F,-C]/2 [F,B,]/2 [F,A,]/2 |

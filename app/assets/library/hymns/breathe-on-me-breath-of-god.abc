@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Breathe_On_Me_Breath_Of_God-Aylesbury-Wirksworth.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Breathe on Me, Breath of God (Aylesbury)
 C:Chetham's Psalmody
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Ab
 V:RH
 [CF]2 [Fc] [GB] | [FA] [=EG] F2 | [Ec]2 [Ee] [Fd] | [Ec] [EB] [Ec]2 |
+w: Breathe on me, breath of God, Fill me with life a- new,
 z [FA] [EG] [DF] | [Ec] [FA] [FB] [FA] | !fermata![=EG] F [Fc] [GB] | [FA]2 [=EG]2 |
+w: That I may love what Thou dost love, And do what Thou wouldst
 F4 |]
+w: do.
 V:LH
 [F,A,]2 [A,,C] [B,,D] | [C,C] [C,C] [F,A,]2 | [A,,A,]2 [C,A,] [D,A,] | [E,A,] [E,G,] [A,,A,]2 |
 z [F,C] [C,C] [D,A,] | [A,,A,] [D,A,] [B,,D] [F,C] | [C,C] [D,A,] [A,,C] [B,,D] | [C,C]2 [C,-C] [C,B,] |

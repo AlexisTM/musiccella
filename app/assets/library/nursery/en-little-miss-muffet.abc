@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/58", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/58&oldid=13602084).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/58&oldid=13602084
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Little Miss Muffet
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+BAB G2G | AGA F2F | BAB G2G | c3- c2A |
+w: Lit-tle Miss Muf-fitt sat on a tuf-fet, Eat-ing some curds and whey, There
+BAB GGG | AGA FFF | GBA GFE | F3- F2z |]
+w: came a great spi-der, And sat down be-side her, And fright-end Miss Muf-fitt a-way.
+V:LH
+[B,,D,F,]3 [C,E,G,]3 | [F,,C,A,]3 [F,,C,A,]3 | [B,,D,F,]3 [C,E,G,]3 | [F,,C,A,]3 [F,,C,A,]3 |
+[B,,D,F,]3 [C,E,G,]3 | [F,,C,A,]3 [F,,C,A,]3 | [C,E,B,]3 [C,E,B,]3 | [F,,C,A,]6 |]

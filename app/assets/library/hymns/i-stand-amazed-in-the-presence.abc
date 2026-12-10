@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/My_Saviors_Love-My_Saviors_Love-I_Stand_Amazed_in_the_Presence.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:I Stand Amazed in the Presence (My Savior's Love)
 C:Charles Hutchinson Gabriel
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Ab
 V:RH
 [CE] | [CE] [A,C] [CE] [CA]3/4 [DB]/4 | [Ec]2 [CA] [EA] | [EG] [EG]3/4 [EG]/4 [EA] [EB] |
+w: I stand a- mazed in the pres- ence Of Je- sus the Naz- a-
 [EA]3 [CE] | [DF] [DF] [FA] [EG]3/4 [DF]/4 | [CE]2 [EA] [FB] | [Ec] [Ec]3/4 [Ec]/4 [DB] [DB] |
+w: rene, And won- der how He could love me, A sin- ner, con- demn'd, un-
 [CA]3 z | [Ec-] [Ec] [Ec]3/4 [DB]/4 [CA] | [Ee-] [Ee] [Ee]3/4 [Ed]/4 [Ec] | [EB] [EB] [EB]3/2 [Ec]/2 |
+w: clean. How * mar- vel- ous! how * won- der- ful! And my song shall
 [Ed] [Ec] [EB]2 | [Ec-] [Ec] [Ec]3/4 [DB]/4 [CA] | [Ee-] [Ee] [Ee]3/4 [Ed]/4 [Ec] | [FB] [F-c]/2 [Fd]/2 [Ec]3/2 [EB]/2 |
+w: ev- er be: How * mar- vel- ous! how * won- der- ful! Is my * Sav- ior's
 [EA] [DG] !fermata![CA] |]
+w: love for me!
 V:LH
 [A,,A,] | [A,,A,] [A,,E,] [A,,A,] [A,,A,]3/4 [A,,A,]/4 | [A,,A,]2 [A,,A,] [C,A,] | [E,B,] [E,B,]3/4 [E,B,]/4 [E,C] [E,D] |
 [A,,C]3 [A,,A,] | [D,A,] [D,A,] [D,A,] [D,A,]3/4 [D,A,]/4 | [A,,A,]2 [C,A,] [D,A,] | [E,A,] [E,A,]3/4 [E,A,]/4 [E,G,] [E,G,] |

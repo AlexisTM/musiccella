@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CVII, p. 202; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=220
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Anne-Marietje (Flemish, Little Anne-Marie)
+C:Traditional
+M:3/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G A B | d B d | e c e | d2 z |
+w: An-ne-Ma-rie-tje, waar gaat gij naar-toe?
+G A B | d B d | e c e | d2 z |
+w: An-ne-Ma-rie-tje, waar gaat gij naar-toe?
+G A B | c d c | A B A | d e d |
+w: Gaat gij naar Va-len-cijn, waar de dra-gon-ders zijn?
+B B B | c d c | A B A | G2 z |
+w: Hoep-sa-sa fa-la-la An-ne-Ma-rie.
+G A B | c d c | A B A | d e d |
+w: Hoep-sa-sa fa-la-la, hoep-sa-sa fa-la-la,
+B B B | c d c | A B A | G3 |]
+w: hoep-sa-sa fa-la-la, An-ne-Ma-rie.
+V:LH
+G,,3 | G,,3 | C,3 | G,,3 |
+G,,3 | G,,3 | C,3 | G,,3 |
+G,,3 | D,3 | D,3 | G,,3 |
+G,,3 | D,3 | D,3 | G,,3 |
+G,,3 | D,3 | D,3 | G,,3 |
+G,,3 | D,3 | D,3 | G,,3 |]

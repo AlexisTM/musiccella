@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Grave_Itself_A_Garden_Is-Belmont.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Grave Itself a Garden Is (Belmont)
 C:William Gardiner
 M:3/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 D | [GB]2 [FA] | G2 [DF] | [C-F] [CE] [CG] |
+w: The grave it- self a gar- * den
 [B,D]2 [Dd] | [D-d] [Dc] [DB] | [E-B] [EA] [EG] | [D-G]3 |
+w: is, Where love- * liest flow'rs * a- bound;
 [DF]2 D | [DB]2 [CA] | [B,G]2 [DF] | [C-F] [CE] [CG] |
+w: * Since Christ, our ne- ver fa- * ding
 D2 [=Fd] | [E-d] [Ec] [EA] | [DG] [GB] [FA] | G2 |]
+w: Life, Sprang from * that ho- * ly ground.
 V:LH
 [G,B,] | [G,D]2 [D,C] | [E,B,]2 [B,,B,] | [C,G,]2 [E,G,] |
 G,2 [G,,B,] | [A,,F,]2 [B,,G,] | [C,E,]2 [^C,A,] | [D,-B,]3 |

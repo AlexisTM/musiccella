@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "Christmas Is Coming" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Christmas_Is_Coming&oldid=1381248981).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Christmas_Is_Coming&oldid=1381248981
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Christmas Is Coming
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+C2 CD E2 CC | ED EF G2 z2 | cG GG GA GF | E2 D2 C2 GG |
+w: Christ-mas is com-ing, the goose is get-ting fat; Please do put a pen-ny in the old man's hat. If you
+EG GG EG GG | Cc BA G2 GG | EG GG EG GG | A2 B2 c2 z2 |]
+w: have-n't got a pen-ny, then a ha'-pen-ny will do. If you have-n't got a ha'-pen-ny, then God bless you!
+V:LH
+C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, |
+C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | [C,E,G,]8 |]

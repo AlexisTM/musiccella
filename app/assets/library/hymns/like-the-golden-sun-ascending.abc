@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Like_The_Golden_Sun_Ascending-Werde_Munter.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Like the Golden Sun Ascending (Werde munter)
 C:Johann Schop
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:F
 V:RH
 [FA] [FB] [Fc] [Fc] | [EB] [FA] [FG] [EG] | [EA]3/2 [FB]/2 [Gc] [CA] | [DG] [CG] [CF]3/2 z/2 |
+w: Like the gol- den sun a- scen- ding, Brea- king through the gloom of night,
 [FA] [FB] [Fc] [Ec] | [DB-]/2 [EB]/2 [FA] [FG] [EG] | [FA]3/2 [FB]/2 [Gc] [FA] | [FG] [EG] [CF]3/2 z/2 |
+w: On the earth His glo- * ry spen- ding So that dark- ness takes to flight;
 [EG] [^FA] [GB] [GB] | [GA] [^FA] [DG]3/2 z/2 | [FB]3/2 [_Ec]/2 [Dd] [Fd] | [Gc] [Fc] [DB]3/2 z/2 |
+w: Thus my Je- sus from the grave And death's dis- mal, dread- ful cave,
 [FA] [GB] [Gc] [Fc] | [FB] [FA] [FG] [EG] | [FA] [FB] [Cc] [CA] | [DG] [EG] [CF] !fermata![CF] |]
+w: Rose tri- um- phant Eas- ter mor- ning, At the ear- ly pur- ple daw- ning.
 V:LH
 [F,C] [D,D] [A,,C] [F,,A,] | [G,,B,] [A,,C] [B,,D] [C,C] | [C,C]3/2 [D,B,]/2 [E,G,] [F,A,] | [F,B,] [E,B,] [F,A,]3/2 z/2 |
 [D,F,] [D,F,] [C,G,] [C,G,] | [G,B,] [F,C] [C,C] [C,C] | [F,C]3/2 [D,D]/2 [C,E] [D,F] | [B,,D] [C,-C]/2 [C,B,]/2 [F,,A,]3/2 z/2 |

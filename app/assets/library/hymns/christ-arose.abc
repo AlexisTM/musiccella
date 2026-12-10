@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Christ_Arose-Christ_Arose.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Christ Arose
 C:Robert Lowry
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:C
 V:RH
 [EG]2 [EG] [FA] | [FA] [EG] [EG]2 | [DG]2 [DF] [FA] | [FA]2 [EG]2 |
+w: Low in the grave He lay Je- sus my Sa- vior!
 [FA]2 [GB] [Ac] | [Gc] [EG] [EG]2 | [EA]2 [DG] [C^F] | [B,G]4 |
+w: Wait- ing the co- ming day\- Je- sus my Lord!
 C C3/4 C/4 E G3/4 G/4 | [Ec]3 [Ec]3/4 [Fd]/4 | [Ge] [Gc] [Ad]3/4 [Ac]/4 [GB]3/4 [FA]/4 | [EG]3 [DB]3/4 [Ec]/4 |
+w: Up from the grave He a- rose, With a might- y tri- umph o'er His foes; He a-
 [Fd] [Fd] [Fd]3/4 [Ec]/4 [Fd]3/4 [Ge]/4 | [Ec] [FA] [EG] [EG]3/4 [EG]/4 | [FA] [FA] [^FA]3/4 [Fd]/4 [Fd]3/4 [Ac]/4 | [GB-]/2 [FB]/2 [Ec] [Fd] G3/4 G/4 |
+w: rose a Vic- tor from the dark do- main, And He lives for- ev- er with His saints * to reign. He a-
 [Ge]3 [Fd]3/4 [Ec]/4 | [Af]3 [Ge]3/4 [Fd]/4 | [Ec] [EG] [Ge] [Fd] | [Ec]4 |]
+w: rose! He a- rose! Hal- le- lu- jah! Christ a- rose!
 V:LH
 [C,C]2 [C,C] [C,C] | [C,C] [C,C] [C,C]2 | [G,,B,]2 [G,,B,] [G,,B,] | [C,C]2 [C,C]2 |
 [F,C]2 [F,C] [F,C] | [E,C] [C,C] [C,C]2 | [C,C]2 [D,B,] [D,A,] | [G,,G,]4 |

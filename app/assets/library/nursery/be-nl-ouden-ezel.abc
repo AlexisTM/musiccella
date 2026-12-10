@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLV, p. 237; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=255
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Ouden ezel (Flemish, Old Donkey)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G3/2 G/2 G3/2 B/2 | d3/2 e/2 d3/2 c/2 | B3/2 A/2 B3/2 A/2 | G2 z G |
+w: Ou-den ou-den e-ze-le, uw oo-ren zijn zoo lang! Wat
+G3/2 G/2 G3/2 B/2 | d3/2 e/2 d3/2 c/2 | B3/2 A/2 B3/2 A/2 | G2 z2 |
+w: gaan w'hem ge-ven t'e-te-ne de g'hee-le we-ke lang?
+B2 A2 | G2 z2 | B2 A3/2 A/2 | G2 z2 |
+w: Hooi en strooi, peer-de ma fooi.
+G A B c | d2 d3/2 d/2 | e d c B | B2 A2 |
+w: 't~Doch-ter-tje moet af-gaan, de kar en kan niet voort-gaan.
+g2 d d | e e d2 | g2 d d | e e d2 |
+w: Hu! gaat mijn kar-re voort. Hu! gaat mijn kar-re voort.
+g2 d d | B B G2 |]
+w: Hu! gaat mijn kar-re voort.
+V:LH
+G,,4 | D,4 | G,,4 | G,,4 |
+G,,4 | D,4 | G,,4 | G,,4 |
+G,,4 | G,,4 | G,,4 | G,,4 |
+G,,4 | G,,4 | C,4 | G,,4 |
+G,,4 | C,4 | G,,4 | C,4 |
+G,,4 | G,,4 |]

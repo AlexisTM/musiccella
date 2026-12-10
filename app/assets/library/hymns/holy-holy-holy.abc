@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Holy_Holy_Holy-Nicaea.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Holy, Holy, Holy (Nicaea)
 C:John Bacchus Dykes
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:D
 V:RH
 [A,D] [A,D] [DF] [DF] | [CA-] [EA] [DA-] [CA] | [B,B] [CB] [DB] [EB] | [FA]2 [DF]2 |
+w: Ho- ly, ho- ly, ho- * ly! * Lord * God Al- migh- ty!
 [EA-] [E-A]/2 [EA]/2 [FA] [EA] | [Dd] [Ed] [Ec] [FA] | E [CA] [DB]3/2 [CA]/2 | [CA]4 |
+w: Ear- * ly in the morn- * ing our song shall rise to Thee;
 [A,D] [A,D] [DF] [DF] | [CA] [EA] [DA-] [CA] | [B,B-] [C-B]/2 [CB]/2 [DB] [EB] | [FA]2 [DA]2 |
+w: Ho- ly, ho- ly, ho- * ly, * mer- * ci- ful and might- y!
 [Dd]2 [DA] [DA] | [DB]2 [DF-] [=CF] | [B,G] [B,E] [CE]3/2 D/2 | D4 |]
+w: God in three Per- sons, * bless- ed Tri- ni- ty!
 V:LH
 [D,F,] [D,F,] [B,,D,] [B,,D,] | [A,,-E,] [A,,G,] [D,-F,] [D,A,] | [G,,G,] [G,,A,] [G,B,] [G,C] | [D,-D] [D,A,] [D,A,]2 |
 [C,A,] [C,A,] [D,A,] [C,A,] | [B,,F,] [B,,^G,] [C,A,] [D,A,] | [E,C] [E,A,] [E,^G,]3/2 [A,,A,]/2 | [A,,-A,]2 [A,,G,]2 |

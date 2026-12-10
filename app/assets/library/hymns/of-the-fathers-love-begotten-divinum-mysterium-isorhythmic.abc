@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Of_The_Fathers_Love_Begotten-Divinum_Mysterium_Isorhythmic-Corde_Natus_Isorhythmic-Corde_Natus_No._2.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Of the Father's Love Begotten (Divinum Mysterium, isorhythmic)
 C:Plainsong
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:Eb
 V:RH
 [B,E] [B,F] [EG] [EB] | [EA] [Ec] [Ec] [EB] | [Ee] [FB] [EG] [DA] | [EB] [Ec] [DF]2 |
+w: Of the Fa- ther's love be- got- ten Ere the worlds be- gan to be,
 [EG] E [FB] [DB] | [Gc] [Fe] [Fe] [Fd] | [^Fc] [=Ad] [DB] [Ec] | [DF] [E=A] [DB]2 |
+w: He is Al- pha and O- me- ga, He the source, the end- ing He,
 [FB]3/2 [Fc]/2 [Fc] [B,B] | [CE] [DF] [EA] [EG] | [EA] [GB] [Ac] [Ae] | [A_d] [Gd] [Ac]2 |
+w: Of the things that are, that have been, And that fu- ture years shall see,
 [Fd]2 [Ee]2 | [FA]2 [EG]2 | [EF]2 [DF]2 | E4 |]
+w: Ev- er- more and ev- er- more!
 V:LH
 [E,G,] [E,A,] [E,B,] [E,G,] | [C,A,] [A,,A,] [E,A,] [E,G,] | [C,G,] [D,F,] [E,B,] [F,B,] | [G,-B,]/2 [G,E]/2 [A,-D]/2 [A,C]/2 B,2 |
 [E,B,] [E,G,] [D,F,] [G,B,] | [E,B,] [F,=A,] [B,,B,] [B,,B,] | [D,=A,] [^F,A,] [G,B,] [E,G,] | [F,B,] [F,C] [B,,B,]2 |

@@ -50,6 +50,8 @@ flutter:
     - assets/library/romantic-modern/
     - assets/library/hymns/
     - assets/library/art-songs/
+    - assets/library/complete/
+    - assets/library/nursery/
     - assets/sounds/
     - assets/icon/icon.png
     - assets/licenses/

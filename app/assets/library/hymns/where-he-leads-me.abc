@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Where_He_Leads_Me-Where_He_Leads_Me.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Where He Leads Me
 C:John Samuel Norris
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 C3/4 [CF]/4 | [FA]3/2 [FA]/2 [FB]3/2 [FA]/2 | [FA]/2 [EG]2 z/2 C3/4 [CE]/4 | [EG]3/2 F/2 [FA]3/2 [EG]/2 |
+w: I can hear my Sa- vior call- ing, I can hear my Sa- vior
 [CG]/2 [CF]2 z/2 F3/4 [FA]/4 | [Fc]3/2 [Fc]/2 [Fd]3/2 [_Ec]/2 | [Dc]/2 [DB]2 z/2 [DF]/2 [_DG]/2 | [CA]/4 !fermata!C3/4 [CA]/4 !fermata!C3/4 [CG]3/2 [CF]/2 |
+w: call- ing, I can hear my Sa- vior call- ing, "Take thy cross and fol- low, fol- low
 [CF]3 C3/4 [CF]/4 | [FA]3/2 [FA]/2 [FB]3/2 [FA]/2 | [FA]/2 [EG]2 z/2 C3/4 [CE]/4 | [EG]3/2 F/2 [FA]3/2 [EG]/2 |
+w: Me." Where He leads me I will fol- low, Where He leads me I will
 [CG]/2 [CF]2 z/2 F3/4 [FA]/4 | [Fc]3/2 [Fc]/2 [Fd]3/2 [_Ec]/2 | [Dc]/2 [DB]2 z/2 [DF]/2 [_DG]/2 | [CA]/4 !fermata!C3/4 [CA]/4 !fermata!C3/4 [CG]3/2 [CF]/2 |
+w: fol- low, Where He leads me I will fol- low; I'll go with Him, with Him, all the
 [CF]3 |]
+w: way.
 V:LH
 [F,A,]3/4 [F,A,]/4 | [F,C]3/2 [F,C]/2 [F,D]3/2 [F,C]/2 | [C,C]/2 [C,C]2 z/2 [C,B,]3/4 [C,B,]/4 | [C,B,]3/2 [C,A,]/2 [C,C]3/2 [C,B,]/2 |
 [F,B,]/2 [F,A,]2 z/2 [F,A,]3/4 [F,C]/4 | [F,A,]3/2 [F,A,]/2 [F,B,]3/2 [F,A,]/2 | [B,,B,]/2 [B,,F,]2 z/2 [B,,F,]/2 [B,,F,]/2 | [C,F,]/4 [C,A,]3/4 [C,F,]/4 [C,A,]3/4 [C,B,]3/2 [F,A,]/2 |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Rescue_the_Perishing-Rescue_the_Perishing.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2015 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Rescue the Perishing
 C:William Howard Doane
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Bb
 V:RH
 [DF] [B,D]/2 [CE]/2 [DF]/2 [DF]/2 [DF] | [DB] [FA]/2 [EG]/2 [EG] [DF] | [CF] [EG]/2 [EA]/2 [FB] [Fc]/2 [Fd]/2 | [Fc] [=EB]/2 [EG]/2 F z |
+w: Res- cue the per- ish- ing, care for the dy- ing, Snatch them in pi- ty from sin and the grave;
 [DF] [B,D]/2 [CE]/2 [DF]/2 [DF]/2 [DF] | [DB] [FA]/2 [EG]/2 [EG] [DF] | [CF] [EG]/2 [EA]/2 [FB] [Fc]/2 [Fd]/2 | [Gc] [FB]/2 [FA]/2 [FB]2 |
+w: Weep o'er the err- ing one, lift up the fall- en, Tell them of Je- sus, the might- y to save.
 [Fc] [FB]/2 [Fc]/2 [Fd]3/4 [Ec]/4 [DB] | [Fc] [FB]/2 [Fc]/2 [Fd] [FB] | [GB] [FA]/2 [EG]/2 [DF]/2 [FB]/2 [Fd] | [Gc] [FB]/2 [FA]/2 [FB]2 |]
+w: Res- cue the per- ish- ing, care for the dy- ing, Je- sus is mer- ci- ful, Je- sus will save.
 V:LH
 [B,,B,] [B,,F,]/2 [B,,F,]/2 [B,,B,]/2 [B,,B,]/2 [B,,B,] | [B,,B,] [E,B,]/2 [E,B,]/2 [B,,B,] [B,,B,] | [F,A,] [F,B,]/2 [F,C]/2 [F,D] [F,A,]/2 [B,,B,]/2 | [C,A,] [C,G,]/2 [C,B,]/2 [F,A,] z |
 [B,,B,] [B,,F,]/2 [B,,F,]/2 [B,,B,]/2 [B,,B,]/2 [B,,B,] | [B,,B,] [E,B,]/2 [E,B,]/2 [B,,B,] [B,,B,] | [F,A,] [F,B,]/2 [F,C]/2 [F,D] [F,A,]/2 [B,,B,]/2 | [E,B,] [F,D]/2 [F,C]/2 [B,,D]2 |

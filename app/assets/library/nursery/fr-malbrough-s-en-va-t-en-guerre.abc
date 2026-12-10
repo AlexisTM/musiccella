@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Malbrough s'en va-t-en guerre" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Malbrough_s%27en_va-t-en_guerre&oldid=240907671).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Malbrough_s%27en_va-t-en_guerre&oldid=240907671
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Malbrough s'en va-t-en guerre (French, Marlborough Goes to War)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | B2 B B2 A | c3 B c B | A A A A G A | B3 G2 D |
+w: Mal-brough s'en va-t\-en guer-re, mi-ron-ton, mi-ron-ton, mi-ron-tai-ne, Mal-
+B2 B B2 A | c3 B2 d | B2 G A2 A | G3- G2 d |
+w: brough s'en va-t\-en guer-re, ne sait quand re-vien-dra, ne
+d2 B e2 e | d3 d2- d | d2 B e2 e | d3- d2 |]
+w: sait quand re-vien-dra, ne sait quand re-vien-dra.
+V:LH
+z | [G,,D,]6 | [C,G,]3 [G,,D,]3 | [D,A,]6 | [G,,D,]6 |
+[G,,D,]6 | [C,G,]3 [G,,D,]3 | [G,,D,]3 [D,A,]3 | [G,,D,]6 |
+[G,,D,]3 [C,G,]3 | [G,,D,]6 | [G,,D,]3 [C,G,]3 | [D,A,]3 G,,2 |]

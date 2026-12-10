@@ -1,0 +1,34 @@
+X:1
+% Melody and words from the French Wikipedia article "Une souris verte (chanson)" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Une_souris_verte_%28chanson%29&oldid=241953416).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Une_souris_verte_%28chanson%29&oldid=241953416
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Une souris verte (French, A Green Mouse)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=78
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G G G A | G2 D2 | G G G A | G2 D2 |
+w: U-ne sou-ris ver-te Qui cou-rait dans l'her-be,
+c B A B | c B A2 | c B A B | c B A2 |
+w: Je l'at-tra-pe par la queue, Je la montre à ces mes-sieurs
+G G G A | G2 D2 | G G G A | G2 D2 |
+w: Ces mes-sieurs me di-sent: Trem-pez-la dans l'hui-le,
+G G G G | A2 G G | A G A d | G2 d2 |
+w: Trem-pez-la dans l'eau, Ça fe-ra un es-car-got Tout
+G2 G G | G G G G | A2 G G | G G G G |
+w: chaud. Je la mets dans un ti-roir, Elle me dit qu'il fait trop
+A2 G G | G G G G | A2 G G | G G A d | G2 z2 |]
+w: noir, Je la mets dans mon cha-peau, Elle me dit qu'il fait trop chaud.
+V:LH
+G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | D,2 [F,A,]2 | D,2 [F,A,]2 | D,2 [F,A,]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 | [G,,D,]4 |]

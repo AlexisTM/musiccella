@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/From_God_Shall_Naught_Divide_Me-Von_Gott_Will_Ich_Nicht_Lassen.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:From God Shall Naught Divide Me (Von Gott will ich nicht lassen)
 C:Traditional French
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Bb
 V:RH
 [B,G] | [DG] [EA] [DB] [Cc] | [EA]2 [EF] [DF] | [CG] [CG] [CA] [^CA] |
+w: From God shall naught di- vide me, For He is true for
 D2 z [DG] | [=EG] [FA] [FB] [Ec] | [FA]2 [DF] [DF] | [DG] [^CG-]/2 [DG]/2 [=EA] [CA] |
+w: aye, And on my path will guide me, Who else should * of- ten
 D2 z [Dd] | [Ec] [DB] [EA] [DG] | [=EA]2 z [^FA] | [GB] [Fc] [Fd] [Fd] |
+w: stray; His e- ver boun- teous hand By night and day is
 [Gc]2 [FA] [Ec] | [DB] [^FA] G [=EG] | [=EA]2 [DF] [C_E] | [CD] [B,G] [CG] [D^F] |
+w: heed- ful And gives me what is need- ful, Wher- e'er I go or
 [DG]2 z |]
+w: stand.
 V:LH
 [G,,G,] | [B,,G,] [C,G,] [D,G,] [E,G,] | [C,C]2 [F,A,] [B,,B,] | [E,B,] [=E,B,] [F,A,] [A,,G,] |
 [B,,F,]2 z [B,,B,] | [B,,C] [A,,C] [G,,-D]/2 [G,,C]/2 [G,B,] | [F,C]2 [B,,D] [F,A,] | [F,B,] [=E,B,-]/2 [D,B,]/2 [^C,A,] [A,,G,] |

@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the German Wikipedia article "Kommt ein Vogel geflogen" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Kommt_ein_Vogel_geflogen&oldid=270785137).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Kommt_ein_Vogel_geflogen&oldid=270785137
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Kommt ein Vogel geflogen (German, A Bird Comes Flying)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A B | c2 A2 A2 | A2 G2 G A | B2 G2 G d | c2 z2 A B |
+w: Kommt ein Vo-gel ge-flo-gen, setzt sich nie-der auf mein’ Fuß, hat ein’
+c2 A2 A2 | A2 G2 G A | B2 E2 E2 | F2 z2 |]
+w: Zet-tel im Schna-bel, von der Mut-ter ein’ Gruß
+V:LH
+z2 | [F,,C,]6 | [F,,C,]6 | [G,,D,]6 | [F,,C,]6 |
+[F,,C,]6 | [F,,C,]6 | [C,G,]6 | F,,4 |]

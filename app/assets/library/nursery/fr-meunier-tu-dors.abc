@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "Meunier tu dors" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Meunier_tu_dors&oldid=231779877).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Meunier_tu_dors&oldid=231779877
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Meunier, tu dors (French, Miller, You Are Asleep)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+C2 | F4 z2 A2 | F4 z2 G G | G2 G G G2 F G | A4 F2 C2 |
+w: Meu-nier, tu dors, ton mou-lin, ton mou-lin va trop vi-te. Meu-
+F4 z2 A2 | F4 z2 G G | G2 G G G2 A G | F4 z2 z A/2 A/2 |
+w: nier, tu dors, ton mou-lin, ton mou-lin va trop fort. Ton mou-
+A A/2 A/2 A A/2 A/2 (3 A A A c G/2 G/2 | G G/2 G/2 G G/2 G/2 (3 G c c A A/2 A/2 | A A/2 A/2 A A/2 A/2 (3 A A A c G/2 G/2 | G G/2 G/2 G G/2 G/2 (3 G c c F2 |]
+w: lin, ton mou-lin, ton mou-lin va trop vite, ton mou-lin, ton mou-lin, ton mou-lin va trop fort. Ton mou-lin, ton mou-lin, ton mou-lin va trop vite, ton mou-lin, ton mou-lin, ton mou-lin va trop fort.
+V:LH
+z2 | F,,2 [A,C]2 F,,2 [A,C]2 | F,,2 [A,C]2 C,2 [E,G,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | F,,2 [A,C]2 F,,2 [A,C]2 |
+F,,2 [A,C]2 F,,2 [A,C]2 | F,,2 [A,C]2 C,2 [E,G,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | F,,2 [A,C]2 F,,2 [A,C]2 |
+F,,2 [A,C]2 F,,2 [A,C]2 | C,2 [E,G,]2 F,,2 [A,C]2 | F,,2 [A,C]2 F,,2 [A,C]2 | C,2 [E,G,]2 [F,,C,]4 |]

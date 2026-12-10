@@ -1,0 +1,28 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLV; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=265-266
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Tusschen Thourout en Parijs (Flemish, Between Torhout and Paris (a forfeit game))
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G B c | d2 B2 c A | B2 z G B c | d2 B2 c A | B2 z G A B |
+w: Maar tus-schen Thou-rout en Pa-rijs, maar tus-schen Thou-rout en Pa-rijs, daar woont er
+c2 c B A B | G A G D/2 G/2 A B | c2 c B A B | G2 z B B c |
+w: ee-ne, gij weet wel wie ik mee-ne, daar woont er ee-ne mijn-hee-_ re. Hij had drie
+d2 B B c A | B2 z B B c | d2 B B c A | B2 z G A B |
+w: doch-ter-tjes fie-_ re, hij had drie doch-ter-tjes fie-_ re, al-zoo zijn
+c2 c B A/2 A/2 B/2 G/2- | G3/2 D G A B c/2- | c3/2 c B A B G/2- | G4- G3/2 |]
+w: hun-ne ma-nie-re ma-nie-ren, al-zoo zijn hun-ne ma-nie-_ ren.
+V:LH
+z3 | G,,6 | G,,6 | G,,6 | G,,6 |
+A,,6 | G,,6 | A,,6 | G,,6 |
+G,,6 | G,,6 | G,,6 | G,,6 |
+A,,6 | G,,6 | D,6 | G,,4- G,,3/2 |]

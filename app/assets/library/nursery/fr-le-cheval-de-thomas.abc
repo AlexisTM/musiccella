@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Le Cheval de Thomas" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Le_Cheval_de_Thomas&oldid=227860032).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Le_Cheval_de_Thomas&oldid=227860032
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Le Cheval de Thomas (French round, Thomas's Horse)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=72
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+V:RH
+E E/2 E/2 E E/2 E/2 | ^D E B,2 | G G/2 G/2 G F/2 G/2 | A G F2 |
+w: Quand le che-val de Tho-mas tom-ba, com-ment Tho-mas ne tom-ba-t\-il pas~?
+E/2 F/2 G/2 A/2 B/2 c/2 B/2 A/2 | B B B2 | B/2 c/2 B/2 A/2 G/2 A/2 B/2 G/2 | F/2 F/2 E/2 E/2 ^D2 |]
+w: Tho-mas tom-ba-t\-il ou ne tom-ba-t\-il pas~? Tom-ba-t\-il à bas ou pâ-tit-il d'un tel é-bat~?
+V:LH
+[E,,B,,]4 | [B,,F,]4 | [E,,B,,]4 | [B,,F,]4 |
+[B,,F,]4 | [B,,F,]4 | [B,,F,]4 | [E,,B,,]4 |]

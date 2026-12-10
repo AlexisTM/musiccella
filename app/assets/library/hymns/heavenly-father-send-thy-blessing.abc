@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Heavenly_Father_Send_Thy_Blessing-Ripley_Gregorian.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Heavenly Father, Send Thy Blessing (Ripley)
 C:Lowell Mason
 M:3/2
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Eb
 V:RH
 E [EG] | [GB]3 [EG] [EA] [Ac] | [GB]2 [EG]2 [EB] [B,E] | [CA-]/2 [DA]/2 [EG] [EF]2 [DF]2 |
+w: Heav'n- ly Fa- ther, send Thy bles- sing On Thy chil- * dren ga- thered
 E4 E [EG] | [GB]3 [EG] [EA] [Ac] | [GB]2 [EG]2 [EB] [B,E] | [CA-]/2 [DA]/2 [EG] [EF]2 [DF]2 |
+w: here, May they all, Thy Name con- fes- sing, Be to Thee * fo- re- ver
 E4 [Ge] [Ad] | [Be]3 [GB] [Ac] [Ac] | [GB]2 [GB]2 [Ge] [Ad] | [Be]3 [GB] [Ac] [Ac] |
+w: dear; May they be, like Jo- seph, lo- ving, Du- ti- ful, and chaste, and
 [GB]4 E [EG] | [GB]3 [EG] [EA] [Ac] | [GB]2 [EG]2 [EB] [B,E] | [CA-]/2 [DA]/2 [EB] [EF]2 [DF]2 |
+w: pure; And their faith, like Da- vid, pro- ving, Stead- fast un- * to death en-
 E4 |]
+w: dure.
 V:LH
 [E,G,] [E,B,] | [E,E]3 [_D,B,] [C,C] [A,,E] | [E,E]2 [E,B,]2 [G,B,] G, | [F,A,] [E,B,] [A,,C]2 [B,,-B,] [B,,A,] |
 [E,G,]4 [E,G,] [E,B,] | [E,E]3 [_D,B,] [C,C] [A,,E] | [E,E]2 [E,B,]2 [G,B,] G, | [F,A,] [E,B,] [A,,C]2 [B,,-B,] [B,,A,] |

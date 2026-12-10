@@ -1,0 +1,31 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXV; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=227-228
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De walvisch (Flemish, The whale)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G G A B | c2 d c | B B A B | G2 z2 |
+w: Nieu-poort en Oos-tend, Blan-ken-berg staat o-ver-end,
+G A B c | B2 d c | B A G B | A4 |
+w: van een wal-le-visch die aan land ge-ko-men is.
+G B d d | d2 e d | c B c2 | d d B c |
+w: Hij was in den balg veer-tig voet en half, hij was in de
+d2 d c | B A G B | A G G A | B c B A |
+w: lang zes-en-zes-tig voe-ten lang. Hij was ge-be-ten in den
+G d d c | B2 A2 | G4 |]
+w: steert, j'en was geen blan-ke weerd.
+V:LH
+G,,4 | D,4 | G,,4 | G,,4 |
+G,,4 | G,,4 | G,,4 | D,4 |
+G,,4 | G,,4 | C,4 | G,,4 |
+D,4 | G,,4 | D,4 | G,,4 |
+G,,4 | G,,4 | G,,4 |]

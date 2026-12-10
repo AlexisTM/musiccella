@@ -167,6 +167,48 @@ class NoteHead {
 }
 
 /// A notated chord or rest. `offset` is the position inside the measure.
+/// Where a syllable sits in its word.
+enum Syllabic { single, begin, middle, end }
+
+/// One syllable sung on a chord, in [verse] (1 for the first).
+class Lyric {
+  const Lyric(this.text, {this.verse = 1, this.syllabic = Syllabic.single, this.extend = false});
+  final String text;
+  final int verse;
+  final Syllabic syllabic;
+
+  /// Held over the following notes (an underscore line).
+  final bool extend;
+
+  Map<String, Object?> toJson() => {
+    't': text,
+    if (verse != 1) 'v': verse,
+    if (syllabic != Syllabic.single) 's': syllabic.name,
+    if (extend) 'x': true,
+  };
+
+  factory Lyric.fromJson(Map<String, Object?> j) => Lyric(
+    j['t'] as String,
+    verse: j['v'] as int? ?? 1,
+    syllabic: j['s'] == null ? Syllabic.single : Syllabic.values.byName(j['s'] as String),
+    extend: j['x'] as bool? ?? false,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is Lyric &&
+      other.text == text &&
+      other.verse == verse &&
+      other.syllabic == syllabic &&
+      other.extend == extend;
+
+  @override
+  int get hashCode => Object.hash(text, verse, syllabic, extend);
+
+  @override
+  String toString() => 'Lyric($verse: $text ${syllabic.name}${extend ? ' _' : ''})';
+}
+
 sealed class Element {
   const Element({required this.offset, required this.duration});
 
@@ -189,6 +231,7 @@ class Chord extends Element {
     this.beam = BeamRole.none,
     this.tuplet,
     this.stem,
+    this.lyrics = const [],
   });
 
   /// Sorted low to high.
@@ -202,6 +245,9 @@ class Chord extends Element {
   final BeamRole beam;
   final TupletRef? tuplet;
   final StemDirection? stem;
+
+  /// Syllables sung on this chord, one per verse at most.
+  final List<Lyric> lyrics;
 
   @override
   Tick ticks(int ticksPerQuarter) => grace ? 0 : duration.ticks(ticksPerQuarter);
@@ -217,6 +263,7 @@ class Chord extends Element {
     BeamRole? beam,
     TupletRef? tuplet,
     StemDirection? stem,
+    List<Lyric>? lyrics,
   }) => Chord(
     offset: offset ?? this.offset,
     duration: duration ?? this.duration,
@@ -228,6 +275,7 @@ class Chord extends Element {
     beam: beam ?? this.beam,
     tuplet: tuplet ?? this.tuplet,
     stem: stem ?? this.stem,
+    lyrics: lyrics ?? this.lyrics,
   );
 }
 

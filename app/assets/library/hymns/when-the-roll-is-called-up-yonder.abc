@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/When_the_Roll_is_Called_Up_Yonder-When_the_Roll_is_Called_Up_Yonder.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:When the Roll Is Called Up Yonder
 C:James Milton Black
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Ab
 V:RH
 [CA]3/4 [DB]/4 | [Ec]3/4 [Ec]/4 [Ec]3/4 [Ec]/4 [Ec]3/4 [EB]/4 [EA]3/4 [EA]/4 | [DB]3/4 [DA]/4 [DA]3/4 [DF]/4 [CE] [CA]3/4 [DB]/4 | [Ec]3/4 [Ec]/4 [Ec]3/4 [Ec]/4 [Ec]3/4 [Ec]/4 [EB]3/4 [=DA]/4 |
+w: When the trum- pet of the Lord shall sound, and time shall be no more, And the morn- ing breaks, e- ter- nal, bright and
 [EB]3 [CA]3/4 [DB]/4 | [Ec]3/4 [Ec]/4 [Ec]3/4 [Ec]/4 [Ec]3/4 [EB]/4 [EA]3/4 [EA]/4 | [DB]3/4 [DA]/4 [DA]3/4 [DF]/4 [CE] [CA]3/4 [DB]/4 | [Ec]3/4 [Ec]/4 [Ec]3/4 [CA]/4 [DB]3/4 [DB]/4 [DB]3/4 [DG]/4 |
+w: fair; When the saved of earth shall ga- ther ov- er on the o- ther shore, And the roll is called up yon- der, I'll be
 [CA]3 [Ac]3/4 [Bd]/4 | [c-e-]2 [ce]3/4 [Bd]/4 [Ac]3/4 [Bd]/4 | [ce]2 [Ac] [Ac]3/4 [Ac]/4 | [B-d-]2 [Bd]3/4 [Ac]/4 [GB]3/4 [Ac]/4 |
+w: there. When the roll is called up yon- der, When the roll is called up
 [Bd]2 [GB] [Ac]3/4 [Bd]/4 | [c-e-]2 [ce]3/4 [Ac]/4 [EB]3/4 [EA]/4 | [FA]2 [Fd] [Fd]3/4 [FB]/4 | [Ec]3/4 [Ec]/4 [Ec]3/4 [CA]/4 [DB]3/4 [DB]/4 [DB]3/4 [DG]/4 |
+w: yon- der, When the roll is called up yon- der, When the roll is called up yon- der, I'll be
 [CA]3 |]
+w: there.
 V:LH
 [A,,A,]3/4 [A,,A,]/4 | [A,,A,]3/4 [A,,A,]/4 [A,,A,]3/4 [A,,A,]/4 [A,,A,]3/4 [B,,G,]/4 [C,A,]3/4 [C,A,]/4 | [D,F,]3/4 [D,F,]/4 [D,F,]3/4 [D,A,]/4 [A,,A,] [A,,A,]3/4 [A,,A,]/4 | [A,,A,]3/4 [A,,A,]/4 [A,,A,]3/4 [A,,A,]/4 A,3/4 A,/4 [G,B,]3/4 [F,B,]/4 |
 [E,G,]3 [A,,A,]3/4 [A,,A,]/4 | [A,,A,]3/4 [A,,A,]/4 [A,,A,]3/4 [A,,A,]/4 [A,,A,]3/4 [B,,G,]/4 [C,A,]3/4 [C,A,]/4 | [D,F,]3/4 [D,F,]/4 [D,F,]3/4 [D,A,]/4 [A,,A,] [A,,A,]3/4 [A,,A,]/4 | [E,A,]3/4 [E,A,]/4 [E,A,]3/4 [E,A,]/4 [E,G,]3/4 [E,G,]/4 [E,G,]3/4 [E,B,]/4 |

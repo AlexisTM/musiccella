@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Guten Abend, gut’ Nacht" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Guten_Abend,_gut%E2%80%99_Nacht&oldid=271362636)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Guten_Abend,_gut%E2%80%99_Nacht&oldid=271362636
+% Changes: Words of verse 1, as Brahms set them, from the German Wikipedia article “Guten Abend, gut’ Nacht”. These changes are shared under the same licence.
 T:Lullaby
 C:Johannes Brahms
 M:3/4
@@ -10,7 +14,9 @@ V:LH clef=bass
 K:C
 V:RH
 z4 !3!EE | !5!G4 EE | G4 EG | c2 B3 A | A2 G2 DE | F2 D2 DE | F4 DF | BA G2 B2 |
+w: Gu-ten A-bend, gut’ Nacht, mit _ Ro-sen be-dacht, _ mit _ Näg-lein be- _ steckt, schlupf _ un- _ ter die
 c4 CC | c4 AF | G4 EC | F2 G2 A2 | G4 CC | c4 AF | G4 EC | F2 E2 D2 | C4 z2 |]
+w: Deck’: Mor-gen früh, wenn Gott will, wirst du wie-der ge-weckt, mor-gen früh, wenn Gott will, wirst du wie-der ge-weckt.
 V:LH
 z6 | !5!C,2 [E,G,]2 [E,G,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [F,B,]2 | D,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [F,B,]2 | G,,2 [F,B,]2 [D,F,]2 |
 C,2 [E,G,]2 [E,G,]2 | F,,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | C,2 [E,G,]2 [E,G,]2 | F,,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 | G,,2 [F,B,]2 [F,B,]2 | C,4 z2 |]

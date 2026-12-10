@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/We_Know_Thee_Who_Thou_Art-Sellinge.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:We Know Thee Who Thou Art (Sellinge)
 C:John Pyke Hullah
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:D
 V:RH
 [FA] | [GB] A [Gc] [Fd] | [EG]3 [DF] | [DE] [CB] [DA] [DB] |
+w: We know Thee who Thou art, Lord Je- sus, Ma- ry's
 [CE]3 [DF] | [B,F] [B,E] [A,D] [Fd] | [Ec] [DB-]/2 [EB]/2 [FA] D | [DG-]/2 [CG]/2 [DF] [DE] [CE] |
+w: Son; We know the yearn- ings of Thy * heart To end * Thy work be-
 D3 |]
+w: gun.
 V:LH
 [D,D] | [G,D] [F,D] [E,G,] [D,A,] | [C,A,]3 [D,A,] | [G,B,] [G,A,] [F,D] [G,B,] |
 A,3 [D,A,] | [D,G,] [D,G,] [D,F,] [D,A,] | [E,G,]/2 [F,A,]/2 [G,-B,]/2 [G,C]/2 [D,D] [F,A,] | [E,G,] [D,A,] [G,,B,] [A,,-A,]/2 [A,,G,]/2 |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Little_Town_Of_Bethlehem-St_Louis.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O Little Town of Bethlehem (St. Louis)
 C:Lewis Henry Redner
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [CA] | [CA] [CA] [=B,^G] [CA] | [_Ec] [DB] [B,D] [DG] | [CF] [C-E]/2 [CF]/2 [CG] C |
+w: O lit- tle town of Beth- le- hem, how still we * see thee
 [CA]3 [CA] | [CA] [FA] [^Fd] [Fc] | [Gc] [DB] [B,D] [DG] | [CF] [C-E]/2 [CF]/2 [EA] [EG] |
+w: lie! A- bove thy deep and dream- less sleep the si- lent * stars go
 F3 [FA] | [FA] [FA] [EG] [DF] | [^CE]2 [CE] [CE] | D [^CE] [DF] [DG] |
+w: by. Yet in thy dark streets shin- eth the ev- er- last- ing
 [^CA]3 [=CA] | [CA] [CA] [=B,^G] [CA] | [Dc] [DB] [B,D] [Dd-]/2 [Ed]/2 | [Fc] [=B,F] [CA]3/2 [_B,G]/2 |
+w: Light; The hopes and fears of all the years are * met in thee to-
 [A,F]3 |]
+w: night.
 V:LH
 F, | F, F, F, F, | [B,,^F,] [B,,G,] [B,,G,] [B,,B,] | [C,A,] [C,-G,]/2 [C,A,]/2 [C,B,] [C,B,] |
 [F,,A,]3 F, | F, [_E,A,] [D,A,] [D,D] | [G,D] [G,D] [G,,D] [B,,B,] | [C,-A,] [C,^G,]/2 [C,A,]/2 [C,C] [C,B,] |

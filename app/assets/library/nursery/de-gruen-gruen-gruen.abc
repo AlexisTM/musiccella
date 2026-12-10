@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Grün, grün, grün sind alle meine Kleider" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Gr%C3%BCn%2C_gr%C3%BCn%2C_gr%C3%BCn_sind_alle_meine_Kleider&oldid=254727624).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Gr%C3%BCn%2C_gr%C3%BCn%2C_gr%C3%BCn_sind_alle_meine_Kleider&oldid=254727624
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Grün, grün, grün sind alle meine Kleider (German, Green Are All My Clothes)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G2 | A2 A2 | F F E F | G2 D2 |
+w: Grün, grün, grün sind al-le mei-ne Klei-der;
+G2 G2 | A2 A2 | F F E F | G2 z2 |
+w: grün, grün, grün ist al-les was ich hab.
+B2 B d | c2 c2 | A A A c | B2 B2 |
+w: Da-rum _ lieb ich al-les, was so grün ist,
+G2 G2 | A2 A2 | F2 E F | G2 z2 |]
+w: weil mein Schatz ein Jä-ger _ ist.
+V:LH
+G,,4 | D,4 | D,4 | G,,4 |
+G,,4 | D,4 | D,4 | G,,4 |
+G,,4 | C,4 | D,4 | G,,4 |
+G,,4 | D,4 | D,4 | G,,4 |]

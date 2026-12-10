@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the German Wikipedia article "Die Vogelhochzeit" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Die_Vogelhochzeit&oldid=260731563).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Die_Vogelhochzeit&oldid=260731563
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ein Vogel wollte Hochzeit machen (German, The Birds' Wedding)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B | d B d B | c A c A | B G d B | A d d d/2 B/2 |
+w: Ein Vo-gel woll-te Hoch-zeit ma-chen in dem grü-nen Wal-_ de. Fi-di-
+G G G d/2 B/2 | A A A d/2 c/2 | B G A F | G2 z |]
+w: ral-la-la, fi-di-ral-la-la, fi-di-ral-la-la-la-la.
+V:LH
+z | G,,4 | A,,4 | G,,4 | D,4 |
+G,,4 | D,4 | G,,4 | G,,3 |]

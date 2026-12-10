@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Savior_Like_A_Shepherd_Lead_Us-Bradbury.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Savior, Like a Shepherd Lead Us (Bradbury)
 C:William Batchelder Bradbury
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:Eb
 V:RH
 [EG] [EG] [EG]/2 [DF]/2 [EG]/2 [FA]/2 | [G-B] [Ge] [GB] [EG] | [DF] [EG] [FA]/2 [Ac]/2 [GB]/2 [FA]/2 | [EG]3 z |
+w: Sa- vior, like a shep- herd lead * us, * much we need Thy ten- der care;
 [EG] [EG] [EG]/2 [DF]/2 [EG]/2 [FA]/2 | [G-B] [Ge] [GB] [EG] | [DF] [EG] [FA]/2 [Ac]/2 [GB]/2 [FA]/2 | [EG]3 [GB]/2 [GB]/2 |
+w: In Thy plea- sant pas- tures feed * us, * for our use Thy folds pre- pare. Bless- èd
 [Ac] [ce]2 [Bd]/2 [Ac]/2 | [GB] [EG]2 [EG]/2 [EG]/2 | [DF] [Ac] [GB] [FA] | [EG]3 [GB]/2 [GB]/2 |
+w: Je- sus, bless- èd Je- sus! Thou hast bought us, Thine we are. Bless- èd
 [Ac] [ce]2 [Bd]/2 [Ac]/2 | [GB] !fermata![Ge]2 E/2 [EF]/2 | [EG] [GB] [FA]3/2 [DF]/2 | E3 |]
+w: Je- sus, bless- èd Je- sus! Thou hast bought us, Thine we are.
 V:LH
 [E,B,] [E,B,] [E,B,]/2 [A,B,]/2 [G,B,]/2 [F,B,]/2 | [E,B,]2 [E,-E] [E,B,] | [B,,B,] [B,,B,] [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 | [E,B,]3 z |
 [E,B,] [E,B,] [E,B,]/2 [A,B,]/2 [G,B,]/2 [F,B,]/2 | [E,B,]2 [E,-E] [E,B,] | [B,,B,] [B,,B,] [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 | [E,B,]3 [E,E]/2 [E,E]/2 |

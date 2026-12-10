@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/May_God_Bestow_On_Us_His_Grace-Es_Wollt_uns_Gott_Genaedig.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:May God Bestow on Us His Grace (Es wollt uns Gott genädig sein)
 C:Martin Luther
 M:4/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:C
 V:RH
 z2 [EB]2 | [Ec] [EB] [FA] [GB] | [Fd]3/2 [Ee]/2 [Gd] [Dc] | [EB]2 [Dd]2 |
+w: May God be- stow on us * * His grace, With
 [Ec] [DB] [Cc] [CA] | [CG] D [CF] [DG] | [CE-]2 [B,E]2 | z2 [EB]2 |
+w: bless- ings rich pro- vide * * * us, * And
 [Ec] [EB] [FA] [GB] | [Fd]3/2 [Ee]/2 [Gd] [Dc] | [EB]2 [Dd]2 | [Ec] [DB] [Cc] [CA] |
+w: may the bright- ness of * * His face To life e- ter- nal
 [CG] D [CF] [DG] | [CE-]2 [B,E]2 | [CG]2 [CF] [CE] | [B,D] [B,E] [A,C] [B,D] |
+w: guide * * * us * That we His sa- ving health may
 [CE]2 [DB]2 | [Ec] [CA] G [FA] | [Gc-] [^Fc] [GB]2 | [Ge]2 [Gd] [GB] |
+w: know, His gra- cious will and plea- * sure, And al- so
 [Fd] [CA] [EG] [DF] | [^CE]2 [EG]2 | [CA] [EG] [Ec] [Fd] | [EB]2 [CA]2 |
+w: to the hea- then show Christ's rich- es with- out mea- sure
 z [Ec] [EB] [CA] | [CG] D [CF] [DG] | [CE-]2 [B,E]2 |]
+w: And un- to God con- vert * them.
 V:LH
 z2 [E,^G,]2 | A, [G,B,] [F,C] [E,G,] | [D,A,]3/2 [C,C]/2 [G,,B,] [A,,A,] | [E,^G,]2 [B,,=G,]2 |
 [C,G,] [G,,G,] [A,,E,] [F,,F,] | [C,E,] [B,,G,] [A,,A,] [G,,B,] | [A,,A,]2 [E,,^G,]2 | z2 [E,^G,]2 |

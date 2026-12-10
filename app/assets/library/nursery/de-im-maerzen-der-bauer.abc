@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Im Märzen der Bauer" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Im_M%C3%A4rzen_der_Bauer&oldid=263686163).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Im_M%C3%A4rzen_der_Bauer&oldid=263686163
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Im Märzen der Bauer (German, In March the Farmer)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 | c2 c2 e2 | d2 d2 f2 | B2 B2 d2 | c4 G2 |
+w: Im Mär-zen der Bau-er die Röß-lein ein-spannt; er
+c2 c2 e2 | d2 d2 f2 | B2 B2 d2 | c4 g2 |
+w: setzt sei-ne Fel-der und Wie-sen in Stand, er
+d2 d2 g2 | e2 e2 g2 | f2 f2 g2 | e4 G2 |
+w: pflü-get den Bo-den, er eg-get und sät und
+c2 c2 e2 | d2 d2 f2 | B2 B2 d2 | c4 |]
+w: rührt sei-ne Hän-de früh-mor-gens und spät.
+V:LH
+z2 | [C,G,]6 | [G,,D,]6 | [G,,D,]6 | [C,G,]6 |
+[C,G,]6 | [G,,D,]6 | [G,,D,]6 | [C,G,]6 |
+[G,,D,]6 | [C,G,]6 | [G,,D,]6 | [C,G,]6 |
+[C,G,]6 | [G,,D,]6 | [G,,D,]6 | C,4 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Come_O_Come_Emmanuel-Veni_Emmanuel.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O Come, O Come, Emmanuel (Veni Emmanuel)
 C:Traditional French
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 E | [EG] [B,B] [DB] [GB] | [G-A] [G-c] [GB] [FA] | [DG]3 [DA] |
+w: O come, O come, Em- man- * * u- el, And
 [DB] [DG] [CE] [DG] | [EA] [CF] [B,E] [B,D] | [B,E]3 [EA-]/2 [DA]/2 | [CA] [A,E] E [^DF] |
+w: ran- som cap- tive Is- * * ra- el, That * mourns in lone- ly
 [EG-] [DG] [DF] [^CE] | D3 [B,G] | [DA] [DB] [DB] [GB] | [G-A] [G-c] [GB] [FA] |
+w: e- * * xile here Un- til the Son of God * * ap-
 G3 [Gd] | [Fd]3 [GB] | [FB]3 [GB] | [G-A] [G-c] [GB] [FA] |
+w: pear. Re- joice! Re- joice! Em- man- * * u-
 G3 [FA] | [GB] [DG] [CE] [DG] | [EA] [CF] [B,E] [B,D] | [B,E]3 |]
+w: el shall come to thee, O I- * * sra- el.
 V:LH
 [E,G,] | [E,B,] [D,F,] [B,,G,] [G,,D] | [C,E-] [A,,E] [B,,D] [D,C] | [G,B,]3 [D,F,] |
 [G,,G,] [B,,G,] [C,G,] [B,,B,] | [C,A,-] [A,,A,] [B,,G,] [B,,F,] | [E,G,]3 [C,A,-]/2 [B,,A,]/2 | [A,,A,] [A,C] [G,B,] [F,A,] |

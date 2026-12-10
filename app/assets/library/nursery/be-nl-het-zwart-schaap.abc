@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CIV, p. 198; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=216
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Het zwart schaap (Flemish, The black sheep)
+C:Traditional
+M:3/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | G G A | B B c | d2 B | G2 z |
+w: Wel, scha-per, en geef mij dat zwart _ schaap,
+G3 | G2 B | A2 F | D2 A |
+w: hm, hm, dat zwart _ schaap. En
+A B A | A2 A | A3 | A2 A |
+w: 'kmoet er dat zwart schaap heb-ben, van
+A G F | A2 A | d2 d | A2 A |
+w: rom-me-nis-som en komt er om. En
+G F G | A2 A | d2 B | G2 d |
+w: 'kmoet er dat zwart schaap heb-_ ben, van
+d B A | G3 |]
+w: rom-me-nis-som.
+V:LH
+z | G,,2 [B,D] | G,,2 [B,D] | G,,2 [B,D] | G,,2 [B,D] |
+G,,2 [B,D] | G,,2 [B,D] | D,2 [F,A,] | D,2 [F,A,] |
+D,2 [F,A,] | D,2 [F,A,] | D,2 [F,A,] | D,2 [F,A,] |
+D,2 [F,A,] | D,2 [F,A,] | D,2 [F,A,] | D,2 [F,A,] |
+G,,2 [B,D] | D,2 [F,A,] | G,,2 [B,D] | G,,2 [B,D] |
+D,2 [F,A,] | [G,,D,]3 |]

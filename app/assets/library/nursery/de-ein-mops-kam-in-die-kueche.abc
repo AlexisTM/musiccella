@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Ein Mops kam in die Küche" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Ein_Mops_kam_in_die_K%C3%BCche&oldid=270278342).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Ein_Mops_kam_in_die_K%C3%BCche&oldid=270278342
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ein Mops kam in die Küche (German, A Pug Came into the Kitchen)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=190
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 | A4 G2 | F4 E2 | F2 D4 | z2 z2 E2 |
+w: Ein Mops kam in die Kü-che und
+F4 G2 | A4 G2 | E6 | z2 z2 G2 |
+w: stahl dem Koch ein Ei. Da
+c4 G2 | F4 E2 | F2 D4 | z2 z2 E2 |
+w: nahm der Koch die Kel-le und
+F4 G2 | A4 G2 | C6 |]
+w: schlug den Mops zu Brei.
+V:LH
+z2 | F,,2 [A,C]2 [A,C]2 | F,,2 [A,C]2 [A,C]2 | D,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 |
+G,,2 [B,D]2 [B,D]2 | A,,2 [C,E,]2 [C,E,]2 | C,2 [E,G,]2 [E,G,]2 | C,2 [E,G,]2 [E,G,]2 |
+C,2 [E,G,]2 [E,G,]2 | F,,2 [A,C]2 [A,C]2 | D,2 [F,A,]2 [F,A,]2 | C,2 [E,G,]2 [E,G,]2 |
+G,,2 [B,D]2 [B,D]2 | A,,2 [C,E,]2 [C,E,]2 | [C,G,]6 |]

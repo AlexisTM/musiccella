@@ -1,0 +1,31 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXIX; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=232-233
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Tsooren (Flemish, Tsooren (a ring song naming the farm animals))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G G2 G | d3 d2 B | d3 d2 B | d2 d d2 d |
+w: Tsoo-ren was een rijk man, een koop-man, een mach-tig man, wat
+G2 G G2 G | d2 d d2 d | d2 d e2 e | d2 c B2 z |
+w: kocht hij met zijn gel-de-tje en goe-de-tje? Een koei-tje dan.
+B2 B B2 c | B2 B/2 A/2 G2 B | B2 B B2 c | B2 A G2 z |
+w: Al de lie-den vraag-den aan mij, hoe da'k mijn koei-tje hee-ten wil.
+B3 B2 A | B2 c d2 z | B2 B B2 A | B2 c d2 z |
+w: Blij toe, heet ik mijn koe, vet-te klos, heet ik mijn os.
+B2 B B2 A | B2 c d2 d | g2 d d2 c | B B A G3 |]
+w: 's~A-vonds in dat kot dat kot, en 's~nuch-tens we-der in 't~ren-ne-tje.
+V:LH
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, | D, A, F, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, D, A, F, | G,, D, B, [G,,D,]3 |]

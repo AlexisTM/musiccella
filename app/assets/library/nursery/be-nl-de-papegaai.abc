@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLII; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=251-252
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De papegaai (Flemish, The Parrot (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+z2 G G A G | d2 d B A B | G2 d c2 B | A2 d c2 B |
+w: De pa-pe-gaai heeft zijn klee-ren ver-kocht tot Thou-_ rout, tot Thou-_
+A3 A2 B | c d c B2 A | G2 G G G G | d2 d c2 B |
+w: rout, voor een beet-tje ka-lis-sie-hout. Wat moet hij nu al gaan ma-_
+A3 A B c | B2 z A B c | B2 z D F G | A2 c B2 A | G3 |]
+w: ken? Pop-pe de gloes, pop-pe de gloes, pop-pe den vas-ten a-_ vond.
+V:LH
+G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] D,2 [F,A,] |
+D,2 [F,A,] D,2 [F,A,] | D,2 [F,A,] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] C,2 [E,G,] |
+D,2 [F,A,] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] | D,2 [F,A,] G,,2 [B,D] | [G,,D,]3 |]

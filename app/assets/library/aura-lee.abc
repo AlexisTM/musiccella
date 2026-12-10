@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Aura Lea" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Aura_Lea&oldid=1390423327)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Aura_Lea&oldid=1390423327
+% Changes: Words of verse 1 and the chorus from the Wikipedia article “Aura Lea”. Bar 9 now has three notes like bar 10 (“Au-ra Lea”), and the last note of bar 15 is split in two for “in the”. These changes are shared under the same licence.
 T:Aura Lee
 C:George R. Poulton
 M:4/4
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 G2 c2 B2 c2 | d2 A2 d4 | c2 B2 A2 B2 | c8 |
+w: When the black-bird in the Spring, On the wil-low tree,
 G2 c2 B2 c2 | d2 A2 d4 | c2 B2 A2 B2 | c8 |
-e2 e2 e2 e2 | e2 e2 e4 | e2 d2 c2 d2 | e8 |
-e2 e2 f2 e2 | d2 A2 d4 | c2 B2 A2 B2 | c8 |]
+w: Sat and rock'd, I heard him sing, Sing-ing Au-ra Lea.
+e2 e2 e4 | e2 e2 e4 | e2 d2 c2 d2 | e8 |
+w: Au-ra Lea, Au-ra Lea, Maid of gold-en hair;
+e2 e2 f2 e2 | d2 A2 d4 | c2 B2 A2 B B | c8 |]
+w: Sun-shine came a-long with thee, And swal-lows in the air.
 V:LH
 C,4 [E,G,C]4 | D,4 [^F,A,C]4 | G,,4 [D,F,B,]4 | C,4 [E,G,C]4 |
 C,4 [E,G,C]4 | D,4 [^F,A,C]4 | G,,4 [D,F,B,]4 | C,4 [E,G,C]4 |

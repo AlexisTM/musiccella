@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/We_Gather_Together-Kremser.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:We Gather Together (Kremser)
 C:Traditional Dutch
 M:3/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 [DA] | [DA]3/2 [DB]/2 [DA] | [DF] [DG] [DA] | [DG]3/2 [DF]/2 [CE] |
+w: We ga- ther to- ge- ther to ask the Lord's
 [DF] D [FA] | [EA]3/2 [EB]/2 [Ec] | [Fd-] [E-d]/2 [Ee]/2 [Ec] | [FB]3/2 [FA]/2 [^GB] |
+w: bless- ing; He cha- stens and ha- * stens His will to make
 [EA]2 [EA] | [EA]3/2 [EB]/2 [Ec] | [Dd] [DA] [DA] | [D-A]3/2 [DB]/2 [CG]/2 [CA]/2 |
+w: known. The wi- cked op- pres- sing now cease * from dis-
 [DF] D D | [DG]3/2 [DA]/2 [DB]/2 [DG]/2 | [E-A]3/2 [EG]/2 [DF]/2 [DF]/2 | [DG] [CE]3/2 D/2 |
+w: tres- sing. Sing prai- ses to His Name; * He for- gets not His
 D2 |]
+w: own.
 V:LH
 [D,F,] | [D,F,]3/2 [D,G,]/2 [D,F,] | [D,A,] [E,A,] [F,A,] | [E,B,]3/2 [E,B,]/2 [A,C] |
 [D,A,] [D,F,] [D,A,] | [C,A,]3/2 [C,A,]/2 [C,A,] | [B,,A,] [E,^G,] [A,,A,] | [D,A,]3/2 [B,,D]/2 [E,D] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Strife_Is_Oer_The_Battle_Done-Victory-Palestrina.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Strife Is O'er (Victory)
 C:Giovanni Pierluigi da Palestrina
 M:3/4
@@ -14,13 +14,21 @@ V:LH clef=bass
 K:E
 V:RH
 z [EG] [EG] | [EA]3 | [EG] [EB] [EB] | [Ec]3 |
+w: Al- le- lu- ia, Al- le- lu-
 [EB] [EB] [Ge] | [Fd]3 | [Ge]2 z |: [GB] [GB] [GB] |
+w: ia, Al- le- lu- ia. The strife is
 [Ac]2 [GB] | [GB] [CA] [CG] | [FB]3 | [EG] [EG] [EG] |
+w: o'er, the bat- * tle done; The tri- umph
 [EG]2 [DG] | [EG] [CF] [CE] | [DF]3 | [GB] [GB] [GB] |
+w: of the Lord * is won; O Let the
 [Ac]2 [GB] | [GB] [CA] [CG] | [FB]3 | z [EB] [Ge] |
+w: song of praise * be sung: Al- le-
 [Fd]3 | [Ge]3 :| z [EG] [EG] | [EA]3 |
+w: lu- ia! Al- le- lu-
 [EG] [EB] [EB] | [Ec]3 | [EB] [EB] [Ge] | [Fd]3 |
+w: ia, Al- le- lu- ia, Al- le- lu-
 [Ge]2 z |]
+w: ia.
 V:LH
 E,, [E,B,] [E,B,] | [A,,C]3 | [E,B,] [E,G,] [E,G,] | [A,,A,]3 |
 [E,G,] [G,B,] [E,B,] | [B,,B,]3 | [E,B,]2 z |: [E,E] [E,E] [E,E] |

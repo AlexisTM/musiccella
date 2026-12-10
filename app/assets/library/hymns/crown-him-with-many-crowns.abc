@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Crown_Him_With_Many_Crowns-Diademata.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Crown Him with Many Crowns (Diademata)
 C:George Job Elvey
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:D
 V:RH
 [A,D] [A,D]/2 [A,D]/2 [DF] [DF] | [DB]3 [DB] | [DA] D [CG] [DF] | [CE]3 [CE] |
+w: Crown Him with man- y crowns, the Lamb up- on His throne. Hark!
 [DF] [EA] [DB] [DA] | [B,^G] [B,-F]/2 [B,E]/2 [EA] [Dd] | [Ec] [Fd] [B,B] [EB] | [CA]3 [CA] |
+w: How the heav'n- ly an- them * drowns all mu- sic but its own. A-
 [DA] [DF] [CE] D | [DB]3 [^DB] | [EB] [E^G] [DF] [DE] | [Cc]3 [Ec] |
+w: wake, my soul, and sing of Him who died for thee, And
 [Dd-] [D-d]/2 [Dc]/2 [DB] [DA] | [DG] [CE] [DF] [DA] | [DG] [DF] [DE] [CE] | D4 |]
+w: hail * Him as thy match- less King through all e- ter- ni- ty.
 V:LH
 [D,F,] [D,F,]/2 [D,F,]/2 [B,,F,] [B,,F,] | [G,,G,]3 G, | [F,A,] [G,B,] [E,G,] [D,A,] | [A,,A,]3 [A,,A,] |
 [D,A,] [C,A,] [B,,F,] [D,F,] | E, [D,^G,] [C,A,] [B,,=G,] | [A,,A,] [D,A,] [E,A,] [E,^G,] | A,3 [G,A,] |

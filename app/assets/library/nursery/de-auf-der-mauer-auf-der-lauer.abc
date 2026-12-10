@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Auf der Mauer, auf der Lauer" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Auf_der_Mauer%2C_auf_der_Lauer&oldid=264533855).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Auf_der_Mauer%2C_auf_der_Lauer&oldid=264533855
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Auf der Mauer, auf der Lauer (German, On the Wall, Lying in Wait)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F F F G | A A A A | G F G A | F2 F2 |
+w: Auf der Mau-er, auf der Lau-er sitzt ’ne klei-ne Wan-ze.
+A A A B | c c c c | B A B c | A2 A2 |
+w: Auf der Mau-er, auf der Lau-er sitzt ’ne klei-ne Wan-ze.
+c c c c | d d d2 | B B B B | c c c2 |
+w: Seht euch nur die Wan-ze an, wie die Wan-ze tan-zen kann!
+F F F G | A A A A | G F G A | F2 F2 |]
+w: Auf der Mau-er, auf der Lau-er sitzt ’ne klei-ne Wan-ze.
+V:LH
+F,,2 [A,C]2 | F,,2 [A,C]2 | C,2 [E,G,]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | F,,2 [A,C]2 | C,2 [E,G,]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | B,,2 [D,F,]2 | B,,2 [D,F,]2 | F,,2 [A,C]2 |
+F,,2 [A,C]2 | F,,2 [A,C]2 | C,2 [E,G,]2 | [F,,C,]4 |]

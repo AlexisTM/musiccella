@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Abide_O_Dearest_Jesus-Christus_Der_Ist_Mein_Leben.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Abide, O Dearest Jesus (Christus, der ist mein Leben)
 C:Melchior Vulpius
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Eb
 V:RH
 [B,E] | [EG] [DF] [EG] [EA] | [DB]2 !fermata![EG] [Ec] | [EB]3/2 [CA]/2 [EG] [DF] |
+w: A- bide, O dear- est Je- sus, A- mong us with Thy
 [EG]2 z [EB] | [Ec] [Ec] [Fd] [Ee] | [Ec]2 !fermata![EB] [EG] | [CF] [B,E] [CE] [B,D] |
+w: grace, That Sa- tan may not harm us, Nor we to sin give
 [B,E]3 |]
+w: place.
 V:LH
 [E,G,] | [E,B,] [B,,B,] [E,B,] [C,E,] | [B,,-F,] [B,,B,] [E,B,] [A,,A,] | [E,G,]3/2 [F,A,]/2 [E,B,] [B,,B,] |
 [E,B,]2 z [E,G,] | [A,,A,] [C,G,] [B,,B,] [G,,B,] | [A,,A,]2 [E,G,] [E,,B,] | [F,,A,] [G,,G,] [A,,F,] [B,,F,] |

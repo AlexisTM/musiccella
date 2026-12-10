@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/He_Keeps_Me_Singing-He_Keeps_Me_Singing-Melody_of_Love.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2015 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:He Keeps Me Singing
 C:Luther Burgess Bridgers
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:Ab
 V:RH
 [Ec]/2 [Ec]/2 [=D=B]/2 [Ec]/2 [F_d] [Ec] | [=Dc] [DB] [DF]2 | [EG]/2 [FA]/2 [^F=A]/2 [GB]/2 [Ge] [Ed] | [E-c]2 [Ed] z |
+w: There's with- in my heart a mel- o- dy Je- sus whis- pers sweet and low,
 [CE]/2 [Ec]/2 [=D=B]/2 [Ec]/2 [F_d] [Ec] | [=Dc] [DB] [DF]2 | [EG]/2 [Ee]/2 [Ed]/2 [EG]/2 [Ec] [DB] | [CA]3 z |
+w: "Fear not, I am with thee, peace, be still," In all of life's ebb and flow.
 [CE] [CF] [CG] [EA] | [Ed]2 [EG] z | [Ge] [GB] [Ge] [G=B] | [Ac]3 z |
+w: Je- sus, Je- sus, Je- sus,\- Sweet- est name I know,
 [CE] [CF] [CG] [EA] | [FB]2 [DF] z | [EG]/2 [Ee]/2 [Ed]/2 [EG]/2 [Ec] [DB] | [CA]3 z |]
+w: Fills my ev- 'ry long- ing, Keeps me sing- ing as I go.
 V:LH
 [A,,A,]/2 [A,,A,]/2 [A,,A,]/2 [A,,A,]/2 [A,,A,] [A,,A,] | [B,,A,] [B,,A,] [B,,A,]2 | [E,B,]/2 [E,B,]/2 [E,B,]/2 [E,B,]/2 [E,B,] [E,G,] | [E,-A,]2 [E,G,] z |
 [A,,A,]/2 [A,,A,]/2 [A,,A,]/2 [A,,A,]/2 [A,,A,] [A,,A,] | [B,,A,] [B,,A,] [B,,A,]2 | [E,B,]/2 [E,G,]/2 [E,G,]/2 [E,B,]/2 [E,A,] [E,G,] | [A,,A,]3 z |

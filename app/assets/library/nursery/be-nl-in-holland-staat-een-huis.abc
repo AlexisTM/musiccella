@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXIV, p. 209; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=227
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:In Holland staat een huis (Flemish, In Holland there stands a house)
+C:Traditional
+M:2/2
+L:1/8
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 | c2 B2 A2 B2 | c4 e4 | d2 c2 B2 A2 | G ^F G A G2 A2 |
+w: In Hol-land staat een huis, in Hol-land staat een sin-ge-lin-ge-lan, van
+G2 A2 G2 A2 | G ^F G A G2 G2 | c2 c2 d2 d2 | e2 c2 f2 d2 |
+w: hoep-sa-sa, van fal-de-ral-de-ra, in Hol-land staat een huis, in Hol-land
+c4 B4 | c4 z2 |]
+w: staat een huis.
+V:LH
+z2 | C, G, E, G, F,, C, A, C, | C, G, E, G, C, G, E, G, | G,, D, B, D, G,, D, B, D, | C, G, E, G, C, G, E, G, |
+C, G, E, G, C, G, E, G, | C, G, E, G, C, G, E, G, | C, G, E, G, G,, D, B, D, | C, G, E, G, D, A, F, A, |
+C, G, E, G, G,, D, B, D, | C, G, E, G, C,2 |]

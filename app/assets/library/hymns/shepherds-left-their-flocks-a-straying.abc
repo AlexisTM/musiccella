@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Come_Your_Heart_and_Voices_Raising-Quem_Pastores.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; lyrics removed (composite translation of unknown date).
 T:Shepherds Left Their Flocks A-Straying (Quem Pastores)
 C:Traditional German
 M:3/4
@@ -16,7 +16,7 @@ V:RH
 F2 [FA] | [Gc]2 [FA] | [F-B] [Fc] [Fd] | [Fc]2 [EG] |
 [F-A] [FB] [Fc] | [D-B] [DA] [EG] | [DF]2 [=B,D] | [CE]2 C |
 [CA]2 [FB] | [Fc]2 [Fd] | [Fc]2 [EG] | [EA]2 [DF] |
-[DB]2 [GB] | [E-A] [EG] [DF] | [D-F] D [CE] | [CF]3 |]
+[DB]2 [GB] | [E-A] [EG] [DF] | [DF] D [CE] | [CF]3 |]
 V:LH
 [F,A,]2 [F,C] | [E,C]2 [F,C] | [D,B,]2 [B,,B,] | [C,-G,] [C,A,] [C,B,] |
 [F,A,]2 A, | [G,B,]2 [C,B,] | [D,A,]2 G, | [C,G,]2 [C,E,] |

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Savior_Of_The_Nations_Come-Nun_Komm_Der_Heiden_Heiland.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Savior of the Nations, Come (Nun komm, der Heiden Heiland)
 C:Martin Luther
 M:4/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:Bb
 V:RH
 [DG] [EG] [DF] [FB] | [EA]/2 G/2 [^FA] G2 | [DG] [DB] [Ec]3/2 [DB]/2 | [Fc] [Fd] [FB]2 |
+w: Sa- vior of the na- * tions, come; Vir- gin's Son, here make Thy home!
 [DB] [Fc] [Fd] [GB] | [Gc-]/2 [Ac]/2 [GB]/2 [^FA]/2 G2 | [EG] [EG] [DF] [DB] | [^FA]/2 G/2 [FA] G2 |]
+w: Mar- vel now, O heav'n * and * earth, That the Lord chose such * a birth.
 V:LH
 [G,,B,] [C,C] [D,A,] [B,,D] | [C,C]/2 [G,,B,]/2 [D,A,] [G,,B,]2 | [G,B,] [G,B,] [C,G,]3/2 [G,B,]/2 | [F,A,] [B,,B,] [B,,D]2 |
 [B,,F,] [F,,A,] [B,,B,] [E,B,] | [C,E] [D,D] [G,,B,]2 | [E,B,] [C,C] [D,A,] [G,,B,] | [D,-D]/2 [D,B,]/2 [D,A,] [G,,B,]2 |]

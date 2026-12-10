@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Summ, summ, summ" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Summ%2C_summ%2C_summ&oldid=270163297).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Summ%2C_summ%2C_summ&oldid=270163297
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Summ, summ, summ (German, Buzz, Buzz, Buzz)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+d2 c2 | B2 z2 | A B c A | G2 z2 |
+w: Summ summ summ! Bien-chen summ’ her-um!
+B c d B | A B c A | B c d B | A B c A |
+w: ei! wir thun dir nichts zu Lei-de, flieg’ nun aus in Wald und Hei-de!
+d2 c2 | B2 z2 | A B c A | G2 z2 |]
+w: Summ summ summ! Bien-chen summ’ her-um!
+V:LH
+G,,4 | G,,4 | D,4 | G,,4 |
+G,,4 | D,4 | G,,4 | D,4 |
+D,4 | G,,4 | D,4 | G,,4 |]

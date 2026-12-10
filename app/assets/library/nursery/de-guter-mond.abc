@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Guter Mond, du gehst so stille" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Guter_Mond%2C_du_gehst_so_stille&oldid=272433991).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Guter_Mond%2C_du_gehst_so_stille&oldid=272433991
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Guter Mond, du gehst so stille (German, Good Moon, You Go So Quietly)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c3/2 B/2 | A2 A2 A B c d | c3/2 B/2 G2 z2 c3/2 B/2 | A3 A G F G A | F4 z2 c3/2 B/2 |
+w: Gu-ter Mond, du gehst _ so _ stil-_ le in den A-bend-wol-_ ken _ hin, bist so
+A2 A2 A B c d | c3/2 B/2 G2 z2 c3/2 B/2 | A3 A G F G A | F4 z2 G3/2 A/2 |
+w: ru-hig, und _ ich _ füh-_ le, dass ich o-hne Ru-_ he _ bin. Trau-rig
+B2 G2 z2 A3/2 B/2 | c2 A2 z2 A c | d3 c d c B A | A2 G2 z2 c3/2 B/2 |
+w: fol-gen mei-ne Bli-cke dei-ner stil-len hei-_ tern _ Bahn. _ O wie
+A2 A2 A B c d | c3/2 B/2 G2 z2 c3/2 B/2 | A3 A G F G A | F4 z2 |]
+w: hart ist mein _ Ge-_ schi-_ cke, dass ich dir nicht fol-_ gen _ kann!
+V:LH
+z2 | F,,8 | C,8 | F,,4 C,4 | F,,4 C,4 |
+F,,8 | C,8 | F,,4 C,4 | F,,4 C,4 |
+C,4 F,,4 | F,,8 | B,,8 | F,,4 C,4 |
+F,,8 | C,8 | F,,4 C,4 | F,,6 |]

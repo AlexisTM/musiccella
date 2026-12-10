@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Jerusalem_the_Golden-Ewing.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Jerusalem the Golden (Ewing)
 C:Alexander Ewing
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:C
 V:RH
 [G,C] | [G,D] [G,C] [CF] [CE] | [CD-] [B,D] C [CE] | [DG] [Ec] [EB] [D^G] |
+w: Jer- u- sa- lem the gol- * den, with milk and hon- ey
 [CA]3 [FA] | [EG] [CE] [B,E] [B,D] | [A,C]2 [B,D] [CE] | [CE] [CE] [A,D] [A,C] |
+w: blest, Be- neath thy con- tem- pla- tion sink heart and voice op-
 [B,D]3 [B,D] | [CF] [CE] [CA] [EB] | [Ec]2 [Gd] G | [Ge]3/2 [Ge]/2 [Ad] [Fc] |
+w: pressed. I know not, O I know not, what joys a- wait us
 [GB]3 [DA] | [CG] [CE] [B,E] [B,D] | [A,C]2 [B,D] [CE] | [CE] [CE] [B,D]3/2 C/2 |
+w: there, What ra- dian- cy of glo- ry, what bliss be- yond com-
 C3 |]
+w: pare.
 V:LH
 [C,E,] | [C,F,] [C,E,] [C,A,] [C,G,] | [G,,G,]2 [C,E,] [C,G,] | [B,,G,] [C,G,] [E,^G,] [E,B,] |
 [A,,A,]3 [F,,C] | [C,C] [C,G,] [E,^G,] [^G,,E,] | [A,,E,]2 [G,,G,] [C,G,] | [C,G,] [E,,G,] [F,,F,] [A,,E,] |

@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CLI; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=261-262
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Kollemoeie (Flemish, Auntie Kolle (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G G A G | d2 d d2 d | d2 d e2 e | d2 c B2 d |
+w: Kol-le-moei-e zat ach-ter d'haag met ha-ren pot-te-be-ze-me, toen
+G2 G G A G | d2 d d2 d | d2 d e2 e | d2 c B3 |
+w: kwam mijn-hee-re de ka-pe-laan met zij-nen boek al le-ze-ne:
+B2 B c2 B | A B A G2 B | B c B B2 c | B2 A G2 B |
+w: Kol-le, Kol-le, 'k~heb u zoo lief! Ba ja je, mijn-heer, j'en geeft mij niets. Mijn-
+B c B B2 A | B2 c d2 d | e2 d c B A | G3 B2 B |
+w: hee-re deed af zijn hoed-_ je, en Kol-le-moei-e deed 't~aan. Toen zei
+B2 A B2 c | d2 z B2 B | B2 A B2 c | d2 d g2 e |
+w: Kol-le: 'k~Ben de man, 'k~heb mijn-hee-res bes-te klee-ren, 'k~heb mijn-
+c2 B B2 A | G3 z3 |]
+w: hee-res hoed-jen aan.
+V:LH
+G,,6 | G,,6 | G,,3 C,3 | D,3 G,,3 |
+G,,6 | G,,6 | G,,3 C,3 | D,3 G,,3 |
+G,,3 C,3 | D,3 G,,3 | G,,6 | G,,6 |
+G,,6 | G,,6 | C,3 D,3 | G,,6 |
+G,,6 | G,,6 | G,,6 | G,,3 C,3 |
+C,3 G,,3 | G,,6 |]

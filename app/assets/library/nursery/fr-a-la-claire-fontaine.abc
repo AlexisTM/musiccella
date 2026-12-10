@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the French Wikipedia article "À la claire fontaine" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=%C3%80_la_claire_fontaine&oldid=241356885).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=%C3%80_la_claire_fontaine&oldid=241356885
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:À la claire fontaine (French, At the Clear Fountain)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 F A | A G A G | F2 F A | A G A2 |
+w: À la clai-re fon-tai-ne M’en al-lant pro-me-ner,
+A2 A G | F A c A | c2 c A | F A G2 |
+w: J’ai trou-vé l’eau si bel-le Que je m’y suis bai-gnée.
+F2 F A | A G/2 F/2 A F | A2 A G/2 F/2 | A G F2 |]
+w: Il y~a long-temps que je t’ai-me, Ja-mais je ne t’ou-blie-rai!
+V:LH
+F,, C, A, C, | F,, C, A, C, | F,, C, A, C, | F,, C, A, C, |
+F,, C, A, C, | F,, C, A, C, | F,, C, A, C, | F,, C, A, C, |
+F,, C, A, C, | F,, C, A, C, | F,, C, A, C, | [F,,C,]4 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Dear_Christians_One_And_All_Rejoice-Es_ist_Gewisslich_an_der_Zeit.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Day Is Surely Drawing Near (Es ist gewisslich)
 C:Klug's Geistliche Lieder
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 z [DG] [EG] [DB] | [FA] [EG] [EA] [FA] | [DB]2 [EG]2 | [DB] [Ec] [Dd] [DB] |
+w: Dear Christ- ians, one and all re- joice, With ex- ul- ta- tion
 [DA]2 [B,DG]2 | z [DG] [EG] [DB] | [FA] [EG] [EA] [FA] | [DB]2 [EG]2 |
+w: spring- ing, And with u- ni- ted heart and voice And
 [DB] [Ec] [Dd] [DB] | [DA]2 [B,DG]2 | z [DB] [GB] [FA] | [EG] [DF] [B,G] [CE] |
+w: ho- ly rap- ture sing- ing, Pro- claim the won- ders God hath
 [B,D]2 z [B,D] | [DG] [EG] [DG] [DF] | [B,G] [EA] [^DB]2 | [B,G-] [EG] [DB] [Ac] |
+w: done, How his right arm the vic- t'ry won; Right * dear- ly
 [Ad] [GB] [FA-]/2 [EA-]/2 [FA] | [DG]4 |]
+w: it hath cost * * him.
 V:LH
 z [G,B,] [E,C] [G,B,] | [D,D] [E,B,] [C,A,] [D,A,] | G,2 [E,B,]2 | [G,B,] [E,G,] [F,A,] G, |
 [D,-G,]/2 [D,-F,]/4 [D,-E,]/4 [D,F,] [G,,-G,-]/2 [G,,-G,-A,]/2 [G,,G,B,] | z [G,B,] [E,C] [G,B,] | [D,D] [E,B,] [C,A,] [D,A,] | G,2 [E,B,]2 |

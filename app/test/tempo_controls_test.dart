@@ -75,7 +75,12 @@ class _Rig {
   }
 }
 
-Future<_Rig> _rig(WidgetTester tester, {Size size = const Size(1280, 800), bool autoplay = false}) async {
+Future<_Rig> _rig(
+  WidgetTester tester, {
+  Size size = const Size(1280, 800),
+  bool autoplay = false,
+  bool touch = false,
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -105,7 +110,7 @@ Future<_Rig> _rig(WidgetTester tester, {Size size = const Size(1280, 800), bool 
             sound: SoundOutput.none,
             midiIn: false,
             mic: false,
-            touch: TouchMode.off,
+            touch: touch ? TouchMode.on : TouchMode.off,
             sounding: const {},
           ),
         );
@@ -157,7 +162,9 @@ void main() {
     final r = await _rig(tester, size: const Size(915, 412), autoplay: true);
     await r.open();
     await r.advance(const Duration(milliseconds: 200));
-    expect(find.byTooltip('Play or pause'), findsNothing, reason: 'the toolbar hides while playing');
+    expect(find.byTooltip('Play or pause'), findsOneWidget, reason: 'the toolbar stays open while playing');
+    await r.tap(find.byTooltip('Hide toolbar'));
+    expect(find.byTooltip('Play or pause'), findsNothing, reason: 'until it is hidden');
     expect(find.byTooltip('Tempo'), findsOneWidget);
     await r.tap(find.byTooltip('Tempo'));
     await tester.pump(const Duration(milliseconds: 300));
@@ -203,6 +210,27 @@ void main() {
 }
 
 void metronomeTests() {
+  testWidgets('Listen is one tap: it starts playing, and the next piece opens in it', (tester) async {
+    final r = await _rig(tester, touch: true);
+    await r.open();
+    SegmentedButton<Mode> modes() => tester.widget(find.byKey(const Key('mode')));
+    expect(modes().selected, {Mode.wait});
+    r.container.read(audioServiceProvider);
+    await r.tap(find.text('Listen'));
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.byTooltip('Play or pause'), findsOneWidget);
+    expect(
+      tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.pause)).icon,
+      isA<Icon>(),
+      reason: 'listening starts at once',
+    );
+    await r.open();
+    expect(modes().selected, {Mode.listen});
+  });
+
   testWidgets('the player\'s information button shows where the score comes from', (tester) async {
     final r = await _rig(tester);
     await r.open();

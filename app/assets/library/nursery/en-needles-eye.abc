@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Singing games.djvu/12", a transcription of Singing Games (Josephine Pollard, 1890), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/12&oldid=15148261).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Singing_games.djvu/12&oldid=15148261
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Needle's Eye
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=104
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B2 A2 B2 A2 | G2 G2 G3B | c2 B2 c2 B2 | A6 B2 |
+w: Nee-dle's eye as I pass by, A-wait-ing to go through, There's
+cc d2 e3c | B2 c2 d2 B2 | A2 c2 B2 A2 | A6 z2 |]
+w: ma-ny a lass that I have passed, And now I have got you.
+V:LH
+G,,4 G,,4 | G,,4 G,,4 | C,4 C,4 | D,4 D,4 |
+D,4 C,4 | G,,4 G,,4 | D,4 G,,4 | G,,8 |]

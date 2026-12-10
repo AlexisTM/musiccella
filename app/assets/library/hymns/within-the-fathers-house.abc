@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Within_The_Fathers_House-Franconia.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Within the Father's House (Franconia)
 C:Johann Balthasar König
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Eb
 V:RH
 [B,E] | [DF] [EG] [EA] [DB] | [EG]3 [EB] | [Ec] [Ee] [DA] [EG] |
+w: With- in the Fa- ther's house The Son hath found His
 [DF]3 [FB] | [Ee] [Fd] [Gc] [DB] | [Fc] [Fc] [DB] [DB] | E [EG] [EF] [DF] |
+w: home; And to His tem- ple sud- den- ly The Lord of Life hath
 E3 |]
+w: come.
 V:LH
 [E,G,] | [B,,B,] [E,B,] [C,A,] [B,,F,] | [E,G,]3 [E,G,] | A, [G,B,] [F,A,] [E,B,] |
 [B,,B,]3 [B,D] | [G,B,] B, [E,E] [G,B,] | [F,B,] [F,,=A,] [B,,B,] [B,,B,] | [C,G,] [G,,B,] [A,,C] [B,,B,] |

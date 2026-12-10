@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Lily_of_the_Valley-Salvation-The_Lily_of_the_Valley.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Lily of the Valley (Salvation)
 C:William Shakespeare Hays
 M:6/8
@@ -14,13 +14,21 @@ V:LH clef=bass
 K:F
 V:RH
 F/4- [FA]/4 | [Fc] [Fc]/2 [Fd] [Fc]/2 | [Fc]/2 [FA]2 F/2 | [DG] [DF]/2 [DF] [B,D]/2 |
+w: I've * found a friend in Je- sus, He's ev- ery- thing to
 [A,C]3/2 [CF] [CG]/2 | [FA] [FA]/2 [FA] [FA]/2 | [Fd] [Fc]/2 [FA] F/2 | [E-G-]3 |
+w: me, He's the fair- est of ten thou- sand to my soul;
 [EG]3/2 F- [FA]/2 | [Fc] [Fc]/2 [Fd] [Fc]/2 | [Fc]/2 [FA]2 [CF]/2 | [DG] [DF]/2 [DF] [B,D]/2 |
+w: The * Li- ly of the Val- ley, in Him a- lone I
 [A,C]3/2 [CF] [CG]/2 | [FA] [FA]/2 [EG] F/2 | [DG] [DG]/2 [CF] [CE]/2 | [C-F-]3 |
+w: see All I need to cleanse and make me ful- ly whole.
 [CF]3/2 z/2 [_EF] | [DF]/2 [DB] [DB] [DB]/2 | [DB]/2 [Fd]2 [Fd]/2 | [Fd]/2 [Fc] [Fc] [FA]/2 |
+w: In sor- row He's my com- fort, in trou- ble He's my
 [Fc]3/2 [FA] [CG]/2 | [CF] [CF]/2 [CF] F/2 | [Fd] [Fc]/2 [FA] F/2 | [E-G-]3 |
+w: stay; He * tells me ev- ery care on Him to roll.
 [EG]3/2 F [FA]/2 | [Fc]/2 [Fc] [Fd] [Fc]/2 | [Fc]/2 [FA]2 F/2 | [DG] [DF]/2 [DF] [B,D]/2 |
+w: He's the Li- ly of the Val- ley, the Bright and Morn- ing
 [A,C]3/2 [CF] [CG]/2 | [FA] [CA]/2 [CG] F/2 | [DG] [DG]/2 [CF] [CE]/2 | [C-F-]3 |
+w: Star, He's the fair- est of ten thou- sand to my soul.
 [CF]3/2 z/2 |]
 V:LH
 [F,-A,]/4 [F,C]/4 | [F,A,] [F,A,]/2 [F,B,] [F,A,]/2 | [F,B,]/2 [F,C]2 [A,,C]/2 | [B,,B,] [B,,B,]/2 [B,,B,] [D,F,]/2 |

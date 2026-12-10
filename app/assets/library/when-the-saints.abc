@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "When the Saints Go Marching In" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=When_the_Saints_Go_Marching_In&oldid=1390431221)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=When_the_Saints_Go_Marching_In&oldid=1390431221
+% Changes: Words of verse 1 from the Wikipedia article “When the Saints Go Marching In”. These changes are shared under the same licence.
 T:When the Saints Go Marching In
 C:Traditional
 M:4/4
@@ -10,7 +14,9 @@ V:LH clef=bass
 K:C
 V:RH
 z2 C2 E2 F2 | G8 | z2 C2 E2 F2 | G8 | z2 C2 E2 F2 | G4 E4 | C4 E4 | D8 |
+w: Oh, when the saints go march-ing in, Oh, when the saints go march-ing in,
 z2 E2 E2 D2 | C6 C2 | E4 G4 | G2 G2 F4- | F4 E2 F2 | G4 E4 | C4 D4 | C8 |]
+w: Oh Lord I want to be in that num-ber When the saints go march-ing in.
 V:LH
 C,4 G,,4 | C,4 G,,4 | C,4 G,,4 | C,4 E,4 | C,4 G,,4 | C,4 G,,4 | C,4 E,4 | G,,4 D,4 |
 C,4 G,,4 | C,4 G,,4 | C,4 E,4 | F,,4 C,4 | F,,4 A,,4 | C,4 G,,4 | G,,4 B,,4 | C,8 |]

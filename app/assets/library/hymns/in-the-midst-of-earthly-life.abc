@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Though_In_The_Midst_Of_Life_We_Be-Mitten_Wir_Im_Leben_Sind.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:In the Midst of Earthly Life (Mitten wir im Leben sind)
 C:Martin Luther
 M:4/4
@@ -13,14 +13,22 @@ V:RH clef=treble
 V:LH clef=bass
 K:C
 V:RH
-[EG] [EG] [FA] [FB] | [Ec] [^Fc] [GB] [FA] | [GB] [Gc] [Ad] [FA] | [E-G]/2 E/2 [DF] [^CE]2 |
-[EG] [EG] [FA] [FB] | [Ec] [^Fc] [GB] [FA] | [GB] [Gc] [Ad] [FA] | [E-G]/2 E/2 [DF] [^CE] z/2 [A,D]/2 |
+[EG] [EG] [FA] [FB] | [Ec] [^Fc] [GB] [FA] | [GB] [Gc] [Ad] [FA] | [EG]/2 E/2 [DF] [^CE]2 |
+w: Though in midst of life we be, * Snares of death sur- round * * us;
+[EG] [EG] [FA] [FB] | [Ec] [^Fc] [GB] [FA] | [GB] [Gc] [Ad] [FA] | [EG]/2 E/2 [DF] [^CE] z/2 [A,D]/2 |
+w: Where shall we for suc- cor flee, * Lest our foes con- found * * us? To
 [CE] [CE] [DG] [CF] | [CE] [B,D] C z/2 C/2 | [EG] G [FA] [DB] | [Ac] [Ac] [GB] [FA] |
-[DB] [Gc] [Ad] [FA] | [E-G]/2 E/2 [DF] [B,E]2 | [CA]2 [DG] [CE] | [A,F] [DG] [^CE]2 |
+w: Thee a- lone, our Sa- * vior. We mourn our grie- vous sin which hath
+[DB] [Gc] [Ad] [FA] | [EG]/2 E/2 [DF] [B,E]2 | [CA]2 [DG] [CE] | [A,F] [DG] [^CE]2 |
+w: Stirr'd the fire of Thy * fierce wrath. Ho- ly and gra- cious God!
 [EG]2 [DG] [CE] | [A,F] [DG] [^CE]2 | [EA]2 [EG] [CA] | [GB-] [FB] [EB-]3/2 [FB]/2 |
+w: Ho- ly and might- y God! Ho- ly and all\- * mer-
 [GB] [EA] [EG] [DF] | [G,E]2 D [EA] | [EG] [DF] [^CE]2 | [EA] [EG] [CA] [FB] |
+w: ci- ful Sa- * vior! Thou e- ter- nal God! Save us, Lord, from
 [Ec] [^FA] G2 | [Ec] [EB] [Fd] [CA] | [EG] [DF] [^CE]2 | [A,D] [CA] [EG] [DF] |
+w: sink- * ing In the deep and bit- ter flood. Ky- ri- e e-
 [CE-]/2 [B,E-]/2 [CE] [B,E]2 |]
+w: lei- * * son.
 V:LH
 [E,B,] [C,C] [F,C] [D,D] | [C,G,-]3/4 [B,,G,]/4 [A,,A,] [G,,D-] [D,D] | [G,D] [E,E] [D,F] [F,C] | [C,-C]3/4 [C,B,]/4 [D,A,] [A,,A,]2 |
 [E,B,] [C,C] [F,C] [D,D] | [C,G,-]3/4 [B,,G,]/4 [A,,A,] [G,,D-] [D,D] | [G,D] [E,E] [D,F] [F,C] | [C,-C]3/4 [C,B,]/4 [D,A,] [A,,A,] z/2 [D,F,]/2 |

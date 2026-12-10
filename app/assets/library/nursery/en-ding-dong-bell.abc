@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/51", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/51&oldid=10835647).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/51&oldid=10835647
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ding, Dong, Bell
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 A2 c4 | cB AG F4 | F2 AA c4 | cB AG F4 |
+w: Ding, dong, bell, Pus-sy's in the well; Who put her in? Lit-tle John-ny Green;
+d2 cB A4 | C2 DE F4 | d2 d2 c2 c2 | B2 B2 A3A |
+w: Who pull'd her out? Big John _ Stout. What a naugh-ty boy was that, To
+B2 B2 A2 A2 | G2 G2 F4 |]
+w: drown our lit-tle Pus-sy cat!
+V:LH
+[F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 | [F,,C,A,]4 [F,,C,A,]4 |
+[B,,D,F,]4 [F,,C,A,]4 | [C,E,G,]4 [F,,C,A,]4 | [B,,D,F,]4 [F,,C,A,]4 | [B,,D,F,]4 [F,,C,A,]4 |
+[B,,D,F,]4 [F,,C,A,]4 | [F,,C,A,]8 |]

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Angel_Voices_Ever_Singing-Angel_Voices_Monk.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Angel Voices Ever Singing
 C:Edwin George Monk
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 [CE] [EG] [FA] [FG-]/2 [EG]/2 | [Fc] [FA] [DG] [B,E] | C [CD] [CE] [A,F] | [CD-]2 [B,D]2 |
+w: An- gel voi- ces, * e- ver sing- ing, round Thy throne of light,
 [CE] [CG] [Cc] [EA] | [Dd-] [^F-d]/2 [Fc]/2 [GB] [DG] | [CA] E [CG] [D^F] | [CG-] [B,G-]/2 [A,G-]/2 [B,G]2 |
+w: An- gel harps, for- e- * ver ring- ing, rest not day or night;
 G [^FG] [EG] [EA] | F [EF] [DF] [DG] | E [CG] [FA] [Ec] | [Gd]3 [DB] |
+w: Thou- sands on- ly live to bless Thee, and con- fess Thee Lord of
 [Ec]4 |]
+w: might.
 V:LH
 [C,G,] [C,C] [C,B,] [C,C] | [C,A,] [C,F,] [B,,G,] [G,,G,] | [A,,E,] [A,,F,] [G,,G,] [F,,F,] | [G,,G,]4 |
 [C,G,] [E,G,] A,3/2 G,/2 | [^F,A,] [D,A,] G, [B,,G,] | [C,A,] [C,A,-]/2 [B,,A,]/2 [A,,A,] [D,A,] | [G,,G,]4 |

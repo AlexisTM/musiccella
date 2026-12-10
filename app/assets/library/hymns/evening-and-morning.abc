@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Evening_and_Morning-Die_Guldne_Sonne-Franconia_Ebeling-Philippi.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Evening and Morning (Die güldne Sonne)
 C:Johann Georg Ebeling
 M:3/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:F
 V:RH
 [Fc] [Fc] [Fd] | [F-c]3/2 [FB]/2 [FA] | [Fc] [FB] [EG] | [F-A]3/2 [FG]/2 [CF] |
+w: Eve- ning and mor- * ning, Sun- set and daw- * ning,
 [CA] [DB] [Fc] | [Fd]2 [Dd] | [CG] [CA] [DB] | [Cc]2 [Cc] |
+w: Wealth, peace, and glad- ness, Com- fort in sad- ness,
 F [DF] [CG] | [CA]3/2 [DB]/2 [Fc] | [DG] [CF] [CE] | [CF]3 |
+w: These are Thy works; all the glo- ry be Thine!
 [Fc] [Fc] [FB] | [FA] [FA] [EG] | [DF]3/2 [CE]/2 [=B,D] | [CE] C2 |
+w: Times wi- thout num- ber, A- wake or in slum- ber,
 [CF] [DF] [EG] | [FA] [FA] [EG] | [FA] [FA] [G=B] | [Ec] [Ec]2 |
+w: Thine eye ob- serves us, From dan- ger pre- serves us,
 [CA] [DF] [EG] | [FA]3/2 [FB]/2 [Fc] | [DG] [CF] [CE] | [CF]3 |]
+w: Cau- sing Thy mer- cy u- pon us to shine.
 V:LH
 [F,A,] [F,A,] [B,,B,] | [F,-A,]3/2 [F,B,]/2 [F,C] | [A,,C] [B,,D] [C,C] | [F,-C]3/2 [F,B,]/2 [F,A,] |
 F, [B,,F,] [A,,F,] | [B,,B,]2 [B,,F,] | [C,E,] [C,F,] [B,,F,] | [A,,F,]2 [A,,F,] |

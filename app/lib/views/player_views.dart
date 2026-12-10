@@ -6,6 +6,7 @@ import 'package:score_model/score_model.dart';
 
 import 'falling_notes.dart';
 import 'keyboard.dart';
+import 'lyrics_strip.dart';
 import 'pitch_meter.dart';
 
 /// The stacked practice views for one resolved config: staff, falling notes,
@@ -103,6 +104,11 @@ class PlayerViewStack extends StatelessWidget {
           ),
         ),
       );
+    }
+    // Without the staff the words have no notes to sit under, so the line being sung shows above the keys.
+    if (!cfg.staff) {
+      final strip = LyricsStrip(score: score, part: part, position: position);
+      if (!strip.isEmpty) views.add(strip);
     }
     if (visualizer == VisualizerKind.pitchMeter && cfg.visualizer && expected != null && heard != null) {
       views.add(

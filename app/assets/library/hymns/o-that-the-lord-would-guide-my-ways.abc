@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_That_The_Lord_Would_Guide_My_Ways-Evan-Eva.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O That the Lord Would Guide My Ways (Evan)
 C:William Henry Havergal
 M:3/2
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:Ab
 V:RH
 [CE]2 | [CE] [CA] [Ec]2 [DB]2 | [CA] [DF] [CE]2 [CE]2 | [CE] [CA] [Cc]2 [CA]2 |
+w: O that the Lord would guide my ways To keep His sta- tutes
 [EB]4 [Ed]2 | [Ec] [EB] [CA]2 [EB]2 | [Ec] [EA] [DF]2 [B,E]2 | [CE] [CA] [Ec]2 [DB]2 |
+w: still! O that my God would grant me grace To know and do His
 [CA]4 |]
+w: will!
 V:LH
 [A,,A,]2 | [A,,A,] [A,,A,] [A,,A,]2 [E,G,]2 | [F,A,] [D,A,] [A,,A,]2 [A,,A,]2 | [A,,A,] A, [F,A,]2 [F,A,]2 |
 [E,G,]4 [E,B,]2 | A, [E,G,] [F,A,]2 [E,G,]2 | A, [C,A,] [D,A,]2 [E,G,]2 | [A,,A,] [F,A,] [E,A,]2 [E,G,]2 |

@@ -192,7 +192,7 @@ class SessionController extends ChangeNotifier {
           roles: roles,
           defaultPlayed: roles.toSet(),
           defaultAccompanied: {if (accompanyIds.isNotEmpty) accompanimentRole},
-          mode: Mode.wait,
+          mode: Mode.values.asNameMap()[await _ref.read(databaseProvider).setting(_pieceModeKey)] ?? Mode.wait,
           step: const StepOptions(),
           requested: cfg,
           skills: [for (final role in roles) 'role:$role'],
@@ -535,7 +535,7 @@ class SessionController extends ChangeNotifier {
     if (s == null) return;
     _startedAt = DateTime.now();
     s.start();
-    _ticker?.start();
+    if (!(_ticker?.isActive ?? true)) _ticker?.start();
     transport.value = s.state;
   }
 
@@ -605,9 +605,23 @@ class SessionController extends ChangeNotifier {
     await build();
   }
 
+  /// The mode library pieces open in: the last one picked for any piece.
+  static const _pieceModeKey = 'pieceMode';
+
+  /// Switches mode where the music is; it keeps playing, and Listen starts right away.
   Future<void> setMode(Mode m) async {
+    final s = session;
+    final state = s?.state;
+    final playing =
+        state == TransportState.running || state == TransportState.waiting || state == TransportState.countIn;
+    final at = state == null || state == TransportState.stopped || state == TransportState.finished
+        ? null
+        : s!.positionTicks.round();
     mode = m;
+    if (request is PieceRequest) unawaited(_ref.read(databaseProvider).putSetting(_pieceModeKey, m.name));
     await build();
+    if (at != null) seek(at);
+    if (playing || m == Mode.listen) start();
   }
 
   Future<void> updateRequested(SessionConfig c) async {

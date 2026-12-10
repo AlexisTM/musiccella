@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Blest_Be_The_Tie_That_Binds-Boylston.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Blest Be the Tie That Binds (Boylston)
 C:Lowell Mason
 M:3/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:C
 V:RH
 [EG] | [CE]/2 [DF]/2 [EG] [FA] | [EG]2 [Ec] | [Ec-]/4 [^Fc]/4 [GB]/2 [GA] [FA] |
+w: Blest be the tie that binds Our hearts * in Christ- ian
 G2 [EG] | [CE]/2 [B,F]/2 [CG] [EG] | [FA]/2 [FB]/2 [Ec] [FB] | [Gc]/2 [FA]/2 [DG-]/2 [EG]/2 [FG] |
+w: love; The fel- low- ship of kin- dred minds Is like to that * a-
 [EG]2 |]
+w: bove.
 V:LH
 [C,G,] | [C,G,]/2 [C,G,]/2 [C,-G,]/2 [C,C]/2 [F,C] | [C,C]2 [C,C] | [A,,C]/2 [B,,D]/2 [C,E] [D,-D]/2 [D,C]/2 |
 [G,,B,]2 [C,C] | [C,G,]/2 [D,G,]/2 [E,G,] [C,C] | [F,C]/2 [D,G,]/2 [C,G,] [D,G,] | [E,G,]/2 [F,A,]/2 [G,-B,]/2 [G,C]/2 [G,,D] |

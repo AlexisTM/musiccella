@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Holy_God_We_Praise_Thy_Name-Te_Deum-Hursley.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Holy God, We Praise Thy Name (Grosser Gott)
 C:Katholisches Gesangbuch, Vienna
 M:3/4
@@ -14,11 +14,17 @@ V:LH clef=bass
 K:F
 V:RH
 [CF]2 [CF] | [C-F] [CE] [CF] | [E-G] [EA] [EG] | F3 |
+w: Ho- ly God, * we praise * Thy Name;
 [FA]2 [FA] | [FA] [EG] [FA] | [Gc] [EB] [FA] | [FA] [EG]2 |
+w: Lord of all, * we bow * be- fore Thee!
 [CF]2 [CF] | [C-F] [CE] [CF] | [E-G] [EA] [EG] | F3 |
+w: All on earth * Thy scep- * ter claim,
 [FA]2 [FA] | [FA] [EG] [FA] | [Fc] [EB] [FA] | [FA] [EG]2 |
-[EG-] G [^F-A]/2 [Fc]/2 | [GB] [DA] [EG] | [FA]2 [F-B]/2 [Fd]/2 | [Ec]3 |
+w: All in Hea- ven a- bove * a- dore Thee;
+[EG] G [^F-A]/2 [Fc]/2 | [GB] [DA] [EG] | [FA]2 [F-B]/2 [Fd]/2 | [Ec]3 |
+w: In- * fin- * ite * Thy vast do- * main,
 [Fd]2 [Fd] | [Fc] [EB] [FA] | [F-B] [FA] [EG] | F3 |]
+w: Ev- er- last- * ing is * Thy reign.
 V:LH
 [F,A,]2 [F,A,] | [F,-A,] [F,G,] [F,A,] | [C,-B,] [C,C] [C,B,] | [F,,A,]3 |
 [F,C]2 [F,C] | [F,C]2 [F,C] | [E,C-] [G,C] [F,C] | C [C,C]2 |

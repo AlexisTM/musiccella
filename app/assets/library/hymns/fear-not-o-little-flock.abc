@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Fear_Not_O_Little_Flock-Kommt_her_zu_mir_spricht_Gottes_Sohn.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Fear Not, O Little Flock (Kommt her zu mir)
 C:Traditional German
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [DG]2 [DG] [_EG] | [Dd]3 [Fc] | [Fd] [DB] !fermata![DA]2 | z [DG] [_EB] [EA] |
+w: Fear not, O lit- tle flock, the foe Who mad- ly
 [FB]3 [Fd] | [Fc] [DB] !fermata![DA]2 | z [DA] [_E-c-]2 | [_Ec] [DB] [CA] [F-B] |
+w: seeks your ov- er- throw; Dread not his rage and
 [FG-] [EG] !fermata!F2 | z F [DB] [FA] | [FB]3 [Fd] | [Fc] [DB] !fermata![DA]2 |
+w: pow'r; * * What though your cou- rage some- times faints,
 z [DG] [_EB] [EA] | [FB]3 [Fd] | [Fc] [DB] !fermata![DA]2 | z [B,G] [D-d-]2 |
+w: His seem- ing tri- umph o'er God's saints Lasts but
 [Dd] [Fc] [DB] [_Ec] | [DA]2 !fermata![DG]2 |]
+w: one lit- tle hour.
 V:LH
 [G,,B,]2 [G,,B,] [C,C] | [B,,F,]3 [F,A,] | [D,A,] G, [D,^F,]2 | z [G,B,] [_E,G,] [C,C] |
 [B,,D]3 B, | [F,A,] G, [D,^F,]2 | z [D,F,] [C,-G,-]2 | [C,G,] [D,F,]/2 [E,G,]/2 [F,A,] [B,,D] |

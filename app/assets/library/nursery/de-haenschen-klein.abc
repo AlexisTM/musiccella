@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Hänschen klein" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=H%C3%A4nschen_klein&oldid=271769524).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=H%C3%A4nschen_klein&oldid=271769524
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Hänschen klein (German, Lightly Row tune)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+c A A2 | B G G2 | F G A B | c c c2 |
+w: Häns-chen klein ging al-lein in die wei-te Welt hi-nein.
+c A A2 | B G G2 | F A c c | F2 z2 |
+w: Stock und Hut stehn ihm gut, ist gar wohl-ge-mut.
+G G G G | G A B2 | A A A A | A B c2 |
+w: A-ber Mut-ter wei-net sehr, hat ja nun kein Häns-chen mehr!
+c A A2 | B G G2 | F A c c | F4 |]
+w: Da be-sinnt sich das Kind, läuft nach Haus ge-schwind.
+V:LH
+[F,,C,]4 | [C,G,]4 | [F,,C,]4 | [F,,C,]4 |
+[F,,C,]4 | [C,G,]4 | [F,,C,]4 | [F,,C,]4 |
+[C,G,]4 | [C,G,]4 | [F,,C,]4 | [F,,C,]4 |
+[F,,C,]4 | [C,G,]4 | [F,,C,]4 | [F,,C,]4 |]

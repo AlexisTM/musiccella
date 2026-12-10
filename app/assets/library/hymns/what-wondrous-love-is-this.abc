@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/What_Wondrous_Love_Is_This-Wondrous_Love_Southern_Harmony.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:What Wondrous Love Is This (Wondrous Love)
 C:Traditional American
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:C
 V:RH
 [A,D]2 [A,D] [A,C] | [CE] [EG] [FA]2 | [CG] [A,E] [A,D]2 | [A,D] [A,C] [CE]2 |
+w: What won- drous love is this; O my soul! O my soul!
 [CA]2 [Fc] [CB] | [CA] [EG] [FA]2 | [EG] [CE] D2 | [EG]2 [FA] [EG] |
+w: What won- drous love is this; O my soul! What won- drous
 [FA] [Gc] [Fd]2 | [Fd]2 [Ec] [CA] | [C-A]/2 [CG]/2 [CE] D2 | [A,D]2 [A,D] [A,C] |
+w: love is this; That caused the Lord * of bliss To bear the
 [CE] [EG] [FA]2 | [CG] [A,E] [A,D]2 | [A,D] [A,C] [CE]2 | [CA]2 [Fc] [CB] |
+w: dread- ful curse, For my soul, For my soul, To bear the
 [CA] [EG] [FA]2 | [EG] [CE] D2 |]
+w: dread- ful curse, For my soul?
 V:LH
 [D,F,]2 [A,,F,] [A,,E,] | [A,,A,] [A,,A,] [D,A,]2 | [E,A,] [C,G,] [D,F,]2 | [D,F,] F, [C,G,]2 |
 F,2 [F,A,] [F,G,] | F, [E,G,] [D,F,]2 | [A,,A,] [A,,G,] [D,F,]2 | [C,C]2 [F,C] [C,C] |

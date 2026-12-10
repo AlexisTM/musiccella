@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the Wikipedia article "Baa, Baa, Black Sheep" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Baa,_Baa,_Black_Sheep&oldid=1387046149).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Baa,_Baa,_Black_Sheep&oldid=1387046149
+% Changes: Melody and words converted from the article's LilyPond to ABC and transposed; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Baa, Baa, Black Sheep
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=104
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F2 F2 | c2 c2 | de fd | c4 |
+w: Baa, baa, black sheep, have you an-y wool?
+B2 B2 | A2 A2 | G2 G2 | F4 |
+w: Yes, sir, yes, sir, three bags full;
+c2 cc | B2 BB | A2 AA | G3G |
+w: One for the mas-ter, and one for the dame, And
+c2 cc | Bc dB | A2 GG | F4 |]
+w: one for the lit-tle boy Who lives down the lane.
+V:LH
+F,,4 | F,,4 | B,,4 | F,,4 |
+B,,4 | F,,4 | C,4 | F,,4 |
+F,,4 | B,,4 | F,,4 | C,4 |
+F,,4 | B,,4 | F,,4 | F,,4 |]

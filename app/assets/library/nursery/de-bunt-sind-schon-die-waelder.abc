@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Bunt sind schon die Wälder" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Bunt_sind_schon_die_W%C3%A4lder&oldid=265580824).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Bunt_sind_schon_die_W%C3%A4lder&oldid=265580824
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Bunt sind schon die Wälder (German, The Woods Are Bright)
+C:Johann Friedrich Reichardt
+M:6/8
+L:1/8
+Q:1/4=84
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G G F G | A3 G3 | B2 B B A B | c3 B3 |
+w: Bunt sind schon _ die Wäl-der, gelb die Stop-_ pel-fel-der,
+A2 A G B ^C | D3 z3 | B2 A G2 F | E3 E3 |
+w: und der Herbst _ be-ginnt. Ro-te Blät-ter fal-len,
+c2 B A B G | F3 F3 | G B d D E F | G3 z3 |]
+w: grau-e Ne-_ bel wal-len, küh-_ ler weht _ der Wind.
+V:LH
+G,, D, B, G,, D, B, | D, A, F, G,, D, B, | G,, D, B, G,, D, B, | C, G, E, G,, D, B, |
+D, A, F, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | C, G, E, C, G, E, |
+C, G, E, G,, D, B, | D, A, F, D, A, F, | G,, D, B, D, A, F, | G,, D, B, [G,,D,]3 |]

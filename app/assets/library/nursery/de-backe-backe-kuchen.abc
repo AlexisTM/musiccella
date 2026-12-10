@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Backe, backe Kuchen" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Backe%2C_backe_Kuchen&oldid=271034269).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Backe%2C_backe_Kuchen&oldid=271034269
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Backe, backe Kuchen (German, Bake, Bake a Cake)
+C:Traditional
+M:2/2
+L:1/8
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 G2 A2 A2 | G4 E2 C2 | G2 G2 A2 A2 | G4 E4 |
+w: Ba-cke, ba-cke Ku-chen, der Bä-cker hat ge-ru-fen.
+G2 G2 A2 A2 | G2 G2 E2 C2 | G2 G2 A2 A2 | G2 G2 E2 E2 |
+w: Wer will gu-ten Ku-chen ba-cken, der muss ha-ben sie-ben Sa-chen:
+G G G2 E4 | G G G2 E4 | G2 G2 E4 | G2 G2 A2 A2 |
+w: Ei-er und Schmalz, Zu-cker und Salz, Milch und Mehl, Sa-fran macht den
+G2 G2 E4 | c4 G2 F2 | E2 D2 C4 |]
+w: Ku-chen gehl. Schieb, schieb in'n O-fen 'nein.
+V:LH
+[C,G,]4 [F,,C,]4 | [C,G,]8 | [C,G,]4 [F,,C,]4 | [C,G,]8 |
+[C,G,]4 [F,,C,]4 | [C,G,]8 | [C,G,]4 [F,,C,]4 | [C,G,]8 |
+[C,G,]8 | [C,G,]8 | [C,G,]8 | [C,G,]4 [F,,C,]4 |
+[C,G,]8 | [C,G,]4 [G,,D,]4 | [C,G,]4 [C,G,]4 |]

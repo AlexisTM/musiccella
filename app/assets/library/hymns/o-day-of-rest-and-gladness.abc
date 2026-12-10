@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/O_Day_Of_Rest_And_Gladness-Woodbird.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:O Day of Rest and Gladness (Woodbird)
 C:Traditional German
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:G
 V:RH
 [DG] | [EG] [Dd] [DB] G | [D-F]3/2 [DG]/2 [DA] D | [DE] [CG-]/2 [B,G]/2 [A,G] [DF] |
+w: O day of rest and glad- * ness, o day of * joy and
 [DG]3 [DG] | [EG] [Dd] [DB] G | [D-F]3/2 [DG]/2 [DA] D | [DE] [CG-]/2 [B,G]/2 [A,G] [DF] |
+w: light, O balm of care and sad- * ness, most beau- ti- * ful, most
 [DG]3 [DB] | [DG] [Ad] [G-d]/2 [Gc]/2 [GB] | [EA]2 [FA] [Ec] | [DB] [DA] [DB] [B,G] |
+w: bright: On thee, the high * and low- ly, through a- ges joined in
 [^CA-] [DA]2 [Dd] | [Ec] [DB] [CA] [DG] | [D-F]3/2 [DG]/2 [DA] D | [DE] [CG-]/2 [B,G]/2 [A,G] [DF] |
+w: tune, * Sing ho- ly, ho- ly, h- * oly, to the great * God Tri-
 [DG]3 |]
+w: une.
 V:LH
 [G,B,] | [E,B,] [F,A,] [G,B,] [B,,D] | [D,-A,]3/2 [D,G,]/2 [D,F,] [B,,-G,]/2 [B,,F,]/2 | [C,E,] [A,,E] [D,D] [D,A,] |
 [G,,-D,-C] [G,,D,B,]2 [G,B,] | [E,B,] [F,A,] [G,B,] [B,,D] | [D,-A,]3/2 [D,G,]/2 [D,F,] [B,,-G,]/2 [B,,F,]/2 | [C,E,] [A,,E] [D,D] [D,A,] |

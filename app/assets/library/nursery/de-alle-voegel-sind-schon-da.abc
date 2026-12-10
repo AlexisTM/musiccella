@@ -1,0 +1,25 @@
+X:1
+% Melody and words from the German Wikipedia article "Alle Vögel sind schon da" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Alle_V%C3%B6gel_sind_schon_da&oldid=268278777).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Alle_V%C3%B6gel_sind_schon_da&oldid=268278777
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Alle Vögel sind schon da (German, All the Birds Are Here)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+C3 E G2 c2 | A2 c A G4 | F3 G E2 C2 | D4 C2 z2 |
+w: Al-le Vö-gel sind schon _ da, al-le Vö-gel, al-le.
+G2 G2 F2 F2 | E2 G E D4 | G2 G2 F2 F2 | E2 G E D4 |
+w: Welch ein Sin-gen, Mu-si-_ ziern, Pfei-fen, Zwit-schern, Ti-ri-_ liern!
+C3 E G2 c2 | A2 c A G4 | F3 G E2 C2 | D4 C2 z2 |]
+w: Früh-ling will nun ein-mar-_ schiern, kommt mit Sang und Schal-le.
+V:LH
+C,2 [E,G,]2 C,2 [E,G,]2 | F,,2 [A,C]2 G,,2 [B,D]2 | G,,2 [B,D]2 C,2 [E,G,]2 | G,,2 [B,D]2 C,2 [E,G,]2 |
+C,2 [E,G,]2 F,,2 [A,C]2 | C,2 [E,G,]2 G,,2 [B,D]2 | C,2 [E,G,]2 F,,2 [A,C]2 | C,2 [E,G,]2 G,,2 [B,D]2 |
+C,2 [E,G,]2 C,2 [E,G,]2 | F,,2 [A,C]2 G,,2 [B,D]2 | G,,2 [B,D]2 C,2 [E,G,]2 | G,,2 [B,D]2 [C,G,]4 |]

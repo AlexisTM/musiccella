@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/More_Love_To_Thee-More_Love_To_Thee.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:More Love to Thee
 C:William Howard Doane
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:Ab
 V:RH
 [CE]2 [DF] [CE] | [EA]3/2 [EB]/2 [Ec]2 | [Ec]2 [EB] [=DA] | [EB]3 z |
+w: More love to Thee, O Christ; More love to Thee;
 [CE]2 [DF] [CE] | [EA]3/2 [EB]/2 [Ec]2 | [FB]2 [EA] [EG] | [EA]3 z |
+w: Hear Thou the pray'r I make On bend- ed knee;
 [Ad]2 [Ad] [Ad] | [Ad]3/2 [Ac]/2 [Ac]2 | [GB]2 [EB] [EB] | [EB]3/2 [EA]/2 [EA]2 |
+w: This is my ear- nest plea, More love, O Christ, to Thee,
 [DF]2 [DF] [DF] | [EA]3 z | [FB]2 [EA] [EG] | [EA]3 z |]
+w: More love to Thee; More love to Thee.
 V:LH
 [A,,A,]2 [A,,A,] [A,,A,] | [C,A,]3/2 [E,G,]/2 A,2 | A,2 [G,B,] [F,B,] | [E,G,]3 z |
 A,2 A, A, | [C,A,]3/2 [E,G,]/2 A,2 | [D,D]2 [E,C] [E,D] | [A,C]3 z |

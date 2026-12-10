@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/All_Glory_Laud_And_Honor-Valet_Will_Ich_Dir_Geben-St_Theodulph.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:All Glory, Laud and Honor (St. Theodulph)
 C:Melchior Teschner
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:C
 V:RH
 C | [CG-]/2 [DG]/2 [EG] [CA] [FB] | [Fc-] [Ec-]/2 [Dc]/2 [Ec] [Ge] | [Gd] [Gc] [FA] [DB] |
+w: All glo- * ry, laud and hon- * * or, To Thee, Re- deem- er,
 [Ec]3 C | [CG-]/2 [DG]/2 [EG] [CA] [FB] | [Fc-] [Ec-]/2 [Dc]/2 [Ec] [Ge] | [Gd] [Gc] [FA] [DB] |
+w: King, To Whom * the lips of child- * * ren Made sweet ho- san- nas
 [Ec]3 [Fc] | [Ee] [Ee] [Gd] [Gc] | [^FB-] [AB] [GB] [GB] | [Ec] [GB] [EA] [^FA] |
+w: ring. Thou art the King of Is- * rael, Thou Da- vid's ro- yal
 G3 [DG] | [CE] [B,G] [A,A] [CG] | [DG] [B,F] [CE] [CG] | [CF] [CE] [CD] [B,D] |
+w: Son, Who in the Lord's Name com- * est, The King and Bless- ed
 C3 ||
+w: One.
 V:LH
 [C,E,] | [C,-E,]/2 [C,F,]/2 [C,G,] F, [D,G,] | [C,G,]2 [C,G,] [C,C] | [G,B,] [E,C] [F,A,] G, |
 [C,G,]3 [C,E,] | [C,-E,]/2 [C,F,]/2 [C,G,] F, [D,G,] | [C,G,]2 [C,G,] [C,C] | [G,B,] [E,C] [F,A,] G, |

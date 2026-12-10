@@ -1,0 +1,34 @@
+X:1
+% Melody and words from the French Wikipedia article "C'est la mère Michel" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=C%27est_la_m%C3%A8re_Michel&oldid=241085104).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=C%27est_la_m%C3%A8re_Michel&oldid=241085104
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:C'est la mère Michel (French, Old Mother Michel)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G3/2 G/2 G G | G D G A | B2 A2 | G3 G |
+w: C'est la mèr' Mi-chel qui a per-du son chat, qui
+F3/2 E/2 F G | A B A G | F2 E2 | D3 D |
+w: crie par la fe-nêtr' à qui le lui ren-dra. C'est
+A A A B | c3 c | B G d B | A3 A |
+w: le Pèr', Lus-tu-cru qui lui a ré-pon-du: Al-
+c c c c | B d B G | A2 d2 | G G G F |
+w: lez la mèr' Mi-chel vot' chat n'est pas per-du! Sur l'air du
+E2 E3/2 E/2 | E F G A | D2 D3/2 D/2 | D3 D |
+w: tra la la la, sur l'air du tra la la la, sur
+G2 B2 | d c B A | G d d d | G4 |]
+w: l'air du tra dé-ri-dé-ra et tra la la.
+V:LH
+G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+D,2 [F,A,]2 | D,2 [F,A,]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+A,,2 [C,E,]2 | C,2 [E,G,]2 | G,,2 [B,D]2 | A,,2 [C,E,]2 |
+C,2 [E,G,]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+C,2 [E,G,]2 | C,2 [E,G,]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 | [G,,D,]4 |]

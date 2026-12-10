@@ -1,0 +1,25 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXIII, p. 208; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=226
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Rosa (Flemish, Rosa (a ring game))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+G2 d d d c | d3 B2- B | c3 A2 B | c3 A3 |
+w: Ro-sa, wil-len wij kie-zen, kie-zen, _ Ro-sa?
+G2 A B A B | c2 B A2 z | G A B A2 G | G ^F G D3 |
+w: Ros' had bloe-men op ha-ren hoed. Had-den wij geld, wij wa-_ ren goed,
+d3 c2 B | B2 A G3 |]
+w: Ro-sa, mijn hon-de-tje.
+V:LH
+[G,,D,]3 [B,,F,]3 | [B,,F,]6 | [F,,C,]6 | [F,,C,]6 |
+[C,G,]6 | [C,G,]3 [F,,C,]3 | [C,G,]3 [F,,C,]3 | [G,,D,]3 [B,,F,]3 |
+[B,,F,]3 [C,G,]3 | [C,G,]3 [F,,C,]3 |]

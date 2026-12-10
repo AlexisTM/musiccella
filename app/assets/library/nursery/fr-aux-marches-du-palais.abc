@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Aux marches du palais" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Aux_marches_du_palais&oldid=240980014).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Aux_marches_du_palais&oldid=240980014
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Aux marches du palais (French, At the Palace Steps)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A | A2 A B2 A | A3- A2 G | G2 G A2 G | G3- G2 C |
+w: Aux mar-ches du pa-lais. Aux mar-ches du pa-lais. Y'a
+F2 F F2 G | F E D E2 C | G2 G G2 A | G3 F2 z |]
+w: une tant bel-le fil-le, Lon-la, Y'a une tant bel-le fil-le.
+V:LH
+z | [F,,C,]3 [B,,F,]3 | [F,,C,]6 | [C,G,]3 [F,,C,]3 | [C,G,]6 |
+[F,,C,]6 | [B,,F,]3 [C,G,]3 | [C,G,]6 | [C,G,]3 [F,,C,]3 |]

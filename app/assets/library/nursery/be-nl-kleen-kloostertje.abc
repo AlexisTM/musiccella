@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLVI, p. 238; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=256
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Kleen kloostertje (Flemish, Little Cloister (a ring game))
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G2 | d3/2 e/2 d c | B A G G | d e d c | B A G2 |
+w: Kleen kleen kloos-ter-tje ge-spa-_ ren, van ze-ven ja-ren, a-_ ren.
+G3/2 A/2 B A | B B/2 c/2 d d | e d c B | B A G2 |
+w: Meis-je, wilt gij maag-de-tje zijn, gij moet uw kee-ren om-_ me.
+G A B A | B B/2 c/2 d2 | G A B A | B c d d |
+w: Om end' om is om-me ge-keerd, trek de slo-ters van de zee, wij
+G A B A | B c d d | G A B A | B c d d |
+w: gaan de zee gaan slui-_ ten van bin-nen en van bui-_ ten, waar
+G A B A | B c d2 | g d d c/2 c/2 | B A G2 |
+w: al de klee-ne visch-jes zijn, en de groo-te van bui-_ ten.
+G A B A | B c d d | g d d c | B A G2 |]
+w: Dat er nie-mand aan en kan, niet an-ders als de voer-_ man.
+V:LH
+z4 | D, A, F, A, | G,, D, B, D, | D, A, F, A, | G,, D, B, D, |
+G,, D, B, D, | G,, D, B, D, | C, G, E, G, | G,, D, B, D, |
+G,, D, B, D, | G,, D, B, D, | G,, D, B, D, | G,, D, B, D, |
+G,, D, B, D, | G,, D, B, D, | G,, D, B, D, | G,, D, B, D, |
+G,, D, B, D, | G,, D, B, D, | G,, D, B, D, | G,, D, B, D, |
+G,, D, B, D, | G,, D, B, D, | G,, D, B, D, | [G,,D,]4 |]

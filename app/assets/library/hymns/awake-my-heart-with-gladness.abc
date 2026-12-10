@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Awake_My_Heart_With_Gladness-Auf_Auf_Mein_Herz_mit_Freuden.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Awake, My Heart, with Gladness (Auf, auf, mein Herz)
 C:Johann Crüger
 M:3/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:Eb
 V:RH
 [EB] [EG] [EB] | [CA]2 [B,G] | [B,F]3 | [B,E]2 [EB] |
+w: A- wake, my heart, with glad- ness, See
 [E-c]3/2 [Ed]/2 [Ee-]/2 [Fe]/2 | [G-d]3/2 [Gc]/2 [Gd] | [Ec]3 | [EB] [EG] [EB] |
+w: what * to- * day * is done; How af- ter
 [CA]2 [B,G] | [B,F]3 | [B,E]2 [EB] | [E-c]3/2 [Ed]/2 [Ee-]/2 [Fe]/2 |
+w: gloom and sad- ness, Comes forth * the
 [G-d]3/2 [Gc]/2 [Gd] | [Ec]3 | [B,G] [B,B] [G,E] | [B,-D]3/2 [B,E]/2 [B,F] |
+w: glo- * rious Sun. My Sa- vior there * was
 [B,E]3 | [FA] [Ec] [_DF] | [C-=E]3/2 [CF]/2 [CG] | [CF]2 [DF] |
+w: laid Where our bed must * be made When
 [E-G]3/2 [EA]/2 [FB] | [F-=A]3/2 [FB]/2 [Fc] | [DB]2 [EB] | [E-c]3/2 [Ed]/2 [Ee] |
+w: to * the realms * of light Our spi- * rit
 [F-d]3/2 [Fc]/2 [Fd] | [Ge]3 |]
+w: wings * its flight.
 V:LH
 [E,G,] [E,B,] [G,,E,] | [A,,E,]2 E, | [B,,-D,]3/2 [B,,-C,]/2 [B,,D,] | [E,,G,]2 [E,G,] |
 [A,,A,-]3/2 [B,,A,]/2 [C,-G,]/2 [C,C]/2 | [G,,-=B,]3/2 [G,,=A,]/2 [G,,B,] | [C,G,]3 | [E,G,] [E,B,] [G,,E,] |

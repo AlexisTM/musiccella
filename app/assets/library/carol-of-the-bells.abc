@@ -1,4 +1,8 @@
 X:1
+% Words from the Wikipedia article "Shchedryk (song)" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=Shchedryk_(song)&oldid=1390517994)
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=Shchedryk_(song)&oldid=1390517994
+% Changes: Ukrainian words of “Shchedryk” from the Wikipedia article “Shchedryk (song)”, laid out over this arrangement. These changes are shared under the same licence.
 T:Carol of the Bells
 C:Mykola Leontovych
 M:3/4
@@ -10,9 +14,13 @@ V:LH clef=bass
 K:Gm
 V:RH
 B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 |
+w: Щед-рик, щед-рик, щед-рі-воч-ка, При-ле-ті-ла лас-ті-воч-ка, Ста-ла со-бі ще-бе-та-ти, Гос-по-да-ря ви-кли-ка-ти.
 [Gd]2 c [Gd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Fd]2 c [Fd] [DB]2 |
+w: Вий-ди, вий-ди, гос-по-да-рю, По-ди-ви-ся на ко-ша-ру. Там о-веч-ки по-ко-ти-лись, А яг-нич-ки на-ро-ди-лись.
 g2 g f e d | f2 f e d c | e2 e d c B | d2 d c B A | D E ^F G A B | c B A2 G2 | D E ^F G A B | c B A2 G2 |
+w: В~те-бе то-вар _ весь хо-ро-ший, _ Бу-деш ма-ти _ мір-ку гро-шей, _ Хоч не гро-ші, то по-ло-ва, _ _ В~те-бе жін-ка чор-но-бро-ва. _ _
 [Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | [DG]6 |]
+w: Хоч не гро-ші, то по-ло-ва, В~те-бе жін-ка чор-но-бро-ва. Щед-рик, щед-рик, щед-рі-воч-ка, Щед-рик, щед-рик.
 V:LH
 z6 | z6 | G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, | D,,A,,^F, A,,F,A,, |
 G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, | G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, |

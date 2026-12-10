@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Over_Kidron_Jesus_Treadeth-Over_Kedron_Jesus_Treadaer.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Over Kedron Jesus Treadeth
 C:Ludvig Mathias Lindeman
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:Ab
 V:RH
 [Fc] [=EB] [FA] F | [FA] [DG] [C=E] [B,C] | [A,F]3/2 [DG]/2 [CA] [EG] | [Ac] [GB] [EA]3/2 z/2 |
+w: O- ver Kid- ron Je- sus tread- eth To His pas- sion for us all;
 [Fc] [GB] [=EA] F | [DA] [DG] [C=E] C | [DF]3/2 [DG]/2 [EA] [DG] | [Cc] [EB-]/2 [DB]/2 [CA]3/2 z/2 |
+w: Ev- ery hu- man eye be weep- ing, Tears of bit- ter grief let * fall!
 [EB] [EB] [Ac] A | [Gd] [Ac] [GB]3/2 z/2 | [Ac] [Bc] [Bd] B | [=Ae] [Bd] [Ac]3/2 z/2 |
+w: Round His Spi- rit flock the foes, Place their shafts and bend their bows,
 [Bd] [Gc] [FB] [Gc] | [FA] [=EG] [CF] [B,D] | [B,C]3/2 [B,=E]/2 [A,F] [FA] | [Ac]2 [GB] [FA] |
+w: Aim- ing at the Sav- ior sole- ly, While the world for- sakes Him
 [FG-]2 [=EG]2 | [CF]4 |]
+w: whol- * ly.
 V:LH
 [F,A,] [G,B,] [A,C] [D,A,] | [A,,C] [B,,B,] [C,G,] [C,=E,] | [D,F,]3/2 [B,,B,]/2 [F,A,] [E,B,-]/2 [D,B,]/2 | [C,E-] [E,-E]/2 [E,D]/2 [A,C]3/2 z/2 |
 [A,,C] [B,,D] [C,C] [D,A,] | [B,,D] [B,,B,] [C,G,] [C,=E,] | [C,A,]3/2 [B,,B,]/2 [A,,C] [_F,B,] | [E,A,] [E,G,] [A,,A,]3/2 z/2 |

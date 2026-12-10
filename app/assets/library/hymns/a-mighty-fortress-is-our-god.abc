@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/A_Mighty_Fortress_Is_Our_God-Ein_Feste_Burg_Isorhythmic.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:A Mighty Fortress Is Our God (Ein feste Burg)
 C:Martin Luther
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 [Fd] | [Dd] [Fd] [E-A]/2 [EB]/2 [Ec] | [D-d]/2 [Dc]/2 [EB] !fermata![CA] [Dd] | [Fc] [DB] [DA] [DB] |
+w: A might- y for- * tress is * our God, a bul- wark nev- er
 [B,-G]/2 [B,F]/2 [CE] !fermata!D [Fd] | [Dd] [Fd] [E-A]/2 [EB]/2 [Ec] | [D-d]/2 [Dc]/2 [EB] !fermata![CA] [Dd] | [Fc] [DB] [DA] [DB] |
+w: fail- * * ing; Our help- er He, * a- mid * the flood of mor- tal ills pre-
 [B,-G]/2 [B,F]/2 [CE] !fermata!D D | [DF] [EA] [FB] [E^G] | !fermata![EA] D [EA] [FA] | [GB] [Gc] !fermata![Fd] [Fc] |
+w: vail- * * ing: For still our an- cient foe doth seek to work us woe; His
 [Fd] [Ec] [FB] [EB-]/2 [DB]/2 | !fermata![CA] [GB] [GB] [FA] | [FB] [EG] !fermata![CF] [Fd] | [Fc-]/2 [Ec]/2 [DB] [DA-]/2 [=CA]/2 [B,B] |
+w: craft and pow'r are * great, and, armed with cru- el hate, On earth * is not * his
 [B,-G]/2 [B,F]/2 [=CE] !fermata!D |]
+w: e- * * qual.
 V:LH
 [D,A,] | [F,A,] [D,A,] [C,A,]/2 [B,,^G,]/2 [A,,A,] | [B,,F,] [E,^G,] [A,,A,] [B,,F,] | [F,A,] G, [D,F,] [B,,F,] |
 [E,G,] [A,,A,] [D,F,] [D,A,] | [F,A,] [D,A,] [C,A,]/2 [B,,^G,]/2 [A,,A,] | [B,,F,] [E,^G,] [A,,A,] [B,,F,] | [F,A,] G, [D,F,] [B,,F,] |

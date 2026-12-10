@@ -1382,6 +1382,27 @@ class Engraver {
   }
 
   Engraving _finish(List<UnrolledMeasure> unrolled) {
+    // Lyrics sit in a band under their staff; the band pushes the next staff down.
+    final sung = <(int, Tick, double, Lyric)>[];
+    final seen = <(Chord, int)>{};
+    for (final h in _heads) {
+      if (h.grace || h.head.tiedBackward) continue;
+      final chord = score.index.chordOf(h.head.id);
+      if (chord == null || chord.lyrics.isEmpty || !seen.add((chord, h.pass))) continue;
+      final lyric =
+          chord.lyrics.where((l) => l.verse == h.pass).firstOrNull ??
+          (chord.lyrics.any((l) => l.verse > 1) ? null : chord.lyrics.first);
+      if (lyric == null || lyric.text.isEmpty) continue;
+      sung.add((h.staff, h.tick, h.dx, lyric));
+    }
+    final baseline = <int, double>{};
+    for (final (s, _, _, _) in sung) {
+      baseline.putIfAbsent(s, () {
+        final b = (_maxY[s] < 4 ? 4.0 : _maxY[s]) + 2.6;
+        _maxY[s] = b + 1.2;
+        return b;
+      });
+    }
     final tops = <double>[];
     var height = 4.0;
     if (_staves > 0) {
@@ -1450,6 +1471,18 @@ class Engraver {
       ticksPerQuarter: tpq,
       items: [for (final i in indexed) _items[i]],
       beams: _beams,
+      lyrics: [
+        for (final (s, tick, dx, l) in sung..sort((a, b) => a.$2 != b.$2 ? a.$2 - b.$2 : a.$1 - b.$1))
+          PlacedLyric(
+            tick: tick,
+            dx: dx,
+            staff: s,
+            y: tops[s] + baseline[s]!,
+            text: l.text,
+            syllabic: l.syllabic,
+            extend: l.extend,
+          ),
+      ],
       heads: [
         for (final h in _heads)
           PlacedHead(

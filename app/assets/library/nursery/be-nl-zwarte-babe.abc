@@ -1,0 +1,34 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXI; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=223-224
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Zwarte Babe (Flemish, Black Barbara)
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B2 B | B c B A2 A | G3 F2 G | A2 A G2 A | B2 B B2 B |
+w: Zwar-te Ba-_ be had een kind, 't~was ge-bo-ren, 't~was ge-bo-ren, zwar-te
+B2 B d2 c | B3 d2 d | d e c A2 F | G3 A2 A |
+w: Ba-be had een kind, 't~was ge-bo-_ ren in den wind. 't~Had twee
+A2 F G2 B | B2 A A2 A | A2 F G2 B | B2 A d2 d |
+w: han-den lijk twee stan-den, en twee bee-nen lijk twee stee-nen en een
+d2 d c2 c | A3 A2 F | G2 G A2 A | d3 B2 c |
+w: kop ge-lijk een koe, 't~liep naar zwar-te Ba-be toe! Zwar-te
+d2 e d2 c | B3 B2 B | B2 A A2 c | e2 d B2 c |
+w: Ba-be had een kind, 't~was ge-bo-ren, 't~was ge-bo-ren, zwar-te
+d2 e d2 c | B3 g2 e | d2 B c2 A | G3 |]
+w: Ba-be had een kind, 't~was ge-bo-ren in den wind.
+V:LH
+z3 | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | D,2 [F,A,] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] |
+G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] | D,2 [F,A,] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] |
+D,2 [F,A,] G,,2 [B,D] | G,,2 [B,D] D,2 [F,A,] | D,2 [F,A,] G,,2 [B,D] | G,,2 [B,D] G,,2 [B,D] |
+G,,2 [B,D] C,2 [E,G,] | D,2 [F,A,] D,2 [F,A,] | G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] |
+G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] G,,2 [B,D] | G,,2 [B,D] A,,2 [C,E,] | C,2 [E,G,] G,,2 [B,D] |
+G,,2 [B,D] D,2 [F,A,] | G,,2 [B,D] C,2 [E,G,] | G,,2 [B,D] D,2 [F,A,] | [G,,D,]3 |]

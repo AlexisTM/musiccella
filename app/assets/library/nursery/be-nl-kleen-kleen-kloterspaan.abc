@@ -1,0 +1,28 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXXV; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=237-238
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Kleen kleen kloterspaan (Flemish, Little little clog-chip (a naughty little one in the garden))
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 B2 | d3/2 e/2 d c | B A B A | G2 z D |
+w: Kleen kleen klo-ter-spaan, wat doet j'hier-in mijn hof? Gij
+G G/2 G/2 G B | d d/2 e/2 d c | B A B A | G2 z D |
+w: trekt al mijn schoo-ne bloe-me-tjes of, en dat is veel te grof. Ma-
+G G G B | d2 d e | d c B A | G2 z2 |
+w: ma-tje die zal kij-ven, pa-pa-tje die zal slaan.
+G2 B2 | d3/2 e/2 d c | B B d c/2 A/2 | G4 |]
+w: Kleen kleen klo-ter-spaan, laat al die bloe-me-tjes staan.
+V:LH
+G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 |
+G,,2 [B,D]2 | D,2 [F,A,]2 | G,,2 [B,D]2 | [G,,D,]4 |]

@@ -1,0 +1,28 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXLVIII; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=258-259
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:De steene balk (Flemish, The Stone Beam (a ring dance))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G2 G G2 G | d2 d d2 d | d d d e2 e | d3 B3 |
+w: On-der d'eerd' en bo-ven d'eer-de staat er een stee-ne bal-ke.
+G2 G G2 G | d d d d2 d | d d d e2 e | d3 B3 |
+w: 'k~Wenscht' dat gij mijn zoe-te lief wa-re, 'k~zou u wel lee-ren kol-ken.
+B3 B2 B | B2 A G3 | B c B B d B | B2 A G3 |
+w: Kolk, kolk, mijn zoe-te lief! Hebt gij mij niet een kleen let-je lief?
+B2 B B c A | B B c d2 d | g2 d d d c | B2 A G3 |]
+w: Schuif van kan-te, gij vui-le ma-ran-te, schuif van kan-te, 'k~en zie u niet!
+V:LH
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, C, G, E, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | G,, D, B, D, A, F, | G,, D, B, [G,,D,]3 |]

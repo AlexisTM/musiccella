@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/What_Is_the_World_to_Me-Was_Frag_Ich_Nach_Der_Welt.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:What Is the World to Me (Was frag ich nach der Welt)
 C:Ahasverus Fritsch
 M:4/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 [DA] | [DF] D [EA] [DA] | [DB]3 [DB] | [CE] E [DA] [EG] |
+w: What is the world to me With all its vaun- ted
 [DF] [CE] D [DA] | [DB] [DB] [EA] [B,G-]/2 [CG]/2 | [DF]3 [CE] | [DF] [D^G] [CA] [FB] |
+w: plea- * sure When Thou, and Thou a- * lone, Lord Je- sus, art my
 [E-c] [EB-]/2 [DB]/2 [CA] [DA] | [EA] [DA] [Dd] [D=c] | [DB]3 [DB] | [^DB] [EB] [Ee] [E=d] |
+w: Trea- * * sure! Thou o- nly, dea- rest Lord, My soul's De- light shalt
 [Ec]3 [DA] | [DB] [DA] [DB] [Ec] | [Fd]3 [DA] | [EA] [DF] [DE] [CE] |
+w: be; Thou art my Peace, my Rest, What is the world to
 D3 |]
+w: me!
 V:LH
 [D,F,] | [D,A,] [F,A,] [C,-A,]/2 [C,G,]/2 [D,F,] | [G,,G,]3 [G,,B,] | [A,,A,] [G,,B,] [F,,A,] [G,,B,] |
 [A,,-A,]3/2 [A,,G,]/2 [D,F,] [D,F,] | [G,,G,] [B,,F,] [C,E,] [E,G,] | [D,A,]3 [A,,A,] | [D,A,] [B,,B,] [F,A,] [D,A,] |

@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Weißt du, wie viel Sternlein stehen" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Wei%C3%9Ft_du%2C_wie_viel_Sternlein_stehen&oldid=263820130).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Wei%C3%9Ft_du%2C_wie_viel_Sternlein_stehen&oldid=263820130
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Weißt du, wie viel Sternlein stehen (German, Do You Know How Many Stars)
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=88
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F G | A2 A2 B G | d c c2 A c | c B B2 c B | A4 F G |
+w: Weißt du, wie viel Ster-ne ste-_ hen an dem blau-_ en Him-mels-zelt? Weißt du,
+A2 A2 B G | d c c2 A c | c B B2 c B | A4 c A |
+w: wie viel Wol-ken ge-_ hen weit-hin ü-_ ber al-le Welt? Gott der
+A G G2 d B | B A A2 c A | A G G2 d B | B A A2 F G |
+w: Herr _ hat sie ge-zäh-_ let, dass ihm auch _ nicht ei-nes feh-_ let, an der
+A2 A2 B G | d2 c2 A c | c B B2 c B | A4 |]
+w: gan-zen gro-ßen Zahl, _ an der gan-_ zen gro-ßen Zahl.
+V:LH
+z2 | F,, C, A, C, F,, C, | F,, C, A, C, F,, C, | C, G, E, G, C, G, | F,, C, A, C, F,, C, |
+F,, C, A, C, F,, C, | F,, C, A, C, F,, C, | C, G, E, G, C, G, | F,, C, A, C, F,, C, |
+G,, D, B, D, G,, D, | F,, C, A, C, F,, C, | G,, D, B, D, G,, D, | F,, C, A, C, F,, C, |
+F,, C, A, C, F,, C, | F,, C, A, C, F,, C, | C, G, E, G, C, G, | F,,4 |]

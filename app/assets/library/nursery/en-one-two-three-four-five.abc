@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikipedia article "One, Two, Three, Four, Five" by Wikipedia contributors (https://en.wikipedia.org/w/index.php?title=One,_Two,_Three,_Four,_Five&oldid=1390441709).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikipedia.org/w/index.php?title=One,_Two,_Three,_Four,_Five&oldid=1390441709
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:One, Two, Three, Four, Five
+C:Charles d'Albert
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+A2 A2 GF F2 | CF Ac cB B2 | B2 B3/2B/ AG G2 | FE DE GF F2 |
+w: One, two, three, four, five, Once I caught a fish a-live. Six, se-ven, eight, nine, ten, Then I let it go a-gain.
+A2 A3/2A/ GF F3/2F/ | CF Ac cB B2 | B2 B3/2B/ AG G2 | FE/E/ DE GF F2 |]
+w: Why did you let it go? Be-cause he bit my fin-ger so. Which fin-ger did it bite? This lit-tle fin-ger on my right.
+V:LH
+F,, C, A, C, F,, C, A, C, | F,, C, A, C, F,, C, A, C, | B,, F, D, F, F,, C, A, C, | B,, F, D, F, B,, F, D, F, |
+F,, C, A, C, F,, C, A, C, | F,, C, A, C, F,, C, A, C, | B,, F, D, F, C, G, E, G, | [F,,C,A,]8 |]

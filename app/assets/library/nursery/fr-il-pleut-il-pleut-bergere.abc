@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Il pleut, il pleut, bergère" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Il_pleut%2C_il_pleut%2C_berg%C3%A8re&oldid=239013543).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Il_pleut%2C_il_pleut%2C_berg%C3%A8re&oldid=239013543
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Il pleut, il pleut, bergère (French, It Is Raining, Shepherdess)
+C:Louis-Victor Simon
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+z2 A | c2 A c2 A | F3 C2 z | F E F G2 G | A6 |
+w: Il pleut, il pleut, ber-gè-re, pres-se tes blancs mou-tons,
+A G A B2 B | c3 A2 z | c d c B2 A | A3 G2 z |
+w: al-lons sous ma chau-miè-re, ber-gè-re, vite, al-lons~: _
+G A G B2 B | A3 c2 z | B A G A2 F | A3 G2 A |
+w: j’en-tends sur le feuil-la-ge, l’eau qui tombe à grand bruit~; _ voi-
+c2 A c2 A | B3 d3 | c d c G2 A | F3 |]
+w: ci, voi-ci l’o-ra-ge, voi-là l’é-clair qui luit.
+V:LH
+z3 | F,, C, A, F,, C, A, | F,, C, A, F,, C, A, | F,, C, A, C, G, E, | F,, C, A, F,, C, A, |
+F,, C, A, B,, F, D, | F,, C, A, F,, C, A, | F,, C, A, B,, F, D, | F,, C, A, C, G, E, |
+C, G, E, C, G, E, | F,, C, A, F,, C, A, | C, G, E, F,, C, A, | F,, C, A, C, G, E, |
+F,, C, A, F,, C, A, | B,, F, D, B,, F, D, | C, G, E, C, G, E, | [F,,C,]3 |]

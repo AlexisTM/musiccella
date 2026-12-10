@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the Wikisource page "Page:Childs own music book.djvu/56", a transcription of The Child's Own Music Book (ed. Albert E. Wier, 1918), by Wikisource contributors (https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/56&oldid=10835652).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://en.wikisource.org/w/index.php?title=Page:Childs_own_music_book.djvu/56&oldid=10835652
+% Changes: Melody and words converted from the page's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Little Jack Horner
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+DDD G2F | EEE A2G | FFF B2A | G3 GzD |
+w: Lit-tle Jack Hor-ner sat in a cor-ner, Eat-ing a Christ-mas pie, _ He
+DDD G2F | EEE A2G | Fed cEF | G3 Gz |]
+w: put in his thumb, And pulled out a plum, And said What a good boy am I. _
+V:LH
+G,,3 G,,3 | C,3 D,3 | D,3 G,,3 | G,,3 G,,3 |
+G,,3 G,,3 | C,3 D,3 | D,3 D,3 | [G,,D,B,]4 z |]

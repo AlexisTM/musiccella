@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Whiter_Than_Snow-Whiter_Than_Snow.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Whiter Than Snow
 C:William Gustavus Fischer
 M:3/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:A
 V:RH
 [CE]2 | [CE]2 [EA]2 [EB]2 | [Ec]3 [DB] [CA]2 | [DB]2 [Ec]2 [DB]2 |
+w: Lord Je- sus, I long to be per- fect- ly
 [CA]4 [CE]2 | [CE]2 [EA]2 [EB]2 | [Ec]3 [DB] [CA]2 | [DB]2 [Ec]2 [DB]2 |
+w: whole; I want Thee for- ev- er to live in my
 [CA]4 [Ec]2 | [Ee]2 [Ec]2 [EA]2 | [DF] [FA] [FA]2 [FA]2 | [Fd]2 [Fd]2 [Fd]2 |
+w: soul, Break down ev- 'ry i- * dol, cast out ev- 'ry
 [Ec]4 [CE]2 | [CE]2 [EA]2 [Ec]2 | [Ec]3 [DB] [CA]2 | [EB]3 [EA] [DB]2 |
+w: foe; Now wash me and I shall be whit- er than
 [CA]6 || [DB]2 [DB]2 [DB]2 | [DB]4 [CA]2 | [Cc]2 [CA]2 [DF]2 |
+w: snow. Whit- er than snow, yes, whit- er than
 [CE]4 [CE]2 | [DF]2 [FA]2 [Fd]2 | [Ec]3 [DB] [CA]2 | [EB]3 [EA] [DB]2 |
+w: snow; Now wash me, and I shall be whit- er than
 [CA]4 |]
+w: snow.
 V:LH
 [A,,A,]2 | [A,,A,]2 [C,A,]2 [E,G,]2 | A,3 A, A,2 | [E,G,]2 [E,G,]2 [E,G,]2 |
 [A,,A,]4 [A,,A,]2 | [A,,A,]2 [C,A,]2 [E,G,]2 | A,3 A, A,2 | [E,G,]2 [E,G,]2 [E,G,]2 |

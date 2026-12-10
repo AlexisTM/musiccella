@@ -1,0 +1,22 @@
+X:1
+% Melody and words from the French Wikipedia article "Trois Petits Chats" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Trois_Petits_Chats&oldid=242150009).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Trois_Petits_Chats&oldid=242150009
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Trois petits chats (French, Three Little Cats)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+D E | F2 E F | D2 F G | A2 A2 | A2 A B |
+w: Trois p'tits chats, trois p'tits chats, trois p'tits chats, chats, chats, Cha-peau
+A G G A | G F F G | F2 E2 | D2 |]
+w: d'pail-le, cha-peau d'pail-le, cha-peau d'paille, paille, paille,
+V:LH
+z2 | F,,4 | B,,4 | F,,4 | F,,4 |
+F,,4 | C,4 | F,,4 | F,,2 |]

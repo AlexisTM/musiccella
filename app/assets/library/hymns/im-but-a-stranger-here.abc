@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Im_But_A_Stranger_Here-St_Edmund_Sullivan.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:I'm But a Stranger Here (St. Edmund)
 C:Arthur Sullivan
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:G
 V:RH
 [B,G]2 [CG] [DG] | [CG] [CF] [CA]2 | [CD]2 [CD] [CE] | [B,D]4 |
+w: I'm but a stran- ger here, Heav'n is my home;
 [B,D]2 [B,B] [^CB] | [DB] [DA] [Ed]2 | [FA]2 [DF] [^CE] | D4 |
+w: Earth is a des- ert drear, Heav'n is my home.
 [CA]2 [CB] [CA] | [B,A] [B,G] [B,D]2 | [Ec]2 [DB] [DA] | [DA] [EG] D2 |
+w: Dan- ger and sor- row stand round me on ev- ery hand;
 [DB]2 [Ee] [Ed] | [Ed] [Ec] [E-B] [EA] | [DG]2 [DA] [DF] | [DG]4 |]
+w: Heav'n is my fa- ther- land, * Heav'n is my home.
 V:LH
 [G,,G,]2 [A,,G,] [B,,G,] | [D,A,] [D,A,] [D,F,]2 | [F,A,]2 [D,F,] [D,F,] | G,4 |
 [G,,G,]2 [G,,D,] [G,,E,] | [F,,F,] [F,,F,] [B,,^G,]2 | [A,,A,]2 [A,,A,] [A,,G,] | [D,F,]4 |

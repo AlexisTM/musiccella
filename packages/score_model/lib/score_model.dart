@@ -5,6 +5,7 @@ library;
 export 'src/builder.dart';
 export 'src/codec.dart';
 export 'src/io.dart';
+export 'src/lyrics.dart';
 export 'src/notation.dart';
 export 'src/performance.dart';
 export 'src/pitch.dart';

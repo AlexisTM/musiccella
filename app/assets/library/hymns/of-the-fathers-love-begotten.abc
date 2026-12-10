@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Of_The_Fathers_Love_Begotten-Divinum_Mysterium-Corde_Natus.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Of the Father's Love Begotten (Divinum Mysterium)
 C:Plainsong
 M:6/4
@@ -14,11 +14,15 @@ V:LH clef=bass
 K:F
 V:RH
 [CF]3/2 [CG]/2 [FA] [FB] [FA] [EG] | [F-A]3/2 [FG]/2 F4 | [M:7/4] [FA] [FB] [Fc] [Fd] [Ec] [FA]3/2 [FB]/2 | [M:4/4] [Ec]4 |
+w: Of the Fa- ther's love be- got- * ten Ere the worlds be- gan * to be,
 [M:6/4] [Gd]3/2 [Ge]/2 [Ff] [Fc] [Fc] [FB] | [FA]3/2 [EG]/2 F4 | [M:7/4] [A,D]3/2 [A,E]/2 [DF] [DG] [DF] [A,D]3/2 [CE]/2 | [M:4/4] [CF]4 |
+w: He is Al- pha and O- me- * ga, He the source, the end- * ing He,
 [M:6/4] [CF]3/2 [CG]/2 [FA] [FB] [FA] [EG] | [Fc]2 [Fd]4 | [M:8/4] [F-c] [FA] [DB] [C-c] [CF-] [C-F]/2 [CE]/2 [B,D] [B,E] | [M:6/4] [A,F]3/2 [B,D]/2 [A,C]2 z2 |
+w: Of the things that are, that have been, And * that fu- * * ture years shall see,
 [CF]3/2 [EG]/2 [FA] [Fc] [FA] F | [EG]2 F4 |]
+w: Ev- er- more and ev- er- more!
 V:LH
 [F,A,]3/2 [F,B,]/2 [F,C] [B,,D] [C,C] [C,C] | [F,-C]3/2 [F,B,]/2 [F,A,]4 | [M:7/4] [F,C] [D,B,] [C,A,] [B,,B,] [C,G,] F,3/2 [D,F,]/2 | [M:4/4] [C,G,]4 |
 [M:6/4] [G,,B,]3/2 [G,,B,]/2 [A,,C] [A,,C] [B,,D] [B,,D] | [C,-C]3/2 [C,B,]/2 [D,A,]4 | [M:7/4] [D,F,]3/2 [D,G,]/2 [D,A,] [G,,B,] [D,A,] [D,F,]3/2 [C,G,]/2 | [M:4/4] [F,A,]4 |
-[M:6/4] [F,A,]3/2 [F,B,]/2 [F,C] [B,,D] [C,C] [C,C] | [A,,C]2 [B,,B,]4 | [M:8/4] [F,-A,] [F,C] [F,B,] [F,A,]2 [F,A,] [G,B,] [C,G,] | [M:6/4] [D,F,-]3/2 [B,,F,-]/2 F,2 z2 |
+[M:6/4] [F,A,]3/2 [F,B,]/2 [F,C] [B,,D] [C,C] [C,C] | [A,,C]2 [B,,B,]4 | [M:8/4] [F,-A,] [F,C] [F,B,] [F,A,]2 [F,A,] [G,B,] [C,G,] | [M:6/4] [D,F,-]3/2 [B,,F,]/2 F,2 z2 |
 [F,A,]3/2 [C,C]/2 [F,C] [A,C] [F,C] [D,B,] | [C,B,]2 [F,A,]4 |]

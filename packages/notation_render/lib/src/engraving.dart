@@ -169,6 +169,7 @@ class Engraving {
     required this.items,
     required this.beams,
     required this.heads,
+    this.lyrics = const [],
     required this.chords,
     required this.headers,
     required this.headerItems,
@@ -188,6 +189,9 @@ class Engraving {
   final List<Item> items;
   final List<BeamLine> beams;
   final List<PlacedHead> heads;
+
+  /// Syllables in tick order.
+  final List<PlacedLyric> lyrics;
 
   /// Head indices per chord (beam groups and tuplets get their own entry).
   final List<List<int>> chords;

@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/And_Can_It_Be-Fillmore.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:And Can It Be (Fillmore)
 C:Jeremiah Ingalls
 M:3/4
@@ -14,12 +14,19 @@ V:LH clef=bass
 K:F
 V:RH
 F | [F-A]3/2 [FG]/2 F | [EG]2 [EA] | [EG]2 [DF] |
+w: And can * it be that I should
 [EG]2 [FA] | [Fc]2 [Fc] | [F-c] [Fd] [Fc] | [FA]2 [EG] |
+w: gain An in- terest in * the Sa- vior's
 F2 [Fc] | [Fd]2 [Fd] | [F-d]3/2 [Fe]/2 [Ff] | [Ac]2 [Ac] |
+w: blood? Died He for me, * who caused His
 [FA]2 [Fc] | [Fd]2 [Fd] | [F-d]3/2 [Fe]/2 [Ff] | [Fc]2 [Fc] |
+w: pain? For me, who Him * to death pur-
 [FA] !fermata![EG] F | [F-A]3/2 [FG]/2 F | [EG]2 [EA] | [EG]2 [DF] |
+w: sued? * A- ma- * zing love! How can it
 [EG]2 [FA] | [Fc]2 [Fc] | [F-c] [Fd] [Fc] | [FA]2 [EG] |
+w: be, That Thou, my God, * shouldst die for
 F2 |]
+w: me?
 V:LH
 [F,A,] | [F,-C]3/2 [F,B,]/2 [F,A,] | [C,B,]2 [C,C] | [C,B,]2 [D,A,] |
 [C,C]2 [F,C] | [F,A,]2 [F,A,] | [F,-A,] [F,B,] [F,A,] | [C,C]2 [C,B,] |

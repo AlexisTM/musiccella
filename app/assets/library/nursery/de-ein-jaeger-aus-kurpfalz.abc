@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the German Wikipedia article "Ein Jäger aus Kurpfalz" by Wikipedia contributors (https://de.wikipedia.org/w/index.php?title=Ein_J%C3%A4ger_aus_Kurpfalz&oldid=272734397).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://de.wikipedia.org/w/index.php?title=Ein_J%C3%A4ger_aus_Kurpfalz&oldid=272734397
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ein Jäger aus Kurpfalz (German, A Hunter from the Palatinate)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=45
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+C | F A A A | A3 c | c B B A | A G G F |
+w: Der Jä-ger aus Kur-pfalz, der rei-tet durch den grü-nen Wald, er
+E G G G | G2 c2 | A A G G | F3 A |
+w: schießt das Wild da-her, gleich wie es ihm ge-fällt. Ju-
+c3 B | A3 c | f c c A | A G G F |
+w: hu, Tra-ra! Gar lus-tig ist die Jä-ge-rei, all-
+E G G G | G2 c2 | A A G G | F2 z |]
+w: hier auf grü-ner Heid', all-hier auf grü-ner Heid'.
+V:LH
+z | F,,2 [A,C]2 | F,,2 [A,C]2 | C,2 [E,G,]2 | F,,2 [A,C]2 |
+C,2 [E,G,]2 | C,2 [E,G,]2 | F,,2 [A,C]2 | F,,2 [A,C]2 |
+C,2 [E,G,]2 | F,,2 [A,C]2 | F,,2 [A,C]2 | F,,2 [A,C]2 |
+C,2 [E,G,]2 | C,2 [E,G,]2 | F,,2 [A,C]2 | F,,3 |]

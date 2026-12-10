@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/The_Advent_of_Our_God-St_Thomas.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:The Advent of Our God (St. Thomas)
 C:Aaron Williams
 M:4/4
@@ -14,8 +14,11 @@ V:LH clef=bass
 K:G
 V:RH
 [B,D] | [DG] [DG] [DB] [DA]/2 [^CG]/2 | [DA]3 [GB]/2 [Fc]/2 | [Gd] [Fc]/2 [GB]/2 [Ec-]/2 [Fc]/2 [GB] |
+w: The ad- vent of our * God Shall * be our * theme * for
 [FA]3 [Dd] | [DB] [DG] [DA] D | [D-G]/2 [DA]/2 [G-B]/2 [G^c]/2 [Fd]3/2 [Gd]/2 | [Ge] [G-d]/2 [Gc]/2 [GB] [FA] |
+w: prayer Come, let us meet him on * the * road And place for * Him pre-
 [DG]3 |]
+w: pare.
 V:LH
 [G,,G,] | [B,,G,] [G,,B,] [G,D] [F,A,-]/2 [E,A,]/2 | [D,F,]3 [G,D-]/2 [A,D]/2 | [B,D] [A,D-]/2 [G,D]/2 [A,C] [G,D] |
 [D,D]3 [F,A,] | G, [B,,G,] [D,F,] [F,A,] | [G,B,] [E,G,] [D,A,]3/2 [G,B,]/2 | [C,C] [B,,D]/2 [C,E]/2 [D,D] [D,C] |

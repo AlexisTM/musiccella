@@ -1,0 +1,28 @@
+X:1
+% Melody and words from the French Wikipedia article "Ne pleure pas, Jeannette" by Wikipedia contributors (https://fr.wikipedia.org/w/index.php?title=Ne_pleure_pas%2C_Jeannette&oldid=241845414).
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://fr.wikipedia.org/w/index.php?title=Ne_pleure_pas%2C_Jeannette&oldid=241845414
+% Changes: Melody and words converted from the article's LilyPond to ABC; left hand arranged for Musiccella. These changes are shared under the same licence.
+T:Ne pleure pas, Jeannette (French, Do Not Cry, Jeannette)
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D2 | B3 A | B2 c2 | B3 A | G4 |
+w: Ne pleu-re pas, Jean-net-_ te,
+A3 B | A G F E | D D E F | G2 A2 |
+w: Tra la la la la la la la la la la la
+B2 d2 | d3 ^c | d2 e2 | d3 c |
+w: la, Ne pleu-re pas, Jean-net-_
+B2 z B | A G F E | D D D c | B2 A2 | G2 z2 |]
+w: te, Nous te ma-ri-e-rons, Nous te ma-ri-e-rons.
+V:LH
+z2 | [G,,D,]4 | [G,,D,]4 | [G,,D,]4 | [G,,D,]4 |
+[D,A,]4 | [D,A,]4 | [D,A,]4 | [G,,D,]4 |
+[G,,D,]4 | [G,,D,]4 | [G,,D,]4 | [D,A,]4 |
+[G,,D,]4 | [D,A,]4 | [D,A,]4 | [G,,D,]4 | [G,,D,]4 |]

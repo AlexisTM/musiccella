@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/Sing_My_Tongue_the_Glorious_Battle-Pange_Lingua.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Sing, My Tongue, the Glorious Battle (Pange Lingua)
 C:Plainsong
 M:4/4
@@ -14,9 +14,13 @@ V:LH clef=bass
 K:C
 V:RH
 [B,E] [B,E] | [CE] [B,D] [EG] [EG] | [EA] [GB] [Gc]2 | [Gd] [Ec] [GB] [FA] |
+w: Sing, my tongue, the glo- rious bat- * tle, With com- ple- ted
 [G-c]/2 [GB]/2 [^FA] G2 | [M:2/4] [DG] [FA] | [M:4/4] [Gc] [GB] [EA] [EG] | [EG]2 [EA]2 |
+w: vic- * t'ry rife, And a- bove the cros- s's tro- phy
 [FA] [Cc] [CA] [EG]/2 [DF]/2 | [M:3/4] [CE] [CA]/2 [DG]/2 [CE] | [M:4/4] [B,D]2 [DG] [DG] | [DG] [CE] [A,F] [CG] |
+w: Tell * the tri- * umph of * the strife, How the world's Re- dee- mer
 [C-G] [CA] [EA]2 | [Fc] [CA] [EG]2 | [E-A] [EG] [DF]/2 [CE]/2 [B,D] | [B,E]2 |]
+w: con- * quered By sur- rend'- ring * of * His Life.
 V:LH
 [E,G,] [E,G,] | [C,G,] G, [E,B,] [E,B,] | [A,C] [G,D] [CE]2 | [G,B,] [A,C] [E,E] [F,C] |
 [E,C]/2 [G,D]/2 [D,D] [G,B,]2 | [M:2/4] [G,B,] [F,C] | [M:4/4] [E,C] [G,D] [A,C] [E,B,] | [C,C-] [A,,C] [A,C]2 |

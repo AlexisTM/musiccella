@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/All_People_That_On_Earth_Do_Dwell-Old_100th.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:Old Hundredth
 C:Louis Bourgeois
 M:6/4
@@ -14,7 +14,9 @@ V:LH clef=bass
 K:G
 V:RH
 [DG]2 [DG] [DF] [B,E] [B,D] | [M:7/4] [B,G]2 [DA]2 [DB]3 | [M:6/4] [DB]2 [DB] [GB] [FA] G | [M:7/4] [Gc]2 [GB]2 [FA]3 |
+w: All peo- ple that on earth do dwell, sing to the Lord with cheer- ful voice.
 [M:6/4] G2 [FA] [GB] [FA] [DG] | [M:7/4] E2 [DF]2 [DG]3 | [M:6/4] [Dd]2 [DB] G [FA] [Ec-]/2 [Fc]/2 | [M:7/4] [GB]2 [FA]2 [DG]3 |]
+w: Serve him with fear, his praise forth tell, come ye be- fore him * and re- joice!
 V:LH
 [G,B,]2 [G,B,] [D,A,] [E,G,] [B,,F,] | [M:7/4] [E,G,]2 [D,F,]2 [G,,G,]3 | [M:6/4] G,2 [G,B,] [G,D] [D,C] [E,B,] | [M:7/4] [C,E]2 [G,,D]2 [D,D]3 |
 [M:6/4] [E,B,]2 [D,D] [G,D] [D,D] [B,,D] | [M:7/4] [C,-C] [C,B,] [D,A,]2 [G,,B,]3 | [M:6/4] [G,B,]2 G, [E,B,] [D,D] [A,,E] | [M:7/4] [B,,D-] [C,D] [D,-D] [D,C] [G,,B,]3 |]

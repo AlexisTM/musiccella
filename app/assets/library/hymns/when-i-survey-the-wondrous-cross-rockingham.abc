@@ -2,7 +2,7 @@ X:1
 % License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
 % Source: https://openhymnal.org/Abc/When_I_Survey_The_Wondrous_Cross-Rockingham_Old.abc
 % Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2017 Revision."
-% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed.
 T:When I Survey the Wondrous Cross (Rockingham)
 C:Edward Miller
 M:3/4
@@ -14,10 +14,15 @@ V:LH clef=bass
 K:D
 V:RH
 D | [D-F] [DG] [CE] | D2 [DF] | [DA]2 [DB-]/2 [EB]/2 |
+w: When I * sur- vey the wond- rous
 [FA]2 [FA] | [Dd]2 [Fc] | [GB]2 [DA] | [E-A] [EG] [DF] |
+w: cross On which the Prince of glo- * ry
 [DF] [CE] [CE] | [EA]2 [EB] | [Ec]2 [CA] | [D-d] [DF] [DG] |
+w: died, * My rich- est gain I count * but
 [CA]2 D | [DG-] [CG] [DF] | [B,E]2 D | D- [DF] [CE] |
+w: loss, And pour * con- tempt on all * my
 D2 |]
+w: pride.
 V:LH
 [D,F,] | [D,A,] [G,,B,] [A,,A,] | [D,F,]2 [D,A,] | [F,-A,] [F,D] [G,-B,]/2 [G,C]/2 |
 [D,D]2 [D,D] | [F,A,]2 [D,A,] | [G,B,]2 [D,D] | [C,A,]2 [D,A,] |

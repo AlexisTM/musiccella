@@ -1,0 +1,31 @@
+X:1
+% Melody and words from Adolphe Lootens and Eusèbe Feys, Chants populaires flamands (Bruges, 1879), no. CXVII; public-domain scan on Wikimedia Commons (https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298).
+% Licence: public domain https://creativecommons.org/publicdomain/mark/1.0/
+% Source: https://commons.wikimedia.org/w/index.php?title=File:Lootens,_Chants_populaires_flamands_(1879).pdf&oldid=1141008298&page=229-230
+% Changes: Transcribed from the 1879 print to ABC; left hand arranged for Musiccella.
+T:Mitte confitte (Flemish, Mitte confitte (a ring dance; come home tonight, it is fair day in my street))
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G A B A B G | G F E D2 D | E2 G F2 A | G3 D3 |
+w: Mit-te con-fit-te, kom t'a-_ vond t'huis, 't~is ker-mis in mijn stree-tje,
+G A B A B G | G F E D2 D | E2 G F2 A | G3 z2 A |
+w: Mit-te con-fit-te, kom t'a-_ vond t'huis, 't~is ker-mis in mijn huis. De
+c2 c A2 A | B2 B G2 G | d2 d B2 B | c B c A3 |
+w: ee-ne drinkt een po-tje thee, de an-der drinkt een po-tje kaf-fé.
+G A B A B G | G F E D2 D | E2 G F2 A | G3 D3 |
+w: Mit-te con-fit-te, kom t'a-_ vond t'huis, 't~is ker-mis in mijn stree-tje,
+G A B A B G | G F E D2 D | E2 G F2 A | G6 |]
+w: Mit-te con-fit-te, kom t'a-_ vond t'huis, 't~is ker-mis in mijn huis.
+V:LH
+G,, D, B, G,, D, B, | C, G, E, G,, D, B, | C, G, E, D, A, F, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | C, G, E, G,, D, B, | C, G, E, D, A, F, | G,, D, B, A,, E, C, |
+C, G, E, D, A, F, | G,, D, B, G,, D, B, | G,, D, B, G,, D, B, | C, G, E, D, A, F, |
+G,, D, B, G,, D, B, | C, G, E, G,, D, B, | C, G, E, D, A, F, | G,, D, B, G,, D, B, |
+G,, D, B, G,, D, B, | C, G, E, G,, D, B, | C, G, E, D, A, F, | G,, D, B, [G,,D,]3 |]
