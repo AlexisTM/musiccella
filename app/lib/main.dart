@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import 'state/providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  addBundledLicenses();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
   // Bars come back on an edge swipe and hide again by themselves.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
@@ -29,3 +31,14 @@ Future<void> main() async {
     ),
   );
 }
+
+/// What ships with the app without being a Dart package, for the licenses page.
+void addBundledLicenses() => LicenseRegistry.addLicense(() async* {
+  Future<LicenseEntry> entry(String name, String asset) async =>
+      LicenseEntryWithLineBreaks([name], await rootBundle.loadString(asset));
+  yield await entry('FreePats Grand Piano (YDP)', 'assets/sounds/LICENSE-piano.txt');
+  yield await entry('TinySoundFont', 'assets/licenses/tinysoundfont.txt');
+  yield await entry('miniaudio', 'assets/licenses/miniaudio.txt');
+  yield await entry('stb_vorbis', 'assets/licenses/stb_vorbis.txt');
+  yield await entry('Bravura', 'assets/licenses/bravura.txt');
+});

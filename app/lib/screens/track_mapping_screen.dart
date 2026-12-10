@@ -4,6 +4,7 @@ import 'package:instrument_kit/instrument_kit.dart';
 import 'package:score_model/score_model.dart';
 
 import '../data/library_repository.dart';
+import '../state/note_system.dart';
 import '../state/providers.dart';
 
 /// Per part: play it, hear it as accompaniment, or mute it, and which role
@@ -101,7 +102,7 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
             Text(m.name, style: theme.textTheme.titleMedium),
             Text(
               '${part?.notes.length ?? 0} notes, $staves staff${staves == 1 ? '' : 's'}'
-              '${range == null ? '' : ', ${pitchName(range.low)} to ${pitchName(range.high)}'}',
+              '${range == null ? '' : ', ${ref.pitchText(range.low)} to ${ref.pitchText(range.high)}'}',
             ),
             const SizedBox(height: 8),
             SegmentedButton<PartMode>(

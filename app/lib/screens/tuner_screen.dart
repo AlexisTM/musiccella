@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
 
+import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import '../state/tuning.dart';
@@ -75,8 +76,7 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
 class _StrikeBest {
   (int, PartialFit)? _best;
 
-  static bool _usable(PartialFit f) =>
-      f.seconds >= 0.3 && f.partials.length >= 5 && f.b > 0 && f.sigmaB < 0.05 * f.b;
+  static bool _usable(PartialFit f) => f.seconds >= 0.3 && f.partials.length >= 5 && f.b > 0 && f.sigmaB < 0.05 * f.b;
 
   bool ends(TunerReading? r) {
     final best = _best;
@@ -142,6 +142,7 @@ class TunerScreen extends ConsumerWidget {
             transposition: transposition,
             learned: stiff ? tuning!.notesLearned : null,
             instrument: tuning?.profile.name.toLowerCase() ?? '',
+            system: ref.watchNoteSystem(),
           ),
         ),
       ),
@@ -157,8 +158,15 @@ class TunerScreen extends ConsumerWidget {
 }
 
 class _Readout extends StatelessWidget {
-  const _Readout({required this.reading, required this.transposition, this.learned, this.instrument = ''});
+  const _Readout({
+    required this.reading,
+    required this.transposition,
+    this.learned,
+    this.instrument = '',
+    this.system = NoteNames.letters,
+  });
   final TunerReading? reading;
+  final NoteNames system;
   final int transposition;
 
   /// Notes learned on an instrument whose targets stretch; null otherwise.
@@ -203,7 +211,7 @@ class _Readout extends StatelessWidget {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           Text(
-                            noteLabel(written, NoteNames.letters),
+                            noteLabel(written, system),
                             style: big.copyWith(
                               fontSize: 160,
                               fontWeight: FontWeight.w600,
@@ -218,7 +226,7 @@ class _Readout extends StatelessWidget {
             ),
             if (transposition != 0)
               Text(
-                r == null ? '' : 'Concert ${noteLabel(r.pitch, NoteNames.letters, octave: true)}',
+                r == null ? '' : 'Concert ${noteLabel(r.pitch, system, octave: true)}',
                 style: theme.textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
             Text(

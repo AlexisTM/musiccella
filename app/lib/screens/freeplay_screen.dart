@@ -1,0 +1,282 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:instrument_kit/instrument_kit.dart';
+import 'package:practice_engine/practice_engine.dart' show NoteNames;
+import 'package:score_model/score_model.dart';
+
+import '../state/note_system.dart';
+import '../state/services.dart';
+import '../theme.dart';
+import '../views/keyboard.dart';
+
+const _sustain = 64;
+const _lowest = 21, _highest = 108;
+
+/// The keys and nothing else: touch or a MIDI keyboard plays the piano sound,
+/// with no score, no judging and no progress.
+class FreeplayScreen extends ConsumerStatefulWidget {
+  const FreeplayScreen({super.key});
+
+  @override
+  ConsumerState<FreeplayScreen> createState() => _FreeplayScreenState();
+}
+
+class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
+  final _highlights = ValueNotifier(const KeyHighlights());
+  final _held = <int>{};
+  final _subs = <StreamSubscription<Object?>>[];
+  MasterClock? _clock;
+  SoundSink? _sink;
+  Object? _soundError;
+  var _allNames = false;
+  var _pedal = false;
+  int? _low;
+  int? _octaves;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_startSound());
+    ref.listenManual(midiProvider, (_, midi) => _listenTo(midi), fireImmediately: true);
+  }
+
+  Future<void> _startSound() async {
+    try {
+      final (clock, sink) = await ref.read(audioServiceProvider).speaker();
+      if (mounted) {
+        setState(() {
+          _clock = clock;
+          _sink = sink;
+        });
+      }
+    } on Object catch (e) {
+      if (mounted) setState(() => _soundError = e);
+    }
+  }
+
+  void _listenTo(MidiState midi) {
+    for (final s in _subs) {
+      unawaited(s.cancel());
+    }
+    _subs.clear();
+    final c = midi.connection;
+    if (c == null) return;
+    _subs
+      ..add(
+        c.notes.listen((n) {
+          final p = n.pitch;
+          if (p != null) _play(p, n.on, n.velocity, echo: !ref.read(midiProvider).makesOwnSound);
+        }),
+      )
+      ..add(
+        c.controls.listen((cc) {
+          if (cc.controller == _sustain && !ref.read(midiProvider).makesOwnSound) _cc(_sustain, cc.value);
+        }),
+      );
+  }
+
+  void _cc(int cc, int value) {
+    final clock = _clock, sink = _sink;
+    if (clock != null && sink != null) sink.scheduleCc(cc, value, clock.now());
+  }
+
+  void _play(int pitch, bool down, int velocity, {required bool echo}) {
+    final clock = _clock, sink = _sink;
+    if (echo && clock != null && sink != null) {
+      if (down) {
+        sink.scheduleNoteOn(pitch, velocity, clock.now());
+      } else {
+        sink.scheduleNoteOff(pitch, clock.now());
+      }
+    }
+    if (down) {
+      _held.add(pitch);
+    } else {
+      _held.remove(pitch);
+    }
+    _highlights.value = KeyHighlights(pressed: {..._held});
+    if (down) _follow(pitch);
+    if (mounted) setState(() {});
+  }
+
+  /// A MIDI note off the visible keys moves them by octaves until it shows.
+  void _follow(int pitch) {
+    final low = _low, octaves = _octaves;
+    if (low == null || octaves == null) return;
+    final high = low + octaves * 12;
+    if (pitch < _visibleLow(low)) {
+      _low = _clampLow(low - ((low - pitch + 11) ~/ 12) * 12, octaves);
+    } else if (pitch > high) {
+      _low = _clampLow(low + ((pitch - high + 11) ~/ 12) * 12, octaves);
+    }
+  }
+
+  /// The lowest octave also shows A0 to B0, the keys below the piano's first C.
+  static int _visibleLow(int low) => low <= 24 ? _lowest : low;
+
+  static int _clampLow(int low, int octaves) => low.clamp(24, math.max(24, _highest - octaves * 12));
+
+  void _shift(int octaves) => setState(() => _low = _clampLow(_low! + 12 * octaves, _octaves!));
+
+  void _zoom(int by) => setState(() {
+    _octaves = (_octaves! + by).clamp(1, 7);
+    _low = _clampLow(_low!, _octaves!);
+  });
+
+  void _setPedal(bool on) {
+    setState(() => _pedal = on);
+    _cc(_sustain, on ? 127 : 0);
+  }
+
+  @override
+  void dispose() {
+    for (final s in _subs) {
+      unawaited(s.cancel());
+    }
+    final clock = _clock, sink = _sink;
+    if (clock != null && sink != null) {
+      sink.scheduleCc(_sustain, 0, clock.now());
+      sink.allNotesOff();
+    }
+    _highlights.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final midi = ref.watch(midiProvider);
+    final system = ref.watchNoteSystem();
+    final device = midi.connection?.device.name;
+    final status = _soundError != null
+        ? 'The piano sound could not start: $_soundError'
+        : device != null
+        ? 'Playing from $device'
+        : 'Touch the keys, or connect a keyboard in Instrument setup';
+    final held = (_held.toList()..sort()).map((p) => noteLabel(p, system, octave: true));
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          autofocus: true,
+          icon: const BackButtonIcon(),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.maybePop(context),
+        ),
+        title: const Text('Free play'),
+        actions: [
+          IconButton(
+            key: const Key('octaveDown'),
+            tooltip: 'Octave down',
+            icon: const Icon(Icons.chevron_left),
+            onPressed: _low == null || _low! <= 24 ? null : () => _shift(-1),
+          ),
+          IconButton(
+            key: const Key('octaveUp'),
+            tooltip: 'Octave up',
+            icon: const Icon(Icons.chevron_right),
+            onPressed: _low == null || _low! + _octaves! * 12 >= _highest ? null : () => _shift(1),
+          ),
+          IconButton(
+            key: const Key('fewerKeys'),
+            tooltip: 'Fewer, bigger keys',
+            icon: const Icon(Icons.zoom_in),
+            onPressed: _octaves == null || _octaves! <= 1 ? null : () => _zoom(-1),
+          ),
+          IconButton(
+            key: const Key('moreKeys'),
+            tooltip: 'More keys',
+            icon: const Icon(Icons.zoom_out),
+            onPressed: _octaves == null || _octaves! >= 7 ? null : () => _zoom(1),
+          ),
+          IconButton(
+            key: const Key('noteNames'),
+            tooltip: _allNames ? 'Name only the Cs' : 'Name every key',
+            isSelected: _allNames,
+            icon: const Icon(Icons.abc),
+            onPressed: () => setState(() => _allNames = !_allNames),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Keys about a phone's thumb wide at first; the zoom buttons change it after.
+            _octaves ??= (box.maxWidth / 7 / 56).floor().clamp(2, 4);
+            _low ??= _clampLow(60 - 12 * (_octaves! ~/ 2), _octaves!);
+            final layout = KeyboardLayout(PitchRange(_visibleLow(_low!), math.min(_highest, _low! + _octaves! * 12)));
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  held.isEmpty ? ' ' : held.join('  '),
+                                  key: const Key('heldNotes'),
+                                  style: theme.textTheme.displaySmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: FeedbackColours.pressed,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                status,
+                                style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        FilterChip(
+                          key: const Key('pedal'),
+                          avatar: const Icon(Icons.keyboard_double_arrow_down),
+                          label: const Text('Pedal'),
+                          tooltip: 'Hold notes like the sustain pedal',
+                          selected: _pedal,
+                          showCheckmark: false,
+                          onSelected: _sink == null ? null : _setPedal,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: KeyboardView(
+                    layout: layout,
+                    highlights: _highlights,
+                    noteNames: _allNames ? system : NoteNames.off,
+                    system: system,
+                    pressedColour: FeedbackColours.pressed,
+                    onKey: (p, down) => _play(p, down, 90, echo: true),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

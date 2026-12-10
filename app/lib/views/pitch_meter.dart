@@ -6,16 +6,23 @@ import 'keyboard.dart';
 /// Visualizer for instruments without lanes: the note to play next to the
 /// note last heard.
 class PitchMeter extends StatelessWidget {
-  const PitchMeter({super.key, required this.expected, required this.heard, this.noteNames = NoteNames.letters});
+  const PitchMeter({
+    super.key,
+    required this.expected,
+    required this.heard,
+    this.noteNames = NoteNames.letters,
+    this.system = NoteNames.letters,
+  });
 
   final ValueNotifier<Set<int>> expected;
   final ValueNotifier<int?> heard;
   final NoteNames noteNames;
+  final NoteNames system;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final names = noteNames == NoteNames.off ? NoteNames.letters : noteNames;
+    final names = noteNames == NoteNames.off ? system : noteNames;
     return ListenableBuilder(
       listenable: Listenable.merge([expected, heard]),
       builder: (context, _) {

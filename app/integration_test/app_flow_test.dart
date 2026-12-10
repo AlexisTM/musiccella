@@ -125,8 +125,8 @@ void main() {
     await _settle(tester);
 
     if (device.tv) {
-      await _press(tester, LogicalKeyboardKey.arrowDown);
-      await _press(tester, LogicalKeyboardKey.arrowDown);
+      // Where focus lands after the pop varies, so start the remote from the tile itself.
+      Focus.of(tester.element(find.text('Tune instrument'))).requestFocus();
       await _press(tester, LogicalKeyboardKey.enter);
     } else {
       await tester.tap(find.text('Tune instrument'));
@@ -136,7 +136,27 @@ void main() {
     await _screenshot(tester, 'tuner');
     await tester.binding.handlePopRoute();
     await _settle(tester);
-    if (device.tv) await _press(tester, LogicalKeyboardKey.arrowLeft);
+
+    if (!device.tv) {
+      await tester.tap(find.text('Free play'));
+      await _waitFor(tester, find.byType(KeyboardView));
+      await _settle(tester);
+      final rect = tester.getRect(find.byType(KeyboardView));
+      final g = await tester.startGesture(Offset(rect.left + rect.width / 2, rect.bottom - 20));
+      await _settle(tester, const Duration(milliseconds: 300));
+      await _screenshot(tester, 'freeplay');
+      await g.up();
+      await tester.binding.handlePopRoute();
+      await _settle(tester);
+
+      await tester.tap(find.byKey(const Key('about')));
+      await _waitFor(tester, find.text('Send feedback'));
+      await _settle(tester);
+      await _screenshot(tester, 'about');
+      await tester.binding.handlePopRoute();
+      await _settle(tester);
+    }
+    if (device.tv) Focus.of(tester.element(find.text('Start learning'))).requestFocus();
 
     if (device.tv) {
       await _press(tester, LogicalKeyboardKey.enter);

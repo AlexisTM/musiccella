@@ -11,6 +11,7 @@ import '../curriculum/names.dart';
 import '../curriculum/course.dart';
 import '../session/play_request.dart';
 import '../session/session_controller.dart';
+import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
@@ -221,6 +222,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
       expected: c.expectedNotifier,
       heard: c.heardNotifier,
       rangeBar: _rangeBar,
+      system: ref.watchNoteSystem(),
     );
   }
 

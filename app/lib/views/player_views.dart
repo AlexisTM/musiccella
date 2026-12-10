@@ -30,9 +30,13 @@ class PlayerViewStack extends StatelessWidget {
     this.expected,
     this.heard,
     this.rangeBar = _plain,
+    this.system = NoteNames.letters,
   });
 
   final ResolvedConfig config;
+
+  /// C D E or Do Re Mi, for names shown whatever [config] says.
+  final NoteNames system;
   final Score score;
   final PartId part;
   final Set<RoleId> played;
@@ -104,11 +108,11 @@ class PlayerViewStack extends StatelessWidget {
       views.add(
         Expanded(
           flex: 2,
-          child: PitchMeter(expected: expected!, heard: heard!, noteNames: cfg.noteNames),
+          child: PitchMeter(expected: expected!, heard: heard!, noteNames: cfg.noteNames, system: system),
         ),
       );
     } else if (cfg.keyRuler) {
-      views.add(rangeBar(KeyRuler(layout: keys)));
+      views.add(rangeBar(KeyRuler(layout: keys, system: system)));
     } else if (cfg.visualizer) {
       views.add(
         Expanded(
@@ -118,6 +122,7 @@ class PlayerViewStack extends StatelessWidget {
               if (!cfg.fallingNotes) rangeBar(const SizedBox(height: 10)),
               Expanded(
                 child: KeyboardView(
+                  system: system,
                   layout: keys,
                   highlights: highlights,
                   noteNames: cfg.noteNames,

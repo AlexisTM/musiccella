@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:midi_io/midi_io.dart';
 import 'package:path/path.dart' as p;
+import 'package:practice_engine/practice_engine.dart' show NoteNames;
 
 import 'dart:io';
 
@@ -15,6 +16,7 @@ import 'package:score_model/score_model.dart';
 
 import '../data/db.dart';
 import '../data/repositories.dart';
+import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import 'key_light_editor_screen.dart';
@@ -64,7 +66,10 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
     final base = _instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
     await ref.read(instrumentRepoProvider).save(_deviceKey, base.copyWith(range: range));
     ref.invalidate(activeInstrumentProvider);
-    setState(() => _status = 'Saved range ${pitchName(range.low)} to ${pitchName(range.high)} (${range.span} keys).');
+    setState(
+      () => _status =
+          'Saved range ${ref.readPitchText(range.low)} to ${ref.readPitchText(range.high)} (${range.span} keys).',
+    );
   }
 
   Future<void> _setInput(String key) async {
@@ -158,12 +163,26 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
             trailing: _input == 'none' ? const Icon(Icons.check) : null,
             onTap: () => _setInput('none'),
           ),
+          header('Note names'),
+          ListTile(
+            title: const Text('Name notes as'),
+            subtitle: const Text('On the keys, the tuner and wherever a note is named'),
+            trailing: SegmentedButton<NoteNames>(
+              key: const Key('noteSystem'),
+              segments: const [
+                ButtonSegment(value: NoteNames.letters, label: Text('C D E')),
+                ButtonSegment(value: NoteNames.solfege, label: Text('Do Re Mi')),
+              ],
+              selected: {ref.watchNoteSystem()},
+              onSelectionChanged: (s) => ref.read(noteSystemProvider.notifier).set(s.single),
+            ),
+          ),
           header('Range'),
           ListTile(
             title: Text(
               profile == null
                   ? '...'
-                  : '${profile.range.span} keys, ${pitchName(profile.range.low)} to ${pitchName(profile.range.high)}',
+                  : '${profile.range.span} keys, ${ref.pitchText(profile.range.low)} to ${ref.pitchText(profile.range.high)}',
             ),
             subtitle: const Text('Notes outside your range are still shown; the app plays them for you.'),
           ),
@@ -310,7 +329,7 @@ class _MicCalibrationState extends ConsumerState<_MicCalibration> {
             ListTile(
               leading: const Icon(Icons.hearing),
               title: const Text('Play your lowest key and hold it for a second'),
-              subtitle: Text('Heard: ${pitchName(low)}. Low notes are hard for phone mics, nudge it if needed.'),
+              subtitle: Text('Heard: ${ref.pitchText(low)}. Low notes are hard for phone mics, nudge it if needed.'),
             ),
             Wrap(
               spacing: 8,

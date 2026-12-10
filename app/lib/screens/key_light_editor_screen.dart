@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:midi_io/midi_io.dart';
-import 'package:score_model/score_model.dart';
 
 import '../data/db.dart';
+import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 
@@ -131,7 +131,7 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
           OutlinedButton.icon(
             onPressed: _draft.isValid ? _test : null,
             icon: const Icon(Icons.lightbulb),
-            label: Text('Test: light ${pitchName(60)} to ${pitchName(72)}'),
+            label: Text('Test: light ${ref.pitchText(60)} to ${ref.pitchText(72)}'),
           ),
         ],
       ),

@@ -29,6 +29,8 @@ class KeyboardPainter extends CustomPainter {
     required this.noteNames,
     required this.pressedColour,
     required this.dark,
+    this.system = NoteNames.letters,
+    this.font,
   }) : super(repaint: highlights);
 
   final KeyboardLayout layout;
@@ -36,6 +38,10 @@ class KeyboardPainter extends CustomPainter {
   final NoteNames noteNames;
   final Color pressedColour;
   final bool dark;
+
+  /// Names used for the C labels shown even with [noteNames] off.
+  final NoteNames system;
+  final String? font;
 
   static const blackHeight = 0.62;
 
@@ -64,7 +70,7 @@ class KeyboardPainter extends CustomPainter {
       if (showName && r.width > 12) {
         _label(
           canvas,
-          noteLabel(k.pitch, noteNames == NoteNames.off ? NoteNames.letters : noteNames, octave: k.pitch % 12 == 0),
+          noteLabel(k.pitch, noteNames == NoteNames.off ? system : noteNames, octave: k.pitch % 12 == 0),
           Offset(r.center.dx, size.height - 6),
           r.width,
           Colors.black54,
@@ -88,7 +94,7 @@ class KeyboardPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: (maxWidth * 0.36).clamp(8, 16), color: colour),
+        style: TextStyle(fontFamily: font, fontSize: (maxWidth * 0.36).clamp(8, 16), color: colour),
       ),
       textDirection: TextDirection.ltr,
       maxLines: 1,
@@ -97,7 +103,8 @@ class KeyboardPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(KeyboardPainter old) => old.layout != layout || old.noteNames != noteNames || old.dark != dark;
+  bool shouldRepaint(KeyboardPainter old) =>
+      old.layout != layout || old.noteNames != noteNames || old.dark != dark || old.system != system;
 }
 
 /// The on-screen keys. With [onKey] set, each finger plays the key under it
@@ -108,6 +115,8 @@ class KeyboardView extends StatefulWidget {
     required this.layout,
     required this.highlights,
     this.noteNames = NoteNames.off,
+    this.system = NoteNames.letters,
+    this.pressedColour,
     this.onKey,
     this.displayOnlyReason,
   });
@@ -115,6 +124,8 @@ class KeyboardView extends StatefulWidget {
   final KeyboardLayout layout;
   final ValueNotifier<KeyHighlights> highlights;
   final NoteNames noteNames;
+  final NoteNames system;
+  final Color? pressedColour;
   final void Function(int pitch, bool down)? onKey;
   final String? displayOnlyReason;
 
@@ -166,7 +177,9 @@ class _KeyboardViewState extends State<KeyboardView> {
               layout: widget.layout,
               highlights: widget.highlights,
               noteNames: widget.noteNames,
-              pressedColour: theme.colorScheme.tertiary,
+              system: widget.system,
+              font: theme.textTheme.bodySmall?.fontFamily,
+              pressedColour: widget.pressedColour ?? theme.colorScheme.tertiary,
               dark: theme.brightness == Brightness.dark,
             ),
           ),
@@ -209,20 +222,25 @@ class _KeyboardViewState extends State<KeyboardView> {
 /// Thin black/white pattern with octave labels, standing in for the keys so
 /// falling lanes stay readable.
 class KeyRuler extends StatelessWidget {
-  const KeyRuler({super.key, required this.layout});
+  const KeyRuler({super.key, required this.layout, this.system = NoteNames.letters});
   final KeyboardLayout layout;
+  final NoteNames system;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     height: 22,
-    child: CustomPaint(painter: _RulerPainter(layout, Theme.of(context).colorScheme), size: Size.infinite),
+    child: CustomPaint(painter: _RulerPainter(layout, Theme.of(context), system), size: Size.infinite),
   );
 }
 
 class _RulerPainter extends CustomPainter {
-  _RulerPainter(this.layout, this.scheme);
+  _RulerPainter(this.layout, ThemeData theme, this.system)
+    : scheme = theme.colorScheme,
+      font = theme.textTheme.bodySmall?.fontFamily;
   final KeyboardLayout layout;
   final ColorScheme scheme;
+  final String? font;
+  final NoteNames system;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -238,8 +256,8 @@ class _RulerPainter extends CustomPainter {
         if (k.pitch % 12 == 0) {
           final tp = TextPainter(
             text: TextSpan(
-              text: 'C${k.pitch ~/ 12 - 1}',
-              style: TextStyle(fontSize: 9, color: scheme.onSurface),
+              text: noteLabel(k.pitch, system, octave: true),
+              style: TextStyle(fontFamily: font, fontSize: 9, color: scheme.onSurface),
             ),
             textDirection: TextDirection.ltr,
           )..layout();
@@ -250,5 +268,5 @@ class _RulerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RulerPainter old) => old.layout != layout || old.scheme != scheme;
+  bool shouldRepaint(_RulerPainter old) => old.layout != layout || old.scheme != scheme || old.system != system;
 }
