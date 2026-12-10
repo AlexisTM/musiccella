@@ -1,0 +1,20 @@
+X:1
+T:The Stars and Stripes Forever (Trio)
+C:John Philip Sousa
+M:2/2
+L:1/8
+Q:1/2=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+e4 d2 c2 | c4 =B2 c2 | c8- | c4 =B2 c2 | c4 =B2 c2 | e4 c3 e | d8 | B4 B4 |
+B4 =A2 B2 | B4 =A2 B2 | d8- | d4 c2 B2 | c2 e6 | [Adf]6 f2 | B8- | B4 e4 |
+e4 d2 c2 | c4 =B2 c2 | c8- | c4 =B2 c2 | c4 =B2 c2 | d2 c2 B3 g | B8 | A4 A4 |
+A4 G2 A2 | _c4 B2 A2 | [A-a-]8 | [Aa]2 A2 B2 c2 | e z A2 B2 c2 | e z E2 F2 c2 | B8 | A2 z2 z4 |]
+V:LH
+A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | B,,2 [G,DE]2 [G,DE]2 E,2 | B,,2 [G,DE]2 [G,DE]2 E,2 |
+B,,2 [G,DE]2 [G,DE]2 E,2 | B,,2 [G,DE]2 [G,DE]2 E,2 | B,,2 [G,DE]2 [G,DE]2 E,2 | B,,2 [G,DE]2 [G,DE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 [A,CE]2 | D,2 [A,DF]2 [A,DF]2 [A,DF]2 | E,2 [G,B,E]2 B,,2 [G,B,E]2 | G,,2 [G,B,E]2 E,2 [G,B,E]2 |
+A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | A,,2 [A,CE]2 [A,CE]2 E,2 | [G,,G,]2 [B,C=E]2 [B,CE]2 C,2 | [G,,G,]2 [B,C=E]2 [B,CE]2 C,2 | F,2 [B,CF]2 [B,CF]2 C,2 | F,2 [A,CF]2 [A,CF]2 C,2 |
+_F,2 [A,D]2 [A,D]2 [A,D]2 | _F,2 [A,_C]2 [A,C]2 [A,C]2 | E,2 [CE]2 A,,2 [CE]2 | C,2 [CE]2 E,2 [CE]2 | C,2 [CE]2 E,2 [CE]2 | A,2 [CE]2 C2 [EA]2 | G,2 [DE]2 E,2 [DE]2 | [A,,E,A,]2 z2 z4 |]

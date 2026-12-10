@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Gentle_Mary_Laid_Her_Child-Tempus_Adest_Floridum.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Gentle Mary Laid Her Child (Tempus Adest Floridum)
+C:Traditional, Piae Cantiones
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+[EA] [EA] [FA] [EB] | [EA] [FA] [B,E]2 | [DF] E [DF] [DG] | [EA]2 [EA]2 |
+[EA] [EA] [FA] [EB] | [EA] [FA] [B,E]2 | [DF] E [DF] [DG] | [EA]2 [EA]2 |
+[Ae] [Ad] [Ac] [GB] | [Ac] [GB] [FA]2 | [A,F] E [DF] [DG] | [EA]2 [EA]2 |
+E E [DF] [DG] | [CA] [CA] [EB]2 | [Ee] [Ad] [Ac] [GB] | A2 [Fd]2 |
+[EA]4 |]
+V:LH
+[A,C] [A,C] [F,C] [G,B,] | [A,C] [D,D] [E,G,]2 | [D,A,] [C,A,] [D,A,] [B,,B,] | [A,,C]2 [A,,C]2 |
+[A,C] [A,C] [F,C] [G,B,] | [A,C] [D,D] [E,G,]2 | [D,A,] [C,A,] [D,A,] [B,,B,] | [A,,C]2 [A,,C]2 |
+[C,E] [D,F] [E,E] [E,E] | [A,E] [E,E] [F,C]2 | [D,D] [C,A,] [D,A,] [B,,B,] | [A,,C]2 [A,,C]2 |
+[C,A,] [C,A,] [D,A,] [B,,B,] | [F,A,] [F,A,] [E,G,]2 | [C,A,] [D,F] [E,E] [E,E] | [F,C]2 [D,D]2 |
+[A,C]4 |]

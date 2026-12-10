@@ -1,0 +1,20 @@
+X:1
+T:Neon Summer
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B2 B B- B A G2 | A2 A F- F E D2 | G2 G B- B d c B | A6 z2 |
+B2 B B- B A G2 | A2 A d- d c B2 | G2 E G- G A B2 | A4 z2 d e |
+g2 e d- d e g2 | d2 B G- G A B2 | A2 A d- d e f2 | e4 z2 d e |
+g2 e d- d e g2 | d2 B G- G A B d | e2 d c- c B A2 | G6 z2 |]
+V:LH
+G,,, G,, G,,, G,, G,,, G,, G,,, G,, | D,, D, D,, D, D,, D, D,, D, | E,,, E,, E,,, E,, E,,, E,, E,,, E,, | C,, C, C,, C, C,, C, C,, C, |
+G,,, G,, G,,, G,, G,,, G,, G,,, G,, | D,, D, D,, D, D,, D, D,, D, | E,,, E,, E,,, E,, E,,, E,, E,,, E,, | C,2 [E,G,C]2 D,2 [D,F,A,]2 |
+[C,,C,] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] | [G,,,G,,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] | [D,,D,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] | [E,,,E,,] [E,G,B,] [E,G,B,] [E,G,B,] [E,G,B,] [E,G,B,] [E,G,B,] [E,G,B,] |
+[C,,C,] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] [E,G,C] | [G,,,G,,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] [D,G,B,] | [D,,D,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] [D,F,A,] | [G,,,D,G,B,]8 |]

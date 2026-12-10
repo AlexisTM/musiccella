@@ -1,0 +1,6 @@
+licenses:
+  FreePats Grand Piano (YDP): {asset: assets/sounds/LICENSE-piano.txt}
+  TinySoundFont: ../packages/audio_io/src/third_party/tsf/LICENSE
+  miniaudio: {path: ../packages/audio_io/src/third_party/miniaudio/miniaudio.h, from: "This software is available as a choice", to: "*/"}
+  stb_vorbis: {path: ../packages/audio_io/src/third_party/stb_vorbis/stb_vorbis.c, from: "This software is available under 2 licenses", to: "*/"}
+  Bravura: ../packages/notation_render/fonts/OFL.txt

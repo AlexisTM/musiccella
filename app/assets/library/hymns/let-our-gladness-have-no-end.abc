@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Let_Our_Gladness_Have_No_End-Narodil_Se_Kristus_Pan-Salvator_Natus.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Let Our Gladness Have No End (Narodil se Kristus Pán)
+C:Traditional Bohemian
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+G [DA] [DB] [Gc] | [Fd] [Gd] [Fd]2 | [Ec] [Gd] [Ge-] [Fe] | [Gd]3 z |
+[Gd] [Gd] [Ec] [Ec] | [FB] [FB] A2 | [GB] [Gc] [GA-] [FA] | G3 z |
+[DB] [DA] [GB] [Gc] | [Dd-]2 [Ed] [Fc] | [GB]2 z2 | [GB] A [FB] [Ac] |
+[Bd-]2 [A-d] [Ac] | [GB]2 z2 | D2 G2 | G2 [Ge]2 |
+[Fd] [GB] A- [FA] | [DG]4 |]
+V:LH
+[B,D] [F,A,] G, [E,G,] | [D,A,] [G,B,] [D,A,]2 | A, [G,B,] [C,C]2 | [G,B,]3 z |
+[B,G] [B,,D] [C,E] [C,A,] | [D,D] [B,D] [CE]2 | [G,D] [C,E] [D,-D] [D,A,] | [G,,B,]3 z |
+G, [F,A,] [E,G,] [C,E,] | [B,,F,]2 [A,,-A,] [A,,D] | [G,,D]2 z2 | [E,E] [CE] [B,^D] [A,E] |
+[G,G]2 [A,E]2 | [E,E]2 z2 | [G,B,]2 [C,E]2 | [B,,D]2 [C,C]2 |
+[D,A,] [E,G,] [C,E] [D,-D]/2 [D,C]/2 | [G,,B,]4 |]

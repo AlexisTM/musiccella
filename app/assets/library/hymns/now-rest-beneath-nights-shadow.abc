@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Now_Rest_Beneath_Nights_Shadow-Innsbruck-Nun_ruhen_alle_Walder-O_Welt_Ich_Muss_Dich_Lassen.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Now Rest Beneath Night's Shadow (Innsbruck)
+C:Heinrich Isaac
+M:4/4
+L:1/4
+Q:1/4=84
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[GB] | [EG] [FA] [GB]/2 [Ac]/2 [Bd] | [Bc-] [Ac] !fermata![GB] [G-B]/2 [Gc]/2 | [Gd-]/2 [Fd]/2 [Gd-]/2 [Ed]/2 [FA-]/2 [EA]/2 [DB] |
+[DG-] [^CG] !fermata![DF] [A,D] | [DG] [CA] [B,B-]/2 [CB]/2 [DB] | !fermata![DA]3 [FB] | [EG] [DA] [D-B]/2 [Dc]/2 [Ed] |
+[Ec-]/2 [Dc-]/2 [Ec-]/2 [Fc]/2 !fermata![^GB] [=G-B]/2 [Gc]/2 | [Ad] [Gd-]/2 [Fd]/2 [EA] [FB] | [FG-] [EG] !fermata![^DF] =D | [DG-]/2 [EG]/2 [DA-]/2 [CA]/2 [B,B-]/2 [DB]/2 [Ec-]/2 [Fc]/2 |
+[GB] [FA] !fermata![DG] |]
+V:LH
+[G,D] | C/2- [B,C]/2 [A,C] [G,-D]/2 [G,-C]/2 [G,B,]/2 [F,A,]/2 | [E,G,] [F,D] [G,D] [E,E] | [B,,D-]/2 [A,,D]/2 [B,,D-]/2 [C,D]/2 [D,D-]/2 [C,D]/2 [B,,F,] |
+[E,-G,]/2 [E,-F,]/2 [E,G,] [D,A,] [C,-F,]/2 [C,E,]/2 | [B,,D,] [A,,-E,]/2 [A,,F,]/2 [G,,G,-]/2 [A,,G,]/2 [B,,G,-]/2 [C,G,]/2 | [D,F,]3 [^D,B,] | [E,-B,]/2 [E,C]/2 [F,-B,]/2 [F,A,]/2 G,/2- [G,A,]/2 [^G,B,] |
+A,/2- [A,B,]/2 [A,,-C]/2 [A,,D]/2 [E,E] [E,E] | [F,-D]/2 [F,C]/2 [G,B,] [G,^C-]/2 [F,C]/2 [E,F,-]/2 [^D,F,]/2 | [E,B,-]/2 [F,B,-]/2 [G,B,-]/2 [A,B,]/2 B, [B,,B,] | [E,-B,]/2 [E,C]/2 [F,-B,]/2 [F,A,]/2 G,/2- [F,G,]/2 [E,G,-]/2 [D,G,]/2 |
+[C,E] [D,-A,]/2 [D,-B,]/4 [D,C]/4 [G,,B,] |]

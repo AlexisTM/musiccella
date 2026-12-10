@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_Lord_I_Am_Not_Worthy-O_Lord_I_Am_Not_Worthy.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O Lord, I Am Not Worthy (Non Dignus)
+C:Traditional
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bb
+V:RH
+[B,-D]/2 [B,E]/2 | [B,F] [EG] [DF] [FB] | [FB] [FA]2 [C-A]/2 [CB]/2 | [Cc] [CE] [CG] [CF] |
+[B,D]3 [B,-D]/2 [B,E]/2 | [B,F] F [GB] [FA] | [EA] [EG]2 [EG] | [DF] [FB] [FA] [Ec] |
+[DB]3 |]
+V:LH
+[B,,B,-]/2 [C,B,]/2 | [D,B,] [E,B,] [B,,B,] [D,B,] | [F,C] [F,C]2 F,/2- [F,G,]/2 | [F,A,] [F,A,] [A,,F,] [A,,F,] |
+[B,,F,]3 [B,,B,-]/2 [C,B,]/2 | [D,B,] [B,,D] [G,,D] [D,D] | [E,B,] [E,B,]2 [E,B,] | [F,B,] [F,D] [F,,C] [F,,A,] |
+[B,,B,]3 |]

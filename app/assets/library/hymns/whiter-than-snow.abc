@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Whiter_Than_Snow-Whiter_Than_Snow.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Whiter Than Snow
+C:William Gustavus Fischer
+M:3/4
+L:1/8
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+[CE]2 | [CE]2 [EA]2 [EB]2 | [Ec]3 [DB] [CA]2 | [DB]2 [Ec]2 [DB]2 |
+[CA]4 [CE]2 | [CE]2 [EA]2 [EB]2 | [Ec]3 [DB] [CA]2 | [DB]2 [Ec]2 [DB]2 |
+[CA]4 [Ec]2 | [Ee]2 [Ec]2 [EA]2 | [DF] [FA] [FA]2 [FA]2 | [Fd]2 [Fd]2 [Fd]2 |
+[Ec]4 [CE]2 | [CE]2 [EA]2 [Ec]2 | [Ec]3 [DB] [CA]2 | [EB]3 [EA] [DB]2 |
+[CA]6 || [DB]2 [DB]2 [DB]2 | [DB]4 [CA]2 | [Cc]2 [CA]2 [DF]2 |
+[CE]4 [CE]2 | [DF]2 [FA]2 [Fd]2 | [Ec]3 [DB] [CA]2 | [EB]3 [EA] [DB]2 |
+[CA]4 |]
+V:LH
+[A,,A,]2 | [A,,A,]2 [C,A,]2 [E,G,]2 | A,3 A, A,2 | [E,G,]2 [E,G,]2 [E,G,]2 |
+[A,,A,]4 [A,,A,]2 | [A,,A,]2 [C,A,]2 [E,G,]2 | A,3 A, A,2 | [E,G,]2 [E,G,]2 [E,G,]2 |
+[A,,A,]4 A,2 | [A,C]2 A,2 [C,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 |
+[A,,A,]4 [A,,A,]2 | [A,,A,]2 [C,A,]2 [A,,A,]2 | [E,A,]3 [E,G,] [E,A,]2 | [E,G,]3 [E,F,] [E,G,]2 |
+[A,,A,]6 || [E,G,]2 [E,G,]2 [E,G,]2 | [E,G,]4 [F,A,]2 | [F,A,]2 [F,A,]2 [D,A,]2 |
+[A,,A,]4 [A,,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [E,A,]3 [E,G,] [E,A,]2 | [E,G,]3 [E,F,] [E,G,]2 |
+[A,,A,]4 |]

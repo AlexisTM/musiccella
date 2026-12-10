@@ -1,0 +1,20 @@
+X:1
+T:Three Blind Mice
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+!3!E3 D3 | C6 | E3 D3 | C6 |
+G3 F2 F | E6 | G3 F2 F | E3 z2 G |
+c2 c B A B | c2 G G2 G | c2 c B A B | c2 G G2 G |
+c2 c B A B | c2 G G2 F | E3 D3 | C6 |]
+V:LH
+!5!C,G,E, G,,D,F, | C,G,E,G,E,G, | C,G,E, G,,D,F, | C,G,E,G,E,G, |
+G,,D,F,D,F,D, | C,G,E,G,E,G, | G,,D,F,D,F,D, | C,G,E,G,E,G, |
+C,G,E,G,E,G, | C,G,E,G,E,G, | C,G,E,G,E,G, | C,G,E,G,E,G, |
+C,G,E,G,E,G, | C,G,E, G,,D,F, | C,G,E, G,,D,F, | [C,E,G,]6 |]

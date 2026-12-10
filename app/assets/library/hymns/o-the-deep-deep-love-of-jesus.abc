@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_The_Deep_Deep_Love_Of_Jesus-Ebenezer-Ton_Y_Botel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O the Deep, Deep Love of Jesus (Ebenezer)
+C:Thomas John Williams
+M:8/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[CF]2 (3:2:3 [C-F] [C-G] [CA] [=EG]2 F2 | [FG]2 (3:2:3 [=E-G] [E-A] [EB] [F-A]3/2 [FG]/2 [CF]2 | [Cc]2 (3:2:3 [E-B] [Ec] [Fd] [G-c]3/2 [GB]/2 [FA]2 | [F-B]3/2 [FA]/2 [=EG]2 F4 |
+[CF]2 (3:2:3 [C-F] [C-G] [CA] [=EG]2 F2 | [FG]2 (3:2:3 [=E-G] [E-A] [EB] [F-A]3/2 [FG]/2 [CF]2 | [Cc]2 (3:2:3 [E-B] [Ec] [Fd] [G-c]3/2 [GB]/2 [FA]2 | [F-B]3/2 [FA]/2 [=EG]2 F4 |
+[Ec]2 (3:2:3 [E-A] [E-B] [Ec] [EB]2 [EB]2 | [CA]2 (3:2:3 F- [F-G] [FA] [FG]2 [=EG]2 | F2 (3:2:3 [C-F] [C-G] [CA] [FB]2 [EB]2 | [CA]2 (3:2:3 [F-B] [F-A] [FB] [=Ec]4 |
+[A,F]2 (3:2:3 F- [F-G] [FA] [=EG]2 F2 | [FG]2 (3:2:3 [=E-G] [E-A] [EB] [F-A]3/2 [FG]/2 F2 | [Ec]2 (3:2:3 [E-B] [E-c] [Ed] [E-c]3/2 [EB]/2 [FA]2 | [F-B]3/2 [FA]/2 [=EG]2 F4 |]
+V:LH
+[F,,A,]2 [A,,C]2 [C,C]2 [D,A,]2 | [B,,D]2 [C,C]2 [F,-C]3/2 [F,B,]/2 [F,A,]2 | [A,E]2 (3:2:2 [G,B,]2 [F,A,] [=E,C]2 [F,C]2 | [B,,-D]3/2 [B,,C]/2 [C,B,]2 [F,A,]4 |
+[F,,A,]2 [A,,C]2 [C,C]2 [D,A,]2 | [B,,D]2 [C,C]2 [F,-C]3/2 [F,B,]/2 [F,A,]2 | [A,E]2 (3:2:2 [G,B,]2 [F,A,] [=E,C]2 [F,C]2 | [B,,-D]3/2 [B,,C]/2 [C,B,]2 [F,A,]4 |
+[A,,A,]2 [C,A,]2 [E,A,]2 [E,G,]2 | [F,A,]2 [A,,C]2 [C,C]2 [C,C]2 | F,2 [E,A,]2 [D,A,]2 [E,G,]2 | [F,A,-] [E,A,] [D,F,]2 [C,G,]4 |
+[D,F,]2 [A,,C]2 [C,C]2 [D,A,]2 | [B,,D]2 [C,C]2 [F,-C]3/2 [F,B,]/2 [F,A,]2 | A,2 (3:2:3 [E,-G,] [E,-A,] [E,B,] [A,,-A,]3/2 [A,,G,]/2 [D,F,]2 | [B,,-D]3/2 [B,,C]/2 [C,B,]2 [F,A,]4 |]

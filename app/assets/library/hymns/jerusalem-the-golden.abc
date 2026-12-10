@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jerusalem_the_Golden-Ewing.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jerusalem the Golden (Ewing)
+C:Alexander Ewing
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[G,C] | [G,D] [G,C] [CF] [CE] | [CD-] [B,D] C [CE] | [DG] [Ec] [EB] [D^G] |
+[CA]3 [FA] | [EG] [CE] [B,E] [B,D] | [A,C]2 [B,D] [CE] | [CE] [CE] [A,D] [A,C] |
+[B,D]3 [B,D] | [CF] [CE] [CA] [EB] | [Ec]2 [Gd] G | [Ge]3/2 [Ge]/2 [Ad] [Fc] |
+[GB]3 [DA] | [CG] [CE] [B,E] [B,D] | [A,C]2 [B,D] [CE] | [CE] [CE] [B,D]3/2 C/2 |
+C3 |]
+V:LH
+[C,E,] | [C,F,] [C,E,] [C,A,] [C,G,] | [G,,G,]2 [C,E,] [C,G,] | [B,,G,] [C,G,] [E,^G,] [E,B,] |
+[A,,A,]3 [F,,C] | [C,C] [C,G,] [E,^G,] [^G,,E,] | [A,,E,]2 [G,,G,] [C,G,] | [C,G,] [E,,G,] [F,,F,] [A,,E,] |
+[G,,G,]3 G, | [F,A,] [C,G,] [F,A,] [E,^G,] | A,2 [G,B,] [G,B,] | [C,C]3/2 [C,C]/2 [F,A,] [A,C] |
+[G,D]3 [F,B,] | [E,C] [C,G,] [E,^G,] [^G,,E,] | [A,,E,]2 [G,,G,] [C,G,] | [C,G,] [E,,G,] [G,,F,]3/2 [C,E,]/2 |
+[C,E,]3 |]

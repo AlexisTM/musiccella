@@ -45,6 +45,11 @@ flutter:
     - assets/curriculum/courses/
     - assets/curriculum/lessons/
     - assets/library/
+    - assets/library/originals/
+    - assets/library/baroque-classical/
+    - assets/library/romantic-modern/
+    - assets/library/hymns/
+    - assets/library/art-songs/
     - assets/sounds/
     - assets/icon/icon.png
     - assets/licenses/

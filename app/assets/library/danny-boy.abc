@@ -1,0 +1,20 @@
+X:1
+T:Danny Boy (Londonderry Air)
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+F G A | B3 A B e d B | A G E2 z G B c | d3 e d B G B | A4 z F G A |
+B3 A B e d B | A G E2 z F G A | B3 c B A G A | G4 z d e f |
+g3 f f e d e | d B G2 z d e f | g3 f f e d B | A4 z d d d |
+b3 a a g e g | d B G2 z F G A | B e d B A G E F | [B,DG]4 z |]
+V:LH
+z3 | G,,D,G,D, G,,D,F,D, | C,G,CG, C,G,_E,G, | B,,F,B,F, E,B,E,B,, | A,,E,G,E, D,A,C,A, |
+G,,D,G,D, G,,D,F,D, | C,G,CG, C,G,_E,G, | B,,F,E,,B,, A,,E,D,A, | G,,D,G,D, D,A,C,A, |
+G,,D,G,D, C,G,CG, | B,,F,E,B,, A,,E,B,,^D, | E,B,E,B,, C,G,B,,F, | A,,E,G,E, D,A,C,A, |
+G,,D,F,D, C,G,CG, | B,,F,E,B,, C,G,_E,G, | B,,F,E,B,, A,,E,D,A, | [G,,D,G,]4 z |]

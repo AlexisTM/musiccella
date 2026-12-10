@@ -1,0 +1,26 @@
+X:1
+T:Prelude in E minor, Op. 28 No. 4
+C:Frédéric Chopin
+M:2/2
+L:1/16
+Q:1/4=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+V:RH
+B,3 B | B12 c4 | B12 c4 | B12 c4 |
+B12 _B4 | A12 B4 | A12 B4 | A12 B3 A |
+A12 ^G4- | ^G4 A2 B2 d2 c2 E2 A2 | F12 A4 | F12 A4 |
+G2 F2 C2 B,2 ^D2 F2 (3:2:3d2 c2 B2 | B12 c4 | B12 c4 | B12 c4 |
+B3 ^A A4 g4 f3 e | e2 ^d2 c'2 d2 d2 e2 g2 B2 | d2 c2 (3:2:3e2 E2 A2 F6 A2 | F12 A4 |
+F12- F3 E | E12 F4 | E12 F4 | E8 z8 |
+E8 ^D8 | E16 |]
+V:LH
+z4 | [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 | [F,A,E]2 [F,A,E]2 [F,A,E]2 [F,A,E]2 [F,A,^D]2 [F,A,D]2 [F,A,D]2 [F,A,D]2 | [=F,A,^D]2 [F,A,D]2 [F,A,D]2 [F,A,D]2 [F,A,=D]2 [F,A,D]2 [F,^G,D]2 [F,G,D]2 |
+[E,^G,D]2 [E,G,D]2 [E,G,D]2 [E,G,D]2 [E,=G,D]2 [E,G,D]2 [E,G,^C]2 [E,G,C]2 | [E,G,C]2 [E,G,C]2 [E,G,C]2 [E,G,C]2 [E,F,C]2 [E,F,C]2 [E,F,C]2 [E,F,C]2 | [E,F,C]2 [E,F,C]2 [E,F,C]2 [E,F,C]2 [^D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 | [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 |
+[D,=F,C]2 [D,F,C]2 [D,F,C]2 [D,F,C]2 [D,F,B,]2 [D,F,B,]2 [D,F,B,]2 [D,F,B,]2 | [C,E,B,]2 [C,E,B,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 | [B,,E,A,]2 [B,,E,A,]2 [B,,^D,A,]2 [B,,D,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 | [B,,^D,A,]2 [B,,D,A,]2 [B,,D,A,]2 [B,,D,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 |
+[B,,^D,A,]4 z4 z8 | [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 | [F,A,E]2 [F,A,E]2 [F,A,E]2 [F,A,E]2 [=F,A,^D]2 [F,A,D]2 [F,A,D]2 [F,A,D]2 | [=F,^G,^D]2 [F,G,D]2 [F,G,=D]2 [F,G,D]2 [E,G,D]2 [E,G,D]2 [E,G,D]2 [E,G,D]2 |
+[E,G,D]2 [E,G,D]2 [E,G,^C]2 [E,G,C]2 [^C,E,^A,]2 [C,E,A,]2 [=C,E,=A,]2 [C,E,A,]2 | [B,,,B,,]2 [A,CFA]2 [A,CFA]2 [A,CFA]2 [G,B,^DF]2 [G,B,E]2 [G,B,E]2 [G,B,E]2 | [A,CE]2 [A,CE]2 A,,2 [E,F,C]2 [B,,E,B,]2 [B,,E,B,]2 [C,E,A,]2 [C,E,A,]2 | [B,,E,B,]2 [B,,E,B,]2 [B,,E,B,]2 [B,,E,B,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 [C,E,A,]2 |
+[B,,E,B,]2 [B,,E,B,]2 [B,,E,B,]2 [B,,E,B,]2 [B,,^D,B,]2 [B,,D,B,]2 [B,,D,A,]2 [B,,D,A,]2 | [C,G,]2 [C,G,]2 [C,G,]2 [C,G,]2 [C,_B,]2 [C,B,]2 [C,E,A,]2 [C,E,A,]2 | [B,,E,A,]2 [B,,E,A,]2 [B,,E,^G,]2 [B,,E,G,]2 [B,,E,=G,]2 [B,,E,G,]2 [B,,E,G,]2 [B,,E,G,]2 | [_B,,C,G,]8 z8 |
+[B,,,B,,E,F,B,]8 [B,,,F,,B,,^D,F,B,]8 | [E,,,E,,E,G,B,]16 |]

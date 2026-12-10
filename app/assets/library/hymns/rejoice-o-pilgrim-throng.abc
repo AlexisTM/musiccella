@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Rejoice_O_Pilgrim_Throng-Marion.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Rejoice, O Pilgrim Throng (Marion)
+C:Arthur Henry Messiter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[CF] | [Cc] [E-A]/2 [EG]/2 F [CG] | [CA]3 [CA] | [DA] [DF]/2 [EG]/2 [FA] [F=B] |
+[Ec]3 [_Ec] | [Dd] [D-c]/2 [DB]/2 [DA] [DA] | [D-A]/2 [DG]/2 [C-F]/2 [CG]/2 [DA] D | [DG] [DA] [DB-]/2 [CB]/2 [CA] |
+[CG]3 [Cc] | [Cc]3 [Cc] | [Cc]3 [Fc] | [FB] [F-A]/2 [FG]/2 [FA] [EG] |
+F3 |]
+V:LH
+[F,A,] | [E,G,] [C,-C]/2 [C,B,]/2 [D,A,] [C,E,] | F,3 [E,G,] | [D,F,] [F,A,]/2 [E,G,]/2 [D,F,] [D,G,] |
+[C,G,]3 [F,A,] | [B,,B,] [B,,-A,]/2 [B,,G,]/2 [D,G,] [D,F,] | [E,G,] [A,,-A,]/2 [A,,G,]/2 [D,F,] [C,F,] | [B,,G,] [A,,_F,] [G,,-F,]/2 [G,,E,]/2 [A,,F,-]/2 [B,,F,]/2 |
+[C,E,]3 z | z [C,E,]/2 [D,F,]/2 [E,G,]2 | z [D,F,]/2 [E,G,]/2 [F,A,] [_E,A,] | [D,B,] [C,C]/2 [B,,D]/2 [C,C] [C,B,] |
+[F,A,]3 |]

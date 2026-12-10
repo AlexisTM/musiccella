@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/If_God_Had_Not_Been_On_Our_Side-Waer_Gott_nicht_mit_ans_Diese_Zeit_1524.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:If God Had Not Been on Our Side (Wär Gott nicht mit uns)
+C:Johann Walter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+[CF]2 [FA] [FA] | [FB] [Fc] [DB-]/2 [EB]/2 [F^A] | [FB]2 z [FB] | [EA] [DF] [FB] [Ac] |
+[EB]/2 [FA]/2 [GB] [EA]2 | [CF]2 [FA] [FA] | [FB] [Fc] [DB-]/2 [EB]/2 [F^A] | [FB]2 z [FB] |
+[EA] [DF] [FB] [Ac] | [EB]/2 [FA]/2 [GB] [EA]2 | z [GB] [Ac] [FB] | [EG] [CA] [FB] [EA] |
+[DF]2 z [CF] | [EB] [EA] [DB] [Ec] | [FA] [EG] [CE]2 | z [CF] [F-A] [FB-]/2 [DB]/2 |
+[Ec] [FA] [EG]/2 F/2 [^EG] | F4 |]
+V:LH
+[F,A,]2 [F,C] [D,D] | [B,,D] [F,A,] [=G,B,] [F,C] | [B,,D]2 z [B,,D] | [C,A,] [D,A,] [B,,D] [F,A,] |
+[G,B,]/2 [A,C]/2 [E,D] [A,,C]2 | [F,A,]2 [F,C] [D,D] | [B,,D] [F,A,] [=G,B,] [F,C] | [B,,D]2 z [B,,D] |
+[C,A,] [D,A,] [B,,D] [F,A,] | [G,B,]/2 [A,C]/2 [E,D] [A,,C]2 | z [E,E] [A,E] [B,D] | [E,B,] [F,F] [B,,D] [C,C] |
+[D,A,]2 z [F,A,] | [E,G,] [C,E,] [B,,F,] [A,,A,] | [D,F,] [E,B,] [A,,A,]2 | z [F,A,] [F,C] [B,D] |
+[A,C] [F,C] [C,C]/2 [D,A,]/2 [C,C] | [F,^A,]4 |]

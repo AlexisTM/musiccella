@@ -1,0 +1,20 @@
+X:1
+T:Moonlit Orchard
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=78
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+B3 A B2 e2 | c4 e4 | c3 e c2 e2 | d8 |
+B3 A B2 e2 | c4 e4 | c3 e c2 e2 | d8 |
+e2 c d c2 e2 | d3 e d4 | g2 d e d2 d2 | e8 |
+c2 A B A2 c2 | d3 c d4 | e2 B d e2 g2 | e8 |]
+V:LH
+E,, B,, E, G, B, G, E, B,, | C, G, C E G E C G, | A,, E, A, C E C A, E, | B,, F, B, D F D B, F, |
+E,, B,, E, G, B, G, E, B,, | C, G, C E G E C G, | A,, E, A, C E C A, E, | B,, F, B, D F D B, F, |
+A,, E, A, C E C A, E, | B,, F, B, D F D B, F, | G,, D, G, B, D B, G, D, | C, G, C E G E C G, |
+F,, C, F, A, C A, F, C, | B,, F, B, D F D B, F, | E,, B,, E, G, B, G, E, B,, | [E,,E,]8 |]

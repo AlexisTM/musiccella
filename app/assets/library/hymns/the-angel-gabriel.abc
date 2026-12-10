@@ -1,0 +1,34 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Gabriels_Message-Gabriel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Angel Gabriel (Gabriel's Message)
+C:Traditional Basque
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E | [CA]2 [Ec] | [DB]2 [Fd] | [Ec]2 [DB] |
+[EA]3 | [FB]3 | [D-E-]3 | [DE]2 [DE] |
+[CA]2 [Ec] | [DB]2 [Fd] | [Ec]2 [FB] | [E-A-]3 |
+[E-A]2 [EG] | [E-A-]3 | [EA]2 [Ec] | [Ec]2 [Fd] |
+[Ec]2 [FB] | [Gc]2 [Fd] | [Ee]2 [Ee] | [Ad]3 |
+[Ac]3 | [AB]3 | [GB]2 [Gc] | [Dd]2 [Dc] |
+[DB]2 [DA] | [DB]3 | [DE]3 | [CA]3 |
+[F-c] [F-B] [Fc] | [EA]3 | [E-A]2 [EG] | [C-A-]3 |
+[CA]3 |]
+V:LH
+E, | [A,,E,]2 [A,,E,] | [A,,E,]2 [A,,E,] | [A,,E,]2 [A,,E,] |
+[A,C]3 | [A,D]3 | [A,B,-]3 | [^G,B,]2 [=G,B,] |
+A,2 [A,,A,] | [A,,A,]2 [A,,A,] | [A,,A,]2 [D,B,] | [C,C]3 |
+[E,B,]3 | [A,-C-]3 | [A,C]2 [C,C] | [C,C]2 [B,,G,] |
+[C,G,]2 [D,D] | [E,C]2 [D,B,] | [C,C]2 [C,C] | [F,A,]3 |
+[^F,D]3 | [G,-D-]3 | [G,D]2 [E,C] | [F,A,]2 [F,A,] |
+[F,A,]2 [F,A,] | [E,A,]3 | [E,^G,]3 | [F,A,-]3 |
+[D,A,]3 | [C,C]3 | [E,B,]3 | [A,,-E,-A,-]3 |
+[A,,E,A,]3 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Sing_My_Tongue_the_Glorious_Battle-Pange_Lingua.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Sing, My Tongue, the Glorious Battle (Pange Lingua)
+C:Plainsong
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[B,E] [B,E] | [CE] [B,D] [EG] [EG] | [EA] [GB] [Gc]2 | [Gd] [Ec] [GB] [FA] |
+[G-c]/2 [GB]/2 [^FA] G2 | [M:2/4] [DG] [FA] | [M:4/4] [Gc] [GB] [EA] [EG] | [EG]2 [EA]2 |
+[FA] [Cc] [CA] [EG]/2 [DF]/2 | [M:3/4] [CE] [CA]/2 [DG]/2 [CE] | [M:4/4] [B,D]2 [DG] [DG] | [DG] [CE] [A,F] [CG] |
+[C-G] [CA] [EA]2 | [Fc] [CA] [EG]2 | [E-A] [EG] [DF]/2 [CE]/2 [B,D] | [B,E]2 |]
+V:LH
+[E,G,] [E,G,] | [C,G,] G, [E,B,] [E,B,] | [A,C] [G,D] [CE]2 | [G,B,] [A,C] [E,E] [F,C] |
+[E,C]/2 [G,D]/2 [D,D] [G,B,]2 | [M:2/4] [G,B,] [F,C] | [M:4/4] [E,C] [G,D] [A,C] [E,B,] | [C,C-] [A,,C] [A,C]2 |
+[F,C-]/2 [E,C]/2 [F,G,] [C,A,-]/2 [D,A,]/2 [A,,-C]/2 [A,,A,]/2 | [M:3/4] [A,,A,] [B,,-E,]/2 [B,,G,]/2 [C,G,] | [M:4/4] [G,,G,]2 [G,,B,] [G,,B,] | [B,,G,] [C,G,] [D,F,] [C,E,] |
+[C,E,-] [A,,E,] [A,C]2 | [F,-C]/2 [F,A,]/2 [F,C] [C,C-]/2 [A,,C-]/2 [C,C] | [D,C]2 [E,-A,]/2 [E,G,]/2 G, | [E,G,]2 |]

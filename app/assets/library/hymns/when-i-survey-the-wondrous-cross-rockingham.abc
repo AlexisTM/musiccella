@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/When_I_Survey_The_Wondrous_Cross-Rockingham_Old.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2017 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:When I Survey the Wondrous Cross (Rockingham)
+C:Edward Miller
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+D | [D-F] [DG] [CE] | D2 [DF] | [DA]2 [DB-]/2 [EB]/2 |
+[FA]2 [FA] | [Dd]2 [Fc] | [GB]2 [DA] | [E-A] [EG] [DF] |
+[DF] [CE] [CE] | [EA]2 [EB] | [Ec]2 [CA] | [D-d] [DF] [DG] |
+[CA]2 D | [DG-] [CG] [DF] | [B,E]2 D | D- [DF] [CE] |
+D2 |]
+V:LH
+[D,F,] | [D,A,] [G,,B,] [A,,A,] | [D,F,]2 [D,A,] | [F,-A,] [F,D] [G,-B,]/2 [G,C]/2 |
+[D,D]2 [D,D] | [F,A,]2 [D,A,] | [G,B,]2 [D,D] | [C,A,]2 [D,A,] |
+[A,,A,]2 [A,,A,] | [C,A,]2 [E,G,] | A,2 [G,A,] | [F,A,-] [D,A,] E, |
+[A,,E,]2 [F,A,] | [E,G,]2 [D,A,] | [G,,B,]2 [F,,A,] | [A,,-F,] [A,,A,] [A,,G,] |
+[D,F,]2 |]

@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lift_Up_Your_Heads_Ye_Mighty_Gates-Milwaukee-Macht_Hoch_die_Tuer_Lemke.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lift Up Your Heads, Ye Mighty Gates (Milwaukee)
+C:August Lemke
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+E | [Ec]2 [EA] | [E-A] [EG] [EA] | [EB]2 [EG] |
+E2 [B,E] | [B,-E] [B,F] [EG] | [EA]2 [DF] | [CE]2 [B,D] |
+[A,C]2 [A,C] | [CE] [EA] [Ec] | [E-B] [EG] [B,E] | [C-A] [CF] [B,^D] |
+[B,E]2 [CE] | [CA]2 [EB] | [Ec]2 [FA] | [EG]2 [^DF] |
+[B,E]2 [EA] | [EG]2 [EB] | [EA]2 [Ec] | [EB]2 [Ed] |
+[Ec]2 E | [E-d] [Ec] [EB] | [E-A] [EG] [DF] | [CE]2 [B,E] |
+[CE]2 [Ee] | [Ee]2 [Ec] | [Fd]2 [Ee] | [Ec]2 [CE] |
+[DF] [Fd] [FB] | [EA]2 [EG-]/2 [DG]/2 | [CA]2 |]
+V:LH
+[E,G,] | [A,,A,]2 [A,,C] | [C,A,] [B,,B,] [A,,C] | [G,,B,]2 [B,,B,] |
+[E,G,]2 [E,G,] | [E,G,] [^D,A,] [=D,B,] | [C,A,]2 [D,A,] | [E,A,]2 [E,G,] |
+[A,,E,]2 [A,,E,] | [A,,A,-] [C,A,] [A,,A,] | [G,,B,]2 [G,,G,] | [A,,-F,] [A,,A,] [B,,F,] |
+[E,G,]2 [C,G,] | [F,,F,]2 [E,,G,] | [A,,A,]2 [F,,C] | [B,,B,]2 [B,,-B,]/2 [B,,A,]/2 |
+[E,G,]2 [A,,C] | [E,B,]2 [D,G,] | [C,A,]2 [A,,A,] | [G,,B,]2 [G,,B,] |
+[A,,A,]2 [E,G,] | [G,,B,] [A,,A,] [B,,G,] | [C,A,]2 [D,A,] | [E,A,]2 [E,G,] |
+[A,,A,]2 [A,C] | [G,B,]2 A, | [F,A,]2 [G,B,] | A,2 [A,,A,] |
+[D,A,] [B,,B,] [D,B,] | [E,C]2 [E,B,] | [A,,A,]2 |]

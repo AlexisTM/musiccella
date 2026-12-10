@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Despair_Not_O_Heart-Med_Sorgen_Og_Klagen-Despair_Not_O_Heart-Jam_Moesta-Iam_Moesta.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Despair Not, O Heart (Iam Moesta)
+C:Traditional
+M:2/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F | [FB] [FG]/2 [EG]/2 | [FA] [EG]/2 [CF]/2 | [DG-] [EG] |
+F F | [EG] [FA]/2 [FA]/2 | [Ec] [EB]/2 [FA]/2 | [DG]2 |
+[EA] [DF] | [CA] [DG]/2 [CG]/2 | [=B,F] [CE]/2 C/2 | [=B,D]2 |
+C [Fc] | [Fd] [GB]/2 [GB]/2 | [Gc] [EB]/2 [FA]/2 | [DG-] [EG] |
+[CF] |]
+V:LH
+[F,A,] | [D,B,] [B,,D]/2 [C,C]/2 | [F,,C] [G,,B,]/2 [A,,A,]/2 | [B,,G,] [C,B,] |
+[F,A,] [D,A,] | [G,B,] [F,C]/2 [D,D]/2 | [C,G,] [C,G,]/2 [D,F,]/2 | [B,,D]2 |
+[A,,^C] [D,A,] | [F,A,] [F,=B,]/2 [E,G,]/2 | [D,G,] [C,G,]/2 [C,E,]/2 | [G,,F,]2 |
+[C,E,] [A,,F,] | [B,,F,] G,/2 [F,D]/2 | [E,C] [C,G,]/2 [D,F,]/2 | [B,,B,-] [C,B,] |
+[F,,A,] |]

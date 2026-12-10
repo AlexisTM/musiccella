@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/He_Leadeth_Me-He_Leadeth_Me.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:He Leadeth Me
+C:William Batchelder Bradbury
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[FA] | [DF]3/2 [A,E]/2 [A,D] [DA] | [DB] [DG] [DG] [GB] | [FA]3/2 [DF]/2 [DF] [D-E]/2 D/2 |
+[DF] [DF] [CE] [CA] | [DF]3/2 [A,E]/2 [A,D] [DA] | [DB] G [Gd] [G-c]/2 [GB]/2 | [FA] [DF] [DF]/2 [CE]/2 [B,D]/2 [CE]/2 |
+[DF]3/2 [CE]/2 !fermata!D [FA] | [FA] [Fd] [Ec] [Ad] | [Ad] [G-c]/2 [GB]/2 [FA] [GB] | [FA] [DF] [DF]/2 [CE]/2 [B,D]/2 [CE]/2 |
+[DF] [DF] [CE] [CA] | [DA] [Dd] [Ec] [Ae] | [Ad] [G-c]/2 [GB]/2 [FA] [GB] | [FA] [DF] [DF]/2 [CE]/2 [B,D]/2 [CE]/2 |
+[DF]3/2 [CE]/2 !fermata!D |]
+V:LH
+[D,A,] | [D,A,]3/2 [D,G,]/2 [D,F,] [D,F,] | G, [G,B,] [G,B,] [G,D] | [D,D]3/2 [D,A,]/2 [D,A,] [D,-G,]/2 [D,F,]/2 |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] | [D,A,]3/2 [D,G,]/2 [D,F,] [D,F,] | G, [G,B,] [G,B,] [G,D] | [D,D] [D,A,] [B,,B,] [B,,F,] |
+[A,,A,]3/2 [A,,G,]/2 [D,F,] [D,A,] | [D,D] [F,A,] A, [G,C] | [F,D] [G,D] [D,D] [D,D] | [D,D] [D,A,] [B,,B,] [B,,F,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,G,] | [D,F,] [F,A,] A, [G,C] | [F,D] [G,D] [D,D] [D,D] | [D,D] [D,A,] [B,,B,] [B,,F,] |
+[A,,A,]3/2 [A,,G,]/2 [D,F,] |]

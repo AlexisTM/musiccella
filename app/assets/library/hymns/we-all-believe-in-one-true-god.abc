@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/We_All_Believe_In_One_True_God-Wir_Glauben_All_An_Einen_Gott_Schoepfer.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:We All Believe in One True God (Wir glauben all)
+C:Martin Luther
+M:18/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+z2 D2 [FA] G [C-A] [CE] [A,F-] [DF] [CE] [DG] [DF] [CE] [F,D-]/2 [G,D]/2 [A,^C] [A,D]2 | [M:12/4] [FA]2 [EA]2 [Gd] [Ec] [EB] [CA] [Ec]2 [FA]2 | [M:10/4] z [FB] [Ec] [FA] [FA] E [DF] [DF] [^CE]2 | [A,D] E [DF] [DG] [CF] [CE] [A,-D] [A,^C] !fermata![A,D]2 |
+[M:12/4] [Fd]2 [Gd]2 [Ge] [Ad] [Ge] [E^c] [Fd]2 [Fd]2 | [M:10/4] [Ge] [GB] [Ec] [FA] [FA] E [DF]2 [^CE]2 | [CA] [EG] [FA] [FB] [Ec] [EB] [CA-]/2 [DA]/2 [E^G] [EA]2 | [M:12/4] [G-B]3/2 [Gc]/2 [Ad]2 [FA] [EG] [EA] [CE] [A,F-] [B,F] [CE]2 |
+[M:10/4] z [DG] [C-F]3/2 [CE]/2 [A,-D] [A,^C] [A,-D] [A,F] [_B,D]2 | [DF] [EG] [F-A] [FB] [Ec-] [G-c]/2 [GB]/2 [FA-] [E-A]/2 [EG]/2 [DF] [^CE] | [M:12/4] [A,D] [CE] [DF] [DG] [C-F] [CE] [_B,D] [A,^C] [A,D]4 |]
+V:LH
+z2 [D,,D,F,]2 [D,,D,A,] [E,,E,C] [F,,F,A,] [C,,C,G,] [D,,-D,-F,]3/2 [D,,D,G,]/2 [A,,A,] [G,,_B,] [D,A,-] [A,,A,] [_B,,D,] [A,,E,] [D,,D,F,]2 | [M:12/4] [D,D-]2 [A,,-D] [A,,C] [G,,B,] [A,,C] [E,G,] [F,A,] [C,-G,] [C,C] [F,,C]2 | [M:10/4] z [D,,D,D] [A,,A,C] [F,,F,C] [D,,D,F,] [^C,,^C,A,] [D,,D,A,] [D,A,] [A,,A,]2 | [D,F,] [C,A,] [_B,,D] [G,,_B,] [A,,A,-]/2 [B,,A,]/2 [C,G,] [D,F,] [A,,E,] [D,,D,F,]2 |
+[M:12/4] [D,A,]2 [G,,G,B,]2 [C,C] [F,,F,A,] [G,,G,_B,] [A,,A,] [D,,D,A,]2 [D,,D,A,]2 | [M:10/4] [C,,C,C] [G,,G,D] [A,,A,C] [F,,F,C] [D,,D,F,] [^C,,^C,A,] [D,,D,A,]2 [A,,A,]2 | [F,,A,] [C,C] [F,C] [D,D] [A,,C] [E,G,] [F,A,] [E,B,] [A,,C]2 | [M:12/4] [E,E]2 [D,F-]3/2 [E,F]/2 [F,C] [C,C] [A,,C] [C,G,] [D,F,]2 [C,G,]2 |
+[M:10/4] z [G,,_B,] [A,,A,] [C,G,] [D,F,] [A,,E,] [F,,F,] [D,,A,] [G,,G,]2 | [D,A,] [C,C-] [F,C] [D,D] [C,G,] [E,G,] [F,C] [C,C] [D,A,-] [A,,A,] | [M:12/4] [D,F,] [C,G,] [_B,,D] [G,,_B,] [A,,A,] [C,G,-] [G,,G,] [A,,E,] [D,,D,^F,]4 |]

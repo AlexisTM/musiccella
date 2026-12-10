@@ -1,0 +1,15 @@
+{
+ "licenses": {
+  "FreePats Grand Piano (YDP)": "assets/sounds/LICENSE-piano.txt",
+  "TinySoundFont": "assets/licenses/tinysoundfont.txt",
+  "miniaudio": "assets/licenses/miniaudio.txt",
+  "stb_vorbis": "assets/licenses/stb-vorbis.txt",
+  "Bravura": "assets/licenses/bravura.txt"
+ },
+ "generated": [
+  "bravura.txt",
+  "miniaudio.txt",
+  "stb-vorbis.txt",
+  "tinysoundfont.txt"
+ ]
+}

@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/What_Wondrous_Love_Is_This-Wondrous_Love_Southern_Harmony.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:What Wondrous Love Is This (Wondrous Love)
+C:Traditional American
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[A,D]2 [A,D] [A,C] | [CE] [EG] [FA]2 | [CG] [A,E] [A,D]2 | [A,D] [A,C] [CE]2 |
+[CA]2 [Fc] [CB] | [CA] [EG] [FA]2 | [EG] [CE] D2 | [EG]2 [FA] [EG] |
+[FA] [Gc] [Fd]2 | [Fd]2 [Ec] [CA] | [C-A]/2 [CG]/2 [CE] D2 | [A,D]2 [A,D] [A,C] |
+[CE] [EG] [FA]2 | [CG] [A,E] [A,D]2 | [A,D] [A,C] [CE]2 | [CA]2 [Fc] [CB] |
+[CA] [EG] [FA]2 | [EG] [CE] D2 |]
+V:LH
+[D,F,]2 [A,,F,] [A,,E,] | [A,,A,] [A,,A,] [D,A,]2 | [E,A,] [C,G,] [D,F,]2 | [D,F,] F, [C,G,]2 |
+F,2 [F,A,] [F,G,] | F, [E,G,] [D,F,]2 | [A,,A,] [A,,G,] [D,F,]2 | [C,C]2 [F,C] [C,C] |
+[F,C] [E,G,] [D,A,]2 | [D,A,]2 [A,,A,] [A,,E,] | [A,,E,] [A,,G,] [D,F,]2 | [D,F,]2 [A,,F,] [A,,E,] |
+[A,,A,] [A,,A,] [D,A,]2 | [E,A,] [C,G,] [D,F,]2 | [D,F,] F, [C,G,]2 | F,2 [F,A,] [F,G,] |
+F, [E,G,] [D,F,]2 | [A,,A,] [A,,G,] [D,F,]2 |]

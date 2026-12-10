@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Let_Children_Hear_The_Mighty_Deeds-Lea.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Let Children Hear the Mighty Deeds (Lea)
+C:James Lea Summers
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+[CE] | [Ec] [EA] [DF] E | [CA] [EB] [Ec] [Ee] | [Ec] [EA] [EF] [^DF] |
+E3 [E-B]/2 [Ec]/2 | [Dd] [Ed] [Ec] [EA] | [DF] [FB] [EG] [E-e]/2 [Ed]/2 | [Ec] [Ac] [FB] [EG-]/2 [DG]/2 |
+[CA]3 |]
+V:LH
+[A,,A,] | [A,,A,] [C,A,] [D,A,] [C,A,] | [F,A,] [E,G,] A, [G,B,] | A, [F,C] B, [B,,-B,]/2 [B,,A,]/2 |
+[E,G,]3 [E,G,] | [F,A,] [G,B,] A, [C,A,] | [D,A,] [D,D] [E,B,] [G,B,] | A, [F,A,] [D,D] [E,B,] |
+[A,,A,]3 |]

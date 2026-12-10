@@ -1,0 +1,24 @@
+X:1
+% Typeset by Philippe Hézaine for the Mutopia Project (Mutopia-2007/02/11-659). Copyright © 2007 Philippe Hézaine.
+% Licence: CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659
+% Changes: Notes of the edition (melody in the left hand, chords in the right) transcribed to ABC for Musiccella; dynamics, articulation and pedal marks left out. These changes are shared under the same licence.
+T:The Happy Farmer
+C:Robert Schumann
+M:4/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+z | z [CFA] [CFA] z z [FAc] [FAc] z | z [FBd] [Bd] z z [FAc] [FAc] z | z [B,CE] [B,CE]2 z [CFA] [CFA]2 | z [CG] z [FG=B] z [EGc] [EGc]2 |
+z [CFA] [CFA] z z [FAc] [FAc] z | z [FBd] [Bd] z z [FAc] [FAc] z | z [EBc] [EBc]2 z [CFA] [CFA]2 | z [CG] z [FG=B] z [EGc] [EGc] C |
+[CEB]3 A [B,CG]3 C | B [CA] [CG] [=B,F] [CG]3 C | [A,CF]3 A [FAc]3 F | B [FBd] f [FBd] [FAc]3 z | z [EBc] [EBc]2 z [CFA] [CFA] [CFA] | z [DG] z [B,C] z [A,CF] [A,CF] C |
+[CEB]3 A [B,CG]3 C | B [CA] [CG] [=B,F] [CG]3 C | [A,CF]3 A [FAc]3 F | B [FBd] f [FBd] [FAc]3 z | z [EBc] [EBc]2 z [CFA] [CFA] [CFA] | z [DG] z [B,C] z [A,CF] [A,CF] z |]
+V:LH
+C, | F,3 A, C3 F, | B, D F D C3 A, | B, G, C, B, A, F, C, A, | E,2 D,2 C,2 z C, |
+F,3 A, C3 F, | B, D F D C3 A, | B, G, C, B, A, F, C, A, | E,2 D,2 C,2 z C, |
+G,3 F, E,3 C, | G, F, E, D, E,3 C, | F,3 A, C3 F, | B, D F D C3 A, | B, G, C, B, A, F, C, A, | [B,,G,]2 [C,E,]2 F,2 z C, |
+G,3 F, E,3 C, | G, F, E, D, E,3 C, | F,3 A, C3 F, | B, D F D C3 A, | B, G, C, B, A, F, C, A, | [B,,G,]2 [C,E,]2 F,2 z2 |]

@@ -1,0 +1,26 @@
+X:1
+% Typeset by Knute Snortum for the Mutopia Project (Mutopia-2017/03/29-2176). Copyright © 2017 Knute Snortum.
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2176
+% Changes: First 17 bars transcribed to ABC for Musiccella; dynamics, articulation and pedal marks left out. These changes are shared under the same licence.
+T:Prelude in B-flat minor, Op. 28 No. 16
+C:Frédéric Chopin
+M:4/4
+L:1/16
+Q:1/4=160
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bbm
+V:RH
+(3:2:6[E=Ag]4 [EAf]4 [EA=e]4 [EA_e]4 [EAd]4 [EAc]4 | f c e d F =A B c d e f =g =a b c' d' | e' f' =g' =a' b' c'' d'' e'' =e'' f'' _e'' d'' c'' b' a' b' | a' g' f' =e' f' _e' d' c' b =a b _a g f e d |
+c d e f g a b c' b a g f e d c e | g =d f e c G =B c _d c =d e f e =e f | a g =a b d' c' d' =d' f' e' =e' f' a' b' a' g' | g' f'' e'' e' d'' c'' c' b' =a' =a _a' g' g f' e' g |
+f e' d' f d' c' e c' d b a c a g B g | =A B c d e =e f g e f =d _e c _d c B | =A B c d e =e f g e f =d _e c _d c B | =B c =d e =e f =g a ^f g e =f d _e d c |
+=B c =d e =e f =g a ^f g e =f d _e d c | d e f g a b =b c' ^c' =d' f' e' =c' =a g e | d e f g a b =b c' d' c' e' d' _b =g =e d | c d =d e =e f g =g a =a c' b _g f _e _d |
+c B =A c G F =E F G F B A d c a g |]
+V:LH
+(3:2:6[F,,,F,,]4 [C,F,C]4 [C,F,C]4 [C,F,C]4 [C,F,C]4 [C,F,C]4 | B,,2 [F,D]2 z2 F,,2 B,,2 [F,D]2 z2 F,,2 | B,,2 [F,D]2 z2 F,,2 B,,2 [F,D]2 z2 F,,2 | B,,2 [F,D]2 z2 F,,2 B,,2 [F,D]2 z2 F,,2 |
+B,,2 [E,G,E]2 z2 B,,,2 B,,2 [E,G,E]2 z2 B,,,2 | B,,2 [E,G,E]2 z2 B,,,2 B,,2 [E,G,E]2 z2 B,,,2 | B,,2 [E,G,E]2 z2 B,,,2 B,,2 [E,G,E]2 z2 B,,2 | =A,,2 [G,E]2 z2 =A,,,2 A,,2 [G,E]2 z2 A,,2 |
+B,,2 [F,D]2 z2 B,,2 D,2 [F,B,F]2 z2 D,2 | E,2 [=A,G]2 z2 E,2 D,2 [F,B,F]2 z2 D,2 | E,2 [=A,G]2 z2 E,2 D,2 [F,B,F]2 z2 D,2 | F,2 [=B,A]2 z2 F,2 E,2 [=G,C=G]2 z2 E,2 |
+F,2 [=B,A]2 z2 F,2 E,2 [=G,C=G]2 z2 E,2 | F,2 [A,DA]2 z2 F,2 G,2 [=A,C=A]2 z2 G,2 | F,2 [A,DA]2 z2 F,2 =E,2 [B,D=G]2 z2 E,2 | E,2 [=A,CG]2 z2 E,2 D,2 [F,B,F]2 z4 |
+F,,2 z2 [C,F,=A,E]4 z8 |]

@@ -43,6 +43,21 @@ void main() {
     expect(firstNonZero(out), 777);
   });
 
+  test('the click volume scales the metronome and 0 silences it', () {
+    double peak(double volume) {
+      final x = AudioEngine.offline();
+      addTearDown(x.dispose);
+      x.synth.setClickVolume(volume);
+      x.synth.clickAtFrame(100);
+      return renderBlocks(x, 2000).fold<double>(0, (m, v) => v.abs() > m ? v.abs() : m);
+    }
+
+    final full = peak(1);
+    expect(full, greaterThan(0.1));
+    expect(peak(0.5), closeTo(full / 2, full * 0.02));
+    expect(peak(0), 0);
+  });
+
   test('events posted out of order still land on their frames', () async {
     await e.synth.loadSoundFontBytes(squareFont(releaseSeconds: 0.001));
     e.synth.frames.scheduleNoteOff(60, 2000);

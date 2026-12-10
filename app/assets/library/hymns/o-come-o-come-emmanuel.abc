@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_Come_O_Come_Emmanuel-Veni_Emmanuel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O Come, O Come, Emmanuel (Veni Emmanuel)
+C:Traditional French
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+E | [EG] [B,B] [DB] [GB] | [G-A] [G-c] [GB] [FA] | [DG]3 [DA] |
+[DB] [DG] [CE] [DG] | [EA] [CF] [B,E] [B,D] | [B,E]3 [EA-]/2 [DA]/2 | [CA] [A,E] E [^DF] |
+[EG-] [DG] [DF] [^CE] | D3 [B,G] | [DA] [DB] [DB] [GB] | [G-A] [G-c] [GB] [FA] |
+G3 [Gd] | [Fd]3 [GB] | [FB]3 [GB] | [G-A] [G-c] [GB] [FA] |
+G3 [FA] | [GB] [DG] [CE] [DG] | [EA] [CF] [B,E] [B,D] | [B,E]3 |]
+V:LH
+[E,G,] | [E,B,] [D,F,] [B,,G,] [G,,D] | [C,E-] [A,,E] [B,,D] [D,C] | [G,B,]3 [D,F,] |
+[G,,G,] [B,,G,] [C,G,] [B,,B,] | [C,A,-] [A,,A,] [B,,G,] [B,,F,] | [E,G,]3 [C,A,-]/2 [B,,A,]/2 | [A,,A,] [A,C] [G,B,] [F,A,] |
+[E,G,-] [B,,G,] [A,,A,] [A,,G,] | [D,F,]3 [E,G,] | [D,F,] [B,,F,] [G,,G,] [B,,D] | [C,E-] [A,,E] [B,,D] [D,C] |
+[G,,B,]3 [G,B,] | [D,A,]3 [E,E] | [B,,D]3 [G,,D] | [C,E-] [A,,E] [B,,D] [D,C] |
+[E,B,]3 [D,D] | [G,,D] [B,,G,] [C,G,] [B,,B,] | [C,A,-] [A,,A,] [B,,G,] [B,,F,] | [E,G,]3 |]

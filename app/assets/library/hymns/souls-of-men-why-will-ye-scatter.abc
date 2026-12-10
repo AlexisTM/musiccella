@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Souls_of_Men_Why_Will_Ye_Scatter-In_Babilone.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Souls of Men, Why Will Ye Scatter (In Babilone)
+C:Traditional Dutch
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DG] [C-F]/2 [CE]/2 [B,D] [B,G] | [EA] [EG]/2 [FA]/2 [GB] [DG] | [Ec] [D-B]/2 [DA]/2 [DB] [E-A]/2 [EG]/2 | [CF]/2 [DG]/2 [EA]/2 [DF]/2 [DG]2 |
+[DG] [C-F]/2 [CE]/2 [B,D] [B,G] | [EA] [EG]/2 [FA]/2 [GB] [DG] | [Ec] [D-B]/2 [DA]/2 [DB] [E-A]/2 [EG]/2 | [CF]/2 [DG]/2 [EA]/2 [DF]/2 [DG]2 |
+[B,G] [=F-A]/2 [FB]/2 [Ec] [FB] | [EA] [E^G] [EA] [EA] | [FA] [D-B]/2 [Dc]/2 [Dd] [EG] | [DA] [D-G]/2 [DF]/2 [^CE] [CD] |
+[DG] [C-F]/2 [CE]/2 [B,D] [B,G] | [EA] [EG]/2 [FA]/2 [GB] [DG] | [Ec] [D-B]/2 [DA]/2 [DB] [E-A]/2 [EG]/2 | [CF]/2 [DG]/2 [EA]/2 [DF]/2 [DG]2 |]
+V:LH
+[G,,B,] [A,,-A,]/2 [A,,F,]/2 [B,,G,] [E,G,] | [C,G,] [D,D] [G,,D] [B,,G,] | [A,,G,] [D,F,] [B,,G,] [E,B,] | [A,,C]/2 [B,,B,]/2 [C,A,]/2 [D,C]/2 [G,,B,]2 |
+[G,,B,] [A,,-A,]/2 [A,,F,]/2 [B,,G,] [E,G,] | [C,G,] [D,D] [G,,D] [B,,G,] | [A,,G,] [D,F,] [B,,G,] [E,B,] | [A,,C]/2 [B,,B,]/2 [C,A,]/2 [D,C]/2 [G,,B,]2 |
+[E,G,] [D,=F,] [C,G,] [D,D] | [E,C] [E,B,] [A,,C] [A,,C] | [D,D] [C,F,] [G,B,] [E,B,] | [F,,A,] [G,,B,] [A,,G,] [D,F,] |
+[G,,B,] [A,,-A,]/2 [A,,F,]/2 [B,,G,] [E,G,] | [C,G,] [D,D] [G,,D] [B,,G,] | [A,,G,] [D,F,] [B,,G,] [E,B,] | [A,,C]/2 [B,,B,]/2 [C,A,]/2 [D,C]/2 [G,,B,]2 |]

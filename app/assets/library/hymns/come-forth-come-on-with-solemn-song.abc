@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Come_Forth_Come_On_With_Solemn_Song-Jeg_Har_Min_Sag_Til_Gud_Hjemstilt-My_All_I_To_My_God_Commend.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Come Forth, Come On with Solemn Song (Jeg har min sag til Gud hjemstilt)
+C:Ludvig Mathias Lindeman
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+D | [DA] [EA] [DF] D | [Dd] [Ed] [E^c] [^CA] | [Dd]3/2 [Ec]/2 [FB] [FA-]/2 [EA]/2 |
+[DG] [DG] [^CA] [DA] | [Cc] [DB] [FA] [EG] | F3/2 [CG]/2 [CA] [EG] | [DF]3/2 [DG]/2 [EA] [EB] |
+[FA] [EG] [DF] [DG] | [DF]2 [^CE]2 | D2 z |]
+V:LH
+[D,F,] | F, [^C,E,] [D,F,] [F,A,] | [B,,E,] [B,,G,] [A,,A,] [G,A,] | [F,A,]3/2 [E,G,]/2 [D,-F,]/2 [D,G,]/2 [C,A,] |
+[B,,B,] [B,,D,] [A,,E,] [D,F,] | [A,,F,] [B,,F,] [C,C] [C,B,] | [D,A,]3/2 [E,G,]/2 F, [^C,B,] | [D,A,]3/2 [B,,D]/2 [A,,^C] [G,,C] |
+[F,,D] [G,,B,] [A,,A,] [B,,G,] | [A,,A,]2 [A,,G,]2 | [D,F,]2 z |]

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,9 +36,15 @@ final courseByIdProvider = FutureProvider.family<Course, String?>((ref, id) asyn
 final courseProvider = FutureProvider<Course>((ref) => ref.watch(courseByIdProvider(null).future));
 final lessonProvider = FutureProvider.family<Lesson, String>((ref, id) => CurriculumLoader().lesson(id));
 
+/// The built-in library's index, by piece id as stored in the database.
+final libraryIndexProvider = FutureProvider<Map<String, LibraryEntry>>(
+  (ref) async => {for (final e in await loadLibraryIndex()) 'lib:${e.id}': e},
+);
+
 final piecesProvider = StreamProvider<List<Piece>>((ref) async* {
   final repo = ref.watch(libraryRepoProvider);
   await repo.seedBuiltIns();
+  unawaited(repo.measureImports());
   yield* repo.watchPieces();
 });
 

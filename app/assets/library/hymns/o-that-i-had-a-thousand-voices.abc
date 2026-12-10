@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Baptized_Into_Your_Name_Most_Holy-O_Dass_Ich_Tausend_Zungen_Hatte_Dretzel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O That I Had a Thousand Voices (Dretzel)
+C:Kornelius Heinrich Dretzel
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[CF] [CA] [CF] | [EG]2 [Fc] | [DB]2 [CA] | [CG] [CF]2 |
+[EG] [DG] [EG] | [FA]2 [Cc] | [Dc]2 [D=B] | [Ec]3 |
+[CF] [CA] [CF] | [EG]2 [Fc] | [DB]2 [CA] | [CG] [CF]2 |
+[EG] [DG] [EG] | [FA]2 [Cc] | [Dc]2 [D=B] | [Ec]3 |
+[CG] [=B,G] [CG] | [CA]2 [DF] | [DB-] [EB] [FA] | [EG]3 |
+[Ec] [Ec] [Fc] | [DB]2 [FA] | [FG] [EG]2 | !fermata!F3 |]
+V:LH
+[F,A,] [F,,F,] [F,A,] | [C,C]2 [A,,C] | [B,,F,]2 [F,,F,] | [C,E,] [F,,A,]2 |
+[C,G,] [=B,,G,] [C,C] | [F,C]2 [E,G,] | [F,A,]2 G, | [C,G,]3 |
+[F,A,] [F,,F,] [F,A,] | [C,C]2 [A,,C] | [B,,F,]2 [F,,F,] | [C,E,] [F,,A,]2 |
+[C,G,] [=B,,G,] [C,C] | [F,C]2 [E,G,] | [F,A,]2 G, | [C,G,]3 |
+[C,E,] [D,F,] [E,G,] | F,2 [D,A,] | [G,B,]2 [F,C] | [C,C]3 |
+[C,G,] [C,G,] [F,,A,] | [G,,B,]2 [A,,C] | [B,,D] [C,C]2 | [F,,A,]3 |]

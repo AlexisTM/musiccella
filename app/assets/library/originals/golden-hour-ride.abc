@@ -1,0 +1,24 @@
+X:1
+T:Golden Hour Ride
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=128
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+E3/2 F3/2 G A2 A2 | G B B c B c e c | A3/2 c3/2 e c2 A2 | F3 G A4 |
+E3/2 F3/2 G A2 A2 | G B B c B c e c | A3/2 c3/2 e c2 A2 | F3 G A4 |
+[DF] G [FA] d2 c [Ad]2 | [Be]3/2 f3/2 e2 d [Be] f | [fa] g [cf] c2 d [cf]2 | [fa]6 z2 |
+[Ad] B [FA] d2 c [Ad]2 | [GB]3/2 c3/2 B2 A [GB] c | [ce] d [Ac] c2 d [Ac]2 | [EA]6 z2 |
+E3/2 F3/2 G A2 c2 | B d B d e d e d | c3/2 d3/2 e c2 A2 | F8 |
+E3/2 F3/2 E A2 E2 | G A G A B A B c | d3/2 B3/2 G A2 d2 | A8 |]
+V:LH
+A,, A, A,, A, A,, A, A,, A, | E,, E, E,, E, E,, E, E,, E, | F,, F, F,, F, F,, F, F,, F, | D,, D, D,, D, D,, D, D,, D, |
+A,, A, A,, A, A,, A, A,, A, | E,, E, E,, E, E,, E, E,, E, | F,, F, F,, F, F,, F, F,, F, | D,, D, D,, D, D,, D, D,, D, |
+D,, D, D,, D, D,, D, D,, D, | E,, E, E,, E, E,, E, E,, E, | F,, F, F,, F, F,, F, F,, F, | F,, F, F,, F, F,, F, F,, F, |
+D,, D, D,, D, D,, D, D,, D, | E,, E, E,, E, E,, E, E,, E, | A,, A, A,, A, A,, A, A,, A, | A,, A, A,, A, A,, A, A,, A, |
+A,, A, A,, A, A,, A, A,, A, | E,, E, E,, E, E,, E, E,, E, | F,, F, F,, F, F,, F, F,, F, | D,, D, D,, D, D,, D, D,, D, |
+A,, A, A,, A, A,, A, A,, A, | E,, E, E,, E, E,, E, E,, E, | D,, D, D,, D, D,, D, D,, D, | [A,,A,]8 |]

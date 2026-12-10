@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/More_Love_To_Thee-More_Love_To_Thee.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:More Love to Thee
+C:William Howard Doane
+M:4/4
+L:1/4
+Q:1/4=76
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[CE]2 [DF] [CE] | [EA]3/2 [EB]/2 [Ec]2 | [Ec]2 [EB] [=DA] | [EB]3 z |
+[CE]2 [DF] [CE] | [EA]3/2 [EB]/2 [Ec]2 | [FB]2 [EA] [EG] | [EA]3 z |
+[Ad]2 [Ad] [Ad] | [Ad]3/2 [Ac]/2 [Ac]2 | [GB]2 [EB] [EB] | [EB]3/2 [EA]/2 [EA]2 |
+[DF]2 [DF] [DF] | [EA]3 z | [FB]2 [EA] [EG] | [EA]3 z |]
+V:LH
+[A,,A,]2 [A,,A,] [A,,A,] | [C,A,]3/2 [E,G,]/2 A,2 | A,2 [G,B,] [F,B,] | [E,G,]3 z |
+A,2 A, A, | [C,A,]3/2 [E,G,]/2 A,2 | [D,D]2 [E,C] [E,D] | [A,C]3 z |
+[A,F]2 [A,F] [A,F] | [A,F]3/2 [A,E]/2 [A,E]2 | [E,D]2 [E,D] [E,D] | [E,D]3/2 [A,C]/2 [A,C]2 |
+[D,A,]2 [D,A,] [D,A,] | [C,A,]3 z | [B,,D]2 [E,C] [E,B,] | [A,,C]3 z |]

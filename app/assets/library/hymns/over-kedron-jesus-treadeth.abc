@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Over_Kidron_Jesus_Treadeth-Over_Kedron_Jesus_Treadaer.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Over Kedron Jesus Treadeth
+C:Ludvig Mathias Lindeman
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[Fc] [=EB] [FA] F | [FA] [DG] [C=E] [B,C] | [A,F]3/2 [DG]/2 [CA] [EG] | [Ac] [GB] [EA]3/2 z/2 |
+[Fc] [GB] [=EA] F | [DA] [DG] [C=E] C | [DF]3/2 [DG]/2 [EA] [DG] | [Cc] [EB-]/2 [DB]/2 [CA]3/2 z/2 |
+[EB] [EB] [Ac] A | [Gd] [Ac] [GB]3/2 z/2 | [Ac] [Bc] [Bd] B | [=Ae] [Bd] [Ac]3/2 z/2 |
+[Bd] [Gc] [FB] [Gc] | [FA] [=EG] [CF] [B,D] | [B,C]3/2 [B,=E]/2 [A,F] [FA] | [Ac]2 [GB] [FA] |
+[FG-]2 [=EG]2 | [CF]4 |]
+V:LH
+[F,A,] [G,B,] [A,C] [D,A,] | [A,,C] [B,,B,] [C,G,] [C,=E,] | [D,F,]3/2 [B,,B,]/2 [F,A,] [E,B,-]/2 [D,B,]/2 | [C,E-] [E,-E]/2 [E,D]/2 [A,C]3/2 z/2 |
+[A,,C] [B,,D] [C,C] [D,A,] | [B,,D] [B,,B,] [C,G,] [C,=E,] | [C,A,]3/2 [B,,B,]/2 [A,,C] [_F,B,] | [E,A,] [E,G,] [A,,A,]3/2 z/2 |
+[E,G,] [D,G,] [C,E] [F,C] | [B,,D] [C,E-]/2 [D,E]/2 [E,E]3/2 z/2 | [A,E] [_G,E] [F,F] [G,D] | [C,E] [D,F-]/2 [E,F]/2 [F,F]3/2 z/2 |
+[B,,F] [C,=E] [D,F] [C,E] | [F,,C] [G,,B,] [A,,A,] [B,,F,] | [C,=E,]3/2 [C,G,]/2 [D,F,] [D,F,-]/2 [C,F,]/2 | [B,,D]2 [B,,D]2 |
+[C,B,]4 | [F,A,]4 |]

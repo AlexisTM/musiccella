@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lord_Be_Thy_Word_My_Rule-Eden_Feilden.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lord, Be Thy Word My Rule (Eden)
+C:Oswald Mosley Feilden
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB] | [EG] [DB] [Ee] [Ed] | [Ec]3 [FB] | [EG] E [EG] [E=A] |
+[DB]3 [EB] | [Ec] [B,e] [Dd] [Ec] | [FB-] [DB-] [EB] [FA] | [EG] [EB] [EF] [DF] |
+E3 |]
+V:LH
+[E,G,] | [E,B,] [F,A,] [G,B,] [E,G,] | A,3 [D,F,] | [E,B,] [G,B,] [C,C] [F,C] |
+[B,,B,]3 [G,B,] | A, [G,B,] [F,A,] [E,A,] | [D,F,] [B,,B,-] [C,B,] [D,B,] | [E,B,] [G,,B,] [A,,C] [B,,-B,]/2 [B,,A,]/2 |
+[E,G,]3 |]

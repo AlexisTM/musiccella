@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Churchs_One_Foundation-Aurelia.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Church's One Foundation (Aurelia)
+C:Samuel Sebastian Wesley
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[DF] | [DF] [DF] [DG] [DF] | [DF]2 [CE] D | [B,D] [DB] [DA] [CG] |
+[DF]3 [CG] | [DA] [Dd] [Fd] [Ec] | [Ec]2 [DB] [FA] | G [EA] [DF] D |
+[CE]3 [CE] | [DF] [CG] [DA] [DB] | [DB]2 [DA] [Fd] | [Fd]3/2 [Fc]/2 [FB] F |
+[EG]3 E | [DF] [DF] [DG] [DF] | [B,F]2 [B,E] [B,D] | [B,D] [B,E] [B,D] [A,C] |
+[A,D]3 |]
+V:LH
+[D,A,] | [D,A,] [D,A,] [D,B,] [D,A,] | [A,,A,]2 [G,,A,] [F,,A,] | [G,,E,] [G,,E,] [A,,F,] [A,,A,] |
+[D,A,]3 [E,A,] | [F,A,] [F,A,] [F,^A,] [F,,A,] | [G,,^A,]2 [G,,B,] [=A,,C] | [B,,D] [C,E] [D,A,] [B,,^G,] |
+[A,,A,]3 [A,,A,] | [D,A,] [E,A,] [F,A,] G, | G,2 [F,A,] [B,,B,] | [F,B,]3/2 [E,^A,]/2 [D,B,] [^D,B,] |
+[E,B,]3 [C,A,] | [D,A,] [D,A,] [D,B,] [D,A,] | [G,,A,]2 [G,,G,] [G,,G,] | [E,,G,] [E,,G,] [A,,E,] [A,,G,] |
+[D,F,]3 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lift_High_The_Cross-Crucifier.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lift High the Cross (Crucifer)
+C:Sydney Hugo Nicholson
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[CG-] [DG] [Ec-] [C-c]/2 [C-G]/2 | [CF-] [B,F-] [CF] [DG] | [C-E]3/2 [C-F]/2 [CG] [CA] | [CD-] [B,D-] [A,D] [G,D] |
+[G,E] [B,G] [Cc-] [Dc-] | [Ec] [FA] G- [FG-] | [EG] [DA-]/2 [CA]/2 [C-F]/2 [CE]/2 [B,D-]/2 [A,D]/2 | [G,C]4 |]
+[EG-] [DG] [C^F]3/2 [CE]/2 | [D^F]2 D2 | [G,E]3/2 [B,^F]/2 [B,G] [EA] | [^DB]2 [EG-] [=DG] |
+[Cc-] [Ec] [D-B] [DA] | [Dd]2 D2 | [CE]3/2 [EG]/2 [DG] [D^F] | [DG]4 ||
+V:LH
+[C,,-E,] [C,,-F,] [C,,G,-] [E,,G,] | [D,,A,] [G,,G,] [A,,F,] [B,,D,] | [C,G,-] [A,,-G,]/2 [A,,F,]/2 [G,,E,] [^F,,D,] | [G,,G,-]2 [A,,G,] [B,,F,] |
+[C,E,] [D,F,] [E,G,] [F,A,] | [G,B,] [A,C] [B,D] [A,C] | [G,B,] [F,A,-]/2 [E,A,]/2 [D,-A,]/2 [D,G,]/2 [G,,F,] | [C,-F,] [C,-D,] [C,E,]2 |]
+[E,B,]2 [A,,A,]3/2 [A,,A,]/2 | [D,A,-] [C,A,] [B,,-G,] [B,,^F,] | [C,E,]3/2 [B,,^D,]/2 E, [C,E,] | [B,,^F,]2 [E,G,]2 |
+[A,,-A,] [A,,G,] [D,^F,-] [C,F,] | [B,,-G,] [B,,A,] [B,,-G,] [B,,^F,] | [C,E,]3/2 [C,C]/2 [D,A,] [D,A,] | [G,,B,]4 ||

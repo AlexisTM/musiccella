@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lamp_of_Our_Feet-St_Agnes.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lamp of Our Feet (St. Agnes)
+C:John Bacchus Dykes
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DB] [DB] [DB] | [EA]2 [DB] | [Cc-] [Ec] [DF] | [DG]3 |
+D D D | [DB]2 [^CA] | [DA]3 | [Ec] [Ec] [DB] |
+[CA]2 [^CG] | [DF]2 [^CE] | D3 | D [DE] [CG] |
+[B,B]2 [CA] | [B,G]3 |]
+V:LH
+[G,B,] [G,B,] [B,,G,] | [C,C]2 [B,,G,] | [A,,A,]2 [D,A,] | [G,B,]3 |
+[A,C] [G,B,] [F,A,] | G,2 [E,G,] | [D,F,]3 | [A,,E,] [A,,F,] [A,,^G,] |
+[A,,A,]2 [A,,A,] | [D,A,]2 [D,G,] | [D,F,-]2 [C,F,] | [B,,G,] [C,G,] [E,G,] |
+[D,G,]2 [D,F,] | [G,,G,]3 |]

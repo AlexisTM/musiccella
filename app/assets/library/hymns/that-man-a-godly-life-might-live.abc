@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/That_Men_A_Godly_Life_Might_Live-Dies_sind_die_heilgen_zehu_Gebot.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:That Man a Godly Life Might Live (Dies sind die heilgen zehn Gebot)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+z [DG] [EG] [EG] | [DG] [EG] [DG]/2 [CA]/2 [DB] | [Ec]2 z [Ec] | [Dd] [Fd] [Ec] [EG] |
+[DA] [GB] [Gc]2 | z [Fc] [Fd] [Fd] | [Ec] [EG] [CA] [EG] | [DF]2 z [DF] |
+[A,A] [DB] [Ec]2 | [D_B] [DG] [GB]2 | [G_B]3/2 [FA]/2 [EG-] [DG] | [DG]4 |]
+V:LH
+z [G,B,] [E,B,] [C,C] | [G,B,] [C,C] [B,,G,-]/2 [A,,G,]/2 [G,,G,] | [C,G,]2 z [C,G,] | [G,B,] [D,A,] [A,C] [E,B,] |
+[F,A,] [G,D] [C,E]2 | z [F,A,] [D,A,-] [D,-A,]/2 [D,B,]/2 | [A,C] [E,B,] [F,A,] [C,C] | [D,A,]2 z [D,A,] |
+[F,D] [G,B,] [C,G,]2 | [G,,_B,] [G,,B,] [G,,D]2 | [G,D]3/2 [D,D-]/2 [E,D]/2 [F,C-]/2 [G,-C]/2 [G,-B,]/4 [G,A,]/4 | [G,,B,]4 |]

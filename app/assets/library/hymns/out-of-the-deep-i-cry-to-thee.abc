@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Out_Of_The_Deep_I_Cry_To_Thee-Aus_Tiefer_Not_Luther.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Out of the Deep I Cry to Thee (Aus tiefer Not)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EB]2 E [^GB] | [Ac] [GB]/2 [FA]/2 [EG] [^FA] | [^GB]2 [GB]2 | [Ac] [Bd] c/2- [Bc]/2 [FA] |
+[EG] [DF-]/2 [CF]/2 [B,E]2 | [EB]2 E [^GB] | [Ac] [GB]/2 [FA]/2 [EG] [^FA] | [^GB]2 [GB]2 |
+[Ac] [Bd] c/2- [Bc]/2 [FA] | [EG] [DF-]/2 [CF]/2 [B,E]2 | [EA]2 [DG] [Ec-]/2 [^Fc]/2 | [GB] A [Bd]/2 [Ac]/2 [^GB] |
+[EA]2 [Ac]2 | [GB] [Gc] [Gd-]/2 [Fd]/2 [EG] | [DB] [CA] [B,G]2 | [EG]2 [Ec] [EB-]/2 [DB]/2 |
+[CA] [CE] [D-G] [DF] | [DE-] [CE-] [B,E]2 |]
+V:LH
+[E,^G,]2 [C,A,] [B,,D] | [A,,E] [B,,D] [C,E]/2 [B,,D]/2 [A,,C] | [E,B,]2 [E,E]2 | [A,E] [G,F-]/2 [F,F]/2 [E,G] [F,C] |
+[C,-C]/2 [C,B,]/2 [D,A,] [E,^G,]2 | [E,^G,]2 [C,A,] [B,,D] | [A,,E] [B,,D] [C,E]/2 [B,,D]/2 [A,,C] | [E,B,]2 [E,E]2 |
+[A,E] [G,F-]/2 [F,F]/2 [E,G] [F,C] | [C,-C]/2 [C,B,]/2 [D,A,] [E,^G,]2 | [A,C]2 B, [A,C] | [G,D] [F,D]/2 [E,E]/2 [D,F] [E,B,] |
+[A,,C]2 [A,E]2 | [E,E] [D,E-]/2 [C,E]/2 [B,,D] [C,C] | [D,-^F,]/2 [D,G,-]/2 [D,,-D,-G,]/2 [D,,D,F,]/2 [G,,G,]2 | [C,G,]2 [A,,A,] [E,^G,] |
+[F,A,] [C,G,] [_B,,G,] [A,,A,] | [^G,,B,] [A,,A,] [E,,E,^G,]2 |]

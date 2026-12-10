@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Let_Us_Ever_Walk_With_Jesus-Lasset_Uns_Mit_Jesu_Ziehen_Boltze-Walk_With_Jesus-Let_Us_Ever_Walk_With_Jesus.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Let Us Ever Walk with Jesus (Lasset uns mit Jesu ziehen)
+C:Gabriel Gottlieb Boltze
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[DA] D [CE] [DF] | [DG] [DF] [DE] [CE] | [B,D] [CE] [DF] [DG] | [DF] [CE] D2 |
+[DA] D [CE] [DF] | [DG] [DF] [DE] [CE] | [B,D] [CE] [DF] [DG] | [DF] [CE] D2 |
+[FA] [EA] [Dd] [Ec] | [FB] [EB] [Ec] [CA] | [DB] [DA] [B,G-]/2 [CG]/2 [DF] | [CE] D [CE]2 |
+[CA] [DF] [DB] [EA] | [DG] [DF] [CE]2 | [CA] [CA] [Dd] [Ec] | [FB] [EB] [Ec] [CA] |
+[DB] [CA] [DG] [DF] | [CE] [B,D] [CE]2 | [B,D] E [DF] [DG] | [DF] [CE] D2 |]
+V:LH
+[D,F,] [F,A,] [E,G,] [D,A,] | [G,,B,] [D,A,] [A,,A,] [A,,A,] | [B,,F,] [A,,A,] [D,A,] [G,,A,] | [A,,A,] [A,,A,] [D,F,]2 |
+[D,F,] [F,A,] [E,G,] [D,A,] | [G,,B,] [D,A,] [A,,A,] [A,,A,] | [B,,F,] [A,,A,] [D,A,] [G,,B,] | [A,,A,] [A,,A,] [D,F,]2 |
+[D,A,] [C,A,] [B,,F,] [C,A,] | [D,A,] [E,^G,] [A,,A,] [A,,E,] | [G,,G,] [D,F,] [E,G,] [F,A,-]/2 [D,A,]/2 | [A,,A,] [B,,F,] [A,,A,]2 |
+[A,,E,] [B,,D,-]/2 [A,,D,]/2 [G,,G,] [A,,C] | [B,,B,] [D,A,] [A,,A,]2 | [A,,E,] [F,,F,] [B,,F,] [C,A,] | [D,A,] [E,^G,] [A,,A,] [A,,E,] |
+[G,,G,] [A,,E,] [B,,B,] [D,A,] | [A,,A,] [B,,F,] [A,,A,]2 | [B,,F,] [C,A,] [D,A,] [G,,B,] | [A,,A,] [A,,A,] [D,F,]2 |]

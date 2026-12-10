@@ -1,0 +1,24 @@
+X:1
+T:Midnight Drive
+C:Musiccella
+M:4/4
+L:1/16
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Am
+V:RH
+z2 e2 e d c d- d2 c2 A4 | z2 c2 c d e f- f2 e2 c4 | z2 g2 g f e d- d2 e2 c4 | B2 d2 B2 G2- G8 |
+z2 e2 e d c d- d2 c2 A4 | z2 c2 c d e f- f2 e2 c4 | z2 g2 g a g e- e2 d2 c4 | d4 B4 G4 ^G4 |
+[aa']4 [aa']2 [gg']2- [gg']2 [ee']2 [ff']4 | [gg']4 [dd']2 [ee']2- [ee']2 [dd']2 [Bb]4 | [ee']4 [gg']2 [bb']2- [bb']2 [aa']2 [gg']4 | [aa']8 z4 [ee']2 [gg']2 |
+[aa']4 [aa']2 [gg']2- [gg']2 [ee']2 [ff']4 | [gg']4 [dd']2 [ee']2- [ee']2 [ff']2 [gg']4 | [^g^g']4 [bb']2 [ee']2- [ee']2 [^g^g']2 [bb']4 | [aa']12 z4 |
+a e c e a e c e a e c e a e c e | a f c f a f c f a f c f a f c f | g e c e g e c e g e c e g e c e | g d B d g d B d g d B d g d B d |
+[Ace]16 |]
+V:LH
+A,,2 E,2 A,2 C2 A,2 E,2 A,2 E,2 | F,,2 C,2 F,2 A,2 F,2 C,2 F,2 C,2 | C,2 G,2 C2 E2 C2 G,2 C2 G,2 | G,,2 D,2 G,2 B,2 G,2 D,2 G,2 D,2 |
+A,,2 E,2 A,2 C2 A,2 E,2 A,2 E,2 | F,,2 C,2 F,2 A,2 F,2 C,2 F,2 C,2 | C,2 G,2 C2 E2 C2 G,2 C2 G,2 | G,,2 D,2 G,2 B,2 G,2 D,2 G,2 D,2 |
+[F,,,F,,]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 | [G,,,G,,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 | [E,,,E,,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 | [A,,,A,,]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 |
+[F,,,F,,]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 [F,A,C]2 | [G,,,G,,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 [D,G,B,]2 | [E,,,E,,]2 [E,^G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 [E,G,B,]2 | [A,,,A,,]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 |
+A,,,2 A,,2 A,,,2 A,,2 A,,,2 A,,2 A,,,2 A,,2 | F,,,2 F,,2 F,,,2 F,,2 F,,,2 F,,2 F,,,2 F,,2 | C,,2 C,2 C,,2 C,2 C,,2 C,2 C,,2 C,2 | G,,,2 G,,2 G,,,2 G,,2 G,,,2 G,,2 G,,,2 G,,2 |
+[A,,,E,A,C]16 |]

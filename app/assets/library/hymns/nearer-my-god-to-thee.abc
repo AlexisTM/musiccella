@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Nearer_My_God_To_Thee-Bethany.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Nearer, My God, to Thee (Bethany)
+C:Lowell Mason
+M:6/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DB]3 [CA]2 [B,G] | [EG]2 [CE] [CE]3 | D3 [DG]2 [DB] | [D-A-]3 [DA]2 z |
+[DB]3 [CA]2 [B,G] | [EG]2 [CE] [CE]3 | [B,D]2 [DG] [DF]2 [DA] | [D-G-]3 [DG]2 z |
+[Gd]3 [Ge]2 [Gd] | [Gd]2 [GB] [Gd]3 | [Gd]3 [Ge]2 [Gd] | [Dd]2 [DB] [DA]3 |
+[DB]3 [CA]2 [B,G] | [EG]2 [CE] [CE]3 | [B,D]2 [DG] [DF]2 [DA] | [D-G-]3 [DG]2 z |]
+V:LH
+G,3 [D,F,]2 [E,G,] | [C,C]2 [C,G,] [C,G,]3 | [G,,B,]3 [B,,G,]2 [G,,G,] | [D,-F,-]3 [D,F,]2 z |
+G,3 [D,F,]2 [E,G,] | [C,C]2 [C,G,] [C,G,]3 | [D,-G,]2 [D,B,] [D,A,]2 [D,C] | [G,,-B,-]3 [G,,B,]2 z |
+[G,B,]3 [G,C]2 [G,B,] | [G,B,]2 G, [G,B,]3 | [G,B,]3 [C,C]2 [G,B,] | [F,A,]2 G, [D,F,]3 |
+G,3 [D,F,]2 [E,G,] | [C,C]2 [E,G,] [C,G,]3 | [D,-G,]2 [D,B,] [D,A,]2 [D,C] | [G,,-B,-]3 [G,,B,]2 z |]

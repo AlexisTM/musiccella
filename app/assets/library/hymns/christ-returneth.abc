@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Christ_Returneth-Christ_Returneth.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Christ Returneth
+C:James McGranahan
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+D | [DF] [DE] D | [DA]2 [DB]3/4 [DA]/4 | [DF] [DE] D |
+[M:4/4] [DF] [CE] z [CE] | [M:3/4] [DF] [DF] [EA] | [Fd]3/2 [Ge]/2 [Fd] | [Ec] [^Gd] [GB] |
+[M:4/4] [AB] A z [GA] | [M:3/4] [FA] [GB] [Gc] | [Fd]2 [Ec]3/4 [Fd]/4 | [Ge]3/2 [Fd]/2 [Ge] |
+[Af] [Fd] [Ad]3/4 [Ad]/4 | [Bd]3/2 [Ac]/2 [GB] | [F-A] [Fd] [Gc] | [Fd]3 ||
+[FA]2 [DF] | [DF] [CG] [DA] | [DB]2 [DB] | [Gd]2 [Gd]3/4 [Gd]/4 |
+[Bd] [Ac] [GB] | [FA]2 [Ec]3/4 [Ec]/4 | [Fd] [Fd] [Gc]3/4 [Gc]/4 | [Fd] [Fd] [Ae]3/4 [Ae]/4 |
+[Af] [Fd] [Gc] | [Fd]2 [DF]3/4 [DF]/4 | [DA] [EG] [CE] | D2 |]
+V:LH
+[D,F,] | [D,A,] [D,G,] [D,F,] | [D,F,]2 [D,G,]3/4 [D,F,]/4 | [D,A,] [D,G,] [D,F,] |
+[M:4/4] [A,,A,] [A,,A,] z [A,,A,] | [M:3/4] [D,A,] [D,A,] [C,A,] | [B,,B,]3/2 [C,A,]/2 [D,A,] | [E,A,] [E,B,] [E,D] |
+[M:4/4] [A,,D] [A,,C] z [A,,C] | [M:3/4] [A,D] [G,D] [E,A,] | [D,A,]2 [E,A,]3/4 [D,A,]/4 | [A,,C]3/2 [A,,D]/2 [A,,C] |
+[D,D] [D,D] [F,D]3/4 [F,D]/4 | [G,D]3/2 [G,D]/2 [G,D] | [A,-D] A, [A,,A,] | [D,A,]3 ||
+[D,D]2 [D,A,] | [D,A,] [E,A,] [F,A,] | [G,D]2 [G,D] | [G,B,]2 [G,B,]3/4 [G,B,]/4 |
+[G,B,] [G,C] [G,D] | [D,D]2 A,3/4 A,/4 | [D,A,] [D,A,] [A,,A,]3/4 [A,,A,]/4 | [D,A,] [D,A,] [A,C]3/4 [A,C]/4 |
+[D,D] [D,A,] [A,,A,] | [D,A,]2 [D,A,]3/4 [D,A,]/4 | [A,,F,] [A,,A,] [A,,G,] | [D,F,]2 |]

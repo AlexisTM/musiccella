@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Praise_My_Soul_The_King_Of_Heaven-Praise_My_Soul-Lauda_Anima.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Praise, My Soul, the King of Heaven (Lauda Anima)
+C:John Goss
+M:2/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB] [EB] | [DB] [DB] | [Ee] [Bd] | [Bc-] [Ac] |
+[GB]2 | [EA] [EG] | [Ec] [DB] | [EG] [FA] |
+[DF]2 | [DG] [FG] | [EG] [DG] | [Cc] [CB] |
+[EB] [E=A] | [DB] [Ec] | [Fd] [Ee] | [EG] [E=A] |
+[DB]2 | [E-e] [Ed-]/2 [Ed]/2 | [Ec] [DB] | [Ee] [Fd-]/2 [Gd]/2 |
+[Ac] [AB] | [Gc] [FB] | [EA] [CF] | [B,E] [B,D] |
+[B,E]2 |]
+V:LH
+[E,G,] [E,G,] | [F,A,] [F,A,] | [G,B,] [G,B,] | [A,-C] [A,D] |
+[E,E]2 | [C,A,] [E,B,] | [A,,A,] [B,,F,] | [C,E,] [F,,C] |
+[B,,-B,] [B,,A,] | [=B,,G,] [_B,,D,] | [C,E,] [D,F,] | [E,G,] [=E,C] |
+[F,C] [^F,C] | [G,B,] [F,=A,] | B, [G,B,] | [E,C] [F,C] |
+[B,,B,]2 | [G,B,]3/2 [G,,B,]/2 | [A,,A,] [B,,A,] | [C,-G,] [C,F,]/2 [C,E,]/2 |
+[D,F,] [D,B,] | [E,E] [F,D-]/2 [G,D]/2 | [A,C] [A,,A,] | [B,,G,] [B,,-F,]/2 [B,,A,]/2 |
+[E,G,]2 |]

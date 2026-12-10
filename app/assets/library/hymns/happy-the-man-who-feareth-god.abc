@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Happy_The_Man_Who_Feareth_God-Wo_Gott_Zum_Haus_1524.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Happy the Man Who Feareth God (Wo Gott zum Haus, 1524)
+C:Johann Walter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+D- D [EA] [FA] | [DF] [FA] [G-B]/2 [Gd-]/2 [A-d]/2 [Ac]/2 | [Fd]2 z [Ad] | [GB] [FA] [GB] [EA] |
+[EG]/2 [D-F]/2 [DE-]/2 [CE]/2 D2 | z [FA] [FA] [EG] | [DF-]3/4 [CF]/4 [B,E]/2 [EB-]/2 [D-B]/2 [DA]/2 [EG] | [A,F]2 z/2 [GB]/2 [Ad-] |
+[A-d]/2 [Ac]/2 [G-B] [Ge] [Fd]/2 [G-e-]/2 | [Ge]/2 [F-d]/4 [F-c]/4 [FB]/2 [EB]/2 [CA]2 |]
+V:LH
+[D,A,]2 [A,,C] [D,D] | [D,A,] [D,D-] [G,D]/2 [B,D]/2 [A,E] | [D,D]2 z [D,F] | [G,D] [D,D] [G,,D] [A,,=C] |
+[=C,^C]/2 [D,A,]/2 [A,,A,] [D,A,]2 | z [D,D] [D,D] [E,B,] | [B,,B,] [E,G,] [G,-B,]/4 [G,C]/4 [F,D]/2 [E,-D]/2 [E,C]/2 | [D,D]2 z/2 [G,D]/2 [D,F] |
+[A,E] [E,E-]/2 [F,E-]/2 [G,E]/2 [A,-D]/4 [A,C]/4 B,/2 [E,B,]/2 | [C,A,-]/2 [D,A,-]/2 [E,A,]/2 [E,^G,]/2 [A,,A,]2 |]

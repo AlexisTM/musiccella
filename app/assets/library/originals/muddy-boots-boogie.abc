@@ -1,0 +1,24 @@
+X:1
+T:Muddy Boots Boogie
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 E2 _B2 c2 | _B2 c2 _B4 | G2 E2 _B2 c2 | _B2 c2 _B4 |
+c2 A2 _e2 F2 | _e2 F2 _e4 | G2 E2 _B2 c2 | _B2 c2 _B4 |
+G2 F2 G2 B2 | A2 A2 c4 | _B2 c2 _B2 G2 | B2 G2 G4 |
+E2 G F _B2 c2 | _B4 c2 _B2 | E2 G F _B2 c2 | _B4 c2 _B2 |
+A2 c _B _e2 f2 | _e4 f2 _e2 | E2 G F _B2 c2 | _B4 c2 _B2 |
+G2 F G F2 G2 | A4 c2 A2 | _B2 c _B c2 _B2 | c8 |]
+V:LH
+C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, |
+F,, A,, C, D, _E, D, C, A,, | F,, A,, C, D, _E, D, C, A,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, |
+G,, B,, D, E, F, E, D, B,, | F,, A,, C, D, _E, D, C, A,, | C,, E,, G,, A,, _B,, A,, G,, E,, | G,, B,, D, E, F, E, D, B,, |
+C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, |
+F,, A,, C, D, _E, D, C, A,, | F,, A,, C, D, _E, D, C, A,, | C,, E,, G,, A,, _B,, A,, G,, E,, | C,, E,, G,, A,, _B,, A,, G,, E,, |
+G,, B,, D, E, F, E, D, B,, | F,, A,, C, D, _E, D, C, A,, | C,, E,, G,, A,, _B,, A,, G,, E,, | [C,,C,]8 |]

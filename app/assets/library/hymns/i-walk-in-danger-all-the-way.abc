@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/I_Walk_In_Danger_All_The_Way-Der_Lieben_Sonne_Lich_Und_Pracht-Ristad.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:I Walk in Danger All the Way (Ristad)
+C:Traditional, Freylinghausen
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[A,C] | [A,F] [CA] [DG] [DB-]/2 [EB]/2 | [FA] [DF] [CE] [Fc] | [EB] [FA] [GB] [Gc] |
+[GA-] [FA] [EG] C | [DF] [FA] [FG] [FB] | [EA] [DF] [^CE] [=Cc] | [DB] [_EA] [DB] [Cc] |
+[CA-]3/2 [DA]/2 [EG] [EG] | [DG] [^FA] [GB-]/2 [EB]/2 [=FA] | [EG]2 z [Gc] | [Fc] [Fd] [Gc] [EB] |
+[FA]2 z [CA] | [CD] [=B,D] [CG] [CF-]/2 [DF]/2 | [CE] [=B,D] C [Fc] | [Fc] [FB] [GB] [FA] |
+[FG] [EG] !fermata![CF] |]
+V:LH
+F, | [D,F,] [C,E,] [B,,D,] [G,,-G,]/2 [G,,B,]/2 | [A,,C] [=B,,G,] [C,G,] [A,C] | [G,C] [F,C] [F,D] [E,G,] |
+[F,-A,]3/2 [F,=B,]/2 [C,C] [E,G,] | [D,A,] [C,C] [B,,D] [G,,D] | [A,,^C] [D,A,] [A,,A,] [A,,F,] | [B,,F,] [C,F,] [D,F,] [E,G,] |
+[F,-A,]3/2 [F,=B,]/2 [C,C] [C,C] | [B,,D] [A,,C] [G,,D] [A,,C-]/2 [=B,,C]/2 | [C,C]2 z [E,G,] | [F,A,] [D,B,] [E,G,] [C,C] |
+[F,C]2 z F, | [F,A,] [F,G,] [E,G,] [A,,A,-]/2 [=B,,A,]/2 | [C,G,] [G,,F,] [C,E,] [A,,C] | [B,,D] [D,D] [E,C] [F,C] |
+[C,C] [C,B,] [F,A,] |]

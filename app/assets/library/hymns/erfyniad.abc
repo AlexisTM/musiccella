@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Lords_Prayer-Erfyniad.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "Music and Setting: public domain per CCEH. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Erfyniad
+C:Traditional Welsh
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bb
+V:RH
+[DG]2 [EB] [Ec] | [Dd-] [G-d] [Gc-] [^Fc] | [GB] [EA] [DG] [D^F] | [DG]2 [DA]2 |
+[DB] G [^FA]2 | [Gd]2 [Gc] [Gc] | [GB]2 [^FA]2 | G4 |
+[DA]2 [DB] [Fc] | [Fd]2 [Fc]2 | [FB] [EG] [Gc] [GB] | [^FA]2 D2 |
+[DG] [D^F-]/2 [CF]/2 [B,G]2 | [Ec]2 [DB] [EA] | [D-G]2 [D^F-] [CF] | [B,G]4 |]
+V:LH
+[G,B,]2 [E,G,] [C,-G,]/2 [C,A,]/2 | [B,,B,]2 [A,,C]2 | [B,,D] [C,C] [D,B,] [D,A,] | [G,,B,]2 [D,^F,]2 |
+G, [E,B,] [D,D]2 | [B,,D]2 [C,E] [A,,E] | [B,,D-]3/2 [C,D]/2 [D,-D] [D,C] | [G,,B,]4 |
+[D,^F,]2 G, [=F,A,] | B,2 [F,A,-]3/2 [E,A,]/2 | [D,B,] [E,B,] [C,E] [G,,D] | [D,D]2 [B,D]3/2 [A,C]/2 |
+[G,B,] [D,A,] [E,G,]2 | [A,,-G,]3/2 [A,,^F,]/2 [B,,G,] [C,C] | [D,B,]2 [D,A,]2 | [G,,G,]4 |]

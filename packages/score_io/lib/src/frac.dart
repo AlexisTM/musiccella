@@ -148,6 +148,16 @@ List<NotatedDuration> splitQuarters(Frac q, {TupletRatio? tuplet}) {
   return out;
 }
 
+/// [ticks] as written values that add up exactly: plain ones when they can, else
+/// triplets (a gap of two thirds of a beat, say), else plain ones for what fits.
+List<NotatedDuration> exactValues(int ticks, int ppq) {
+  int sum(List<NotatedDuration> ds) => ds.fold(0, (s, d) => s + d.ticks(ppq));
+  final plain = splitTicks(ticks, ppq);
+  if (sum(plain) == ticks) return plain;
+  final triplets = splitQuarters(Frac(ticks, ppq), tuplet: TupletRatio.triplet);
+  return sum(triplets) == ticks ? triplets : plain;
+}
+
 const noteValueNames = {
   'breve': NoteValue.breve,
   'whole': NoteValue.whole,

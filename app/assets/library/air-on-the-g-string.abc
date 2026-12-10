@@ -1,0 +1,24 @@
+X:1
+% Typeset by jeff covey for the Mutopia Project (Mutopia-2008/10/28-242). Copyright © 2008 jeff covey.
+% Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=242
+% Changes: First violin and continuo of all 18 bars transcribed to ABC for Musiccella as right and left hand; second violin and viola parts, the repeats, dynamics and articulation left out. These changes are shared under the same licence.
+T:Air on the G String
+C:Johann Sebastian Bach
+M:4/4
+L:1/16
+Q:1/4=52
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+f16- | f2 b g e d c d c4 A4 | a8- a f =c B e ^d a g | g8- g e B A d c g f | f6 ^g a d2 d/2e/2 f- f e e d |
+c B B/2c/2 d- d2 c B A8 | c4- c d/2c/2B/2c/2 A a6 =c2 | B2 b2- b a g f g4- g/2f/2e/2d/2 c B | ^A B c2- c d e2- e f g2- g2 f2 | e d c B c d/2e/2 d2 B8 |
+d4- d f e d b4- b2 a ^g | e a A2 B3 c/2d/2 c3 B A4 | d6 f e e6 g f | f6 a g g8 | A4- A c e g g e f2- f2- f g/2a/2 |
+d4- d f a =c' b6 d2 | c e g4 B2 A2 e f/2g/2- g f2 e | d/2c/2 B2 c d2 c d d8 |]
+V:LH
+D,2 D2 C2 C,2 B,,2 B,2 A,2 A,,2 | G,,2 G,2 ^G,2 ^G,,2 A,,2 A,2 =G,2 =G,,2 | F,,2 F,2 E,2 E,,2 ^D,,2 ^D,2 B,,2 B,2 | E,,2 E,2 D,2 D,,2 C,,2 C,2 A,,2 A,2 | D,2 D2 C2 C,2 B,,2 B,2 ^G,2 E,2 |
+A,2 D,2 E,2 E,,2 A,,8 | A,,2 A,2 G,2 G,,2 F,,2 F,2 E,2 E,,2 | ^D,,2 ^D,2 F,2 B,,2 E,2 E2 =D2 =D,2 | C,2 C2 B,2 B,,2 ^A,,2 B,,2 C,2 ^A,,2 | B,,2 G,2 E,2 F,2 B,,2 B,2 A,2 A,,2 |
+^G,,2 ^G,2 F,2 F,,2 E,,2 E,2 D,2 D,,2 | C,,2 C,2 D,2 E,2 A,,2 A,2 G,2 G,,2 | F,,2 F,2 G,2 G,,2 ^G,,2 ^G,2 A,2 A,,2 | ^A,,2 ^A,2 B,2 B,,2 E,2 E2 D2 D,2 | C,2 C2 A,2 C2 D2 D,2 =C,2 =C2 |
+B,2 B,,2 A,,2 A,2 G,2 G,,2 F,,2 F,2 | E,2 E,,2 D,,2 D,2 C,2 A,,2 D,2 G,2 | A,2 G,2 A,2 A,,2 D,,8 |]

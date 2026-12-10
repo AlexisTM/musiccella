@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Apostle_Looked_And_Heard_A_Voice-London-Addisons.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "music and setting public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:London (Addison's)
+C:John Sheeles
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DG] | [GB] [GB] A [Fd] | [D-c]/2 [DB]/2 [D-A]/2 [DG]/2 [DA] D | [D-G]/2 [DA]/2 [GB] A [D-G]/2 [DF]/2 |
+[B,G] [^C-F]/2 [CE]/2 [DF] [DA] | [DB] [Ge] A [Fd] | [EG-]/2 [DG]/2 [^C-A]/2 [CG]/2 [DF] [DA] | [DB] [G^c] [Ad] [EG] |
+[DF] [^CE] D D | [DA] [^CA] [DF] [A,-E]/2 [A,D]/2 | [DG] [DA] [DB] [GB] | [Ad] [Fd] [G-c]/2 [GB]/2 [D-A]/2 [DG]/2 |
+[Gc] [Gd] [Ge] [Gd] | [Ge] [F-d]/2 [Fc]/2 [Fd] G | [Ec] [F-B]/2 [FA]/2 [GB] [DG] | [EA] [DG] [DF] G |
+[Ac] [GB] !fermata![FA] [Gd-]/2 [Fd]/2 | [Ee-]/2 [Fe]/2 [Gd] [DF-]/2 [CF]/2 [B,G]/2 [CA]/2 | [DB] [C-A]/2 [CG]/2 !fermata![B,G] |]
+V:LH
+[G,B,] | [G,D] [G,D] [F,D] [D,A,] | G, [G,,B,] [D,F,] [C,F,] | [B,,G,] [G,D] [F,D] [D,A,] |
+[E,G,] [A,,A,] [D,A,] [F,D] | [G,D] [E,-C]/2 [E,B,]/2 [F,A,] [D,-B,]/2 [D,A,]/2 | [E,-G,]/2 [E,B,]/2 [A,,A,] [D,A,] [F,A,] | G, [E,E] [F,D] [G,B,] |
+A, [A,,-A,]/2 [A,,G,]/2 [D,F,] [G,B,] | [F,A,] [E,G,] [D,A,] [C,F,] | [B,,G,] [D,F,] G, [G,D] | [F,D] [D,D] [G,-E]/2 [G,D]/2 [=F,B,] |
+[E,C] [G,B,] [C,C] [G,B,] | C [A,C] B, [E,B,] | A, [D,D] [G,D] [B,D] | C [B,D] [A,C] [G,B,] |
+[F,D] [G,D] [D,D] [B,,-B,]/2 [B,,A,]/2 | [C,-G,]/2 [C,A,]/2 [B,,B,-]/2 [C,B,]/2 [D,A,] [E,G,] | [D,G,] [D,F,] [G,,G,] |]

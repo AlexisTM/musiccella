@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Beautiful_Savior-Crusaders_Hymn.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Fairest Lord Jesus (Crusader's Hymn)
+C:Traditional Silesian
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[B,E]2 [CE] [CE] | [CF] [B,D] [B,E]2 | [EG]2 [EG] [=EG] | [FA] [DF] [EG]2 |
+[EB]2 [E-e] [Ec] | [EB]2 [FA] [EG] | [EA-] [DA] [EG]2 | [DF]4 |
+[EB]2 [Ec] [EB] | [=E-B] [EG] [FA]2 | [FA]2 [GB] [FA] | [FA] [DF] [EG]2 |
+[EG]2 [EG] [EG] | [EB]3 [EA] | [EG]2 [DF]2 | [B,E]4 |]
+V:LH
+[E,G,]2 [C,G,] [C,G,] | [A,,A,] [B,,F,] [E,G,]2 | [E,B,-] [D,B,] [C,C] [B,,C] | [A,,C] [B,,B,] [E,B,]2 |
+[E,G,]2 [A,,C] [C,A,] | [E,G,]2 [E,B,]2 | [F,A,]2 [E,B,]2 | [B,,B,-]2 B,- [A,B,] |
+[G,B,]2 A, [G,B,] | [C,C]2 [F,C]2 | [B,,D]2 [B,,B,] [B,,C] | [B,,-D] [B,,B,] [E,B,]2 |
+[E,B,]2 [D,B,] [C,C] | [G,,-B,] [G,,-C] [G,,_D] [A,,C] | [B,,B,-] [A,,B,] [B,,-B,] [B,,A,] | [E,G,]4 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/In_Peace_And_Joy_I_Now_Depart-Mit_Fried_Und_Freud_ich_Far_Dahin.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:In Peace and Joy I Now Depart (Mit Fried und Freud)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[A,D]2 [A,A] [DA] | [B,G] [B,d] [Ec] [EB] | [CA]2 [Ec]2 | [FA] [Gc] [FB-]/4 [GB]/4 A/2- [AB-]/2 [^GB]/2 |
+A z/2 [FA]/2 [Gc-] [G-c]/2 [GB]/2 | [Gc] [FA]/2 [D-G] [DF]/2 [^CE] | D2 [FA]3/2 [EG]/2 | [DF-]/2 [CF]/2 [B,D] C2 |
+[C-A]3/2 [CG]/2 [DF] [Cc-] | [D-c]/2 [D-_B]/2 [DA] [D-G]/2 [DF]/2 [DG] | [^CA] z/2 [B,G]/2 [DF-]/2 [=C-F]/2 [CD-]/2 [B,D]/2 | [A,C-]/2 [G,C]/2 [DF] [^CE]/2 D/2- [DE-]/2 [CE]/2 |
+[A,D]4 |]
+V:LH
+[D,F,]2 [^C,E,] [D,F,] | [E,G,] [B,,G,-] [C,-G,]/2 [C,A,-]/2 [E,-A,]/2 [E,^G,]/2 | [A,,A,]2 [A,C]2 | [F,C] [C,E] [D,D-]/2 [E,D]/2 [E,B,] |
+[A,C] z/2 [D,D]/2 [C,E]3/2 [G,D]/2 | [E,C-] [F,C]/2 [G,B,] [D,A,-]/2 A,/2 [A,,A,]/2 | [D,A,]2 [D,A,-]3/2 [E,A,]/2 | [F,A,] G, [C,E,] z |
+F,/2- [F,-G,]/2 [F,A,-]/2 [E,A,-]/2 [D,A,] [A,,A,] | [G,,D,] [D,F,] [_B,,G,] [B,,D,] | [A,,E,] z/2 [E,G,]/2 [F,A,] G, | [C,E,] [D,A,] [A,,A,]/2 [_B,,F,]/2 [A,,-A,]/2 [A,,G,]/2 |
+[D,^F,]4 |]

@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Immortal_Invisible_God_Only_Wise-St_Denio.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Immortal, Invisible, God Only Wise (St. Denio)
+C:Traditional Welsh
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[B,G] | [CE] C [EA] | [DF] D [B,G] | [DB] [DB] [DA-]/2 [CA]/2 |
+[B,G]2 [DG] | [CE] C [EA] | [DF] D [B,G] | [DB] [DB] [DA-]/2 [CA]/2 |
+[B,G]2 [DG] | [GB] [GB] [Ad] | [GB] [DG] [B,G] | [DB] [DB] [Dd] |
+[DA]2 [DB] | [CG] [CE] [EA] | [DF] D [B,G] | [DB] [DB] [DA-]/2 [CA]/2 |
+[B,G]2 |]
+V:LH
+[G,,G,] | [C,G,] [C,E,] [A,,C] | [D,A,] [D,F,] [E,G,] | [D,G,] [B,,G,] [D,F,] |
+[G,,G,]2 [B,,G,] | [C,G,] [C,E,] [A,,C] | [D,A,] [D,F,] [E,G,] | [D,G,] [B,,G,] [D,F,] |
+[G,,G,]2 [G,B,] | [E,E] [E,E] [F,D] | [G,D] [B,,G,] [E,G,] | [B,,F,] [G,,B,] [B,,B,] |
+[D,-G,] [D,F,] [G,,G,] | [C,E,] [C,G,] [A,,C] | [D,A,] [D,F,] [E,G,] | [D,G,] [B,,G,] [D,F,] |
+[G,,G,]2 |]

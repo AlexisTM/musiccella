@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_People_That_in_Darkness_Sat-Lobt_Gott_Ihr_Christen_Allzugleich.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The People That in Darkness Sat (Lobt Gott, ihr Christen)
+C:Nikolaus Herman
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F | [Fc] [Gc] [Fc] [Fc] | [Fd] [E-c]/2 [EB]/2 [FA] [FA] | [FB] [Gc] [Ad] [Gd] |
+[Ec]3 [Ec] | [Fc] [Gc] [Fc] [CA] | [Fc] [D-B]/2 [DA]/2 [EG] [Ec] | [CA] F [FG] [EG] |
+F2 [FA]2 | [Cc] [DF] [DG] [EG] | [CF]3 |]
+V:LH
+[F,A,] | [F,A,] [E,G,] [F,A,] [A,,C] | [B,,B,] [G,B,] [F,C] [F,C] | [D,D] [E,C] [F,C] [G,=B,] |
+[C,C]3 [C,G,] | [F,A,] [E,C] [F,A,] [F,,A,] | [A,,F,] [B,,F,] [C,C] [C,G,] | [F,A,] [A,,C] [B,,D] [C,C] |
+[F,,A,]2 [F,C]2 | [E,G,] [D,A,] [B,,B,] [C,G,] | [F,,A,]3 |]

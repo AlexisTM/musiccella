@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/A_Child_of_The_King-Binghamton.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:A Child of the King (Binghamton)
+C:John Bunnell Sumner
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EG] | [EB]3/2 [E=A]/2 [EB] | [EG]2 [EG] | [EG]3/2 [E^F]/2 [EG] |
+[B,E]2 E | [DF]3/2 [DF]/2 [DF] | [DF] [EG] [FA] | [FA] [EG] [DF] |
+[EG]2 [EG] | [GB]3/2 [^F=A]/2 [GB] | [EG] [EG] [EG] | [EA]3/2 [EA]/2 [EA] |
+[Ec]2 [Ec]/2 [Ec]/2 | [EB]3/2 [EB]/2 [EB] | [EG]2 E/2 [EF]/2 | [EG] [DG]3/2 [B,F]/2 |
+[B,E]2 [B,E]3/4 [EG]/4 | [GB]3/2 [^F=A]/2 [GB] | [EG]2 [EG] | [EG]3/2 [E^F]/2 [EG] |
+[GB]2 [GB] | [Ge]3/2 [Bd]/2 [Ac] | [GB]/2 [EG]3/2 !fermata![Ec]/2 [FA]/2 | [EG] [DG]3/2 [B,F]/2 |
+[B,E]2 |]
+V:LH
+[E,B,] | [E,G,]3/2 [E,^F,]/2 [E,G,] | [E,B,]2 [E,B,] | [E,B,]3/2 [E,=A,]/2 [E,B,] |
+[E,G,]2 [G,B,] | [A,B,]3/2 [A,B,]/2 [A,B,] | [A,B,] [G,B,] [F,B,] | [B,,B,] [B,,B,] [B,,B,] |
+[E,B,]2 [E,B,] | [E,E]3/2 [E,E]/2 [E,E] | [E,B,] [E,B,] [E,_D] | [A,C]3/2 [A,C]/2 [A,C] |
+[A,,A,]2 [A,,A,]/2 [A,,A,]/2 | [E,G,]3/2 [E,G,]/2 [E,G,] | [E,B,]2 [C,=A,]/2 [C,A,]/2 | [B,,B,] [B,,B,]3/2 [B,,A,]/2 |
+[E,G,]2 [E,G,]3/4 [E,B,]/4 | [E,E]3/2 [E,E]/2 [E,E] | [E,B,]2 [E,B,] | [E,B,]3/2 [E,=A,]/2 [E,B,] |
+[E,E]2 [E,B,] | [E,B,]3/2 [E,C]/2 [E,D] | [E,E]/2 [E,B,]3/2 [A,C]/2 [F,C]/2 | B, [B,,B,]3/2 [B,,A,]/2 |
+[E,G,]2 |]

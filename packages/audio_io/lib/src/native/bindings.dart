@@ -98,6 +98,9 @@ external void aiEngineSetGain(Pointer<AiEngine> e, double gain);
 @Native<Void Function(Pointer<AiEngine>, Float)>(symbol: 'ai_engine_set_reverb', isLeaf: true)
 external void aiEngineSetReverb(Pointer<AiEngine> e, double wet);
 
+@Native<Void Function(Pointer<AiEngine>, Float)>(symbol: 'ai_engine_set_click_volume', isLeaf: true)
+external void aiEngineSetClickVolume(Pointer<AiEngine> e, double volume);
+
 @Native<Void Function(Pointer<AiEngine>, Int32, Float)>(symbol: 'ai_engine_set_loopback', isLeaf: true)
 external void aiEngineSetLoopback(Pointer<AiEngine> e, int delayFrames, double gain);
 

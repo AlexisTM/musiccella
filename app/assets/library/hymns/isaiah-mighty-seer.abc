@@ -1,0 +1,40 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Isaiah_Mighty_Seer_In_Days_Of_Old-Jesaia_Dem_Propheten_das_Geschah.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Isaiah, Mighty Seer (Jesaia dem Propheten)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB]2 [DB] [B,G] | [CE] [B,G] [FB] [EB] | [Ec] [Ec] !fermata![EB]2 | [GB]2 [GB] [FA] |
+[DB] [CE] [FA] [EG] | [EF] [DF] !fermata!E2 | [GB]2 [GB] [FB] | [Ae] [Ae] [Ge] [GB] |
+[Ac] [FB] !fermata![EG]2 | [EG]2 [CA] [FB] | [EG] [CA] [EG] [B,E] | [CF] [B,F] !fermata![B,E]2 |
+[CE]2 [DG] F | [EG] [E=A] [FB] [FB] | [EG] [E=A] !fermata![DB]2 | [Ge]2 [Ae] [Fd] |
+[Ec] [FB] [GB] [FA] | [EB] [EA] !fermata![EG]2 | [DF]2 [EG] [CA] | [GB] [FB] [Ac] [EB] |
+[Cc] [Fd] !fermata![Ge]2 | [GB]2 [GB] [EA] | [B,G] [FA] [FB] [CE] | [B,G] [DF] !fermata![CE]2 |
+[EG]2 [FA] [GB] | [Ac] [GB] [FB] [Gc] | [Bd] [=Ac] !fermata!B2 | [Ge]2 [Bd] [Ac] |
+[Af] [Bf] [Bd] B | [Ac] [Fd] !fermata![Ge]2 | [Ge]2 [Gd] [Ec] | [EB] [Ec] [Dd] [GB] |
+[FA] [DB] !fermata![EG]2 | [Ge]2 [Gd] [Ec] | [EB] [Ec] [Dd] [GB] | [FA] [DB] !fermata![EG]2 |
+[Ge]2 [Gd] [Ec] | [EB] [Ec] [Dd] [GB] | [FA] [DB] !fermata![EG]2 | [Ec]2 [EB] [EA] |
+[DB] [CE] [FA] [EG] | [EF] [DF] !fermata!E2 | [CE]2 [DB] [FB] | [EG] [CA] [DB] [Gc] |
+[F-c] [FB-]/2 [EB]/2 !fermata![DB]2 | [EB]2 [EA] [EG] | [CA] [DF] [EG] [CF] | [B,E] [B,D] !fermata![B,E]2 |]
+V:LH
+[E,G,]2 [B,,F,] E, | [C,G,] E, [D,F,] [E,G,] | [A,,A,] [A,,A,] [E,G,]2 | [G,D]2 [E,E] [F,C] |
+[B,,B,] [C,G,] [D,F,] [E,B,] | [A,,C] [B,,B,] [E,G,]2 | [E,E]2 [G,D] [B,D] | [A,C] [A,,C] [C,C] [E,B,] |
+[A,,E] [B,,D] [C,C]2 | [E,B,]2 [F,A,] [D,F,] | [E,B,] [F,A,] [C,C] [E,G,] | [A,,E,] [B,,D,] [E,G,]2 |
+[C,C]2 [G,B,] [D,B,] | [E,B,] [C,C] [B,,D] [D,B,] | [E,B,] [C,C] [B,,F,]2 | [B,,C]2 [A,,C] [B,,B,] |
+[C,G,] [D,B,] [E,E] [F,C] | [G,B,] [A,C] [E,B,]2 | [B,,B,]2 [E,B,] [F,F] | [G,E] [B,D] [A,E] [G,B,] |
+[A,E] B, [E,B,]2 | [E,E]2 [E,E] [A,,C] | [E,E] [F,C] [B,,D] [C,G,] | E, [B,,B,] [C,G,]2 |
+[C,C]2 [F,C] [E,E] | [A,,E] [E,E] [D,B,] [C,E] | [B,,F-] [F,-F]/2 [F,E]/2 [B,,D]2 | [C,C]2 [G,B,] [A,E] |
+[F,F] [B,,D] [B,F] [G,E] | [A,E] B, [E,B,]2 | [C,C]2 [G,=B,] [A,C] | [E,G,] [C,A,] [B,,B,] [E,G,] |
+[F,C] [B,,B,] [E,B,]2 | [C,C]2 [G,=B,] [A,C] | [E,G,] [C,A,] [B,,B,] [E,G,] | [F,C] [B,,B,] [E,B,]2 |
+[C,C]2 [G,=B,] [A,C] | [E,G,] [C,A,] [B,,B,] [E,G,] | [F,C] [B,,B,] [E,B,]2 | [A,,A,]2 [E,G,] [C,A,] |
+[B,,F,] [C,A,] [_D,_D] [E,B,] | [A,,C] [B,,B,] [E,G,]2 | [C,G,]2 [B,,B,] [D,B,] | [E,B,] [F,A,] [D,F,] [E,G,] |
+[F,=A,] [B,,B,] [B,,F,]2 | [E,G,]2 [A,,C] [E,B,] | [F,A,] [F,A,] [E,B,] [A,,A,] | [B,,G,] [B,,F,] [E,G,]2 |]

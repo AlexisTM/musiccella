@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/On_Jordans_Bank_The_Baptists_Cry-Puer_Nobis_Nascitur.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Puer Nobis Nascitur
+C:Michael Praetorius
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[A,D] | [B,D]2 [CE] | [DF]2 [DG] | [DF]2 [A,E] |
+[F,D]2 [B,D] | [DA-] [GA] [FA] | [E-A] [EB] [Ec] | [Fd]2 [Gd] |
+[Fd]2 [EA] | [Dd-] [Fd] [Ed] | [Ec]2 [DA] | [B,B]2 [DB] |
+[DA]2 [B,G] | [EA]2 [DF] | [CE]2 [DF] | [B,D]2 [A,C] |
+!fermata![A,D]2 |]
+V:LH
+[D,F,] | [B,,F,]2 [A,,A,] | [D,A,-] [C,A,] [B,,D,] | [A,,A,] [G,,B,] [A,,C] |
+[D,D]2 [G,D] | [F,D-] [E,D] [D,A,] | [C,A,]2 [A,,A,] | [D,A,]2 [D,B,] |
+[D,A,]2 [C,A,] | [B,,B,-] [A,,B,] [^G,,B,] | [A,,-A,] [A,,G,] [D,F,] | [G,,G,]2 [B,,G,] |
+[D,F,]2 [E,G,] | [C,E,]2 [D,A,] | [A,,A,-] [G,,A,] [F,,A,] | [G,,-G,] [G,,F,] [A,,E,] |
+[D,F,]2 |]

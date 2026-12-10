@@ -16,6 +16,7 @@ import '../curriculum/course.dart';
 import '../data/library_repository.dart';
 import '../data/repositories.dart';
 import '../platform/device_info.dart';
+import '../state/metronome.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import '../theme.dart';
@@ -180,7 +181,6 @@ class SessionController extends ChangeNotifier {
         final merged = _withAccompaniment(score, playId, accompanyIds);
         final roles = score.part(playId).roles.where((r) => r != unassignedRole).toList();
         final saved = await _ref.read(presetRepoProvider).lastUsed(r.pieceId);
-        final savedTempo = double.tryParse(await _ref.read(databaseProvider).setting(_tempoKey(r.pieceId)) ?? '');
         final cfg =
             saved ??
             (phone
@@ -196,7 +196,6 @@ class SessionController extends ChangeNotifier {
           step: const StepOptions(),
           requested: cfg,
           skills: [for (final role in roles) 'role:$role'],
-          tempoScale: savedTempo == null ? 1.0 : Transport.clampScale(savedTempo),
         );
       case final DrillRequest r:
         final cfg = phone ? SessionConfig.defaults.copyWith(fallingNotes: false) : SessionConfig.defaults;
@@ -215,8 +214,6 @@ class SessionController extends ChangeNotifier {
   }
 
   static const _silentAbc = 'X:1\nT:Rest\nM:4/4\nL:1/4\nK:C\nz4|\n';
-
-  static String _tempoKey(String pieceId) => 'tempo:$pieceId';
 
   /// Other parts set to "hear" ride along in the played part under one role,
   /// so the session schedules them with the accompaniment.
@@ -263,7 +260,15 @@ class SessionController extends ChangeNotifier {
 
   /// Resolves the requested switches for the current hardware and screen.
   Future<void> resolve() async {
-    final r = ConfigResolver.resolve(requested, await capabilities(), layoutClass, mode);
+    // The metronome is one setting for the whole app, not per piece.
+    final on = (await _ref.read(metronomeProvider.future)).on;
+    final sounding = {...requested.sounding}..remove(Sounding.metronome);
+    final r = ConfigResolver.resolve(
+      requested.copyWith(sounding: {...sounding, if (on) Sounding.metronome}),
+      await capabilities(),
+      layoutClass,
+      mode,
+    );
     config = r.config;
     issues = r.issues;
     mode = config.mode;
@@ -426,9 +431,8 @@ class SessionController extends ChangeNotifier {
         noteColours.value = {...noteColours.value, verdict.note: c};
       case WrongNote(:final pitch):
         if (pitch != null) _flash[pitch] = (FeedbackColours.wrong, DateTime.now());
-      case TempoChanged(:final scale, :final reason):
+      case TempoChanged(:final scale):
         tempoScale = scale;
-        if (reason == TempoChangeReason.trainer) _rememberTempo();
         notifyListeners();
       case GroupSatisfied():
       case GroupRevealed():
@@ -573,7 +577,6 @@ class SessionController extends ChangeNotifier {
   void setTempoScale(double v) {
     tempoScale = Transport.clampScale(v);
     session?.setTempoScale(tempoScale);
-    _rememberTempo();
     notifyListeners();
   }
 
@@ -581,12 +584,6 @@ class SessionController extends ChangeNotifier {
   void nudgeTempo(int steps) => setTempoScale(((tempoScale / tempoStep).round() + steps) * tempoStep);
 
   void resetTempo() => setTempoScale(targetTempo);
-
-  void _rememberTempo() {
-    final req = request;
-    if (req is! PieceRequest) return;
-    unawaited(_ref.read(databaseProvider).putSetting(_tempoKey(req.pieceId), '$tempoScale'));
-  }
 
   /// Runs [t] on the A-B loop; the session moves the tempo and reports it back.
   void setSpeedTrainer(SpeedTrainer? t) {

@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/All_Praise_to_Jesus_Hallowed_Name-Gelobet_Seist_Du.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:All Praise to Thee, Eternal Lord (Gelobet seist du)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[DG] | [EG] [EG] [CA] [EG] | [Ec] [Gd-]/2 [Fd]/2 [Ec]2 | [GB] [Gd] [Ge] [^Fd] |
+[DB] [^FA] !fermata!G [EG] | [Gc] [GB] [Gd] [^FA] | [EG] [^CE] !fermata!D D | [^CA] [EA] [DA] [Dd] |
+[Ec] [DA] [B,G]/2 [CA]/2 [DB] | !fermata![DA] [B,G] [DG] [EG] | !fermata![EG] z2 |]
+V:LH
+[G,B,] | [E,B,] [C,C] [F,A,] [E,B,] | [A,C] [G,B,] [C,C]2 | [G,D] [G,B,] [C,C] [D,A,] |
+[G,B,] [D,-D]/2 [D,C]/2 [G,B,] [C,C] | [E,C] [G,D] [B,,D] [D,D] | [E,B,] [A,,A,] [D,^F,] [D,F,] | [A,,E,] [^C,-A,]/2 [C,G,]/2 [D,^F,] [B,,G,] |
+[C,G,] [D,^F,] [E,G,-] [B,,G,-]/2 [C,G,]/2 | [D,^F,] [E,G,] [B,,G,] [C,-G,]/2 [C,A,]/2 | [G,B,] z2 |]

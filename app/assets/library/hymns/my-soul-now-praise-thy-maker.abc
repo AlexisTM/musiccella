@@ -1,0 +1,40 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/My_Soul_Now_Praise_Thy_Maker-Non_Lob_Mein_Seel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:My Soul, Now Praise Thy Maker (Nun lob, mein Seel)
+C:Johann Kugelmann
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+E | [EG]2 [DF] | [CE]2 [B,D] | [B,G]2 [EA] |
+[^DB]2 [EB] | [EB]2 [DB] | [EB]2 [EA] | [DG-] [EG] [DF] |
+!fermata![DG]2 E | [EG]2 [DF] | [CE]2 [B,D] | [B,G]2 [EA] |
+[^DB]2 [EB] | [EB]2 [DB] | [EB]2 [EA] | [DG-] [EG] [DF] |
+!fermata![DG]2 [DG] | [EG]2 [GB] | [FA]2 [FB] | [E-G] [EF-] [^DF] |
+E2 E | [EA]2 [EA] | [D-F] [DG] [^CE] | !fermata!D2 D |
+[DG]2 [B,G] | [EA]2 [DA] | [DB]3 | [EG]2 [DG] |
+[Cc]2 [Ec] | [EB]2 [EB] | !fermata![^CA]2 [DA] | [DB]2 [DB] |
+[Ec]2 [Gc] | [=Fd]3 | [EG]2 [GB] | [FA]2 D |
+[D-F] [DE-] [^CE] | !fermata!D2 D | [B,G]2 [^CG] | [DF]2 E |
+[DA-]2 [^CA] | [DA]2 [DB] | [Ec]2 [DB] | [B,G] [DB] [DA] |
+!fermata![DG]2 |]
+V:LH
+[E,B,] | [E,B,]2 [B,,B,] | [C,G,]2 [D,F,] | [E,G,]2 [C,E,] |
+[B,,F,]2 [E,G,] | [E,G,]2 [B,,F,] | [E,G,]2 [A,,C] | [B,,B,] [C,A,-] [D,A,] |
+[G,,B,]2 [E,B,] | [E,B,]2 [B,,B,] | [C,G,]2 [D,F,] | [E,G,]2 [C,E,] |
+[B,,F,]2 [E,G,] | [E,G,]2 [B,,F,] | [E,G,]2 [A,,C] | [B,,B,] [C,A,-] [D,A,] |
+[G,,B,]2 [G,B,] | [C,C]2 [G,,D] | [D,D]2 [B,,D] | [E,B,-] [B,,B,]2 |
+[E,,^G,]2 [E,G,] | [^C,A,]2 [C,A,] | [D,A,] [G,,B,] [A,,A,] | [D,F,]2 [D,F,] |
+[B,,G,]2 [E,G,] | [C,G,]2 [D,F,] | [G,,G,]3 | [C,G,]2 [B,,G,] |
+[A,,D,]2 A, | [E,A,]2 [E,,^G,] | [A,,A,]2 [D,F,] | [G,,G,]2 G, |
+[C,G,]2 [E,C] | [D,-B,]3/2 [D,-A,]/2 [D,B,] | [C,C]2 [G,,D] | [D,D]2 [B,,F,] |
+[F,,A,-] [A,,-A,] [A,,A,] | [D,F,]2 [B,,F,] | [E,G,]2 E, | [D,A,]2 [^C,A,] |
+[D,F,]2 [A,,E,] | [D,F,]2 [G,,A,] | [C,G,] [A,,F,] [B,,G,] | [E,G,-] [B,,G,] [D,F,] |
+[G,,B,]2 |]

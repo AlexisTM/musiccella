@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Faith_Of_Our_Fathers-St_Catherine.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Faith of Our Fathers (St. Catherine)
+C:Henri Frederick Hemy
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DB] [DA] [DG] | [D-G] [DF] [DG] | [E-A] E [DF] | [DG]3 |
+[EG] [DF] [CE] | [B,D]2 [DG] | [^C-G] [CF] [CG] | [DA]3 |
+[DB] [DA] [DG] | [DG] [CF] [B,G] | [E-A] E [CF] | [B,G]3 |
+[EG] [DF] [CE] | [B,D-] D [DB] | [E-A] [EB] [FA] | G3 |
+[Gc] [Gc] [Gc] | [GB]2 [GB] | [FA]2 [FA] | [GB]3 |
+[B,B] [CA] [DG] | [CE]2 [B,G] | [DA]2 [CA] | [B,G]3 |]
+V:LH
+[G,D] [G,C] [G,B,] | [G,B,] [A,C] [G,B,] | [C,A,]2 [D,C] | [G,,B,]3 |
+[C,G,] [C,G,] [E,G,] | G,2 [G,,B,] | [A,,E,]2 [A,,G,] | [D,F,]3 |
+[G,D] [G,C] [G,B,] | [D,-B,] [D,A,] [E,G,] | [C,C]2 [D,A,] | [E,G,]3 |
+[C,G,] [C,G,] [C,G,] | [D,-G,] [D,B,] [D,D] | [D,^C]2 [D,=C] | [G,B,]3 |
+[C,E] [C,E] [C,E] | [G,D]2 [G,D] | [D,D]2 [D,D] | [G,D]3 |
+[G,,G,] [A,,G,] [B,,G,] | [C,G,]2 [E,G,] | [D,G,]2 [D,F,] | [G,,G,]3 |]

@@ -1,0 +1,20 @@
+X:1
+T:Carol of the Bells
+C:Mykola Leontovych
+M:3/4
+L:1/8
+Q:1/4=168
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Gm
+V:RH
+B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | B2 A B G2 |
+[Gd]2 c [Gd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Gd]2 c [Gd] [DB]2 | [Fd]2 c [Fd] [DB]2 | [Fd]2 c [Fd] [DB]2 |
+g2 g f e d | f2 f e d c | e2 e d c B | d2 d c B A | D E ^F G A B | c B A2 G2 | D E ^F G A B | c B A2 G2 |
+[Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | [Bd]2 [Ac] [Bd] [GB]2 | B2 A B G2 | B2 A B G2 | B2 A B G2 | [DG]6 |]
+V:LH
+z6 | z6 | G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, | D,,A,,^F, A,,F,A,, |
+G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, | G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, |
+E,,B,,G, B,,G,B,, | D,,A,,F, A,,F,A,, | C,,G,,E, G,,E,G,, | B,,,F,,D, F,,D,F,, | D,,A,,^F, A,,C,A,, | D,,A,,^F, G,,D,G, | D,,A,,^F, A,,C,A,, | D,,A,,^F, G,,D,G, |
+G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, C,G,C, | D,,A,,^F, A,,F,A,, | G,,D,G, D,G,D, | F,,D,F, D,F,D, | E,,C,G, D,,A,,^F, | [G,,,D,,G,,]6 |]

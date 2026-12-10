@@ -1,0 +1,24 @@
+X:1
+T:The Long Voyage
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=92
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Dm
+V:RH
+[A,DF]3 A [DFA]4 | [DFB]4 [FBd]2 [Bdf]2 | [FAc]3 d [FAc]4 | [CEG]8 |
+[A,DF]3 A [DFA]4 | [DFB]4 [FBd]2 [Bdf]2 | [FAc]3 d [FAc]4 | [CEG]8 |
+[B,DF]3 G [FBd]2 [DFB]2 | [EGc]2 [ceg]2 [Gce]4 | [FAd]3 e [FAd]2 [Adf]2 | [dfa]8 |
+[Bdf]3 e [FBd]2 [DFB]2 | [EGc]2 [Gce]2 [EGc]4 | [EA^c]3 d [A^ce]2 [A^ce]2 | [^cea]8 |
+[FAd]3 c [DFA]4 | [DFB]3 c [FBd]2 [Bdf]2 | [FAc]3 d [FAc]4 | [EGc]8 |
+[DGB]3 G [DGB]4 | [FBd]3 B [FBd]2 [DFB]2 | [EA^c]3 d [EA^c]4 | [FAd]8 |]
+V:LH
+[D,,A,,D,]3 [D,,A,,D,]3 [D,,D,]2 | [B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [F,,C,F,]3 [F,,C,F,]3 [F,,F,]2 | [C,G,C]3 [C,G,C]3 [C,C]2 |
+[D,,A,,D,]3 [D,,A,,D,]3 [D,,D,]2 | [B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [F,,C,F,]3 [F,,C,F,]3 [F,,F,]2 | [C,G,C]3 [C,G,C]3 [C,C]2 |
+[B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [C,G,C]3 [C,G,C]3 [C,C]2 | [D,,A,,D,]3 [D,,A,,D,]3 [D,,D,]2 | [D,,A,,D,]3 [D,,A,,D,]3 [D,,D,]2 |
+[B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [C,G,C]3 [C,G,C]3 [C,C]2 | [A,,E,A,]3 [A,,E,A,]3 [A,,A,]2 | [A,,E,A,]3 [A,,E,A,]3 [A,,A,]2 |
+[D,,A,,D,]3 [D,,A,,D,]3 [D,,D,]2 | [B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [F,,C,F,]3 [F,,C,F,]3 [F,,F,]2 | [C,G,C]3 [C,G,C]3 [C,C]2 |
+[G,,D,G,]3 [G,,D,G,]3 [G,,G,]2 | [B,,F,B,]3 [B,,F,B,]3 [B,,B,]2 | [A,,E,A,]3 [A,,E,A,]3 [A,,A,]2 | [D,,D,]8 |]

@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Evening_and_Morning-Die_Guldne_Sonne-Franconia_Ebeling-Philippi.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Evening and Morning (Die güldne Sonne)
+C:Johann Georg Ebeling
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[Fc] [Fc] [Fd] | [F-c]3/2 [FB]/2 [FA] | [Fc] [FB] [EG] | [F-A]3/2 [FG]/2 [CF] |
+[CA] [DB] [Fc] | [Fd]2 [Dd] | [CG] [CA] [DB] | [Cc]2 [Cc] |
+F [DF] [CG] | [CA]3/2 [DB]/2 [Fc] | [DG] [CF] [CE] | [CF]3 |
+[Fc] [Fc] [FB] | [FA] [FA] [EG] | [DF]3/2 [CE]/2 [=B,D] | [CE] C2 |
+[CF] [DF] [EG] | [FA] [FA] [EG] | [FA] [FA] [G=B] | [Ec] [Ec]2 |
+[CA] [DF] [EG] | [FA]3/2 [FB]/2 [Fc] | [DG] [CF] [CE] | [CF]3 |]
+V:LH
+[F,A,] [F,A,] [B,,B,] | [F,-A,]3/2 [F,B,]/2 [F,C] | [A,,C] [B,,D] [C,C] | [F,-C]3/2 [F,B,]/2 [F,A,] |
+F, [B,,F,] [A,,F,] | [B,,B,]2 [B,,F,] | [C,E,] [C,F,] [B,,F,] | [A,,F,]2 [A,,F,] |
+[D,A,] [D,A,] [E,G,] | F,3/2 [B,,F,]/2 [A,,F,] | [B,,B,] [C,A,] [C,G,] | [F,,A,]3 |
+[F,A,] [F,A,] [B,,D] | [F,C] [F,C] [C,C] | [F,A,]3/2 G,/2 [G,,G,] | [C,G,] [C,E,]2 |
+[A,,F,] [D,A,] [C,C] | [F,C] [D,D] [G,B,] | [F,C] [D,D] [G,D] | [C,C] [C,G,]2 |
+[F,A,] [D,A,] [C,C] | [F,C]3/2 [D,D]/2 [A,,C] | [B,,B,] [C,A,] [C,G,] | [F,,A,]3 |]

@@ -191,6 +191,15 @@ void main() {
 
         await show(const LibraryScreen());
         await shoot(t, '$form-library');
+
+        await show(const PieceListScreen(category: LibraryCategory.romantic));
+        await shoot(t, '$form-library-list');
+        await t.enterText(find.byKey(const Key('librarySearch')), 'chopin prelude');
+        await settle(t);
+        await shoot(t, '$form-library-search');
+        await t.tap(find.byTooltip('About this score').first);
+        await settle(t);
+        await shoot(t, '$form-score-info');
       }
       // Leave the player and its timers behind before the next form factor.
       await t.pumpWidget(const SizedBox());

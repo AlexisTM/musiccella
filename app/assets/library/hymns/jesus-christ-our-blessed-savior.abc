@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Christ_Our_Blessed_Savior-Jesus_Christus_Unser_Heiland_Der_Von_Uns_1524.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus Christ, Our Blessed Savior (Jesus Christus, unser Heiland)
+C:Johann Walter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[A,D]2 [^CA]2 | [D-A]3/2 [DG]/2 [^CA] [A,D] | [DF]2 [D-F]2 | [D-F]2 [DE-] [^CE] |
+[A,D]2 z2 | [DF] [DF] [DF] [CF] | [DG]2 [EG]2 | [FA]3/2 [EG]/2 [DF] [^CE] |
+[A,D]4 | [DF] [DF] [CF] [DF] | [DG]2 [EG]2 | [FA]3/2 [EG]/2 [DF]2 |
+[Cc] [Fd] [E-c]/2 [EB]/2 [CA] | [DF]2 [EG]2 | [FA]3/2 [EG]/2 [DF] [^CE] | [A,D]4 |]
+V:LH
+[D,F,]2 [A,,E,]2 | [D,F,] [_B,,D,] [A,,E,] [D,F,] | [D,A,]2 [D,A,]2 | [A,,A,]4 |
+[D,F,]2 z2 | [D,A,] [D,A,] [_B,,_B,] [A,,C] | [G,,_B,]2 [C,C]2 | [F,C-]3/2 [C,C]/2 [D,A,-] [A,,A,] |
+[D,F,]4 | [D,A,] [D,A,] [F,A,] [D,A,] | [G,_B,]2 [C,C]2 | [F,C-]3/2 [C,C]/2 [D,A,]2 |
+[F,A,] [_B,,_B,] [C,G,] F, | [D,A,]2 [C,C]2 | [F,C-]3/2 [C,C]/2 [D,A,-] [A,,A,] | [D,F,]4 |]

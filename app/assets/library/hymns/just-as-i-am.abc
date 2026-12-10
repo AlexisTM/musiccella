@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Just_As_I_Am_Without_One_Plea-Woodworth.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Just As I Am (Woodworth)
+C:William Batchelder Bradbury
+M:6/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+D/2- [DE]/2 | [DF]2 [DF] [FA]3/2 [EG]/2 [DF] | [CE]3/2 [DF]/2 [EG] [DF]2 [FA] | [E-A] E [DF] [EG]2 [GB] |
+[GB]2 [FA] [DF]2 D/2- [DE]/2 | [DF]2 [DF] [FA]3/2 [EG]/2 [DF] | [GB]2 [GB] [G-d]3/2 [Gc]/2 [GB] | [FA]2 [FA] [FA]3/2 [EG]/2 [DF] |
+[CE]3 [CA]3 | [D-F-]4 [DF] |]
+V:LH
+[D,-F,]/2 [D,G,]/2 | [D,A,]2 [D,A,] [D,A,]2 [D,A,] | [A,,A,]2 [A,,A,] [D,A,]2 [D,D] | [A,C]2 A, A,2 [A,,C] |
+[D,D]2 [D,D] [D,A,]2 [D,-F,]/2 [D,G,]/2 | [D,A,]2 [D,A,] [D,A,-]3/2 [E,A,]/2 [F,D] | [G,D]2 [G,D] [G,-B,]3/2 [G,C]/2 [G,D] | [D,D]2 [D,D] [D,A,]2 [D,A,] |
+A,3 [A,,A,]3 | [D,-A,-]4 [D,A,] |]

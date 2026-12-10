@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Come_Thou_Fount-Nettleton.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Come, Thou Fount of Every Blessing (Nettleton)
+C:Asahel Nettleton
+M:3/4
+L:1/4
+Q:1/4=90
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EG]/2 [DF]/2 | E E [EG]/2 [EB]/2 | [DF] [DF] [EG]/2 [EB]/2 | [Ec] [EB] [EG]/2 [DF]/2 |
+E2 [EG]/2 [DF]/2 | E E [EG]/2 [EB]/2 | [DF] [DF] [EG]/2 [EB]/2 | [Ec] [EB] [EG]/2 [DF]/2 |
+E2 [EB]/2 [A-c]/4 [Ad]/4 | [Ge] [Bd] [Ac]/2 [GB]/2 | [E-c]/2 [EB]/2 [EG] [GB]/2 [F-c]/4 [Fd]/4 | [Ee] [Bd] [Ac]/2 [FB]/2 |
+[Ge]2 [EG]/2 [DF]/2 | E E [EG]/2 [EB]/2 | [DF] [DF] [EG]/2 [EB]/2 | [Ec] [EB] [EG]/2 [DF]/2 |
+E2 |]
+V:LH
+[E,B,]/2 [E,A,]/2 | [E,G,] [E,G,] [E,B,]/2 [G,,B,]/2 | [B,,B,] [B,,B,] [E,B,]/2 [E,G,]/2 | A, [E,G,] [B,,B,]/2 [B,,A,]/2 |
+[E,G,]2 [E,B,]/2 [E,A,]/2 | [E,G,] [E,G,] [E,B,]/2 [G,,B,]/2 | [B,,B,] [B,,B,] [E,B,]/2 [E,G,]/2 | A, [E,G,] [B,,B,]/2 [B,,A,]/2 |
+[E,G,]2 [G,B,]/2 [F,A,]/2 | [E,B,] [E,G,] [E,A,]/2 [E,B,]/2 | A,/2 [G,B,]/2 [E,B,] [E,B,]/2 [D,F,]/2 | [C,G,] [G,B,] [A,E]/2 [B,D]/2 |
+[E,E]2 [E,B,]/2 [E,A,]/2 | [E,G,] [E,G,] [E,B,]/2 [G,,B,]/2 | [B,,B,] [B,,B,] [E,B,]/2 [E,G,]/2 | A, [E,G,] [B,,B,]/2 [B,,A,]/2 |
+[E,G,]2 |]

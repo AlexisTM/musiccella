@@ -1,0 +1,16 @@
+X:1
+T:Joy to the World
+C:Lowell Mason
+M:2/4
+L:1/8
+Q:1/4=84
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+d2 c>B | A3 G | F2 E2 | D3 A | B3 B | c3 c | d3 d | d c B A | A>G F d |
+d c B A | A>G F F | F F F F/G/ | A3 G/F/ | E E E E/F/ | G3 F/E/ | D d2 B | A>G F G | F2 E2 | D4 |]
+V:LH
+D,A,F,A, | D,A,G,A, | A,,G,A,,G, | D,A,F,A, | G,DB,D | A,,E,A,E, | D,A,F,A, | D,A,G,A, | D,A,F,A, |
+D,A,G,A, | D,A,F,A, | D,A,F,A, | D,A,F,A, | A,,E,A,E, | A,,E,A,E, | D,A,G,B, | D,A,F,A, | A,,E,A,G, | [D,,A,,D,]4 |]

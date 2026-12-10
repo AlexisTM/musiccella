@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Shall_Reign-Duke_Street.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus Shall Reign (Duke Street)
+C:John Hatton
+M:2/2
+L:1/2
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[B,E] [EG]/2 [DA]/2 | [EB] [Ec]/2 [Ad]/2 | [Ge] [Fd]/2 [Ec]/2 | [DB]2 |
+[EB] [EB]/2 [EB]/2 | [Ec] [EB] | [EA-]/2 [DA]/2 [EG] | [DF]2 |
+[EG] [EG]/2 [DF]/2 | E/2- [EG]/2 [E-B]/2 [Ee]/2 | [E-c]/2 [EB]/2 [DA]/2 [EG]/2 | [DF]2 |
+[EB] [Ec]/2 [Ad]/2 | [Ge-]3/4 [Fe-]/4 [Ee]/2 [FA]/2 | [EG] [DF] | E2 |]
+V:LH
+[E,G,] [E,B,]/2 [F,B,]/2 | [G,B,] A,/2 [F,B,]/2 | [E,B,] [F,-B,]/2 [F,=A,]/2 | [B,,B,]2 |
+[E,G,] [E,G,]/2 [G,B,]/2 | A, [G,B,] | [F,-C]/2 [F,B,]/2 [E,B,] | [B,,B,]2 |
+[E,B,] [E,B,]/2 [B,,A,]/2 | [E,-G,]/2 [E,B,]/2 [G,B,] | A,/2 [G,B,]/2 [F,B,-]/2 [E,B,]/2 | [B,,B,]2 |
+[G,-B,]/2 [G,E]/2 [A,E]/2 [F,B,]/2 | [E,B,-]3/4 [F,B,-]/4 [G,B,]/2 [A,C]/2 | B, [B,,-B,]/2 [B,,A,]/2 | [E,G,]2 |]

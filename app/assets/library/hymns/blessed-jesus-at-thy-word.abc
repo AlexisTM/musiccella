@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Blessed_Jesus_At_Thy_Word-Liebster_Jesu_wir_Sind_Hier.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Blessed Jesus, at Thy Word (Liebster Jesu)
+C:Johann Rudolph Ahle
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DB] [DG] [DA] [Fd] | [DB] [EG] [FA]2 | [DG] [DG] [EG] [DG] | [FA] [G-B] [GA-] [FA] |
+G4 | [DB] [DG] [DA] [Fd] | [DB] [EG] [FA]2 | [DG] [DG] [EG] [DG] |
+[FA] [G-B] [GA-] [FA] | G4 | D D [^CE] [DF] | [DG] [EA] [DF] D |
+[DG] [B,G] [DA] [DB] | [Ec] [DB] [DA]2 | [B,G]4 |]
+V:LH
+G, [G,B,] [F,A,] [D,A,] | G, [E,B,] [D,D]2 | [B,,G,] [G,,B,] [C,C] [B,,G,] | [A,,C] [G,,D] [D,D]2 |
+[G,,B,]4 | G, [G,B,] [F,A,] [D,A,] | G, [E,B,] [D,D]2 | [B,,G,] [G,,B,] [C,C] [B,,G,] |
+[A,,C] [G,,D] [D,D]2 | [G,,B,]4 | [G,B,] [F,A,] [E,G,] [D,A,] | [B,,B,] [^C,A,] [D,A,] [D,F,] |
+[B,,G,] [E,G,] [D,F,] [G,,G,] | [C,G,] [G,,G,-] [D,-G,] [D,F,] | [G,,G,]4 |]

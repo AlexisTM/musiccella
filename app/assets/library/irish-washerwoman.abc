@@ -1,0 +1,16 @@
+X:1
+T:The Irish Washerwoman
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=116
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+|: B G G D G G | B G B d c B | c A A E A A | c A c e d c | B G G D G G | B G B d c B | c B c A d c | B G G G3 :|
+|: B G G D G G | B G B B A G | A F F D F F | A F A A G F | E G G D G G | C G G B, G G | c B c A d c | B G G G3 :|
+V:LH
+|: G,,2 [B,,D,] D,,2 [B,,D,] | G,,2 [B,,D,] D,,2 [B,,D,] | A,,2 [C,E,] E,,2 [C,E,] | D,,2 [C,F,] A,,,2 [C,F,] | G,,2 [B,,D,] D,,2 [B,,D,] | G,,2 [B,,D,] D,,2 [B,,D,] | A,,2 [C,E,] D,,2 [C,F,] | G,,[B,,D,][B,,D,] G,,3 :|
+|: G,,2 [B,,D,] D,,2 [B,,D,] | G,,2 [B,,D,] D,,2 [B,,D,] | D,,2 [A,,C,] A,,,2 [A,,C,] | D,,2 [A,,C,] A,,,2 [A,,C,] | C,,2 [E,,G,,] B,,,2 [D,,G,,] | C,,2 [E,,G,,] G,,,2 [D,,G,,] | A,,2 [C,E,] D,,2 [C,F,] | G,,[B,,D,][B,,D,] G,,3 :|

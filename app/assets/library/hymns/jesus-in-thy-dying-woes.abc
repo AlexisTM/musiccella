@@ -1,0 +1,20 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_In_Thy_Dying_Woes-Words_On_The_Cross_The_Litany.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus, in Thy Dying Woes (Litany)
+C:William Henry Monk
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[DF] [DF] [DG] [DF] | [^CE]3/2 D/2 D2 | D [DF] [^CE] D | [EG] [DF] [^CE]2 |
+[CE] [EA] [Cc] [FA] | [Ec] [GB] [FA]2 | [CA] [^CA] [DA] [DF] | [DE-] [^CE] D2 |]
+V:LH
+[D,A,] [D,A,] [G,,B,] [D,A,] | [A,,G,]3/2 [D,F,]/2 [D,F,]2 | [F,A,] [D,A,] [G,A,] [F,A,] | [^C,A,] [D,A,] [A,,A,]2 |
+A, [A,C] [E,G,] [F,A,] | [C,G,] [E,C] [F,C]2 | [F,A,] [E,G,] [D,F,] [D,A,] | [G,,B,] [A,,A,] [D,F,]2 |]

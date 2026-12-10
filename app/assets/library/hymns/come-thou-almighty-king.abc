@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/God_Whose_Almighty_Word-Italian_Hymn.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Come, Thou Almighty King (Italian Hymn)
+C:Felice de Giardini
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[Gd] [DB] [DG] | [EA] [DG] [DF] | [DG]3 | [DG] [DA] [GB] |
+[F-c]/2 [Fd]/2 [Ac] [GB] | [FA]3 | d B G | D3 |
+[FA] [GB] [Ac] | [GB]3/2 [FA]/2 G | [FA] [GB] [Ac] | [GB]3/2 [FA]/2 G |
+G B d | [Gd]3/2 [Ge]/2 [Gd] | [Ac] [GB] [FA] | G3 |]
+V:LH
+[G,B,] [G,D] [B,,D] | [C,C] [D,B,] [D,A,] | [G,,B,]3 | [G,B,] [F,D] [G,D] |
+[A,D-] [F,D] [G,D] | [D,D]3 | D B, G, | D,3 |
+[D,D] [D,D] [D,D] | [G,D]3/2 [G,C]/2 [G,B,] | [D,D] [D,D] [D,D] | [G,D]3/2 [G,C]/2 [G,B,] |
+G, B, D | [G,B,]3/2 [G,C]/2 [G,B,] | [C,E] [D,D] [D,C] | [G,,G,B,]3 |]

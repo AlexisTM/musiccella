@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Now_Praise_We_Christ_The_Holy_One-Christum_Wir_Sollen_Loben_Schon.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Now Praise We Christ, the Holy One (Christum wir sollen loben schon)
+C:Traditional, Erfurt Enchiridion
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[A,D]2 [DF] [EG] | [D-A] D/2- [CD]/2 [B,G-]/2 [CG]/2 [DF] | [^CE]2 z [EG] | [FA] [Ac] [Gc] [GB] |
+[FA] [GB] [Gc]2 | z [EG] [EA] [Fc] | [Gc] [GB] [EA] [E^G] | [CA]2 z D |
+[FA] [FA] [Ec] [CA] | [E-G]/2 [EA]/2 [DF] [CE-] [B,E-]/2 [A,E]/2 | [B,E]4 |]
+V:LH
+[D,F,]2 [D,A,] [C,C] | [F,A,] [G,-B,]/2 [G,A,]/2 [E,G,] [D,A,] | A,2 z [E,B,] | [D,D] [A,E] [CE] [G,D] |
+[D,D] [G,D] [C,E]2 | z C [A,C] [F,A,] | [C,E] [G,D] [A,C] [E,B,] | A,2 z [G,B,] |
+[F,C] [D,D] [C,G,] [F,A,] | [E,B,]/2 [C,C]/2 [D,A,-] [E,-A,] [E,-^G,]/2 [E,^F,]/2 | [E,^G,]4 |]

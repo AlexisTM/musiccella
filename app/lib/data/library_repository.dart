@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
+import 'package:practice_engine/practice_engine.dart' show Complexity, Difficulty;
 import 'package:score_io/score_io.dart';
 import 'package:score_model/score_model.dart';
 
@@ -29,6 +30,18 @@ class PartMapping {
 
 const _assetPrefix = 'asset:';
 
+SourceFormat _formatOf(String file) => switch (file.split('.').last.toLowerCase()) {
+  'mid' || 'midi' => SourceFormat.midi,
+  'musicxml' || 'xml' || 'mxl' => SourceFormat.musicXml,
+  'mscz' || 'mscx' => SourceFormat.museScore,
+  _ => SourceFormat.abc,
+};
+
+/// 1 easy to 4 very hard.
+int levelOf(double complexity) => Complexity.band(complexity).index + 1;
+
+Difficulty difficultyOfLevel(int level) => Difficulty.values[(level - 1).clamp(0, 3)];
+
 /// Imported and built-in pieces: original file kept as-is, a cached
 /// serialized [Score] next to it, re-imported when the schema changes.
 class LibraryRepository {
@@ -49,24 +62,55 @@ class LibraryRepository {
           ]))
           .watch();
 
+  /// Writes the bundled index into the database when it changed since the last run,
+  /// and drops built-ins it no longer lists.
   Future<void> seedBuiltIns() async {
-    final entries = await loadLibraryIndex(_bundle);
-    for (final e in entries) {
-      await db
-          .into(db.pieces)
-          .insertOnConflictUpdate(
+    final text = await _bundle.loadString(libraryIndexAsset);
+    final stamp = '${text.length}:${text.hashCode}';
+    if (await db.setting('libraryIndex') == stamp) return;
+    final entries = parseLibraryIndex(text);
+    final ids = {for (final e in entries) 'lib:${e.id}'};
+    await db.transaction(() async {
+      await db.batch((b) {
+        b.insertAllOnConflictUpdate(db.pieces, [
+          for (final e in entries)
             PiecesCompanion.insert(
               id: 'lib:${e.id}',
               title: e.title,
               composer: Value(e.composer),
-              sourceFormat: SourceFormat.abc.name,
+              sourceFormat: _formatOf(e.file).name,
               originalPath: '${_assetPrefix}assets/library/${e.file}',
               builtIn: const Value(true),
-              level: Value(e.level),
+              level: Value(levelOf(e.complexity)),
               importedAt: DateTime.fromMillisecondsSinceEpoch(0),
+              style: Value(e.style),
+              bpm: Value(e.bpm),
+              complexity: Value(e.complexity),
             ),
-          );
+        ]);
+      });
+      await (db.delete(db.pieces)..where((t) => t.builtIn.equals(true) & t.id.isNotIn(ids))).go();
+      await db.putSetting('libraryIndex', stamp);
+    });
+  }
+
+  /// Fills in tempo and complexity for pieces imported before they were measured.
+  Future<void> measureImports() async {
+    final rows = await (db.select(db.pieces)..where((t) => t.builtIn.equals(false) & t.complexity.isNull())).get();
+    for (final r in rows) {
+      try {
+        await _saveStats(r.id, await load(r.id));
+      } on Object {
+        // An unreadable file keeps its blank stats; opening it reports the error.
+      }
     }
+  }
+
+  Future<void> _saveStats(String pieceId, Score score) {
+    final c = Complexity.of(score).score;
+    return (db.update(db.pieces)..where((t) => t.id.equals(pieceId))).write(
+      PiecesCompanion(bpm: Value(score.tempoMap.changes.first.bpm), complexity: Value(c), level: Value(levelOf(c))),
+    );
   }
 
   /// Imports [bytes] named [name]; throws [ImportException] on unreadable files.
@@ -94,6 +138,7 @@ class LibraryRepository {
           ),
         );
     await _writeDefaultMapping(id, score);
+    await _saveStats(id, score);
     _memory[id] = score;
     return id;
   }
@@ -120,7 +165,8 @@ class LibraryRepository {
     if (hit != null) return hit;
     final row = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingle();
     Score? score;
-    if (row.cachePath != null && row.cacheSchema == Score.schemaVersion) {
+    // Built-ins are read from the bundle every run, so an app update always brings their new version.
+    if (!row.builtIn && row.cachePath != null && row.cacheSchema == Score.schemaVersion) {
       final f = File(row.cachePath!);
       if (f.existsSync()) {
         try {
@@ -137,6 +183,10 @@ class LibraryRepository {
           ? (await _bundle.load(row.originalPath.substring(_assetPrefix.length))).buffer.asUint8List()
           : await File(row.originalPath).readAsBytes();
       score = _importers.read(bytes, p.basename(row.originalPath));
+      final existing = await (db.select(db.pieceParts)..where((t) => t.pieceId.equals(pieceId))).get();
+      if (existing.isEmpty) await _writeDefaultMapping(pieceId, score);
+      _memory[pieceId] = score;
+      if (row.builtIn) return score;
       final dir = Directory(p.join(storageDir.path, 'pieces', pieceId.replaceAll(':', '_')))
         ..createSync(recursive: true);
       final cache = File(p.join(dir.path, 'score.json'));
@@ -144,8 +194,6 @@ class LibraryRepository {
       await (db.update(db.pieces)..where((t) => t.id.equals(pieceId))).write(
         PiecesCompanion(cachePath: Value(cache.path), cacheSchema: const Value(Score.schemaVersion)),
       );
-      final existing = await (db.select(db.pieceParts)..where((t) => t.pieceId.equals(pieceId))).get();
-      if (existing.isEmpty) await _writeDefaultMapping(pieceId, score);
     }
     _memory[pieceId] = score;
     return score;

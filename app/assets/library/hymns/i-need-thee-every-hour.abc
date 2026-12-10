@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/I_Need_Thee_Every_Hour-I_Need_Thee_Every_Hour.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:I Need Thee Every Hour
+C:Robert Lowry
+M:3/4
+L:1/4
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[CA] | [Ec]3/2 [DB]/2 [CA]/2 [B,G]/2 | [CA]2 [CA] | [D-A]3/2 [DB]/2 [D-A]/2 [DF]/2 |
+[CE]2 E | [EB]3/2 [Ec]/2 [EB]/2 E/2 | [Ec]2 [EA] | [EG]3/2 [FA]/2 [EG]/2 [=DF]/2 |
+E2 [Ac] | [Ac]3/2 [EA]/2 [Ad]/2 [Ac]/2 | [Ac] [GB]2 | [EB]3/2 [EA]/2 [Ec]/2 [EB]/2 |
+[EB] [EA] [EA] | [FA]3/2 [FB]/2 [FA]/2 [DF]/2 | [CE] [EA] [FB] | [Ec]3/2 [CA]/2 [DB] |
+[CA]2 |]
+V:LH
+[A,,E,] | [A,,A,]3/2 [D,F,]/2 E,/2 E,/2 | [A,,E,]2 [A,,E,] | [D,F,]2 [D,-F,]/2 [D,A,]/2 |
+[A,,A,]2 [E,G,] | [E,G,]3/2 [E,A,]/2 [E,G,]/2 [E,G,]/2 | A,2 [A,,C] | [B,,B,]2 [B,,-B,]/2 [B,,A,]/2 |
+[E,G,]2 [A,E] | [A,E]3/2 [A,C]/2 [A,F]/2 [A,E]/2 | [E,E] [E,E]2 | [E,D]3/2 [E,C]/2 [E,E]/2 [E,D]/2 |
+[A,,D] [A,,C] [C,A,] | [D,A,]3/2 [D,A,]/2 [D,A,]/2 [D,A,]/2 | [A,,A,] [C,A,] [D,A,] | [E,A,]2 [E,G,] |
+[A,,A,]2 |]

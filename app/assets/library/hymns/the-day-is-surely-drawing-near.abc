@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Dear_Christians_One_And_All_Rejoice-Es_ist_Gewisslich_an_der_Zeit.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Day Is Surely Drawing Near (Es ist gewisslich)
+C:Klug's Geistliche Lieder
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+z [DG] [EG] [DB] | [FA] [EG] [EA] [FA] | [DB]2 [EG]2 | [DB] [Ec] [Dd] [DB] |
+[DA]2 [B,DG]2 | z [DG] [EG] [DB] | [FA] [EG] [EA] [FA] | [DB]2 [EG]2 |
+[DB] [Ec] [Dd] [DB] | [DA]2 [B,DG]2 | z [DB] [GB] [FA] | [EG] [DF] [B,G] [CE] |
+[B,D]2 z [B,D] | [DG] [EG] [DG] [DF] | [B,G] [EA] [^DB]2 | [B,G-] [EG] [DB] [Ac] |
+[Ad] [GB] [FA-]/2 [EA-]/2 [FA] | [DG]4 |]
+V:LH
+z [G,B,] [E,C] [G,B,] | [D,D] [E,B,] [C,A,] [D,A,] | G,2 [E,B,]2 | [G,B,] [E,G,] [F,A,] G, |
+[D,-G,]/2 [D,-F,]/4 [D,-E,]/4 [D,F,] [G,,-G,-]/2 [G,,-G,-A,]/2 [G,,G,B,] | z [G,B,] [E,C] [G,B,] | [D,D] [E,B,] [C,A,] [D,A,] | G,2 [E,B,]2 |
+[G,B,] [E,G,] [F,A,] G, | [D,-G,]/2 [D,-F,]/4 [D,-E,]/4 [D,F,] [G,,-G,-]/2 [G,,-G,-A,]/2 [G,,G,B,] | z [G,B,] [E,B,] [A,,C] | [C,C] [D,A,] [E,G,] [C,G,] |
+G,2 z [G,,G,] | [G,,B,] [C,C] [G,,B,] [D,A,] | [E,G,] [C,E,] [B,,F,]2 | [E,-G,] [E,B,-] [G,B,] [A,E] |
+[F,D] [G,D] [D,D]2 | [G,,B,]4 |]

@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/It_Is_Well_With_My_Soul-It_Is_Well-Ville_Du_Havre.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:It Is Well with My Soul (Ville du Havre)
+C:Philip Paul Bliss
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Db
+V:RH
+[FA] | [FA]2 [EG] [DF] | [DF]2 [CE] [DF] | [C-G] [CB] [CA] [EG] |
+[DF]3 [FA] | [Fd]2 [Ec] [DB] | [FB]2 [EA] [E=G] | [EA]3 [GA] |
+[Fd]2 [Fd] [Ac] | [GB]2 B [AB] | [=Ge]2 [Ge] [Gd] | [Ac]2 [AB] A |
+[Ad]2 [Dd] [Dd] | [Fd]2 [Ec]3/2 [Fd]/2 | !fermata![Fd]2 A A | A2- [FA-] [FA-] |
+[EA]2 A A | A2- [EA-] [GA-] | [FA]2 [DF] [FA] | [GB]2 [GB] [Gd] |
+[Fd]2 [Ec]3/2 [Fd]/2 | [Fd]3 |]
+V:LH
+[D,A,] | [D,A,]2 [D,A,] [D,A,-]/2 [F,A,]/2 | A,2 [G,A,] [F,A,] | [E,A,]2 [A,,A,] [A,,C] |
+[D,D]3 [D,A,] | [B,,B,]2 [C,=A,] [D,B,] | [D,D]2 [E,C] [E,B,] | [A,,C]3 [A,C] |
+[D,D]2 [D,D] [F,D] | [G,D]2 [G,D] [F,=D] | [E,E]2 [E,E] [E,E] | [A,E]2 [A,D] [A,C-]/2 [G,C]/2 |
+[F,D]2 [F,A,] [G,B,] | A,2 [A,,A,]3/2 [A,,A,]/2 | [D,A,]2 z2 | z2 [D,A,] [F,D] |
+[A,C]2 z2 | z2 [A,,C] [A,,E] | [D,D]2 [D,A,] [D,D] | [G,D]2 [G,D] [G,B,] |
+A,2 [A,,A,]3/2 [A,,A,]/2 | [D,A,]3 |]

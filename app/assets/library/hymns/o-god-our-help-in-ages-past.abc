@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Our_God_Our_Help_In_Ages_Past-St_Anne.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O God, Our Help in Ages Past (St. Anne)
+C:William Croft
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[CG] | [CE] [CA] [CG] [Ec] | [Dc] [DB] [Ec] [EG] | [Ec] [EG] [EA] [D^F] |
+[DG]3 [DB] | [Ec] [CA] [Fd] [DB] | [E-c] [EA-]/2 [DA]/2 [B,B] [CG] | [FA] [Ec] [Dd] [DB] |
+[Ec]3 |]
+V:LH
+[C,E,] | [C,G,] [F,A,] [E,C] [A,C] | [F,A,] G, [C,G,] [C,C] | [A,,C] [E,B,] [C,A,] [D,A,] |
+[G,,B,]3 G, | [C,G,] [F,A,] [D,A,] G, | [C,G,] [F,A,] [E,^G,] [E,=G,] | [D,F,] [C,G,] [F,A,] G, |
+[C,G,]3 |]

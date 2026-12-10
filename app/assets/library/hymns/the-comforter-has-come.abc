@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Comforter_Has_Come-The_Comforter_Has_Come.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Comforter Has Come
+C:William James Kirkpatrick
+M:3/4
+L:1/8
+Q:1/4=95
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EG]2 | [EG]3 [FA] [EG] [CE] | [EG]4 [Ec]2 | [Fc]3 [Fd] [Fc] [FA] |
+[Fc]4 [FA]2 | [EG]3 [FA] [EG] [CE] | [EG]4 [CE]2 | [CE]3 [CE] [CD] C |
+[B,D]4 [FG]2 | [EG]3 [FA] [EG] [CE] | [EG]4 [Ec]2 | [Fc]3 [Fd] [Fc] [FA] |
+[Fc]4 [FA]2 | [EG]4 [Ec]2 | [Ge]4 [Fd]2 | [Ec]4 [Ec]2 |
+[Ge]3 [Fd] [Ec] [Fd] | [Ge]4 [Ec]2 | [Fc]3 [Fd] [Fc] [FA] | [Fc]4 [FA]2 |
+[EG]3 [FA] [EG] [CE] | [EG]4 [CE]2 | [CE]3 [CE] [CD] C | [B,D]4 [FG]2 |
+[EG]3 [FA] [EG] [CE] | [EG]4 [Ec]2 | [Fc]3 [Fd] [Fc] [FA] | [Fc]4 [FA]2 |
+[EG]4 [Ec]2 | [Ge]4 [Fd]2 | [Ec]4 |]
+V:LH
+[C,C]2 | [C,C]3 [C,C] [C,C] [C,G,] | [C,C]4 [C,G,]2 | [F,A,]3 [F,A,] [F,A,] [F,C] |
+[F,A,]4 [F,C]2 | [C,C]3 [C,C] [C,C] [C,G,] | [C,C]4 [C,G,]2 | [A,,A,]3 [A,,A,] [D,^F,] [D,F,] |
+[G,,G,]4 [G,,B,]2 | [C,C]3 [C,C] [C,C] [C,G,] | [C,C]4 [E,_B,]2 | [F,A,]3 [F,A,] [F,A,] [F,C] |
+[F,A,]4 [F,C]2 | [G,C]4 [G,C]2 | [G,C]4 [G,B,]2 | [C,C]4 [C,G,]2 |
+[C,C]3 [C,G,] [C,G,] [C,G,] | [C,C]4 [C,G,]2 | [F,A,]3 [F,A,] [F,A,] [F,C] | [F,A,]4 [F,C]2 |
+[C,C]3 [C,C] [C,C] [C,G,] | [C,C]4 [C,G,]2 | [A,,A,]3 [A,,A,] [D,^F,] [D,F,] | [G,,G,]4 [G,,B,]2 |
+[C,C]3 [C,C] [C,C] [C,G,] | [C,C]4 [E,_B,]2 | [F,A,]3 [F,A,] [F,A,] [F,C] | [F,A,]4 [F,C]2 |
+[G,C]4 [G,C]2 | [G,C]4 [G,B,]2 | [C,C]4 |]

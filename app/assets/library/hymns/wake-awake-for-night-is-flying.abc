@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Wake_Awake_For_Night_Is_Flying-Wachet_Auf.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Wake, Awake, for Night Is Flying (Wachet auf)
+C:Philipp Nicolai
+M:16/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[G,C]2 [CE]2 [DG]3 [DG] [EG] [EG] [EA] [DG] [EA-] [DA-]/2 [CA]/2 [B,G]2 | [M:23/8] z/2 [CG] [Ec] [DG] [Cc] [Ge] [Gd] [Ge] [Gd-] [^Fd] [DG]2 | z/2 [EG] [Ec] [EG] [CA] [CE] [A,F] [B,D] C4 | [M:16/4] [G,C]2 [CE]2 [DG]3 [DG] [EG] [EG] [EA] [DG] [EA-] [DA-]/2 [CA]/2 [B,G]2 |
+[M:23/8] z/2 [CG] [Ec] [DG] [Cc] [Ge] [Gd] [Ge] [Gd-] [^Fd] [DG]2 | [M:19/8] z/2 [EG] [Ec] [EG] [CA] [CE] [A,F] [B,D] C2 | z/2 [DG] [EG]3 [DF] [CE] [B,D] C2 | z/2 [EG] [DG]3 [CF] [CE] [B,D] C2 |
+[M:6/4] [B,D] [CE] [CF-] [B,F] [CE]2 | [M:12/4] [EG]2 [FA] [FB] [Ec]3 [Fc] [Ge] [Gd] [Ec]2 | [EG]2 [Ec] [EG] [CA] [CE] [CF] [B,D] C4 |]
+V:LH
+[C,E,]2 [A,,A,]2 [G,,B,]3 [G,B,] [E,B,] [C,C] [A,,C] [B,,G,-] [C,G,] [D,^F,] [G,,G,]2 | [M:23/8] z/2 [C,E,] [C,G,] [G,B,] [E,G,] [C,C] [B,,D] [C,-C]/2 [C,B,]/2 [D,A,]2 [G,B,]2 | z/2 [C,C] [A,,C] [E,B,] [F,A,] [C,G,] [D,F,] [G,,G,] [C,E,]4 | [M:16/4] [C,E,]2 [A,,A,]2 [G,,B,]3 [G,B,] [E,B,] [C,C] [A,,C] [B,,G,-] [C,G,] [D,^F,] [G,,G,]2 |
+[M:23/8] z/2 [C,E,] [C,G,] [G,B,] [E,G,] [C,C] [B,,D] [C,-C]/2 [C,B,]/2 [D,A,]2 [G,B,]2 | [M:19/8] z/2 [C,C] [A,,C] [E,B,] [F,A,] [C,G,] [D,F,] [G,,G,] [C,E,]2 | z/2 [B,,G,] [C,G,]3 [F,A,] G, [G,,G,] [C,E,]2 | z/2 [C,C] [G,,_B,]3 [A,,A,] [C,G,] [G,,G,] [C,E,]2 |
+[M:6/4] [G,,G,] [C,G,] [D,F,]2 [C,G,]2 | [M:12/4] [C,C]2 [F,C] [D,D] [A,C]3 [A,C] [G,C] [G,B,] [C,C]2 | [C,C]2 [A,,C] [E,B,] [F,A,] [C,G,] [F,,A,] [G,,G,] [C,E,]4 |]

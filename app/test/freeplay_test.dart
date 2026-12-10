@@ -77,6 +77,17 @@ void main() {
     expect(held(tester), 'Do3');
   });
 
+  testWidgets('a finger still on a key when the screen closes lifts without error', (tester) async {
+    await open(tester);
+    final keys = tester.getRect(find.byType(KeyboardView));
+    final g = await tester.startGesture(Offset(keys.left + 4, keys.bottom - 4));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    await g.up();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('octave up moves the keys up by twelve', (tester) async {
     await open(tester);
     await tester.tap(find.byKey(const Key('octaveUp')));

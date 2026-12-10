@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Author_of_All_Life-Beach_Spring.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "Music and Setting: public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Beach Spring
+C:Benjamin Franklin White
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+z2 [A,A] [CA] | [EB]2 [EA]2 | [Fc] [Fc] [E-B] [EA] | [CF]2 [A,A] [CA] |
+[CF]2 E2 | F [EA] [EA]2 | z2 [A,A] [CA] | [EB]2 [EA]2 |
+[Fc] [Fc] [E-B] [EA] | [CF]2 [A,A] [CA] | [CF]2 E2 | F [EA] [EA]2 |
+z2 [EA] [Cc] | [A,e]2 [A,e]2 | [Cf] [Ce] [Fc]2 | [EA]2 [A,A] [Cc] |
+[Ce]2 [EA]2 | [E-c]/2 [EB]/2 [EA] [CF]2 | [Cf] [Ee] [Fc]2 | [EA]2 [Fc] [Ec] |
+[EB] [CA] [CF]2 | [A,A] [DA] [CF]2 | E2 F [EA] | [EA]4 |]
+V:LH
+z2 A, A, | E,2 E,2 | F, F, E,2 | C,2 A, A, |
+C,2 E,2 | F, E, A,,2 | z2 A, A, | E,2 E,2 |
+F, F, E,2 | C,2 A, A, | C,2 E,2 | F, E, A,,2 |
+z2 A, F, | E,2 E,2 | C, E, F,2 | A,2 A, A, |
+E,2 E,2 | B,, E, F,2 | A, A, F,2 | E,2 F, F, |
+E,2 C,2 | A, A, C,2 | E,2 F, E, | A,,4 |]

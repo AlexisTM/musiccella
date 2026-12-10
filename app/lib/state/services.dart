@@ -14,6 +14,7 @@ import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
 import '../data/repositories.dart';
+import 'metronome.dart';
 import 'providers.dart';
 
 /// One [MasterClock] shared by MIDI, mic and the session. A session points
@@ -63,6 +64,7 @@ class AudioService {
         : await _bundled();
     await engine.synth.loadInstrument(source);
     engine.synth.setReverb(0.3);
+    engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
     final correction = await _ref.read(latencyRepoProvider).get(outputDeviceKey, LatencyDirection.correction);
     if (correction != null) engine.setLatencyCorrection(correction);
     _engine = engine;

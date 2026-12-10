@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_Holy_Spirit_Enter_In-Wie_Schon_Leuchtet.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:How Brightly Beams the Morning Star (Wie schön leuchtet)
+C:Philipp Nicolai
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+z2 [B,E]2 | [FB]2 [B,G]2 | [CE]2 [FB]2 | [Gc] [Fc] [DB]2 |
+z [EB] [Ec] [Fd] | [Ge] [Fd] [Fc] [Ec] | [DB]2 z [EB] | [Ec]2 [EB]2 |
+[CA] [B,G] [B,F]2 | [B,E]4 | z2 [B,E]2 | [FB]2 [B,G]2 |
+[CE]2 [FB]2 | [Gc] [Fc] [DB]2 | z [EB] [Ec] [Fd] | [Ge] [Fd] [Fc] [Ec] |
+[DB]2 z [EB] | [Ec]2 [EB]2 | [CA] [B,G] [B,F]2 | [B,E]4 |
+[DB]2 [EG]2 | [DB]2 [EG]2 | [B,G] [EG] [EF] [DF] | [B,G] [EG] [EF] [DF] |
+[B,G] [EG] [DF] !fermata!E | [Ge]2 [EB]2 | [Ec]2 [EB]2 | [CA] [B,G] [B,F]2 |
+[G,E]4 |]
+V:LH
+z2 [E,G,]2 | [D,F,]2 [E,G,]2 | [C,G,]2 [D,-B,] [D,B,-] | [E,B,] [F,=A,] [B,,B,]2 |
+z [E,G,] [C,G,] [B,,B,] | [E,B,] [B,,B,] [F,B,] [F,,=A,] | [B,,B,]2 z [E,G,] | [A,,A,]2 [G,,B,]2 |
+[A,,E,] [E,,E,-] [B,,-E,] [B,,D,] | [E,,G,]4 | z2 [E,G,]2 | [D,F,]2 [E,G,]2 |
+[C,G,]2 [D,-B,] [D,B,-] | [E,B,] [F,=A,] [B,,B,]2 | z [E,G,] [C,G,] [B,,B,] | [E,B,] [B,,B,] [F,B,] [F,,=A,] |
+[B,,B,]2 z [E,G,] | [A,,A,]2 [G,,B,]2 | [A,,E,] [E,,E,-] [B,,-E,] [B,,D,] | [E,,G,]4 |
+[G,B,]2 [E,B,]2 | [G,B,]2 [E,B,]2 | E, [E,,B,] [B,,B,] [B,,F,] | E, [E,,B,] [B,,B,] [B,,F,] |
+[E,,E,] [G,,B,] [B,,B,] [E,,G,] | [C,C]2 [E,G,]2 | [A,,A,]2 [G,,B,]2 | [A,,E,] [E,,E,-] [B,,-E,] [B,,D,] |
+[E,,E,]4 |]

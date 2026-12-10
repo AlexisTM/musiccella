@@ -1,0 +1,22 @@
+X:1
+% Typeset by Keith OHara for the Mutopia Project (Mutopia-2011/10/03-1793). Copyright © 2011 Keith OHara.
+% Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1793
+% Changes: The cor anglais theme from the start of the second movement (12 bars) transposed from D-flat to C major and transcribed to ABC for Musiccella, with a new left hand of held fifths in place of the orchestral accompaniment. These changes are shared under the same licence.
+T:Largo from the New World Symphony (easy)
+C:Antonín Dvořák
+M:4/4
+L:1/16
+Q:1/4=52
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+E3G G4 E3D C4 | D3E G3E D8 | E3G G4 E3D C4 | D2E2 D3C C8 |
+A3c c4 B2G2 A4 | A2c2 B2G2 A8 | A3c c4 B2G2 A4 | A2c2 B2G2 A8 |
+E3G G4 E2D2 C4 | D3E G3E D8 | E3G G4 c3d e4 | d3c d2A2 c8 |]
+V:LH
+[C,G,]16 | [G,,D,]16 | [C,G,]16 | [G,,D,]8 [C,G,]8 |
+[F,,C,]16 | [F,,C,]8 [G,,D,]8 | [F,,C,]16 | [F,,C,]8 [G,,D,]8 |
+[C,G,]16 | [G,,D,]16 | [C,G,]8 [A,,E,]8 | [G,,D,]8 [C,G,]8 |]

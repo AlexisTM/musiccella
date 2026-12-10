@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/God_Will_Take_Care_Of_You-Martin.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2012 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:God Will Take Care of You (Martin)
+C:Walter Stillman Martin
+M:6/8
+L:1/4
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bb
+V:RH
+[B,D]/2 [CE]/2 [^C=E]/2 [D-F]/2 [DB]/2 [_E=c]/2 | [Fd] [Ec]/2 [DB]3/2 | [EF]/2 [EA]/2 [EG]/2 [CE] [EG]/2 | [DF]3/2 [B,D]3/2 |
+[B,D]/2 [CE]/2 [^C=E]/2 [D-F]/2 [DB]/2 [_E=c]/2 | [Fd] [Ec]/2 [DB]3/2 | [EF]/2 [EA]/2 [EG]/2 [EF] [Ec]/2 | [DB]3 |
+[GB]3/2 [FA] [EG]/2 | [EG] [DF]/2 [DF]3/2 | [DF]/2 [FA]/2 [EG]/2 [CE]3/2 | [CE]/2 [EG]/2 [DF]/2 [B,D]3/2 |
+[DF]3/2 [FB] [FB]/2 | [G-c]/2 [GB]/2 [Gc]/2 !fermata![^Fd]3/2 | [Gc]/2 [GB]/2 [EG]/2 [D-F]/2 [DB]/2 [CA]/2 | [DB-]/2 [B,B-]/2 [EB-]/2 [DB]3/2 |]
+V:LH
+[B,,F,]/2 [B,,F,]/2 [B,,F,]/2 [B,,-B,]/2 [B,,F,]/2 [F,A,]/2 | B, [F,A,]/2 [B,,F,]3/2 | [F,A,]/2 [F,C]/2 [F,B,]/2 [F,A,] [F,A,]/2 | [B,,-B,]3/2 [B,,F,]3/2 |
+[B,,F,]/2 [B,,F,]/2 [B,,F,]/2 [B,,-B,]/2 [B,,F,]/2 [F,A,]/2 | B, [F,A,]/2 [B,,F,]3/2 | [F,A,]/2 [F,C]/2 [F,B,]/2 [F,A,] [F,A,]/2 | [B,,B,]3 |
+[E,B,]3/2 [E,B,] [E,B,]/2 | [B,,B,] [B,,B,]/2 [B,,B,]3/2 | F,/2 F,/2 F,/2 [F,A,]3/2 | [F,A,]/2 [F,A,]/2 F,/2 [B,,F,]3/2 |
+[B,,B,]3/2 [D,B,] [D,B,]/2 | [E,G,] [E,G,]/2 [D,A,]3/2 | [E,G,]/2 [E,B,]/2 [E,B,]/2 F, F,/2 | [B,,-F,]/2 [B,,-D,]/2 [B,,-G,]/2 [B,,F,]3/2 |]

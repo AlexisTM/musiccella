@@ -211,25 +211,78 @@ class CurriculumLoader {
 }
 
 class LibraryEntry {
-  const LibraryEntry(this.id, this.title, this.composer, this.file, this.level);
+  const LibraryEntry({
+    required this.id,
+    required this.title,
+    required this.composer,
+    required this.file,
+    required this.style,
+    required this.bpm,
+    required this.complexity,
+    this.license = 'public domain',
+    this.source = '',
+    this.licenseUrl = '',
+    this.sourceUrl = '',
+    this.attribution = '',
+    this.changes = '',
+  });
   final String id;
   final String title;
   final String composer;
   final String file;
-  final int level;
+  final String style;
+
+  /// Written tempo in quarter notes per minute, checked against the file by test/library_test.dart.
+  final double bpm;
+
+  /// 1 to 10, checked against the file by test/library_test.dart.
+  final double complexity;
+  final String license;
+
+  /// Where the score comes from: composer, dates, edition.
+  final String source;
+  final String licenseUrl;
+
+  /// The edition the notes came from, empty when written for Musiccella or from memory.
+  final String sourceUrl;
+
+  /// The credit the licence asks for, copyright line included.
+  final String attribution;
+
+  /// What Musiccella changed from the source.
+  final String changes;
+
+  /// Free of any condition: public domain or CC0.
+  bool get unconditional {
+    final l = license.toLowerCase();
+    return l.contains('public domain') || l.startsWith('cc0');
+  }
 }
 
-Future<List<LibraryEntry>> loadLibraryIndex([AssetBundle? bundle]) async {
-  final y = loadYaml(await (bundle ?? rootBundle).loadString('assets/library/index.yaml'));
+const libraryIndexAsset = 'assets/library/index.yaml';
+
+Future<List<LibraryEntry>> loadLibraryIndex([AssetBundle? bundle]) async =>
+    parseLibraryIndex(await (bundle ?? rootBundle).loadString(libraryIndexAsset));
+
+List<LibraryEntry> parseLibraryIndex(String text) {
+  final y = loadYaml(text);
   final list = y is YamlMap ? y['pieces'] as YamlList : y as YamlList;
   return [
     for (final e in list)
       LibraryEntry(
-        e['id'] as String,
-        e['title'] as String,
-        e['composer'] as String? ?? '',
-        e['file'] as String,
-        e['level'] as int? ?? 1,
+        id: e['id'] as String,
+        title: e['title'] as String,
+        composer: e['composer'] as String? ?? '',
+        file: e['file'] as String,
+        style: e['style'] as String,
+        bpm: (e['bpm'] as num).toDouble(),
+        complexity: (e['complexity'] as num).toDouble(),
+        license: e['license'] as String? ?? 'public domain',
+        source: e['source'] as String? ?? '',
+        licenseUrl: e['license_url'] as String? ?? '',
+        sourceUrl: e['source_url'] as String? ?? '',
+        attribution: e['attribution'] as String? ?? '',
+        changes: e['changes'] as String? ?? '',
       ),
   ];
 }

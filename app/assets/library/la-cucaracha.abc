@@ -1,0 +1,16 @@
+X:1
+T:La Cucaracha
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=132
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+C C C F2 A2 z | C C C F2 A2 z | F F E E D D C2 | z8 | C C C E2 G2 z | C C C E2 G2 z | c2 d c B A G F- | F4 z4 |
+C C C F2 A2 z | C C C F2 A2 z | F F E E D D C2 | z8 | C C C E2 G2 z | C C C E2 G2 z | c2 d c B A G F- | F4 z4 |]
+V:LH
+F,,2 [A,,C,]2 C,,2 [A,,C,]2 | F,,2 [A,,C,]2 C,,2 [A,,C,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,_B,]2 C,,2 [E,B,]2 | C,2 [E,G,]2 G,,2 [E,G,]2 | C,2 [E,_B,]2 G,,2 [E,B,]2 | C,2 [E,G,]2 C,2 [E,B,]2 | F,,2 [A,,C,]2 F,,4 |
+F,,2 [A,,C,]2 C,,2 [A,,C,]2 | F,,2 [A,,C,]2 C,,2 [A,,C,]2 | C,2 [E,G,]2 C,2 [E,G,]2 | C,2 [E,_B,]2 C,,2 [E,B,]2 | C,2 [E,G,]2 G,,2 [E,G,]2 | C,2 [E,_B,]2 G,,2 [E,B,]2 | C,2 [E,G,]2 C,2 [E,B,]2 | [F,,C,F,]8 |]

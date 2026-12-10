@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_King_Shall_Come-Consolation-Morning_Song.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The King Shall Come (Consolation)
+C:John Wyeth
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+C | [CF] [CG] [CA] [D-B]/2 [DA]/2 | [EG] [C-F]/2 [CE]/2 [A,C] C | [B,F] [EG] [CA] [EB] |
+[Ec]3 [E-A]/2 [EB]/2 | [Ec] [D-d]/2 [Dc]/2 [FB] [DA] | [B,G] [C-F]/2 [CE]/2 C C | [CF] [EG] [C-A]/2 [CF]/2 [CG] |
+[A,F]3 |]
+V:LH
+C, | [A,C] [G,B,] [F,A,] [B,,F,] | [C,E,] [C,G,] [F,A,] [E,G,] | [D,F,] [C,C] [F,A,] [E,G,] |
+[A,,A,]3 [C,A,-]/2 [B,,A,]/2 | [A,,A,] [B,,F,-]/2 [C,F,]/2 [D,F,] [B,,F,] | E,/2- [E,F,]/2 [C,G,] [F,A,] [F,A,]/2 [G,B,]/2 | [A,C] [E,B,] [A,,A,] [C,E,] |
+[F,,F,]3 |]

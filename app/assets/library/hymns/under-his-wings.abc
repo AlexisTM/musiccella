@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Under_His_Wings-Under_His_Wings.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Under His Wings
+C:Ira David Sankey
+M:6/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Db
+V:RH
+[DF] [EG] [=E=G] [FA]2 [FA]/2 [FA]/2 | [FA] [GB] [DF] [CA] [CG]2 | [CE] [DF] [EG] [GB] [FA] [FA] | [FA] [CE] [C=E] [DF]3 |
+[DF] [EG] [=E=G] [FA] [FA] [Ad] | [Be] [Bd] [GB] [GB] [FA]2 | [GB] [Gc] [Fd] [Fd] [FA] [DF] | [FA] [EG] [CE] D3 |
+[FA] [DF] [FA] [Fd]3 | [Gc] [GB] [Gc] [Fd]3 | [Fd] [FA] F [GB] [FA] [DF] | [DF] [CE]4 z |
+D [DF] [FA] [Fd]2 [Ac] | [Ge] [Gd] [GB] [FA]3 | [GB] [Gc] [Fd] [FA] [DF] [A,D] | [CE]3 D2 z |]
+V:LH
+[D,A,] [D,A,] [D,B,] [D,D]2 [D,D]/2 [D,D]/2 | [D,D] [D,D] [D,A,] [E,A,] [E,A,]2 | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [A,,A,] [A,,A,] [A,,A,] [D,A,]3 |
+[D,A,] [D,A,] [D,B,] [D,D] [D,D] [F,D] | [G,D] [G,D] [G,D] [D,D] [D,D]2 | [G,D] [G,C] [G,B,] [D,A,] [D,D] [D,A,] | [A,,A,] [A,,A,] [A,,G,] [D,F,]3 |
+[D,D] [D,D] [D,D] [D,A,]3 | A, [A,E] [A,,E] [D,A,]3 | [D,A,] [D,D] [D,D] [D,D]2 [F,A,] | A, A,4 z |
+[D,F,] [D,A,] [D,D] [D,A,]2 [F,D] | [G,B,] [G,B,] [G,,D] [D,D]3 | [G,D] [E,A,] [D,A,] [D,-D] [D,A,] [D,F,] | [A,,G,]3 [D,F,]2 z |]

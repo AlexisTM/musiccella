@@ -551,8 +551,10 @@ class Quantizer {
             pe = math.min(segEnd, grid.windows[k].end);
           }
           var at = t;
-          for (final d in rest ? _alignedRests(at - grid.measures[mi].start, pe - t, ppq) : splitTicks(pe - t, ppq)) {
-            out.add((start: at, length: d.ticks(ppq), notated: d, tupletKey: null));
+          final plain = rest ? _alignedRests(at - grid.measures[mi].start, pe - t, ppq) : splitTicks(pe - t, ppq);
+          final exact = plain.fold<int>(0, (s, d) => s + d.ticks(ppq)) == pe - t ? plain : exactValues(pe - t, ppq);
+          for (final d in exact) {
+            out.add((start: at, length: d.ticks(ppq), notated: d, tupletKey: d.tuplet == null ? null : (key, wi)));
             at += d.ticks(ppq);
           }
           t = pe;

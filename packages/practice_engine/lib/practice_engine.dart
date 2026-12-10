@@ -3,6 +3,7 @@ library;
 
 export 'src/config/config.dart';
 export 'src/config/resolver.dart';
+export 'src/curriculum/complexity.dart';
 export 'src/curriculum/generator.dart';
 export 'src/curriculum/mastery.dart';
 export 'src/curriculum/workout.dart';

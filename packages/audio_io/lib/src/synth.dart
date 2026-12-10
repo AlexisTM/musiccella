@@ -142,6 +142,9 @@ class NativeSynth implements SoundSink {
   /// Room reverb wet level; 0 turns it off.
   void setReverb(double wet) => aiEngineSetReverb(_engine, wet);
 
+  /// Metronome click level, 1 by default; 0 silences it.
+  void setClickVolume(double volume) => aiEngineSetClickVolume(_engine, volume);
+
   void noteOnAtFrame(int pitch, int velocity, int atFrame, {int channel = 0}) {
     if (velocity <= 0) {
       noteOffAtFrame(pitch, atFrame, channel: channel);

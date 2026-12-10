@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Sinners_Doth_Receive-Meinen_Jesum_Lass_ich_Nicht_Darmstadt.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus Sinners Doth Receive (Meinen Jesum lass ich nicht)
+C:Darmstadt Gesangbuch
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DG] [^CG] [DF] [DG] | [CE] [CF] [DG]2 | [DB] [GB] A [Gd] | [M:6/4] [Ec-]/2 [Fc]/2 [G-B] [GA-] [FA] G2 |
+[M:4/4] [DG] [^CG] [DF] [DG] | [CE] [CF] [DG]2 | [DB] [GB] A [Gd] | [M:6/4] [Ec-]/2 [Fc]/2 [G-B] [GA-] [FA] G2 |
+[M:4/4] [DB] [DA] [EG] [DA] | [DB] [DB] [DA]2 | [GB] [Gd] [Ec-]/2 [Fc]/2 [GB] | [GA] [FA] G2 |]
+V:LH
+[G,B,] [E,G,] [D,A,] [B,,B,] | [C,G,] [A,,A,] [G,,B,]2 | G, [G,D] [F,D] [G,B,] | [M:6/4] [A,C] [G,D] [D,D]2 [G,,B,]2 |
+[M:4/4] [G,B,] [E,G,] [D,A,] [B,,B,] | [C,G,] [A,,A,] [G,,B,]2 | G, [G,D] [F,D] [G,B,] | [M:6/4] [A,C] [G,D] [D,D]2 [G,,B,]2 |
+[M:4/4] G, [F,A,] [E,B,] [F,A,] | G, [B,,G,-]/2 [C,G,]/2 [D,F,]2 | [G,D] [G,,B,] [A,,C] [B,,D] | [C,E] [D,D] [G,,B,]2 |]

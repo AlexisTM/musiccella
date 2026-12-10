@@ -1,0 +1,16 @@
+X:1
+T:Sur le pont d'Avignon
+C:Traditional
+M:2/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+!1!C C C2 | D D D2 | E F G C | B, C D G, |
+C C C2 | D D D2 | E F G C | D B, C2 |]
+V:LH
+!5!C,4 | G,,4 | C,4 | G,,4 |
+C,4 | G,,4 | C,4 | G,,2 C,2 |]

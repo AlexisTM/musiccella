@@ -1,0 +1,20 @@
+X:1
+T:Happy Birthday (fancy)
+C:Mildred J. Hill
+M:3/4
+L:1/8
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+!1!D3/2 D/2 | [CE]2 D2 [DG]2 | [CF]4 D3/2 D/2 | [CE]2 D2 [CA]2 | [B,G]4 D3/2 D/2 |
+[Gd]2 [GB]2 [EG]2 | F2 [CE]2 c3/2 c/2 | [DB]2 [B,G]2 [CA]2 | [B,G]4 d3/2 d/2 |
+[ce]2 [Bd]2 [dg]2 | [cf]4 [Dd]3/2 [Dd]/2 | [ce]2 [Bd]2 [ca]2 | [Bg]4 [dd']3/2 [dd']/2 |
+[gd']2 [gb]2 [eg]2 | f2 [ce]2 [cc']3/2 [cc']/2 | [db]2 [Bg]2 [ca]2 | [Bdg]6 |]
+V:LH
+z2 | !5!G,,D,B,D,G,D, | D,A,CA,F,A, | D,A,CA,F,A, | G,,D,B,D,G,D, |
+G,,D,B,D,G,D, | C,G,EG,CG, | G,,D,B,D,A,C | G,,D,B,D,G,2 |
+G,,D,B,D,G,D, | D,A,CA,F,A, | D,A,CA,F,A, | G,,D,B,D,G,D, |
+G,,D,B,D,G,D, | C,G,EG,CG, | G,,D,B,D,A,C | [G,,D,G,B,]6 |]

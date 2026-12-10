@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/We_Gather_Together-Kremser.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:We Gather Together (Kremser)
+C:Traditional Dutch
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[DA] | [DA]3/2 [DB]/2 [DA] | [DF] [DG] [DA] | [DG]3/2 [DF]/2 [CE] |
+[DF] D [FA] | [EA]3/2 [EB]/2 [Ec] | [Fd-] [E-d]/2 [Ee]/2 [Ec] | [FB]3/2 [FA]/2 [^GB] |
+[EA]2 [EA] | [EA]3/2 [EB]/2 [Ec] | [Dd] [DA] [DA] | [D-A]3/2 [DB]/2 [CG]/2 [CA]/2 |
+[DF] D D | [DG]3/2 [DA]/2 [DB]/2 [DG]/2 | [E-A]3/2 [EG]/2 [DF]/2 [DF]/2 | [DG] [CE]3/2 D/2 |
+D2 |]
+V:LH
+[D,F,] | [D,F,]3/2 [D,G,]/2 [D,F,] | [D,A,] [E,A,] [F,A,] | [E,B,]3/2 [E,B,]/2 [A,C] |
+[D,A,] [D,F,] [D,A,] | [C,A,]3/2 [C,A,]/2 [C,A,] | [B,,A,] [E,^G,] [A,,A,] | [D,A,]3/2 [B,,D]/2 [E,D] |
+[A,,C]2 [A,C] | [G,C]3/2 [G,B,]/2 [G,A,] | [F,A,] [F,A,] [F,A,] | [E,B,]2 A,/2 A,/2 |
+[D,A,] [D,F,] [D,F,] | [B,,G,]3/2 [A,,F,]/2 [G,,G,]/2 [B,,G,]/2 | [C,-E,] [C,A,] [D,A,]/2 [D,A,]/2 | [E,G,] [A,,G,]3/2 [D,F,]/2 |
+[D,F,]2 |]

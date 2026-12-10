@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lord_Who_Throughout_These_Forty_Days-St_Flavian.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lord, Who Throughout These Forty Days (St. Flavian)
+C:Day's Psalter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[CF] | [CF] [CE] [CF] [FA] | [FG] [EG] F F | [FB] [FA] F [DG] |
+[EA]3 [FA] | [FA] [FB] [Ec] [EA] | [DF] [EG] [FA] [FA] | [EG] [DF] [DF] [CE] |
+[CF]3 |]
+V:LH
+[F,A,] | [C,G,] [C,G,] [F,A,] [D,A,] | [B,,D] [C,C] [F,A,] [F,A,] | [D,B,] [F,C] [B,D] [B,D] |
+[A,^C]3 [F,=C] | [F,C] [D,B,] [C,G,] [C,A,] | [D,A,] [C,C] [F,C] [F,C] | [C,C] [D,A,] [B,,G,] [C,G,] |
+[F,A,]3 |]

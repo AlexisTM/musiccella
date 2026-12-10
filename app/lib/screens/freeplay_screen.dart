@@ -84,6 +84,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   }
 
   void _play(int pitch, bool down, int velocity, {required bool echo}) {
+    // A finger still down when the screen closed lifts afterwards; dispose already silenced it.
+    if (!mounted) return;
     final clock = _clock, sink = _sink;
     if (echo && clock != null && sink != null) {
       if (down) {

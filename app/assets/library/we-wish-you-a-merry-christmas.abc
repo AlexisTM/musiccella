@@ -1,0 +1,16 @@
+X:1
+T:We Wish You a Merry Christmas
+C:Traditional
+M:3/4
+L:1/8
+Q:1/4=144
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D2 | G2 G A G F | E2 E2 E2 | A2 A B A G | F2 D2 D2 | B2 B c B A | G2 E2 D D | E2 A2 F2 | G4 D2 |
+G2 G2 G2 | F4 F2 | G2 F2 E2 | D4 A2 | B2 A A G G | d2 D2 D D | E2 A2 F2 | G4 |]
+V:LH
+z2 | G,,2 [B,,D,]2 [B,,D,]2 | C,2 [E,G,]2 [E,G,]2 | A,,2 [^C,E,]2 [C,E,]2 | D,2 [F,A,]2 [F,A,]2 | B,,2 [^D,F,]2 [D,F,]2 | E,2 [G,B,]2 [G,B,]2 | C,2 D,2 D,2 | G,,2 [B,,D,]2 [B,,D,]2 |
+G,,2 [B,,D,]2 [B,,D,]2 | D,2 [F,A,]2 [F,A,]2 | A,,2 [^C,E,]2 [C,E,]2 | D,2 [F,A,]2 [F,A,]2 | G,,2 [B,,D,]2 [B,,D,]2 | B,,2 [D,G,]2 [D,G,]2 | C,2 D,2 D,2 | [G,,D,G,]4 |]

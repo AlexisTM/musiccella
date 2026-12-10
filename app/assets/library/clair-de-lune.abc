@@ -1,0 +1,16 @@
+X:1
+T:Clair de lune
+C:Claude Debussy
+M:9/8
+L:1/16
+Q:3/8=40
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Db
+V:RH
+z4 [fa]8 [d-f-]6 | [df]2 [ce]2 [df]2 [c-e-]12 | [ce]2 [Bd]2 [ce]2 [dB-]3 [B-f]6 [B-d-]3 | [Bd]2 [Ac]2 [Bd]2 [Ac-]12 |
+[cG-]2 [G-B]2 [G-c]2 [G-B]2 [G-e]2 [GB]2 [AG-]2 [G-B]2 [GA-]2 | [AE-]2 [E-G]2 [E-A]2 [EG]6 [F-E]6 | [FD-]2 [D-F]2 [D-G]2 [D-F]2 [D-B]2 [D-F]2 [D-E]2 [D-F]2 [DE-]2 | [EB,-]2 [B,-D]2 [B,-E]2 [B,D]6 [CA,]6 |]
+V:LH
+z2 [F-A-]2 [F-A-]12 [FA]2 | [G-__B-]16 [GB]2 | [F-A-]16 [FA]2 | [E-G-]16 [EG]2 |
+[ED]12 [EC]6 | [DB,]12 [C=A,]6 | [B,-A,]12 [B,G,]6 | [A,F,]12 [G,-E,]3 [G,A,,]3 |]

@@ -1,0 +1,16 @@
+X:1
+T:Maple Leaf Rag
+C:Scott Joplin
+M:2/4
+L:1/16
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+z2 |: z A [Ee] A c [Ee]2 G | [Ee] G B [E-e-] [Ee]4 | z A [Ee] A c [Ee]2 G | [Ee] G B [E-e-] [Ee]2 z [Ee] | z A _c [_F_f] z [Ee] z [Ee] | z A _c [_F_f] z [Ee] z2 | z8 | z A _c a z a _c' a' | [aa']2 [aa']2 [aa']2 [aa'] [a-a'-] | [aa'] e' f' c' e' [af']2 [_f-a-] | [_fa] b [f_c'] a b [e=c']2 a | [ec'] a [eb]2 [ea]2 z [A-a-] | [Aa]2 [Aa]2 [Aa]2 [Aa] [A-a-] | [Aa] e [Af] c e [Af]2 [_F-A-] | [_FA] B [F_c] A B [E=c]2 A |1 [Ec] A [EB]2 [EA]2 z2 :|2 [Ec] A [EB]2 [EA]2 z2 |:
+z g [ee'] g b [=d=d']2 g | [dd'] g b [c-c'-] [cc'] e [Bb] e | z c [Aa] c e [Ff]2 c | [Aa] c e [F-f-] [Ff] c [Ff]2 | z e [Gg] B d [Ff]2 e | [Gg] B d [F-f-] [Ff] d [Ff]2 | z c [Aa] c e [Ff]2 c | [Aa] c e [F-f-] [Ff] c [Ff]2 | z g [ee'] g b [=d=d']2 g | [dd'] g b [c-c'-] [cc'] e [Bb] e | z c [Aa] c e [Ff]2 c | [Aa]2 [Aa]2 [Gg]2 [_G_g]2 | z F =A c f c A F | z F B d [Ff]2 [FBd]2 | [=DFAc]2 z [DFAc] z [_DB]2 E |1 [CA]2 [Ee]2 [Ee]2 [Ee]2 :|2 z A c e [Aa]2 z2 |]
+V:LH
+[E,,E,]2 |: [A,,A,]2 [E,A,C]2 [E,A,C]2 [=A,,=A,]2 | [B,,B,]2 [E,G,D]2 [E,G,D]2 [E,,E,]2 | [A,,A,]2 [E,A,C]2 [E,A,C]2 [=A,,=A,]2 | [B,,B,]2 [E,G,D]2 [E,G,D]2 [E,,E,]2 | [_F,,_F,]4 [E,,E,]2 [E,,E,]2 | [_F,,_F,]4 [E,,E,]2 z2 | A,,, A,, _C, A, A,, A, _C A | A,2 z2 A2 z2 | [=DFA=B]2 [DFAB]2 [DFAB]2 [DFAB]2 | [EAc]2 [EAc]2 [EAc]2 [EAc]2 | [_FA_c]2 [FAc]2 [EA=c]2 [EAc]2 | [EAc]2 [EGd]2 [Ac]2 z2 | [=D,F,A,=B,]2 [D,F,A,B,]2 [D,F,A,B,]2 [D,F,A,B,]2 | [E,A,C]2 [E,A,C]2 [E,A,C]2 [E,A,C]2 | [_F,A,_C]2 [F,A,C]2 [E,A,=C]2 [E,A,C]2 |1 [E,A,C]2 [E,G,D]2 [A,C]2 [E,,E,]2 :|2 [E,A,C]2 [E,G,D]2 [A,C]2 [=A,,=A,]2 |:
+[B,,B,]2 [E,G,D]2 [E,,E,]2 [E,G,D]2 | [B,,B,]2 [E,G,D]2 [E,,E,]2 [G,,G,]2 | [A,,A,]2 [E,A,C]2 [E,,E,]2 [E,A,C]2 | [A,,A,]2 [E,A,C]2 [A,,A,]2 [=A,,=A,]2 | [B,,B,]2 [E,G,D]2 [E,,E,]2 [E,G,D]2 | [B,,B,]2 [E,G,D]2 [B,,B,]2 [=B,,=B,]2 | [C,C]2 [E,A,C]2 [E,,E,]2 [E,A,C]2 | [A,,A,]2 [E,A,C]2 [A,,A,]2 [=A,,=A,]2 | [B,,B,]2 [E,G,D]2 [E,,E,]2 [E,G,D]2 | [B,,B,]2 [E,G,D]2 [E,,E,]2 [G,,G,]2 | [A,,A,]2 [E,A,C]2 [E,,E,]2 [E,A,C]2 | [A,,A,]2 [A,,A,]2 [G,,G,]2 [_G,,_G,]2 | [F,,F,]2 [F,,F,]2 [=A,,=A,]2 [A,,A,]2 | [B,,B,]2 [F,B,D]2 [F,B,D]2 [F,B,D]2 | [B,,F,B,]2 [B,,F,B,]2 [E,,E,]2 [G,,G,]2 |1 [A,,A,]2 [E,A,C]2 [E,A,C]2 [=A,,=A,]2 :|2 [A,,A,]2 [A,CE]2 [A,CE]2 [E,,E,]2 |]

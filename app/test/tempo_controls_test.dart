@@ -116,6 +116,8 @@ Future<_Rig> _rig(WidgetTester tester, {Size size = const Size(1280, 800), bool 
 Finder _tempo(String percent) => find.textContaining('($percent)');
 
 void main() {
+  metronomeTests();
+
   testWidgets('slower and faster move the tempo 5% and stop at 25% and 150%', (tester) async {
     final r = await _rig(tester);
     await r.open();
@@ -178,7 +180,9 @@ void main() {
     expect(_tempo('60%'), findsOneWidget);
   });
 
-  testWidgets('slowing to 50% mid-run doubles the remaining time, scores 100% and is remembered', (tester) async {
+  testWidgets('slowing to 50% mid-run doubles the remaining time, scores 100%, and reopening is back at 100%', (
+    tester,
+  ) async {
     final r = await _rig(tester, autoplay: true);
     await r.open();
     final t0 = r.clock.now();
@@ -193,10 +197,41 @@ void main() {
     expect(find.text('100% accuracy'), findsOneWidget);
     expect(find.text('at 50% tempo'), findsOneWidget);
 
-    late String? saved;
-    await tester.runAsync(() async => saved = await r.db.setting('tempo:${r.pieceId}'));
-    expect(saved, '0.5');
     await r.open();
-    expect(_tempo('50%'), findsWidgets);
+    expect(_tempo('100%'), findsWidgets, reason: 'a piece always opens at its written tempo');
+  });
+}
+
+void metronomeTests() {
+  testWidgets('the player\'s information button shows where the score comes from', (tester) async {
+    final r = await _rig(tester);
+    await r.open();
+    await r.tap(find.byKey(const Key('scoreInfo')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Save score file'), findsOneWidget);
+    expect(find.textContaining('Your import'), findsOneWidget);
+  });
+
+  testWidgets('the metronome turns off and its volume changes from the toolbar, for every piece', (tester) async {
+    final r = await _rig(tester);
+    await r.open();
+    expect(find.byTooltip('Metronome on'), findsOneWidget);
+    await r.tap(find.byKey(const Key('metronome')));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.drag(find.byKey(const Key('metronomeVolume')), const Offset(-400, 0));
+    await tester.pump(const Duration(milliseconds: 400));
+    await r.tap(find.byKey(const Key('metronomeOn')));
+    await tester.pump(const Duration(milliseconds: 400));
+    late String? on, volume;
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      on = await r.db.setting('metronomeOn');
+      volume = await r.db.setting('metronomeVolume');
+    });
+    expect(on, 'false');
+    expect(double.parse(volume!), 0);
+    await r.tap(find.text('Done'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byTooltip('Metronome off'), findsOneWidget);
   });
 }

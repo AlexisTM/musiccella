@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Star_Proclaims_the_King_Is_Here-Wo_Gott_Zum_Haus_1533.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Star Proclaims the King Is Here (Wo Gott zum Haus)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[B,E]2 [EB] [FB] | [EG] [DF] [B,G] [C=A] | [DB]3/2 [EB]/2 [EG] [FB] | [FA] [FB] [EG] [DF] |
+E3/2 [EB]/2 [Ec] [Ec] | [EG] [FB] [FA] [FA] | [=EG]3/2 [_Ee]/2 [Gd] [Ec] | [EB] [Ec] [C-A]/2 [CG]/2 [DF] |
+E4 |]
+V:LH
+[E,G,]2 [E,G,] [D,F,] | [E,B,] [B,,B,] [E,G,] [C,E,] | [B,,F,]3/2 [E,G,]/2 [E,B,] [B,,D] | [F,C] [D,B,] [E,B,] [B,,B,] |
+[E,G,]3/2 [E,G,]/2 [A,,A,] [C,A,] | [E,B,] [B,,D] [F,C] [F,,C] | [C,C]3/2 [C,G,]/2 [G,,B,] [A,,A,] | [E,G,] [C,G,] [F,A,] [B,,B,] |
+[E,G,]4 |]

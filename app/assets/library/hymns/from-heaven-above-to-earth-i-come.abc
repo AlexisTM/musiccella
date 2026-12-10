@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/From_Heaven_Above-Vom_Himmel_Hoch.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:From Heaven Above to Earth I Come (Vom Himmel hoch)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[Fd]/2 | [Ec] [EB] [Ec] [FA] | [DB] [Gc] [Fd] z/2 [Fd]/2 | [Fd] [FA] [EA] [DF] |
+[DA] [B,G] [DF] z/2 [DF]/2 | [FB] [GB] [EA] [Ec] | [Dd] [EB] [CA] z/2 [Dd]/2 | [Ac] [GB] [FA] [EA] |
+[D-G]/2 [D-F]/2 [DE-]/2 [CE]/2 !fermata!D z/2 |]
+V:LH
+[D,A,]/2 | [A,,A,] [E,^G,] [A,,A,] [D,A,] | G, [E,G,] [D,A,] z/2 [D,A,]/2 | [B,,B,] [F,C] [C,A,] [D,A,] |
+[D,F,] [E,G,] [B,,A,] z/2 [B,,B,]/2 | [B,,D] [G,,D] [A,,C] [A,,A,] | [B,,F,] [E,^G,] [A,,A,] z/2 [B,,F,]/2 | [F,A,] [G,D] [D,D] [C,A,] |
+[B,,B,]/2 [D,A,]/2 [A,,A,] [D,F,] z/2 |]

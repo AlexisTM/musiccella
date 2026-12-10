@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/How_Shall_We_Answer_Terrors_Cry-Melita.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "Music copyright: public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Eternal Father, Strong to Save (Melita)
+C:John Bacchus Dykes
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+C | [CE]3/2 [CE]/2 [EG] [EG] | [FA] [FA] [EG] G | [G-c] [Gd-]/2 [^Fd]/2 [GB] [DG-]/2 [EG]/2 |
+[DG] [D^F] [DG] [B,D] | [DF]3/2 [DF]/2 [CE] [CE] | [EG]3/2 [EG]/2 [D^F] [FB] | [E-G] [E^F-]/2 [^DF]/2 E- [EA-]/2 [FA]/2 |
+[EG] [^D^F] E [B,E] | [_B,E]3/2 [B,E]/2 [A,F] [CF] | [C^F]3/2 [CF]/2 [B,G] [=FG] | [EG] [DA] [EG] [CE] |
+[B,D]3/2 C/2 C |]
+V:LH
+[C,E,] | [C,G,]3/2 [C,G,]/2 [C,C-] [C,-C]/2 [C,B,]/2 | [F,A,]/2 [G,B,]/2 [A,C]/2 [B,D]/2 [CE] [B,D] | [A,C] [D,A,] [G,B,] [B,,D]/2 [C,C]/2 |
+[D,A,] [D,A,] [G,B,] G, | [B,,G,]3/2 [B,,G,]/2 [C,G,] [C,G,] | [^C,A,]3/2 [C,A,]/2 [D,A,] [^D,B,] | [E,B,] [^F,A,] [G,B,] [A,C] |
+B, [B,,B,] [E,G,] [E,G,] | [C,G,]3/2 [C,G,]/2 F, [F,A,] | [D,A,]3/2 [D,A,]/2 G, [B,,D] | [C,C] [^F,,C] [G,,C] [G,,G,] |
+[G,,F,]3/2 [C,E,]/2 [C,E,] |]

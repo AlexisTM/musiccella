@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/It_Came_Upon_A_Midnight_Clear-Carol.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:It Came Upon the Midnight Clear (Carol)
+C:Richard Storrs Willis
+M:6/8
+L:1/4
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bb
+V:RH
+[DF]/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] [DF]/2 | [E-G]/2 [EA]/2 [EB]/2 [=E-B]/2 [Ec]/2 [Ed]/2 |
+[F-c-]3/2 [Fc] F/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] F/2 | [EG] [EG]/2 [E-A]/2 [EG]/2 [EF]/2 |
+[D-B-]3/2 [DB] [Dd]/2 | [Dd] D/2 D/2- [D=E]/2 [D^F]/2 | [DG] [DA]/2 [DB] [Dd]/2 | [F-c]/2 [FB]/2 [FA]/2 [=E-G]/2 [EA]/2 [EG]/2 |
+F3/2- F [EF]/2 | [Dd] [DA]/2 [E-c]/2 [EB]/2 [EG]/2 | [DF] [EG]/2 [DF] F/2 | [EG] [EG]/2 [E-A]/2 [EG]/2 [EF]/2 |
+[D-B-]3/2 [DB] |]
+V:LH
+[B,,F,]/2 | [B,,F,] [B,,^F,]/2 [B,,G,] [B,,A,]/2 | [B,,B,] [A,,F,]/2 [B,,F,] [B,,B,]/2 | [E,B,-]/2 [F,B,]/2 [G,B,]/2 [G,B,] [C,B,]/2 |
+[F,-A,-]3/2 [F,A,] F,/2 | [B,,F,] [B,,^F,]/2 [B,,G,] [B,,A,]/2 | [B,,B,] [A,,F,]/2 [B,,F,] [B,,B,]/2 | [E,B,] [C,C]/2 [F,-C]/2 [F,B,]/2 [F,A,]/2 |
+[B,,-B,-]3/2 [B,,B,] D,/2 | D, [D,^F,]/2 [D,-F,]/2 [D,G,]/2 [C,A,]/2 | [B,,G,] [D,^F,]/2 G, [B,,G,]/2 | [C,-A,]/2 [C,D]/2 [C,C]/2 [C,-B,]/2 [C,C]/2 [C,B,]/2 |
+[F,-A,-]3/2 [F,A,] [F,A,]/2 | [B,,B,] [B,,^F,]/2 [B,,G,] [B,,A,]/2 | [B,,B,] [A,,F,]/2 [B,,F,] [D,B,]/2 | [E,B,] [C,C]/2 [F,-C]/2 [F,B,]/2 [F,A,]/2 |
+[B,,-B,-]3/2 [B,,B,] |]

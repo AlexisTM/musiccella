@@ -1,0 +1,16 @@
+X:1
+T:Sakura Sakura
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=66
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Am
+V:RH
+A2 A2 B4 | A2 A2 B4 | A2 B2 c2 B2 | A2 B A F4 | E2 C2 E2 F2 | E2 E C B,4 | A2 B2 c2 B2 |
+A2 B A F4 | E2 F2 B A F2 | E8 | A2 A2 B4 | A2 A2 B4 | E2 F2 B A F2 | E8 |]
+V:LH
+[A,,E,]8 | [A,,E,]8 | [A,,E,]8 | [D,A,]8 | [A,,E,]8 | [E,,B,,]8 | [A,,E,]8 |
+[D,A,]8 | [A,,E,]8 | [E,,B,,]8 | [A,,E,]8 | [A,,E,]8 | [D,A,]8 | [E,,B,,E,]8 |]

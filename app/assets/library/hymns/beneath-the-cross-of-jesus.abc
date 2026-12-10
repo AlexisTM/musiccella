@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Beneath_The_Cross_Of_Jesus-St_Christopher.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Beneath the Cross of Jesus (St. Christopher)
+C:Frederick Charles Maker
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Db
+V:RH
+[FA] | [FA]3/2 [FA]/2 [=E=G] [EB] | [FA]2 [DF] D | [CE]3/2 [DF]/2 [DG] [CG] |
+[DF]3 [EF] | [Dd]3/2 [Dd]/2 [Dd] [Ec] | [FB] [FA] [EG] [DF] | [DE]3/2 [DE]/2 [D=E] [B,E] |
+[CF]3 [DF] | [DF]3/2 [CE]/2 D [DE] | [DF] [DG] [DA] [DA] | [DB]3/2 [DB]/2 [=DB] [DF] |
+[EG]3 [EG]/2 [EG]/2 | [Gc]3/2 [GB]/2 [GA] [CG] | [DF] [DF] [DA] [DG]/2 [DG]/2 | [DF]3/2 D/2 [CF] [CE] |
+D3 |]
+V:LH
+[D,A,] | [D,A,]3/2 [D,A,]/2 [D,B,] [D,=G,] | [D,A,]2 [D,A,] [F,A,] | [G,A,]3/2 [F,A,]/2 [E,B,] [A,,A,] |
+[D,A,]3 [C,=A,] | [B,,B,]3/2 [B,,B,]/2 [B,,B,] [C,=A,] | [D,B,] [=D,B,] [E,B,] [F,B,] | [G,B,]3/2 [G,B,]/2 [G,B,] [G,B,] |
+[F,=A,]3 [D,_A,] | [D,A,]3/2 [D,G,]/2 [D,F,] [D,G,] | [D,A,] [D,B,] [D,_C] [F,C] | [G,B,]3/2 [G,B,]/2 [F,B,] [B,,B,] |
+[E,B,]3 [E,B,]/2 [E,B,]/2 | [A,,E]3/2 [A,,D]/2 [A,,C] [A,,A,] | [D,A,] [D,A,] [F,,_C] [G,,B,]/2 [G,,B,]/2 | [A,,A,]3/2 [A,,F,]/2 [A,,A,] [A,,G,] |
+[D,F,]3 |]

@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Dear_Christians_One_And_All_Rejoice-Nun-Freut-Euch.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Dear Christians, One and All, Rejoice (Nun freut euch)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DG]2 [DG] [A,D] | [B,G] [Ec] [DB] [DA] | [B,DG]2 z [DG] | [FA] [Ac] [GB] [FA] |
+E [DF] [DG]2 | [DG]2 [DG] [A,D] | [B,G] [Ec] [DB] [DA] | [B,DG]2 z [DG] |
+[FA] [Ac] [GB] [FA] | E [DF] [DG]2 | z [DG] [Ec] [DB] | [Gc] [Fd] [Ed] [E^c] |
+[Fd]2 z [Gd] | [Ge] [=Fc] [Fd-] [E-d]/2 [Ec]/2 | [DB] [DA] [B,DG]2 | z [DB] [DA] D |
+[EG] [CA] [D-B] [DA] | [B,DG]4 |]
+V:LH
+[G,B,]2 [G,B,] [F,A,] | [E,G,] [C,G,] [D,G,] [D,F,] | [G,,G,]2 z [G,B,] | [D,D] [A,,E] [B,,D] [D,A,] |
+[C,A,-] [D,A,] [G,,B,]2 | [G,B,]2 [G,B,] [F,A,] | [E,G,] [C,G,] [D,G,] [D,F,] | [G,,G,]2 z [G,B,] |
+[D,D] [A,,E] [B,,D] [D,A,] | [C,A,-] [D,A,] [G,,B,]2 | z [G,B,] [C,G,] G, | [E,G,] [F,A,] [G,B,] A, |
+[D,A,]2 z [G,B,] | [C,C] [=F,A,] [D,B,] [E,G,] | G, [D,F,] [G,,G,]2 | z G, [D,F,] [B,,G,] |
+[C,E,] [A,,E,] [G,,G,] [D,F,] | [G,,G,]4 |]

@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Mouth_of_Fools_Doth_God_Confess-Es_spricht_der_Unweisen_Mund.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Mouth of Fools Doth God Confess (Es spricht der Unweisen Mund)
+C:Johann Walter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[B,G]2 [B,G] [A,E] | [B,D] [B,G] [DA] [DB] | [EG]2 z [DG] | [EG] [EA] [DB] [Ec] |
+[DA]2 [B,G]2 | [B,G]2 [B,G] [A,E] | [B,D] [B,G] [DA] [DB] | [EG]2 z [DG] |
+[EG] [EA] [DB] [Ec] | [DA]2 [B,G]2 | z [DG] [CE] [A,F] | [EG] [CE] [B,D] [A,^C] |
+[A,D]2 z [B,D] | [EG] [EA] [DB] [Ec] | [E-B] [EA-]/2 [FA]/2 [GB]2 | z [DA] [GB] [Ec] |
+[Dd] [DB] [E-A]/2 [EG]/2 [FA] | [DG]4 |]
+V:LH
+[G,,D,]2 [G,,D,] [C,E,] | [B,,F,] [E,G,] [D,F,] [G,,G,] | [C,G,]2 z [G,B,] | [E,B,] [C,E,] [B,,F,] [A,,A,] |
+[D,F,]2 [G,,G,]2 | [G,,D,]2 [G,,D,] [C,E,] | [B,,F,] [E,G,] [D,F,] [G,,G,] | [C,G,]2 z [G,B,] |
+[E,B,] [C,E,] [B,,F,] [A,,A,] | [D,F,]2 [G,,G,]2 | z [B,,G,] [C,G,] [D,F,] | [E,B,] [A,,A,] [B,,F,-]/4 [C,F,-]/4 [D,F,]/2 [A,,E,] |
+[D,F,]2 z G, | [E,G,] [C,E,] [B,,F,] [A,,A,] | [E,G,] [A,C] [G,D]2 | z [F,A,] [E,E] [A,C] |
+[F,A,] [G,B,] [C,C]/2 [E,B,]/2 [D,D] | [G,,B,]4 |]

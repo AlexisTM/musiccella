@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Angels_From_The_Realms_Of_Glory-Regent_Square.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Angels from the Realms of Glory (Regent Square)
+C:Henry Smart
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EG] [CE] | [Gc] [EG] [Ge]3/2 [Gd]/2 | [Gc] G [CA] [CA] | [CG] [Cc] [DG] [B,F] |
+[CE]2 [EG] [CE] | [Gc] G/2- [FG]/2 [Ee]3/2 [Fd]/2 | [Ec] [EB] [Ec] [EB] | [EA] [E-B]/2 [Ec]/2 [GB] [^FA] |
+G2 [Gd]3/2 [Gd]/2 | [GB] G [Ge]3/2 [Ed]/2 | [Fc] [FA] [Af] [Ge] | [Fd] [Ec-]/2 [Fc]/2 [G-c] [GB-]/2 [FB]/2 |
+[Ec]2 |]
+V:LH
+[C,C] [C,G,] | [E,G,] [C,C] [G,C]3/2 [F,B,]/2 | [E,C] [E,C] [F,A,] [F,C] | [E,G,] [A,,A,] [B,,G,] [G,,G,] |
+[C,G,]2 C [G,C] | [E,G,] [E,G,-]/2 [D,G,]/2 [C,C]3/2 [D,B,]/2 | [E,A,] [E,^G,] A, [E,G,] | [C,E] [A,,-D]/2 [A,,C]/2 [D,D] [D,C] |
+[G,,B,]2 [G,B,]3/2 [G,B,]/2 | [G,D] [G,B,] [C,C]3/2 [C,_B,]/2 | [F,A,] [F,C] [D,D] [E,G,] | [F,A,]/2 [G,B,]/2 [A,C] [G,D] [G,,D] |
+[C,C]2 |]

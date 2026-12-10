@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Day_of_Wrath_O_Day_of_Mourning-Dies_Irae_Dykes.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Day of Wrath, O Day of Mourning (Dies Irae)
+C:John Bacchus Dykes
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[DF]3/2 [DE]/2 D [DE] | [DF] [DG] [DA] D | [DB] [EB] [A,A] D | [DG-]/2 [^CG]/2 [DF] [CE] [D^F] |
+[DG] [EG-]/2 [DG]/2 [^CG] [DF] | [^CE] [DF] [DE-]/2 [CE]/2 !fermata!D | [DF-] [D-F]/2 [DB]/2 [_EB]3/2 [EA]/2 | [_EG] [EA] [EB] [DF] |
+[B,F] [DB] [_EB]3/2 [EA]/2 | [_EG] [EA] [DB] F | [Fd] [Ed] [Dd]3/2 D/2 | [DE] [DG] [DF-]2 |
+[^C-F] [CE] D2 |]
+V:LH
+[D,A,]3/2 [D,G,]/2 [D,F,] [D,G,] | [D,A,] [D,B,] [F,A,] [F,A,] | [G,B,] [G,B,] [F,D] [F,A,] | [E,B,] [F,A,-]/2 [G,A,]/2 A, [D,A,] |
+[G,B,] [G,,-G,]/2 [G,,F,]/2 [A,,E,] [A,,-F,]/2 [A,,G,]/2 | [A,,A,] [F,,A,-]/2 [G,,A,]/2 [A,,-G,]/2 [A,,E,]/2 [D,F,] | [D,A,] [B,,B,] [F,,C]3/2 [F,C]/2 | [F,B,] [F,C] [B,,B,] [B,,B,] |
+[F,D] [F,B,] [F,,C]3/2 [F,C]/2 | [F,B,] [F,C] [B,,B,] [B,,D] | [B,D] [G,B,] [F,A,]3/2 [F,A,]/2 | [G,B,] [G,,B,] [A,,-A,] [A,,-F,] |
+[A,,G,]2 [D,F,]2 |]

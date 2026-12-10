@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Come_Thou_Long_Expected_Jesus-Jefferson.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Come, Thou Long-Expected Jesus (Jefferson)
+C:Traditional American
+M:2/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[A,A] [A,A]/2 [B,G]/2 | [CE] [A,-G]/2 [A,A]/2 | [Ec] B/2- [AB]/2 | [GB-]/2 [FB]/2 [EA] |
+[C-A]/2 [CG]/2 [B,-E]/2 [B,D]/2 | [A,E] [B,G]/2 [A,A]/2 | [Cc] [B,B] | [A,A]2 |
+[A,A] [A,A]/2 [B,G]/2 | [CE] [A,-G]/2 [A,A]/2 | [Ec] B/2- [AB]/2 | [GB-]/2 [FB]/2 [EA] |
+[C-A]/2 [CG]/2 [B,-E]/2 [B,D]/2 | [A,E] [B,G]/2 [A,A]/2 | [Cc] [B,B] | [A,A]2 |
+[Cc] [B,d] | [A,e] [A,e] | [Cc-]/2 [Dc]/2 [EB]/2 [DA]/2 | [EB] [EA] |
+[Ec] [Dd] | [Ce] [A,-e]/2 [A,d]/2 | [Cc] [DB]/2 [CA]/2 | [B,B]2 |
+[EA] [Ec]/2 [Dd]/2 | [B,e] [Ce-]/2 [B,e]/2 | [Cc] [B,B]/2 [CA]/2 | [DB] [EA] |
+[C-A]/2 [CG]/2 [B,-E]/2 [B,D]/2 | [A,E] [B,G]/2 [A,A]/2 | [G,c] [B,B] | [A,A]2 |]
+V:LH
+E, E,/2 G,/2 | A, A, | G, E,/2 F,/2 | G, E, |
+C,/2 D,/2 E,/2 G,/2 | A, D, | E, E, | A,,2 |
+E, E,/2 G,/2 | A, A, | G, E,/2 F,/2 | G, E, |
+C,/2 D,/2 E,/2 G,/2 | A, D, | E, E, | A,,2 |
+E, G, | A, A, | G, A, | E, E, |
+C, D, | E, A, | G, D, | E,2 |
+A, G,/2 A,/2 | B, A, | A, E, | D, E, |
+A, B, | A, D, | E, E, | A,,2 |]

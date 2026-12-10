@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/May_God_Bestow_On_Us_His_Grace-Es_Wollt_uns_Gott_Genaedig.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:May God Bestow on Us His Grace (Es wollt uns Gott genädig sein)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+z2 [EB]2 | [Ec] [EB] [FA] [GB] | [Fd]3/2 [Ee]/2 [Gd] [Dc] | [EB]2 [Dd]2 |
+[Ec] [DB] [Cc] [CA] | [CG] D [CF] [DG] | [CE-]2 [B,E]2 | z2 [EB]2 |
+[Ec] [EB] [FA] [GB] | [Fd]3/2 [Ee]/2 [Gd] [Dc] | [EB]2 [Dd]2 | [Ec] [DB] [Cc] [CA] |
+[CG] D [CF] [DG] | [CE-]2 [B,E]2 | [CG]2 [CF] [CE] | [B,D] [B,E] [A,C] [B,D] |
+[CE]2 [DB]2 | [Ec] [CA] G [FA] | [Gc-] [^Fc] [GB]2 | [Ge]2 [Gd] [GB] |
+[Fd] [CA] [EG] [DF] | [^CE]2 [EG]2 | [CA] [EG] [Ec] [Fd] | [EB]2 [CA]2 |
+z [Ec] [EB] [CA] | [CG] D [CF] [DG] | [CE-]2 [B,E]2 |]
+V:LH
+z2 [E,^G,]2 | A, [G,B,] [F,C] [E,G,] | [D,A,]3/2 [C,C]/2 [G,,B,] [A,,A,] | [E,^G,]2 [B,,=G,]2 |
+[C,G,] [G,,G,] [A,,E,] [F,,F,] | [C,E,] [B,,G,] [A,,A,] [G,,B,] | [A,,A,]2 [E,,^G,]2 | z2 [E,^G,]2 |
+A, [G,B,] [F,C] [E,G,] | [D,A,]3/2 [C,C]/2 [G,,B,] [A,,A,] | [E,^G,]2 [B,,=G,]2 | [C,G,] [G,,G,] [A,,E,] [F,,F,] |
+[C,E,] [B,,G,] [A,,A,] [G,,B,] | [A,,A,]2 [E,,^G,]2 | [C,E,]2 [F,,A,] [C,G,] | [G,,G,] [E,,G,] [F,,F,] [D,,F,] |
+[C,,G,]2 [G,,G,]2 | [C,G,] [F,A,] [E,B,] [D,D] | [C,E] [A,,C] [G,,D]2 | [C,C]2 [B,,D] [E,E] |
+[D,A,] [F,A,] [C,C] [D,A,] | [A,,A,]2 [E,B,]2 | [F,A,] [C,C] [A,,C] [D,A,] | [E,-A,] [E,^G,] [A,,A,]2 |
+z [A,,A,] [E,G,] F, | [C,E,] [B,,G,] [A,,A,] [G,,B,] | [C,G,] [A,,A,] [E,,^G,]2 |]

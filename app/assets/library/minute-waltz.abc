@@ -1,0 +1,22 @@
+X:1
+T:Minute Waltz, Op. 64 No. 1
+C:Frédéric Chopin
+M:3/4
+L:1/8
+Q:3/4=72
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Db
+V:RH
+A2 =G A c B | =G A B A c B | =G A c B G A | c B =G A c B |
+=G A c B G A | c B =G A c B | =G A c B G A | B c d e f g |
+b3 a g f | f e e =d e2 | b3 a g f | f e =d e f B |
+=G A c B G A | c B =G A c B | =G A c B G A | B c d e f g |
+b3 a g f | f e e =d e2 | b3 a g f | e f e =d e =e |]
+V:LH
+z6 | z6 | z6 | z6 |
+D,2 [A,DF]2 [A,DF]2 | F,2 [A,DF]2 [A,DF]2 | D,2 [A,DF]2 [A,DF]2 | F,2 [A,DF]2 [A,DF]2 |
+A,,2 [A,CG]2 [A,CG]2 | E,2 [A,CG]2 [A,CG]2 | A,,2 [CG]2 [CG]2 | A,2 [CG]2 [CG]2 |
+D,2 [A,DF]2 [A,DF]2 | F,2 [A,DF]2 [A,DF]2 | D,2 [A,DF]2 [A,DF]2 | F,2 [A,DF]2 [A,DF]2 |
+A,,2 [A,CG]2 [A,CG]2 | E,2 [A,CG]2 [A,CG]2 | A,,2 [A,CG]2 [A,CG]2 | A,2 [CG]2 A,,2 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/When_I_Survey_The_Wondrous_Cross-Hamburg.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2014 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:When I Survey the Wondrous Cross (Hamburg)
+C:Lowell Mason
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[CF]2 [CF] [EG] | [FA]2 G [^FA] | [GB]2 [FA] [EG] | [FA]4 |
+[FA]2 [FA] [FA] | [FB]2 [FA] [EG] | F2 [C-E] [CF] | [EG]4 |
+[CF]2 [CF] [EG] | [FA]2 G [^FA] | [GB]2 [FA] [EG] | [FA]4 |
+[FA]2 [FA] [FA] | [EG]2 F2 | [FG]2 [E-A] [EF] | F4 |]
+V:LH
+[F,A,]2 [F,A,] [C,C] | [F,C]2 [B,D] [A,C] | [G,D]2 [C,C]2 | [F,C]4 |
+[F,C]2 [F,C] [F,C] | [F,D]2 [F,C-] [B,C] | [A,C]2 [G,B,] [F,A,] | [C,C]4 |
+[F,A,]2 [F,A,] [C,C] | [F,C]2 [B,D] [A,C] | [G,D]2 [C,C]2 | [F,C]4 |
+[F,C]2 [F,C] [F,C] | [C,-C] [C,B,] [F,A,]2 | [B,,D]2 [C,-C] [C,B,] | [F,A,]4 |]

@@ -85,6 +85,31 @@ void main() {
     expect(s.index.locate(e.head!)!.measure, 0);
   });
 
+  test('a rest before triplets in a lower voice is a triplet value, so the bar adds up', () {
+    final s = Quantizer().buildNotation(
+      Score(
+        meta: const ScoreMeta(),
+        ticksPerQuarter: 384,
+        measures: const [],
+        parts: [
+          Part(
+            id: 'P1',
+            name: 'Line',
+            staves: const [],
+            notes: [
+              for (var i = 0; i < 7; i++) NoteEvent(id: i + 1, pitch: 66 + i, start: 256 + 128 * i, duration: 128, staff: 0),
+              const NoteEvent(id: 20, pitch: 88, start: 0, duration: 1536, staff: 0),
+            ],
+          ),
+        ],
+        tempoMap: TempoMap.constant(384, 100),
+      ),
+    );
+    final bar = voiceOf(s, 0, 2);
+    expect(bar.fold<int>(0, (t, e) => t + e.ticks(384)), 1536);
+    expect(show(bar).split(' ').first, '0:rest:quarter/3');
+  });
+
   test('gaps become rests and empty bars get a whole-measure rest', () {
     final s = Quantizer().buildNotation(perf([(60, 480, 480), (62, 3840, 480)]));
     expect(show(voiceOf(s, 0)), '0:rest:quarter 480:C4:quarter 960:rest:half');

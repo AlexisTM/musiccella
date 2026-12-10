@@ -1,0 +1,24 @@
+X:1
+T:Satellite Bloom
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:E
+V:RH
+G/2 F/2 G B/2 c/2 A B c [EGB]2 | [FBd]3 c [FBd]2 [Bdf]2 | e/2 f/2 e g/2 f/2 d e f [Gce]2 | [EAc]6 z2 |
+G/2 F/2 G B/2 c/2 A B c [EGB]2 | [FBd]3 c [FBd]2 [Bdf]2 | e/2 f/2 e g/2 f/2 d e f [Gce]2 | [EAc]6 z2 |
+[Ace]/2 c/2 B/2 A/2 [EAc] d [EAc]/2 d/2 e/2 d/2 [Ace]2 | [FBd] e [FBd]/2 e/2 f [FBd] e [Bdf]2 | [Bdg]/2 a/2 g/2 f/2 [Bdg] f [Bdg]/2 f/2 a/2 g/2 [GBd]2 | [Gce]3 d [Gce]4 |
+[EAc]/2 B/2 c/2 d/2 [EAc] B [EAc]/2 B/2 d/2 e/2 [EAc]2 | [DFB] A [DFB]/2 d/2 c [FBd] f [FBd]2 | [GBe]/2 d/2 c/2 e/2 [Beg] e [GBe]/2 f/2 e/2 d/2 [GBe]2 | [Beg]3 a [GBe]4 |
+c/2 B/2 A G/2 A/2 B c A [EGc]2 | e d/2 c/2 e d/2 e/2 c d [Ace]2 | g/2 f/2 e g/2 e/2 f e d [GBe]2 | [FBd]8 |
+c/2 B/2 A G/2 A/2 B G A [EGc]2 | A B/2 A/2 c B/2 c/2 e d [EAc]2 | d/2 c/2 e d/2 c/2 e d e [FBd]2 | [GBe]8 |]
+V:LH
+E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 | C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 | A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 |
+E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 | C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 | A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 |
+A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 | G,,/2 D,/2 G,/2 B,/2 D/2 B,/2 G,/2 D,/2 G,,/2 D,/2 G,/2 B,/2 D/2 B,/2 G,/2 D,/2 | C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 |
+A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 | E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 | E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 |
+C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 | A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 | E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 B,/2 G,/2 E,/2 B,,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 |
+C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 C,/2 G,/2 C/2 E/2 G/2 E/2 C/2 G,/2 | A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 A,,/2 E,/2 A,/2 C/2 E/2 C/2 A,/2 E,/2 | B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 B,,/2 F,/2 B,/2 D/2 F/2 D/2 B,/2 F,/2 | [E,,E,]8 |]

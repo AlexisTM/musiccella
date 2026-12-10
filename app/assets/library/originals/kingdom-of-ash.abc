@@ -1,0 +1,24 @@
+X:1
+T:Kingdom of Ash
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=132
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Cm
+V:RH
+[G,EG]3 B [CGc]2 [Ece]2 | c3/2 e3/2 d [Ece]2 [Ece]2 | [Geg]3 e [Geg]2 [EBe]2 | [DBd]8 |
+[G,EG]3 B [CGc]2 [Ece]2 | c3/2 e3/2 d [Ece]2 [Ece]2 | [Geg]3 e [Geg]2 [EBe]2 | [D=Bd]8 |
+[CAc] B [CAc]/2 d/2 e [CAc] e [CAc]2 | [DBd]3 f [Bfb]2 [Fdf]2 | [Geg] a [Geg]/2 a/2 g [Geg] a [Geg]2 | [Ece]8 |
+[CAc] B [CAc]/2 B/2 c [A,EA] B [CAc]2 | [DBd]3 f [DBd]2 [Fdf]2 | [D=Bd] c [D=Bd]/2 e/2 f [Gdg] f [Gdg]2 | [Gdg]8 |
+c3/2 d3/2 e [CAc]2 [Fcf]2 | e f/2 g/2 a f/2 g/2 a g [Aea]2 | g3/2 f3/2 g [Bgb]2 [Geg]2 | [Fdf]8 |
+c3/2 B3/2 c [A,FA]2 [CAc]2 | A B/2 c/2 e f/2 d/2 e f [Ece]2 | d3/2 e3/2 f [D=Bd]2 [Gdg]2 | [EGc]8 |]
+V:LH
+[C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] |
+[C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] |
+[F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] |
+[F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [C,,C,]8 |]

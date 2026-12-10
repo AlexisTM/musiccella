@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/There_Came_A_Message_From_the_Sky-Esbjerg.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2025 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:There Came a Message from the Sky (Esbjerg)
+C:Hartnack Otto Conrad Zinck
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:A
+V:RH
+[B,E] | [EA] [FB] [Ec] [FA] | [Ed] [Ec] [EB] E | [EF] [DG] [CA] [Ec] |
+[DB]2 !fermata![CA] [B,E] | [EA] [FB] [Ec] [FA] | [Ed] [Ec] [EB] E | [EF] [DG] [CA] [Ec] |
+[DB]2 !fermata![CA] [Ec] | [^Ec] [Fc] [Cc] [GB] | [FA] [^EG] F [FB] | [EG] [^DF] !fermata!E [B,E] |
+[EA] [FA] [Fd-]/2 [Gd]/2 [A-c] | [AB-] [GB] !fermata!A |]
+V:LH
+[E,G,] | [C,A,] [D,-F,]/2 [D,G,]/2 [A,,A,] [F,C] | [G,B,] A, [E,G,] [C,A,] | [D,A,] [B,,B,] [F,A,] [C,A,-] |
+[E,-A,] [E,G,] [A,,A,] [E,G,] | [C,A,] [D,-F,]/2 [D,G,]/2 [A,,A,] [F,C] | [G,B,] A, [E,G,] [C,A,] | [D,A,] [B,,B,] [F,A,] [C,A,-] |
+[E,-A,] [E,G,] [A,,A,] A, | [G,B,] [F,A,] [^E,G,] [E,C] | [F,C] [C,B,] [D,A,] [^D,B,] | [E,B,] [B,,A,] [C,G,] [_D,G,] |
+[C,A,] [F,C] [B,,D] [C,E-]/2 [D,E]/2 | [E,-E] [E,D] [A,,C] |]

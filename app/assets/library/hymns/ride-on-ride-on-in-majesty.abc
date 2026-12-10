@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Ride_On_Ride_On_In_Majesty-Winchester_New.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Ride On, Ride On in Majesty (Winchester New)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EG] | [Gc] [EG] [FA] [FA-]/2 [EA]/2 | [DG] [B,F] [CE] [CE] | [CF] [CE] [B,D] [B,G] |
+[EG] [D^F-]/2 [CF]/2 [B,G] [DG] | [Gc] [Fd] [Ee] [Gc] | [Ff] [Ge] [Gd] [Ge] | [Gc] [FA-]/2 [EA]/2 [DG] [Cc] |
+[Dc] [FB] [Ec] |]
+V:LH
+[C,C] | [E,C] [C,C] [F,C] [A,,C] | [B,,G,] [G,,G,] [C,G,] [C,G,] | [A,,F,] [C,G,] [G,,G,] [E,B,] |
+[C,A,] [D,A,] [G,,G,] [G,B,-]/2 [F,B,]/2 | [E,C] [D,B,] [C,C] [E,G,] | [D,-A,]/2 [D,B,]/2 [C,C] [G,B,] [C,C] | [E,C] [F,C] [G,B,] A, |
+[F,A,] G, [C,G,] |]

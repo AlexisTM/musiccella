@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_Lord_When_Condemnation-Wenn_Mein_Sund.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:O Lord, When Condemnation (Wenn mein Sünd)
+C:Michael Praetorius
+M:6/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:FC
+V:RH
+[CA]2 | [B,F]2 [CA] [CA]2 [Ec] | [DB]2 !fermata![^CA]2 z [=CE] | [DG]2 [EG] [B,D]2 [^CE] |
+[DF]2 !fermata![^CE]2 z [FA] | [Fc]2 [DB] [CA]2 [A,F] | [CG]2 !fermata![CF]2 z [CA] | [EG]2 [DF] [DG]2 [DG] |
+[^CE]2 !fermata!D2 z2 | [A,F] [CE] [CF] [B,G]2 [CA] | [DF]2 [DG] !fermata![^CA]2 z | [Ec] [EB] [EA] [EG]2 [CA] |
+[EG]2 [DF] !fermata![^CE]2 [CA] | [DF]2 [B,G] [DA]2 [^CA] | [^CE]2 !fermata!D2 |]
+V:LH
+[A,,-E,] [A,,F,] | [B,,D,]2 [F,,F,] [F,A,]2 [C,G,] | [G,,G,]2 [A,,E,]2 z [A,,A,] | [B,,G,]2 [C,G,] G,2 [E,G,] |
+[D,A,-]2 [A,,A,]2 z [F,,C] | [F,,A,]2 [G,,G,] [A,,E,]2 [D,F,-] | [C,-F,] [C,E,] [F,,A,]2 z [F,A,] | [C,C]2 [D,A,] [G,,B,]2 [B,,G,] |
+[A,,A,]2 [D,^F,]2 z2 | [D,F,] [C,G,] [A,,A,] [G,,D,]2 [F,,F,] | [B,,D,]2 [B,,D,] [A,,E,]2 z | A, [^G,B,] [A,C] [E,B,]2 [F,A,] |
+[C,C]2 [D,A,] [A,,A,]2 [A,,E,] | [B,,D,]2 [G,,D,] [D,F,]2 [A,,E,] | [A,,E,]2 [D,^F,]2 |]

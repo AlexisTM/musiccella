@@ -1,0 +1,20 @@
+X:1
+T:Prelude in C minor, Op. 28 No. 20
+C:Frédéric Chopin
+M:4/4
+L:1/16
+Q:1/4=42
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Cm
+V:RH
+[G,CEG]4 [A,CEA]4 [G,-=B,-EG]3 [G,B,DF] [E,G,CE]4 | [E,A,CE]4 [F,A,_DF]4 [_D,-E,-G,-CE]3 [D,E,G,B,D] [C,E,A,C]4 | [D,F,=B,D]4 [=E,G,_B,C=E]4 [A,-C-G]3 [A,CF] [G,C_E]4 | [^F,CD]4 [G,=B,DG]4 [C-D-^F-=B]3 [CDF=A] [B,DG]4 |
+[EGe]4 [EAe]4 [D-Ad-]3 [D^Fd] [DGd]4 | [CGc]4 [CD^Fd]4 [DG=B]3 [C=A] [=B,DG]4 | [CGc]4 [A,CA]4 [G,-D-G]3 [G,DF] [G,CE]4 | [E,A,CE]4 [F,A,_DF]4 [F,-G,-=B,-E]3 [F,G,B,=D] [E,G,C]4 |
+[EGe]4 [EAe]4 [D-Ad-]3 [D^Fd] [DGd]4 | [CGc]4 [CD^Fd]4 [DG=B]3 [C=A] [=B,DG]4 | [CGc]4 [A,CA]4 [G,-D-G]3 [G,DF] [G,CE]4 | [E,A,CE]4 [F,A,_DF]4 [F,-G,-=B,-E]3 [F,G,B,=D] [E,G,C]4 |
+[CEGc]16 |]
+V:LH
+[C,,C,]4 [F,,,F,,]4 [G,,,G,,]4 [C,,G,,C,]4 | [A,,,A,,]4 [_D,,,_D,,]4 [E,,,E,,]4 [A,,,A,,]4 | [G,,,G,,]4 [C,,,C,,]4 [F,,,F,,]4 [C,,C,]4 | [D,,=A,,D,]4 [G,,,G,,]4 [D,,,D,,]4 [G,,,G,,]4 |
+[C,,C,]4 [C,C]4 [=B,,=B,]4 [_B,,_B,]4 | [=A,,=A,]4 [_A,,_A,]4 [G,,G,]4 [F,,F,]4 | [E,,E,]4 [F,,F,]4 [=B,,,=B,,]4 [C,,C,]4 | [A,,,A,,]4 [_D,,,_D,,]4 [G,,,G,,]4 [C,,,C,,]4 |
+[C,,C,]4 [C,C]4 [=B,,=B,]4 [_B,,_B,]4 | [=A,,=A,]4 [_A,,_A,]4 [G,,G,]4 [F,,F,]4 | [E,,E,]4 [F,,F,]4 [=B,,,=B,,]4 [C,,C,]4 | [A,,,A,,]4 [_D,,,_D,,]4 [G,,,G,,]4 [C,,,C,,]4 |
+[C,G,]16 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Look_Down_O_Lord_From_Heaven_Behold-Ach_Gott_vom_Himmel.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Look Down, O Lord, from Heaven (Ach Gott, vom Himmel sieh darein)
+C:Traditional, Erfurt Enchiridion
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[DA] | [DB] [DA] [DG] [^Fd] | [Gd] [GB] !fermata![^FA] [Gc] | [GB] [^FA] G [Gc] |
+[GB] [^FA] !fermata!G [DG] | [DB] [DA] [DG] [^Fd] | [Gd] [GB] !fermata![^FA] [Gc] | [GB] [^FA] G [Gc] |
+[GB] [^FA] !fermata!G [EG] | [CA] [DF] [CE] [B,D] | [A,F] [DG] !fermata![^CA] [A,F] | [CG] [DB] [CA] [DB] |
+[B,G-]/2 [CG]/2 [D^F] !fermata![DG] [DG] | [Dd] [DB] [Fc] [Fd] | [Fc] [DB] !fermata![DA] |]
+V:LH
+[D,^F,] | G, [^F,A,] [G,B,] [D,A,] | [G,B,] [G,,D] [D,D] [C,_E] | [G,D] [D,D] [_E,B,] [C,_E] |
+[D,D]2 [G,,B,] [D,^F,] | G, [^F,A,] [G,B,] [D,A,] | [G,B,] [G,,D] [D,D] [C,_E] | [G,D] [D,D] [_E,B,] [C,_E] |
+[D,D]2 [G,,B,] [C,C] | [F,A,] [D,A,] [A,,A,] [B,,F,] | [D,F,] [B,,D,] [A,,E,] [D,F,] | [C,E,] [B,,F,] [F,,F,] [B,,F,] |
+[_E,G,] [D,A,] [G,,B,] [G,B,] | [^F,A,] [G,B,] [=F,A,] [B,,B,] | [F,A,] G, [D,^F,] |]

@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/How_Firm_A_Foundation-Foundation-Protection.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2007 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:How Firm a Foundation (Foundation)
+C:Joseph Funk
+M:2/2
+L:1/4
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+E [DF] | [CA-] [EA] [DF] [DA] | [CE]2 [CA] [DB] | [Ec]2 [EB] [^Dc] |
+E2 [DE]2 | [CA]2 [DF] [FA] | E2 [CA] [DB] | [Ec]2 [DB] [DB] |
+[CA]2 [Ec]2 | [Ae]2 [Ec] [Ee] | [FA]2 [EA] [EB] | [Ec]2 [EB] [^Dc] |
+E2 [DE]2 | [CA]2 [DF] [FA] | E2 [CA] [DB] | [Ec]2 [DB] [DB] |
+[CA]2 |]
+V:LH
+[A,,A,]2 | [A,,E,] [C,A,] [D,A,] [F,A,] | A,2 [A,,E,] [A,,E,] | [A,,A,]2 [B,,G,] [B,,F,] |
+[E,G,]2 E,2 | [A,,A,]2 [D,A,] [D,A,] | [C,A,]2 [F,A,] [F,A,] | [E,A,]2 [E,G,] [E,G,] |
+[A,,A,]2 A,2 | [A,C]2 A, [G,B,] | [F,C]2 [C,A,] [B,,G,] | [A,,A,]2 [B,,G,] [B,,F,] |
+[E,G,]2 E,2 | [C,A,]2 [D,A,] [D,A,] | [C,A,]2 [F,A,] [F,A,] | [E,A,]2 [E,G,] [E,G,] |
+[A,,A,]2 |]

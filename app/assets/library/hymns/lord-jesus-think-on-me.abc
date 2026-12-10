@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lord_Jesus_Think_On_Me-Southwell.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lord Jesus, Think on Me (Southwell)
+C:William Damon
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[CF] | [CA] [FA] [FG] [=EG] | F3 [CA] | [CA] [CA] [FB] [EB] |
+[Ec]3 [Ec] | [Ae] [Ge] [Fd] [Ed] | [Ec] [Ec] [EB] [=Ec] | [FB] [FA] [FG] [=EG] |
+F3 |]
+V:LH
+[F,A,] | [F,A,] [D,A,] [B,,D] [C,C] | [F,A,]3 [F,A,] | [F,A,] [E,A,] [D,A,] [E,G,] |
+[A,,A,]3 A, | [A,C] [E,B,] [F,A,] [G,B,] | A, [C,A,] [E,G,] [C,G,] | [D,B,] [C,C] [B,,D] [C,-C]/2 [C,B,]/2 |
+[F,,A,]3 |]

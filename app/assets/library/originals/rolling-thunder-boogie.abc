@@ -1,0 +1,24 @@
+X:1
+T:Rolling Thunder Boogie
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=132
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:E
+V:RH
+B3/2 =d/2 e3/2 =d/2 e3/2 =d/2 [GBe]2 | =d e g/2 a/2 =g ^g e [^GB=d]2 | B3/2 =d/2 e3/2 =d/2 e3/2 =d/2 [GBe]2 | =d e g/2 a/2 =g ^g e [^GB=d]2 |
+e3/2 =g/2 a3/2 =g/2 a3/2 =g/2 [cea]2 | =g a c/2 =d/2 =c ^c a [^ce=g]2 | B3/2 =d/2 e3/2 =d/2 e3/2 =d/2 [GBe]2 | =d e g/2 a/2 =g ^g e [^GB=d]2 |
+B3/2 =d/2 B3/2 A/2 B3/2 A/2 [^DFB]2 | c e c/2 =d/2 e c =d [Ace]2 | =d3/2 e/2 =d3/2 e/2 =d3/2 B/2 [GB=d]2 | d =d ^d/2 =d/2 B A B [^DFB]2 |
+=d B/2 =d/2 B =d/2 e/2 =d e [=deg]2 | b3/2 a/2 g3/2 =g/2 ^g3/2 a/2 =d3/2 B/2 | =d B/2 =d/2 B =d/2 e/2 =d e [=deg]2 | b3/2 a/2 g3/2 =g/2 ^g3/2 a/2 =d3/2 B/2 |
+=g e/2 =g/2 e =g/2 a/2 =g a [=gac']2 | e3/2 =d'/2 c'3/2 =c'/2 ^c'3/2 =d'/2 =g3/2 e/2 | =d B/2 =d/2 B =d/2 e/2 =d e [=deg]2 | b3/2 a/2 g3/2 =g/2 ^g3/2 a/2 =d3/2 B/2 |
+A B/2 A/2 B =d/2 B/2 A B [AB^d]2 | e3/2 =d/2 e3/2 =g/2 a3/2 =g/2 a3/2 =g/2 | g =g/2 e/2 ^g a/2 =g/2 ^g a [^GBe]2 | [GBe]8 |]
+V:LH
+E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, |
+A,,, A,, C,, C, E,, E, F,, F, | A,,, A,, C,, C, E,, E, F,, F, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, |
+B,,, B,, D,, D, F,, F, G,, G, | A,,, A,, C,, C, E,, E, F,, F, | E,,, E,, G,,, G,, B,,, B,, C,, C, | B,,, B,, D,, D, F,, F, G,, G, |
+E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, |
+A,,, A,, C,, C, E,, E, F,, F, | A,,, A,, C,, C, E,, E, F,, F, | E,,, E,, G,,, G,, B,,, B,, C,, C, | E,,, E,, G,,, G,, B,,, B,, C,, C, |
+B,,, B,, D,, D, F,, F, G,, G, | A,,, A,, C,, C, E,, E, F,, F, | E,,, E,, G,,, G,, B,,, B,, C,, C, | [E,,,E,,]8 |]

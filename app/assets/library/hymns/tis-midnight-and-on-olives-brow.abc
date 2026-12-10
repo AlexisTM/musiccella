@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Tis_Midnight_and_On_Olives_Brow-St_Cross.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:'Tis Midnight, and on Olive's Brow (St. Cross)
+C:John Bacchus Dykes
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[DF]2 [DF] [EG] | [FA]3 [Fd] | [Fc-] [Cc] [DB-] [EB] | [FA]4 |
+[FA]2 [EA] [DB] | [Cc]2 F2 | [FA]2 [EG]2 | F3 [CA] |
+[CF]3 [DA] | [DG]2 [^CA]2 | [DF]2 [EG-] [DG] | [^CE]4 |
+D2 D D | A3 [DG] | [DF]2 [C^E]2 | D4 |]
+V:LH
+[D,A,]2 [D,A,] [C,C] | [F,C]3 [B,,B,] | [C,A,-]2 [C,-A,] [C,G,] | [F,A,]4 |
+[D,F,]2 [C,F,] [B,,F,] | [A,,-F,] [A,,G,] [D,-A,] [D,B,] | [C,C-]2 [C,-C] [C,B,] | [F,A,]3 [F,A,] |
+[F,A,]3 [F,A,] | [E,B,]2 [A,,A,]2 | [D,A,]2 [G,,B,]2 | [A,,A,]4 |
+D,2 D, D, | A,3 [G,,B,] | [A,,A,]2 [A,,G,]2 | [D,F,]4 |]

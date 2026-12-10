@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/All_Depends_On_Our_Possessing-Alles_ist_an_Gottes_Segen.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:All Depends on Our Possessing (Alles ist an Gottes Segen)
+C:Johann Balthasar König
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[CF] [CF] [Cc] [Cc] | [FB] [Cc] [CA] [CF] | [FA] [FA] [EG] [EG] | [DF] [DG] [CE] C |
+[DG] [DG] [CF] [CE] | D D C2 | [EG] [EG] [Cc] [DA] | [DB] [Cc] [CA] [CF] |
+[FA] [FA] [CG] [EG] | [DF] [DG] [CE] C | [CF] [CF] [FB] [FA] | [FG] [EG] [CF]2 |]
+V:LH
+[F,A,] [F,A,] [E,G,] [F,A,] | [D,F,] [E,G,] [F,A,] [F,A,] | [F,C] [F,C] [C,C] [A,,C] | [D,A,] [B,,G,] [C,G,] [C,E,] |
+G, [D,G,] [F,A,] [C,G,] | [F,A,] [F,A,] [E,G,]2 | [C,C] [C,C] [E,G,] [F,A,] | G, [E,G,] [F,A,] [F,A,] |
+[F,C] [F,C] [E,C] [E,C] | [D,A,] [B,,G,] [C,G,] [C,E,] | A, A, [D,D] [F,C] | [C,C] [C,C] [F,A,]2 |]

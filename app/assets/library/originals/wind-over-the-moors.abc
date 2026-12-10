@@ -1,0 +1,24 @@
+X:1
+T:Wind over the Moors
+C:Musiccella
+M:3/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+V:RH
+B2 B c B2 | c3 B e2 | f2 d e d2 | B4 B2 |
+B2 G B G2 | c3 A c2 | e2 c d e2 | ^d4 B2 |
+B2 B c B2 | c3 B e2 | f2 d e d2 | B4 B2 |
+e2 c d c2 | e3 d c2 | B2 A B A2 | B4 e2 |
+c B c d c d | [Adf]2 d e [dfa]2 | g f g f g e | [Beg]6 |
+c B c B c B | [EAc]2 A c [Ace]2 | f e ^d e ^d e | [GBe]6 |]
+V:LH
+E,, B,, G, B, G, B,, | C, G, E G E G, | D, A, F A F A, | B,, F, D F D F, |
+E,, B,, G, B, G, B,, | C, G, E G E G, | A,, E, C E C E, | B,, F, ^D F ^D F, |
+E,, B,, G, B, G, B,, | C, G, E G E G, | D, A, F A F A, | B,, F, D F D F, |
+C, G, E G E G, | A,, E, C E C E, | B,, F, ^D F ^D F, | E,, B,, G, B, G, B,, |
+C, G, E G E G, | D, A, F A F A, | G,, D, B, D B, D, | E,, B,, G, B, G, B,, |
+C, G, E G E G, | A,, E, C E C E, | B,, F, ^D F ^D F, | [E,,E,]6 |]

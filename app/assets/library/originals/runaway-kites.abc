@@ -1,0 +1,24 @@
+X:1
+T:Runaway Kites
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=140
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+A G F/2 A/2 B A c [DAd]2 | c3/2 d3/2 e [CAc]2 [Ece]2 | d c d/2 f/2 e f d [Fdf]2 | [DBd]3 B [DBd]4 |
+A G F/2 A/2 B A c [DAd]2 | c3/2 d3/2 e [CAc]2 [Ece]2 | d c d/2 f/2 e f d [Fdf]2 | [DBd]3 B [DBd]4 |
+[B,GB] c/2 d/2 [DBd] e/2 d/2 [Gdg] e [Gdg]2 | [Ece] f [Aea] e2 f [Ece]2 | [Bfb] g/2 a/2 [Bfb] c'/2 b/2 [Fdf] g [Fdf]2 | [DBd]6 z2 |
+[B,GB] A/2 B/2 [DBd] c/2 d/2 [B,GB] c [DBd]2 | [Ece] d [CAc] e2 c [Ece]2 | [Fdf] e/2 f/2 [Afa] g/2 e/2 [DAd] f [Afa]2 | [DAd]6 z2 |
+B A B/2 d/2 c B d [B,FB]2 | d/2 e/2 c g/2 e/2 f g a [Gdg]2 | f g f/2 g/2 f d e [Fdf]2 | [Ece]8 |
+d c d/2 c/2 B d c [B,FB]2 | G/2 B/2 d B/2 c/2 B d c [DBd]2 | c d c/2 d/2 c e d [Ece]2 | [FAd]8 |]
+V:LH
+D,, D, D,, D, D,, D, D,, D, | A,, A, A,, A, A,, A, A,, A, | B,, B, B,, B, B,, B, B,, B, | G,, G, G,, G, G,, G, G,, G, |
+D,, D, D,, D, D,, D, D,, D, | A,, A, A,, A, A,, A, A,, A, | B,, B, B,, B, B,, B, B,, B, | G,, G, G,, G, G,, G, G,, G, |
+G,, G, G,, G, G,, G, G,, G, | A,, A, A,, A, A,, A, A,, A, | B,, B, B,, B, B,, B, B,, B, | B,, B, B,, B, B,, B, B,, B, |
+G,, G, G,, G, G,, G, G,, G, | A,, A, A,, A, A,, A, A,, A, | D,, D, D,, D, D,, D, D,, D, | D,, D, D,, D, D,, D, D,, D, |
+B,, B, B,, B, B,, B, B,, B, | G,, G, G,, G, G,, G, G,, G, | D,, D, D,, D, D,, D, D,, D, | A,, A, A,, A, A,, A, A,, A, |
+B,, B, B,, B, B,, B, B,, B, | G,, G, G,, G, G,, G, G,, G, | A,, A, A,, A, A,, A, A,, A, | [D,,D,]8 |]

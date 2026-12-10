@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lord_As_To_Thy_Dear_Cross-St_Bernard_Richardson.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lord, As to Thy Dear Cross (St. Bernard)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB] | E [DF] [EG] [DF]/2 E/2 | [DA] [EG] [DF] [FB] | [EG] [Ec] [E=A]3/2 [EA]/2 |
+[DB]3 [DB] | [Ee] [Ec] [EB] [Cc] | [CA] [FA] [EG] E | [DA] [EG] [EF] [DF] |
+E3 |]
+V:LH
+[E,G,] | [G,B,] [F,B,] [E,B,] [A,B,-]/2 [G,B,]/2 | [F,A,] [E,B,] [B,,B,] [D,B,] | [E,B,] [C,C] [F,C]3/2 [F,C]/2 |
+[B,,B,]3 B, | [G,B,] A, [E,G,] [=E,G,] | [F,A,] [D,B,] [E,B,] [G,B,] | [F,A,] [E,B,] [A,,C] [B,,-B,]/2 [B,,A,]/2 |
+[E,G,]3 |]

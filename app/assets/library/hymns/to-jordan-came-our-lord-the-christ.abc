@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/To_Jordan_Came_Our_Lord_The_Christ-Christ_Unser_Herr.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:To Jordan Came Our Lord the Christ (Christ, unser Herr)
+C:Johann Walter
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+D2 [DF] [DG] | [EA] [EG] [Ec] [EB] | [CA]3 [DA] | [Ec] [GB] [FA] [EG] |
+[D-F] [DE-]/2 [^CE]/2 D2 | D2 [DF] [DG] | [EA] [EG] [Ec] [EB] | [CA]3 [DA] |
+[Ec] [GB] [FA] [EG] | [D-F] [DE-]/2 [^CE]/2 D2 | z D [EG] [DG] | [CE] [EA] [FA] [EG] |
+[CA]3 [EA] | [Gd] [Ad] [^Ge]3/2 [Ac]/2 | [Fd]/2 [A-c]/2 [AB-]/2 [^GB]/2 A2 | z [CA] [Ec] [GB] |
+[FA] [EG] [EA] [DF] | [^CE]3 [A,D] | [D-F] [DG-]/2 [EG]/2 [FA]3/2 [DF]/2 | [D-G]/2 [D-F]/2 [DE-]/2 [^CE]/2 D2 |
+z [Fd] [Dd] [Gd] | [Ge] [Fd] [E-c] [EB] | [^CA]4 |]
+V:LH
+[D,F,]2 [D,A,] [B,,B,] | [A,,C] [E,B,] [C,A,-]/2 [D,A,]/2 [E,^G,] | [A,,A,]3 [D,F,] | [C,G,] [E,G,] [F,C] [C,C] |
+[D,A,-] [A,,A,] [D,F,]2 | [D,F,]2 [D,A,] [B,,B,] | [A,,C] [E,B,] [C,A,-]/2 [D,A,]/2 [E,^G,] | [A,,A,]3 [D,F,] |
+[C,G,] [E,G,] [F,C] [C,C] | [D,A,-] [A,,A,] [D,F,]2 | z [D,F,] [C,G,] [B,,G,] | [C,G,] [A,,C] [D,D] [E,B,] |
+[A,,A,]3 [A,C] | [G,B,] [F,A,] [E,B,]3/2 [F,A,]/2 | [D,A,] [E,E] [A,,C]2 | z [F,A,] [C,G,] [E,G,] |
+[F,C] [C,C] [A,,C] [D,A,] | [A,,A,]3 [D,F,] | [_B,,_B,] [G,,B,] [F,,C]3/2 [B,,B,]/2 | [G,,_B,]/2 [D,A,]/2 [A,,A,] [D,F,]2 |
+z [D,A,] [F,A,] [G,B,] | [C,C] [D,A,] [A,,A,] [E,^G,] | [A,,A,]4 |]

@@ -1,0 +1,26 @@
+X:1
+T:Seaside Bossa
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=116
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+G2 B G2 B c2 | B3 c B4 | d2 c d2 e d2 | B6 z2 |
+G2 B G2 A B2 | A3 G A4 | c2 A c2 B c2 | G6 z2 |
+A c2 B c2 A2 | c3 e c4 | d e2 c d2 B2 | ^c8 |
+A c2 A F2 A2 | G3 A B4 | c B2 c B2 c2 | c8 |
+G2 E G2 A c2 | B3 d c4 | d2 c d2 c d2 | B8 |
+G2 E G2 F G2 | A3 B A4 | c2 A c2 B c2 | d8 |
+c2 d c2 B c2 | d3 c B4 | c2 B c2 B c2 | c8 |]
+V:LH
+C,3 [E,G,B,] G,2 [E,G,B,]2 | C,3 [E,G,B,] G,2 [E,G,B,]2 | D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 |
+E,,3 [G,B,D] B,,2 [G,B,D]2 | A,,3 [E,G,^C] E,2 [E,G,^C]2 | D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 |
+F,,3 [E,A,C] C,2 [E,A,C]2 | F,,3 [_A,CD] C,2 [_A,CD]2 | E,,3 [G,B,D] B,,2 [G,B,D]2 | A,,3 [E,G,^C] E,2 [E,G,^C]2 |
+D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 | C,3 [E,G,B,] G,2 [E,G,B,]2 | C,3 [E,G,B,] G,2 [E,G,B,]2 |
+C,3 [E,G,B,] G,2 [E,G,B,]2 | C,3 [E,G,B,] G,2 [E,G,B,]2 | D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 |
+E,,3 [G,B,D] B,,2 [G,B,D]2 | A,,3 [E,G,^C] E,2 [E,G,^C]2 | D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 |
+D,3 [F,A,C] A,2 [F,A,C]2 | G,,3 [F,B,D] D,2 [F,B,D]2 | C,3 [E,G,B,] G,2 [E,G,B,]2 | [C,C]8 |]

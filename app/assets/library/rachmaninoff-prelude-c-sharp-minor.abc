@@ -1,0 +1,24 @@
+X:1
+% Typeset by Petro Kostandy for the Mutopia Project (Mutopia-2015/07/09-2033). Copyright © 2015 Petro Kostandy.
+% Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2033
+% Changes: Upbeat and first 13 bars transcribed to ABC for Musiccella; dynamics, articulation and pedal marks left out. These changes are shared under the same licence.
+T:Prelude in C-sharp minor, Op. 3 No. 2
+C:Sergei Rachmaninoff
+M:4/4
+L:1/8
+Q:1/4=50
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C#m
+V:RH
+A,2 G,2 | C,8- | C,- [C,-CGc] [C,-EBe] [C,D^Ad] A,- [A,=D=A=d] G,- [G,^B,F^B] | C,- [C,-CGc] [C,-EBe] [C,D^Ad] A,- [A,=D=A=d] G,- [G,^B,F^B] |
+C,- [C,-CGc] [C,-Gcg] [C,Fcf] =C- [CEAe] B,- [B,DAd] | E,- [E,-EBe] [E,-Beb] [E,Aea] E- [EGcg] D- [D^^Fc^^f] | G,- [G,-Gdg] [G,-Aea] [G,-Fcf] [G,-Gdg] [G,-EBe] [G,-Fcf] [G,-DAd] | [G,EBe] [EBe] [Fcf] [DAd] [EBe] [CGc] [DAd] [^B,F^B] |
+[CGc] [CGc] [EBe] [D^Ad] A,- [A,=D=A=d] G,- [G,^B,F^B] | C,- [C,-CGc] [C,-Gcg] [C,Fcf] A,- [A,EAe] G,- [G,^B,F^B] | C,- [C,-CGc] [C,-=DA=d] [C,-B,FB] [C,-CGc] [C,-A,EA] [C,-B,FB] [C,-G,DG] | [C,A,FA] [A,FA] [CFc] [B,FB] ^^F,- [F,A,EA] G,- [G,DG] |
+C,- [C,-E,C] [C,-G,E] [C,^^F,D] A,- [A,^F,^B,=D] G,- [G,D,F,B,] | C,- [C,-E,C] [C,-G,E] [C,^^F,D] A,- [A,^F,^B,=D] G,- [G,D,F,B,] |]
+V:LH
+[A,,,A,,]2 [G,,,G,,]2 | [C,,,-C,,-]8 | [C,,,-C,,-] [C,,,-C,,-E,G,E] [C,,,-C,,-G,B,G] [C,,,C,,^^F,^A,^^F] [A,,,-A,,-] [A,,,A,,^F,^B,^F] [G,,,-G,,-] [G,,,G,,D,F,D] | [C,,,-C,,-] [C,,,-C,,-E,G,E] [C,,,-C,,-G,B,G] [C,,,C,,^^F,^A,^^F] [A,,,-A,,-] [A,,,A,,^F,^B,^F] [G,,,-G,,-] [G,,,G,,D,F,D] |
+[C,,,-C,,-] [C,,,-C,,-E,G,E] [C,,,-C,,-B,CB] [C,,,C,,A,CA] [=C,,-=C,-] [C,,C,F,A,F] [B,,,-B,,-] [B,,,B,,F,A,F] | [E,,,-E,,-] [E,,,-E,,-G,B,G] [E,,,-E,,-DEd] [E,,,E,,CEc] [E,,-E,-] [E,,E,^A,C^A] [D,,-D,-] [D,,D,A,CA] | [G,,,-G,,-] [G,,,-G,,-B,DB] [G,,,-G,,-CEc] [G,,,-G,,-A,CA] [G,,,-G,,-B,DB] [G,,,-G,,-G,B,G] [G,,,-G,,-A,CA] [G,,,-G,,-F,A,F] | [G,,,G,,G,B,G] [G,B,G] [A,CA] [F,A,F] [G,B,G] [E,G,E] [F,A,F] [D,F,D] |
+[E,G,E] [E,G,E] [G,B,G] [^^F,^A,^^F] [A,,,-A,,-] [A,,,A,,^F,^B,^F] [G,,,-G,,-] [G,,,G,,D,F,D] | [C,,,-C,,-] [C,,,-C,,-E,G,E] [C,,,-C,,-B,CB] [C,,,C,,A,CA] [A,,,-A,,-] [A,,,A,,F,^B,F] [G,,-G,,,-] [G,,G,,,D,F,D] | [C,,-C,-] [C,,-C,-E,G,E] [C,,-C,-F,A,F] [C,,-C,-=D,F,=D] [C,,-C,-E,G,E] [C,,-C,-E,C] [C,,-C,-D,F,D] [C,,-C,-B,,F,B,] | [C,,C,F,C] [C,F,C] [E,F,E] [=D,F,=D] [^^F,,-^^F,-] [F,,F,E,C] [G,,-G,-] [G,,G,^D,^F,^B,] |
+[C,,-C,-] [C,,-C,-G,,] [C,,-C,-B,,] [C,,C,^A,,] [A,,,=A,,]2 [G,,,G,,]2 | [C,,,-C,,-] [C,,,-C,,-G,,] [C,,,-C,,-B,,] [C,,,C,,^A,,] [A,,,=A,,]2 [G,,,G,,]2 |]

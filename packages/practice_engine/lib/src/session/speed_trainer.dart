@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 /// Where a [SpeedTrainer] stands: the tempo it set and its streaks there.
 class TrainerState {
   const TrainerState(this.scale, {this.clean = 0, this.poor = 0});
@@ -50,9 +52,15 @@ class SpeedTrainer {
 
   /// The state after one loop pass played with [accuracy] (0..1).
   TrainerState next(TrainerState s, double accuracy) {
-    // TODO(you): the step rule. Clean pass: count it, and every cleanLoopsPerStep in a row
-    // go up one step, never past target. Poor pass: count it, and every poorLoopsPerStep in
-    // a row go down one step, never below start. A clean pass ends a poor streak and vice versa.
-    return s;
+    // Rounded so repeated steps land on 0.7 rather than 0.7000000000000001.
+    double snap(double v) => (v * 1e6).round() / 1e6;
+    if (accuracy >= cleanAccuracy) {
+      final clean = s.clean + 1;
+      if (clean < cleanLoopsPerStep) return TrainerState(s.scale, clean: clean);
+      return TrainerState(snap(math.min(target, s.scale + step)));
+    }
+    final poor = s.poor + 1;
+    if (poor < poorLoopsPerStep) return TrainerState(s.scale, poor: poor);
+    return TrainerState(snap(math.max(start, s.scale - step)));
   }
 }

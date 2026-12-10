@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Holy_Holy_Holy-Nicaea.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Holy, Holy, Holy (Nicaea)
+C:John Bacchus Dykes
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[A,D] [A,D] [DF] [DF] | [CA-] [EA] [DA-] [CA] | [B,B] [CB] [DB] [EB] | [FA]2 [DF]2 |
+[EA-] [E-A]/2 [EA]/2 [FA] [EA] | [Dd] [Ed] [Ec] [FA] | E [CA] [DB]3/2 [CA]/2 | [CA]4 |
+[A,D] [A,D] [DF] [DF] | [CA] [EA] [DA-] [CA] | [B,B-] [C-B]/2 [CB]/2 [DB] [EB] | [FA]2 [DA]2 |
+[Dd]2 [DA] [DA] | [DB]2 [DF-] [=CF] | [B,G] [B,E] [CE]3/2 D/2 | D4 |]
+V:LH
+[D,F,] [D,F,] [B,,D,] [B,,D,] | [A,,-E,] [A,,G,] [D,-F,] [D,A,] | [G,,G,] [G,,A,] [G,B,] [G,C] | [D,-D] [D,A,] [D,A,]2 |
+[C,A,] [C,A,] [D,A,] [C,A,] | [B,,F,] [B,,^G,] [C,A,] [D,A,] | [E,C] [E,A,] [E,^G,]3/2 [A,,A,]/2 | [A,,-A,]2 [A,,G,]2 |
+[D,F,] [D,F,] [B,,D,] [B,,D,] | [A,,E,] [A,,G,] [D,-F,] [D,A,] | [G,,-G,] [G,,A,-]/2 [G,,A,]/2 [G,B,] [G,C] | [D,-D] [D,A,] [D,F,]2 |
+[B,,-F,] [B,,G,] [F,,A,] [F,,=C] | [G,,B,]2 [D,A,]2 | [G,,G,] [G,,G,] [A,,G,]3/2 [D,F,]/2 | [D,F,]4 |]

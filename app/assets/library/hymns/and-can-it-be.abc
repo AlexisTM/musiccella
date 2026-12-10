@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/And_Can_It_Be-Fillmore.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:And Can It Be (Fillmore)
+C:Jeremiah Ingalls
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+F | [F-A]3/2 [FG]/2 F | [EG]2 [EA] | [EG]2 [DF] |
+[EG]2 [FA] | [Fc]2 [Fc] | [F-c] [Fd] [Fc] | [FA]2 [EG] |
+F2 [Fc] | [Fd]2 [Fd] | [F-d]3/2 [Fe]/2 [Ff] | [Ac]2 [Ac] |
+[FA]2 [Fc] | [Fd]2 [Fd] | [F-d]3/2 [Fe]/2 [Ff] | [Fc]2 [Fc] |
+[FA] !fermata![EG] F | [F-A]3/2 [FG]/2 F | [EG]2 [EA] | [EG]2 [DF] |
+[EG]2 [FA] | [Fc]2 [Fc] | [F-c] [Fd] [Fc] | [FA]2 [EG] |
+F2 |]
+V:LH
+[F,A,] | [F,-C]3/2 [F,B,]/2 [F,A,] | [C,B,]2 [C,C] | [C,B,]2 [D,A,] |
+[C,C]2 [F,C] | [F,A,]2 [F,A,] | [F,-A,] [F,B,] [F,A,] | [C,C]2 [C,B,] |
+[F,A,]2 [F,A,] | B,2 B, | B,3/2- [B,C]/2 [B,,D] | [F,F]2 [F,F] |
+[F,C]2 [F,A,] | B,2 B, | B,3/2- [B,C]/2 [B,,D] | [F,A,]2 [F,A,] |
+[F,C-] [C,C] [F,A,] | [F,-C]3/2 [F,B,]/2 [F,A,] | [C,B,]2 [C,C] | [C,B,]2 [D,A,] |
+[C,C]2 [F,C] | [F,A,]2 [F,A,] | [F,-A,] [F,B,] [F,A,] | [C,C]2 [C,B,] |
+[F,A,]2 |]

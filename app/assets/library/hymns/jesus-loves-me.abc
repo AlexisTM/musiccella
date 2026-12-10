@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Loves_Me-untitled.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus Loves Me
+C:William Batchelder Bradbury
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[GB] [EG] [EG] [DF] | [EG] [GB] [GB]2 | [Ac] [Ac] [ce] [Ac] | [Ac] [GB] [GB]2 |
+[GB] [EG] [EG] [DF] | [EG] [GB] [GB]2 | [Ac] [Ac] [GB] E | [EG] [DF] E2 |
+[GB]2 [EG] [GB] | [Ac] [ce]3 | [GB]2 [EG] E | [EG] [DF]3 |
+[EB]2 [EG] [GB] | [Ac] [ce]2 [Ac] | [GB] E [EG]3/2 [DF]/2 | E4 |]
+V:LH
+[E,B,] [E,B,] [E,B,] [B,,B,] | [E,B,] [E,B,] [E,B,]2 | [A,,A,] [A,,A,] [A,,A,] [C,A,] | [E,A,] [E,B,] [E,B,]2 |
+[E,B,] [E,B,] [E,B,] [B,,B,] | [E,B,] [E,B,] [E,B,]2 | [A,,A,] [C,A,] [E,G,] [E,G,] | B, [B,,A,] [E,G,]2 |
+[E,G,]2 [E,B,] [E,E] | [A,,E] [A,,E]3 | [E,E]2 [E,B,] [G,B,] | [B,,B,] [B,,B,]3 |
+[G,B,]2 [E,B,] [E,E] | [A,,E] [A,,E]2 [C,E] | [E,E] [G,B,] B,3/2 [B,,A,]/2 | [E,G,]4 |]

@@ -1,0 +1,32 @@
+X:1
+T:Gymnopédie No. 1
+C:Erik Satie
+M:3/4
+L:1/4
+Q:1/4=72
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+z [B,-D-F-f] [B,DFa] | g [A,-C-F-f] [A,CFc] | B [B,-D-F-c] [B,DFd] | A- [A,CFA]2 |
+F [B,DF-]2 | F [A,CF-]2 | F [B,DF-]2 | F [A,CF]2 |
+z [B,-D-F-f] [B,DFa] | g [A,-C-F-f] [A,CFc] | B [B,-D-F-c] [B,DFd] | A- [A,CFA]2 |
+c- [A,CFc]2 | f- [B,DFf]2 | E3- | E3- |
+E3 | A B =c | e d B | d =c B |
+d3- | d2 d | e =f g | a =c d |
+e d B | d3- | d2 d | g- [B,EGg]2 |
+f- [A,CFf]2 | B [B,-D-F-A] [B,DFB] | c [C-E-A-d] [CEAe] | c [A,-C-F-A-d] [A,CFAe] |
+F- [A,DF-] [B,DGF] | [=CEA=c]3 | [DFAd]3 |]
+V:LH
+G,,3 | D,,3 | G,,3 | D,,3 |
+G,,3 | D,,3 | G,,3 | D,,3 |
+G,,3 | D,,3 | G,,3 | D,,3 |
+G,,3 | D,,3 | G,,3 | D,,3 |
+F,,3 | B,,,3 | E,,- [E,,G,B,]2 | E,,- [E,,B,DG]2 |
+D,,- [D,,=F,A,D]2 | A,,,- [A,,,A,=CE]2 | D,,- [D,,G,B,E]2 | D,,- [D,,D,G,B,E]2 |
+D,,- [D,,=C,E,A,D]2 | D,,- [D,,=C,F,A,D]2 | D,,- [D,,A,=C=F]2 | D,,- [D,,A,=CE]2 |
+D,,- [D,,D,G,B,E]2 | D,,- [D,,=C,E,A,D]2 | D,,- [D,,=C,F,A,D]2 | E,,3 |
+F,,3 | B,,,3 | E,,3 | E,,3 |
+E,,- [E,,-B,,] [E,,E,] | [A,,G,]3 | [D,,A,,D,]3 |]

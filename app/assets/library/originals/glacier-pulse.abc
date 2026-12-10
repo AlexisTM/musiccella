@@ -1,0 +1,24 @@
+X:1
+T:Glacier Pulse
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=116
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bm
+V:RH
+d8 | B4 d4 | f8 | e8 |
+d8 | B4 d4 | f8 | e8 |
+[DGB]3 c [GBd]4 | [EAc]4 [Ace]2 [Ace]2 | [FBd]3 f [Bdf]4 | [Bdf]8 |
+[GBd]3 B [GBd]4 | [EAc]4 [Ace]2 [EAc]2 | [CF^A]3 c [^Acf]4 | [^Acf]8 |
+[DFB]2 [FBd]2 [Bdf]4 | [Bdg]3 f [Bdg]2 [Bdg]2 | [Adf]2 [dfa]2 [Adf]4 | [Ace]8 |
+[DFB]2 [FBd]2 [DFB]4 | [GBd]3 c [GBd]2 [DGB]2 | [F^Ac]2 [F^Ac]2 [^Acf]4 | [dfb]8 |]
+V:LH
+[B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] |
+[B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] |
+[G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] | [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] |
+[G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] | [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] |
+[B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] [D,,D,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] |
+[B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] [B,,,B,,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] [F,,F,] | [B,,,B,,]8 |]

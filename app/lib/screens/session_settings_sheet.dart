@@ -4,6 +4,7 @@ import 'package:practice_engine/practice_engine.dart';
 
 import '../session/session_controller.dart';
 import '../state/providers.dart';
+import 'metronome_controls.dart';
 
 /// Every switch of 6.3. Blocked switches are disabled with their reason;
 /// fixes the resolver applied are shown as hints.
@@ -85,7 +86,6 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
       Sounding.userEcho: 'What I play',
       Sounding.accompaniment: 'Accompaniment',
       Sounding.autoplay: 'Autoplay',
-      Sounding.metronome: 'Metronome',
     };
     final lightsNeedOptIn = c.issues.any((i) => i.kind == IssueKind.blockUntilOptIn);
 
@@ -165,7 +165,7 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
             (SoundOutput.midiOut, 'My piano (MIDI out)'),
             (SoundOutput.none, 'Nowhere'),
           ], (v) => _set(r.copyWith(sound: v))),
-          for (final s in Sounding.values)
+          for (final s in Sounding.values.where((s) => s != Sounding.metronome))
             CheckboxListTile(
               title: Text(soundingLabels[s]!),
               subtitle: _hint(ConfigSwitch.sounding) != null && s == Sounding.userEcho
@@ -175,6 +175,7 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
               onChanged: (v) =>
                   _set(r.copyWith(sounding: v == true ? {...r.sounding, s} : ({...r.sounding}..remove(s)))),
             ),
+          const MetronomeControls(),
           header('Presets'),
           for (final (name, cfg) in presets)
             ListTile(

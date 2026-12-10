@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Out_Of_The_Deep_I_Cry_To_Thee-Aus_Tiefer_Not_Strassburg.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Out of the Deep I Cry to Thee (Strassburg)
+C:Wolfgang Dachstein
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[DG] | [CF] [DG] [EA] [DA] | [B,G] [DA] !fermata![DB] [Ec] | [DB] [DA] [B,G] [DG] |
+[EA-] [DA] !fermata![B,G] [DG] | [CF] [DG] [EA] [DA] | [B,G] [DA] !fermata![DB] [Ec] | [DB] [DA] [B,G] [DG] |
+[EA-] [DA] !fermata![B,G] [EG] | [DA] [Ec] [FB] [EG] | [EA] [DF] !fermata![^CE] [CF] | [B,D] D [DA] [DB] |
+[Cc] [CA] !fermata![B,G] [Dd] | [DB] [DA] [B,G] [DG] | [EA-] [DA] !fermata![B,G] |]
+V:LH
+[G,,B,] | [A,,A,] [B,,G,] [C,G,] [D,F,] | [E,G,] [D,F,] [G,,G,] [C,G,] | G, [D,F,] [E,G,] [B,,G,] |
+[C,G,] [D,F,] [G,,G,] [G,,B,] | [A,,A,] [B,,G,] [C,G,] [D,F,] | [E,G,] [D,F,] [G,,G,] [C,G,] | G, [D,F,] [E,G,] [B,,G,] |
+[C,G,] [D,F,] [G,,G,] [E,B,] | [F,A,] [E,G,] [^D,F,] [E,B,] | [^C,A,] [D,A,] [A,,A,] [A,,A,] | [B,,F,] [G,B,] [F,A,] [E,^G,] |
+[A,,A,] [D,F,] [E,G,] [F,A,] | G, [D,F,] [E,G,] [B,,G,] | [C,G,] [D,F,] [G,,G,] |]

@@ -4,18 +4,17 @@
 Run `flutter test tool/store/screens_test.dart` first. Writes tool/store/build/listing/.
 """
 import html
-import shutil
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(next(p / 'tool' for p in Path(__file__).resolve().parents if (p / 'tool/store_kit.py').is_file())))
+import store_kit as kit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SCREENS = ROOT / 'tool/store/build/screens'
 OUT = ROOT / 'tool/store/build/listing'
 PAGES = ROOT / 'tool/store/build/pages'
-FLUTTER_FONTS = Path(shutil.which('flutter')).resolve().parents[1] / 'bin/cache/artifacts/material_fonts'
-# Copied next to the pages: a snap Chromium cannot read the Flutter SDK's folder.
-FONTS = PAGES / 'fonts'
-
 BLUE, DEEP, ORANGE, GROUND, INK = '#3D7DF5', '#1F3A9E', '#F08A24', '#F7F8FC', '#1B1F3B'
 
 NAME = 'Musiccella'
@@ -41,13 +40,10 @@ FEATURES = [
 
 TV = ['home', 'player', 'course', 'courses']
 
-BASE_CSS = f'''
-@font-face{{font-family:Roboto;font-weight:400;src:url('{(FONTS / 'Roboto-Regular.ttf').as_uri()}')}}
-@font-face{{font-family:Roboto;font-weight:500;src:url('{(FONTS / 'Roboto-Medium.ttf').as_uri()}')}}
-@font-face{{font-family:Roboto;font-weight:700;src:url('{(FONTS / 'Roboto-Bold.ttf').as_uri()}')}}
-@font-face{{font-family:MaterialIcons;src:url('{(FONTS / 'MaterialIcons-Regular.otf').as_uri()}')}}
-*{{margin:0;padding:0;box-sizing:border-box}}
-html,body{{width:var(--w);height:var(--h);overflow:hidden;font-family:Roboto,sans-serif;-webkit-font-smoothing:antialiased}}
+FONTS = kit.flutter_fonts(PAGES / 'fonts', 'Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf',
+                          'MaterialIcons-Regular.otf')
+BASE_CSS = ''.join(kit.font_face('Roboto', FONTS / f'Roboto-{n}.ttf', w) for n, w in [('Regular', 400), ('Medium', 500), ('Bold', 700)])
+BASE_CSS += kit.font_face('MaterialIcons', FONTS / 'MaterialIcons-Regular.otf') + kit.base_css('Roboto') + f'''
 .blob{{position:absolute;border-radius:50%}}
 .device{{position:absolute;background:#11131C;box-shadow:0 50px 110px rgba(10,20,60,.45),0 0 0 3px rgba(255,255,255,.08) inset}}
 .device .glass{{width:100%;height:100%;overflow:hidden;background:{GROUND}}}
@@ -55,11 +51,8 @@ html,body{{width:var(--w);height:var(--h);overflow:hidden;font-family:Roboto,san
 .bar{{width:72px;height:9px;border-radius:5px;background:{ORANGE};margin-bottom:34px}}
 '''
 
-
 def page(path, w, h, body):
-    path.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--w:{w}px;--h:{h}px}}'
-                    f'{BASE_CSS}</style></head><body>{body}</body></html>')
-    return path
+    return kit.page(path, w, h, body, BASE_CSS)
 
 
 def background(dark):
@@ -129,39 +122,21 @@ def feature_graphic():
     return page(PAGES / 'feature.html', 1024, 500, body)
 
 
-def rgb(src, dst, size=None):
-    """Play wants 24-bit PNG, no alpha."""
-    resize = f'.resize({size},Image.LANCZOS)' if size else ''
-    subprocess.run(['python3', '-c', f"from PIL import Image; Image.open('{src}').convert('RGB'){resize}.save('{dst}')"],
-                   check=True)
-
-
-def render(html_path, png_path, w, h):
-    chrome = shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome')
-    subprocess.run([chrome, '--headless', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-                    '--force-device-scale-factor=1', f'--window-size={w},{h}', f'--screenshot={png_path}',
-                    html_path.as_uri()], check=True, capture_output=True)
-    rgb(png_path, png_path)
-
-
 def main():
-    FONTS.mkdir(parents=True, exist_ok=True)
-    for f in ('Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'MaterialIcons-Regular.otf'):
-        shutil.copy(FLUTTER_FONTS / f, FONTS / f)
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob('*.png'):
         old.unlink()
     for form in ('phone', 'tablet'):
         for i, (key, title, sub) in enumerate(SHOTS, 1):
-            render(framed(form, i, key, title, sub, dark=i % 2 == 1), OUT / f'{form}-{i}.png', 1920, 1080)
-        render(features_shot(form, len(SHOTS) + 1), OUT / f'{form}-{len(SHOTS) + 1}.png', 1920, 1080)
+            kit.render(framed(form, i, key, title, sub, dark=i % 2 == 1), OUT / f'{form}-{i}.png', 1920, 1080)
+        kit.render(features_shot(form, len(SHOTS) + 1), OUT / f'{form}-{len(SHOTS) + 1}.png', 1920, 1080)
     for i, key in enumerate(TV, 1):
-        rgb(SCREENS / f'tv-{key}.png', OUT / f'tv-{i}.png')
-    render(feature_graphic(), OUT / 'feature-graphic.png', 1024, 500)
-    rgb(ROOT / 'assets/icon/icon.png', OUT / 'icon-512.png', (512, 512))
+        kit.rgb(SCREENS / f'tv-{key}.png', OUT / f'tv-{i}.png')
+    kit.render(feature_graphic(), OUT / 'feature-graphic.png', 1024, 500)
+    kit.rgb(ROOT / 'assets/icon/icon.png', OUT / 'icon-512.png', (512, 512))
     subprocess.run(['rsvg-convert', '-w', '1280', '-h', '720', ROOT / 'assets/icon/tv_banner.svg', '-o', OUT / 'tv-banner.png'],
                    check=True)
-    rgb(OUT / 'tv-banner.png', OUT / 'tv-banner.png')
+    kit.rgb(OUT / 'tv-banner.png', OUT / 'tv-banner.png')
     print(f'Wrote {OUT}')
 
 

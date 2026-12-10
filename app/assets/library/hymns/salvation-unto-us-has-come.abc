@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Salvation_Unto_Us_Has_Come-Es_ist_das_Heil_uns_Kommen_her.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Salvation unto Us Has Come (Es ist das Heil)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB]/2 | [EB] [FB] [EB] [_D_d] | [Ec] [EB] [CA]3/2 [EB]/2 | [B,G] [CE] [EG] [EA] |
+[DB] [Cc] [DB]3/2 [EB]/2 | [EB] [FB] [EB] [_D_d] | [Ec] [EB] [CA]3/2 [EB]/2 | [B,G] [CE] [EG] [EA] |
+[DB] [Cc] [DB]3/2 [EB]/2 | [Ee]3/2 [F_d]/2 [Ec] [EB] | [Ee] [Ec] [EB]3/2 [FB]/2 | [Ee]3/2 [EB]/2 [_DB] [CE] |
+[EG] [B,B] [EG]3/2 [CE]/2 | [_DF] [EA] [EG] [CF] | [B,E] [DF] !fermata!E3/2 |]
+V:LH
+[E,G,]/2 | [E,G,] [D,B,] [E,G,] [B,,F,] | [A,,A,] [E,G,] [A,,A,]3/2 [E,G,]/2 | [E,B,] [A,,A,] [E,B,] [C,C] |
+[B,,-F,]/2 [B,,B,-]/2 [F,-B,]/2 [F,=A,]/2 [B,,B,]3/2 [E,G,]/2 | [E,G,] [D,B,] [E,G,] [B,,F,] | [A,,A,] [E,G,] [A,,A,]3/2 [E,G,]/2 | [E,B,] [A,,A,] [E,B,] [C,C] |
+[B,,-F,]/2 [B,,B,-]/2 [F,-B,]/2 [F,=A,]/2 [B,,B,]3/2 [E,G,]/2 | [C,-G,] [C,A,-]/2 [_D,A,]/2 [A,,A,] [E,G,] | [C,A,] [A,,A,] [E,G,]3/2 [D,B,]/2 | [C,G,]3/2 [E,G,]/2 [B,,F,] [A,,A,] |
+[E,B,] [D,F,] [E,B,]3/2 [A,,A,]/2 | [_D,A,] [C,A,] [E,B,] [A,,A,] | [B,,-G,] [B,,F,] [E,,G,]3/2 |]

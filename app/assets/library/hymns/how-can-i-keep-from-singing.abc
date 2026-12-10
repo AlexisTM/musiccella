@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/How_Can_I_Keep_from_Singing-How_Can_I_Keep_from_Singing-Endless_Song-Singing-My_Life_Flows_On.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:How Can I Keep from Singing
+C:Robert Lowry
+M:3/2
+L:1/4
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+D | [DG] [DA] [GB]3 [DG] | [EA] [EG] [CE]3 D | [DG] [GB] [Gd]3 [GB] |
+[GB] [FA]3 z D | [DG] [FA] [GB]3 [DG] | [EA] [EG] [CE]3 [CE] | D [DG] [GB]3 [DA] |
+[DA] [DG]3 z [GB] | [Bd]3/2 [Bd]/2 [Bd]3 [GB] | [FA] [FB] G3 [FA] | [GB]3/2 [GB]/2 [GB]3 [FA] |
+[GB] [Bd]3 z [GB] | [Gd]3/2 [Gd]/2 [Gd]3 [GB] | [EG] [CE] [B,D]3 D | [DG] [FA] [GB]3 [FA] |
+[FA] G4 |]
+V:LH
+D, | [G,B,] [G,C] [G,D]3 [G,B,] | [C,C] [C,C] [C,G,]3 [G,B,] | [G,B,] [G,D] [G,B,]3 [G,D] |
+[D,D] [D,D]3 z [D,B,] | [B,,D] [D,D] [G,D]3 [G,B,] | [C,C] [C,C] [C,G,]3 [C,G,] | [B,,G,] [G,,B,] [D,D]3 [D,C] |
+[G,,C] [G,,B,]3 z G, | G,3/2 G,/2 G,3 [G,D] | [D,D] [D,D] [G,,B,]3 [D,D] | [G,D]3/2 [G,D]/2 [G,D]3 [D,D] |
+[G,D] [G,D]3 z [G,D] | [G,B,]3/2 [G,B,]/2 [G,B,]3 [G,,D] | [C,C] [E,G,] G,3 [G,B,] | [B,,D] [D,D] [G,D]3 [D,C] |
+[D,C] [G,,B,]4 |]

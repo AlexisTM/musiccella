@@ -1,0 +1,18 @@
+X:1
+T:Hallelujah Chorus
+C:George Frideric Handel
+M:4/4
+L:1/8
+Q:1/4=92
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+d3 a b a z2 | d'3 f g f z a | g f e2 d A B c | d3 A B A z2 | d3 A B A z d/d/ | d d z d/d/ d d z d | c d2 c d2 z2 |
+e3 A f e z2 | e3 A f e z e/e/ | f e z e/e/ f e z e | f e d2 c2 z2 | A4 B2 c2 | d D d3 d c2 | B4 A2 z e/e/ |
+d c z e/e/ d c z e/e/ | f e z e/e/ f e z2 | D4 E2 F2 | G G, G4 F2 | E4 D2 z d/d/ | d d z d/d/ d d z d/d/ | d d z d/d/ d d z2 |]
+V:LH
+D, E, F, D, G, D, F, A, | D, E, F, D, E, D, z F, | E, D, A, A,, D,2 z2 | D, D, E, F, G, D, z2 | D, D, E, F, G, D, z F,/F,/ | G, D, z F,/F,/ G, D, z F, | E, D, A, A,, D, F, E, D, |
+A,3 C D A, z2 | A,3 C D A, z C/C/ | D A, z C/C/ D A, z C | D C B,2 A,2 z2 | A,4 B,2 C2 | D D, D4 C2 | B,4 A,2 z C/C/ |
+D A, z C/C/ D A, z C/C/ | D A, z C/C/ D A, z2 | D,4 E,2 F,2 | G, G,, G,4 F,2 | E,4 D,2 z F,/F,/ | G, D, z F,/F,/ G, D, z F,/F,/ | G, F, z F,/F,/ G, D, z2 |]

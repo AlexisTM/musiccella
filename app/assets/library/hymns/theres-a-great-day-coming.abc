@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Theres_A_Great_Day_Coming-Theres_A_Great_Day_Coming.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:There's a Great Day Coming
+C:Will Lamartine Thompson
+M:4/4
+L:1/8
+Q:1/4=80
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[B,D] [B,D] | [B,G]2 [B,G]2 [B,G]/2 [B,G]3/2 z [B,G] | [DB]2 [DB]2 [CA]/2 [B,G]3/2 [CE] [B,D] | [B,G]2 [B,G]2 [DG]/2 [DG]3/2 [DA] [DB] |
+[DA]6 [DG] [DA] | [DB]2 [DB] [DB] [DB] [Dd] [Dd] [DB] | [EA] [EG] [EG] [CE] [B,D]2 [B,D] [B,D] | [DG]/2 [DG]3/2 [DG] [DG] [CA]2 [CA]2 |
+[B,G]6 z2 || [Gd]3 [Gd] [Ge] [Gd] z2 | [GB]3 [GB] [Gc] [GB] z2 | [DG]3 [DG] [B,G] [B,G] [DG] [DG] |
+[^CB]2 [CA]2 [DA]4 | [Gd]3 [Gd] [Ge] [Gd] z2 | [GB]3 [GB] [Gc] [GB] z2 | [DG]3 [DG] [CA]2 [CA]2 |
+[B,G]6 |]
+V:LH
+[G,,G,] [G,,G,] | [G,,G,]2 [G,,G,]2 [G,,G,]/2 [G,,G,]3/2 z [G,,G,] | G,2 G,2 G,/2 G,3/2 G, G, | [G,,G,]2 [G,,G,]2 [B,,G,]/2 [B,,G,]3/2 [A,,F,] [G,,G,] |
+[D,F,]6 [B,,G,] [D,F,] | G,2 G, G, G, [G,B,] [G,B,] G, | [C,C] [C,C] [C,C] [C,G,] [G,,G,]2 [G,,G,] [G,,G,] | [B,,G,]/2 [B,,G,]3/2 [B,,G,] [B,,G,] [D,F,]2 [D,F,]2 |
+[G,,G,]6 z2 || [G,B,]3 [G,B,] [G,C] [G,B,] z2 | [G,D]3 [G,D] [G,E] [G,D] z2 | [B,,G,]3 [B,,G,] [G,,G,] [G,,G,] [B,,G,] [B,,G,] |
+[A,,G,]2 [A,,E,]2 [D,F,]4 | [G,B,]3 [G,B,] [G,C] [G,B,] z2 | [G,D]3 [G,D] [G,E] [G,D] z2 | [B,,G,]3 [B,,G,] [D,F,]2 [D,F,]2 |
+[G,,D,]6 |]

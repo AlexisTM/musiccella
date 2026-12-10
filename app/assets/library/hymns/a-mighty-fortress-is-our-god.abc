@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/A_Mighty_Fortress_Is_Our_God-Ein_Feste_Burg_Isorhythmic.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:A Mighty Fortress Is Our God (Ein feste Burg)
+C:Martin Luther
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[Fd] | [Dd] [Fd] [E-A]/2 [EB]/2 [Ec] | [D-d]/2 [Dc]/2 [EB] !fermata![CA] [Dd] | [Fc] [DB] [DA] [DB] |
+[B,-G]/2 [B,F]/2 [CE] !fermata!D [Fd] | [Dd] [Fd] [E-A]/2 [EB]/2 [Ec] | [D-d]/2 [Dc]/2 [EB] !fermata![CA] [Dd] | [Fc] [DB] [DA] [DB] |
+[B,-G]/2 [B,F]/2 [CE] !fermata!D D | [DF] [EA] [FB] [E^G] | !fermata![EA] D [EA] [FA] | [GB] [Gc] !fermata![Fd] [Fc] |
+[Fd] [Ec] [FB] [EB-]/2 [DB]/2 | !fermata![CA] [GB] [GB] [FA] | [FB] [EG] !fermata![CF] [Fd] | [Fc-]/2 [Ec]/2 [DB] [DA-]/2 [=CA]/2 [B,B] |
+[B,-G]/2 [B,F]/2 [=CE] !fermata!D |]
+V:LH
+[D,A,] | [F,A,] [D,A,] [C,A,]/2 [B,,^G,]/2 [A,,A,] | [B,,F,] [E,^G,] [A,,A,] [B,,F,] | [F,A,] G, [D,F,] [B,,F,] |
+[E,G,] [A,,A,] [D,F,] [D,A,] | [F,A,] [D,A,] [C,A,]/2 [B,,^G,]/2 [A,,A,] | [B,,F,] [E,^G,] [A,,A,] [B,,F,] | [F,A,] G, [D,F,] [B,,F,] |
+[E,G,] [A,,A,] [D,F,] [D,F,] | [D,A,-] [C,A,] [B,,D] [E,B,] | [A,,C] [B,,F,] [C,A,] [D,D] | [G,D] [E,E] [D,A,] [F,A,] |
+[B,,F,] [C,A,] [D,A,] [E,^G,] | [A,,A,] [G,,D] [B,,D-] [D,-D]/2 [D,=C]/2 | [^D,B,] [E,B,] [F,^A,] [B,,B,] | [F,A,] G, [D,F,] [^D,F,] |
+[E,G,] [A,,-A,]/2 [A,,G,]/2 [D,F,] |]

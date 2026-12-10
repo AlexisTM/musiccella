@@ -1,0 +1,20 @@
+X:1
+T:Turkey in the Straw
+C:Traditional
+M:4/4
+L:1/8
+Q:1/4=208
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+B A | G F G A G2 B, C | D E D B, D2 G A | B2 B2 B A G A | B2 A2 A2 B A | G F G A G2 B, C | D E D B, D2 G A | B d2 e d B G A | B2 A2 G2 B A |
+G F G A G2 B, C | D E D B, D2 G A | B2 B2 B A G A | B2 A2 A2 B A | G F G A G2 B, C | D E D B, D2 G A | B d2 e d B G A | B2 A2 G2 d2 |
+B d2 B d2 d2 | B d2 B d2 d2 | c e2 c e2 e2 | c e2 c e2 e2 | g2 g2 d2 d2 | B2 B2 A2 G A | B d2 e d B G A | B2 A2 G2 d2 |
+[GB] [Bd]2 [GB] [Bd]2 [Bd]2 | [GB] [Bd]2 [GB] [Bd]2 [Bd]2 | [Ac] [ce]2 [Ac] [ce]2 [ce]2 | [Ac] [ce]2 [Ac] [ce]2 [ce]2 | [Bg]2 [Bg]2 [Bd]2 [Bd]2 | [DB]2 [DB]2 [DA]2 G A | B d2 e d B G A | [GB]2 [FA]2 [B,DG]4 |]
+V:LH
+z2 | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | D,,[A,,C,F,] A,,,[A,,C,F,] D,,[A,,C,F,] A,,,[A,,C,F,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] C,,[C,E,G,] C,,[C,E,G,] | D,,[A,,C,F,] D,,[A,,C,F,] G,,[B,,D,G,] D,,[B,,D,G,] |
+G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | D,,[A,,C,F,] A,,,[A,,C,F,] D,,[A,,C,F,] A,,,[A,,C,F,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] C,,[C,E,G,] C,,[C,E,G,] | D,,[A,,C,F,] D,,[A,,C,F,] G,,[B,,D,G,] D,,[B,,D,G,] |
+G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | C,,[C,E,G,] G,,,[C,E,G,] C,,[C,E,G,] G,,,[C,E,G,] | C,,[C,E,G,] G,,,[C,E,G,] C,,[C,E,G,] G,,,[C,E,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] D,,[A,,C,F,] D,,[A,,C,F,] | G,,[B,,D,G,] D,,[B,,D,G,] C,,[C,E,G,] C,,[C,E,G,] | D,,[A,,C,F,] D,,[A,,C,F,] G,,[B,,D,G,] D,,[B,,D,G,] |
+G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | C,,[C,E,G,] G,,,[C,E,G,] C,,[C,E,G,] G,,,[C,E,G,] | C,,[C,E,G,] G,,,[C,E,G,] C,,[C,E,G,] G,,,[C,E,G,] | G,,[B,,D,G,] D,,[B,,D,G,] G,,[B,,D,G,] D,,[B,,D,G,] | G,,[B,,D,G,] D,,[B,,D,G,] D,,[A,,C,F,] D,,[A,,C,F,] | G,,[B,,D,G,] D,,[B,,D,G,] C,,[C,E,G,] C,,[C,E,G,] | D,,[A,,C,F,] D,,[A,,C,F,] [G,,,G,,]4 |]

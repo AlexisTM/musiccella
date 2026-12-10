@@ -1,0 +1,16 @@
+X:1
+T:This Old Man
+C:Traditional
+M:4/4
+L:1/4
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+!5!G E G2 | G E G2 | A G F E | D E F2 |
+E/F/ G C C/C/ | C C/D/ E/F/ G | G D D F | E D C2 |]
+V:LH
+!5!C,/G,/E,/G,/ C,/G,/E,/G,/ | C,/G,/E,/G,/ C,/G,/E,/G,/ | F,/C/A,/C/ C,/G,/E,/G,/ | G,,/D,/F,/D,/ G,,/D,/F,/D,/ |
+C,/G,/E,/G,/ C,/G,/E,/G,/ | C,/G,/E,/G,/ C,/G,/E,/G,/ | G,,/D,/F,/D,/ G,,/D,/F,/D,/ | C,/G,/E,/G,/ C,2 |]

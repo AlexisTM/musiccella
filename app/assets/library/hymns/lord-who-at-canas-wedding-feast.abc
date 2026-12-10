@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Lord_Who_At_Canas_Wedding_Feast-St_Ursula.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Lord, Who at Cana's Wedding Feast (St. Ursula)
+C:Frederick Westlake
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[GB] | [Gd-] [F-d]/2 [Fc]/2 [GB] [EG] | [DB] [DA] [DG] [B,D] | [CE] [B,G] [DG-] [E-G]/2 [EA]/2 |
+[DF]3 [FA] | [Gd]3/2 [Fc]/2 [GB] [E-e]/2 [Ed]/2 | [Ec]3/2 [EB]/2 [EA] [^DB] | [EG] [GB] [Fd-] [E-d]/2 [E^c]/2 |
+[DB]3 [Fd] | [Gd]3/2 [Gd]/2 [Ge] [Gd] | [Ad]3/2 [Ac]/2 [GB] [GB] | [EG]3/2 [EG]/2 [Ec] [Ee] |
+[DA]3 [EA-]/2 [FA]/2 | [Gd]3/2 [Gd]/2 [Ge] [^Gd] | [Ac] [Ad] [GB] [FA] | G3/2 [EG]/2 [DG] [DF] |
+[DG]3 |]
+V:LH
+[G,D] | [G,,B,] [A,,C] [B,,D] [C,C] | [D,C] [E,C-]/2 [F,C]/2 [G,B,] [G,,G,] | [C,G,] [E,G,] [B,,G,] [C,C] |
+[D,A,]3 [C,D] | [B,,D]3/2 [A,,D]/2 [G,,D] [C,G,-]/2 [B,,G,]/2 | [A,,A,]3/2 [B,,^G,]/2 [C,A,] [B,,F,] | [E,G,] [E,-G,]/2 [E,A,]/2 [F,B,] [F,,^A,] |
+[B,,B,]3 B,/2- [A,B,]/2 | [G,B,]3/2 [G,B,]/2 [G,C] [G,B,] | [F,A,]3/2 [F,D]/2 [G,D] [G,D] | C- [B,-C]/2 [B,C]/2 [A,C] [G,C] |
+[F,D] [E,C] [D,B,] [C,A,] | [B,,G,]3/2 [B,,G,]/2 [C,C] [E,B,] | A, [F,A,] [G,D] [D,C] | [E,B,]3/2 [C,C]/2 [D,B,] [D,A,] |
+[G,,B,]3 |]

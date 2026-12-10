@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/He_Was_Not_Willing-He_Was_Not_Willing.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:He Was Not Willing
+C:Lucy Rider Meyer
+M:6/8
+L:1/4
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EG]3/4 [EG]/4 [EG]/2 [EG]/2 [EG]/2 [EG]/2 | [EA]3/4 [EA]/4 [EA]/2 [EG] E/2 | [GB]3/4 [GB]/4 [GB]/2 [GB]/2 [GB]/2 [GB]/2 | [Ac]/2 [GB]/2 [EG]/2 [DF]3/2 |
+[EG]3/4 [EG]/4 [EG]/2 [EG]/2 [EG]/2 [EG]/2 | [EA]3/4 [EA]/4 [EA]/2 [EG] E/2 | [GB]3/4 [GB]/4 [GB]/2 [Ac]/2 [GB]/2 [EG]/2 | E/2 [EG]/2 [DF]/2 E3/2 |
+[EG]3/4 [EG]/4 [EG]/2 [EG]/2 [EG]/2 [EG]/2 | [EA]3/4 [EA]/4 [EA]/2 [EG] E/2 | [GB]3/4 [GB]/4 [GB]/2 [Ac]/2 [GB]/2 [EG]/2 | E/2 [EG]/2 [DF]/2 E3/2 |
+[Ec]3/4 [Ec]/4 [Ec]/2 [Ec]/2 [Ec]/2 [Ec]/2 | [EG]3/4 [EG]/4 [EG]/2 [EG] [EG]/2 | [DB]3/4 [DB]/4 [DB]/2 [DB]/2 [DB]/2 [DB]/2 | [EF]3/4 [EG]/4 [E=A]/2 [DB]3/2 |]
+V:LH
+[E,B,]3/4 [E,B,]/4 [E,B,]/2 [E,B,]/2 [E,B,]/2 [E,B,]/2 | [E,C]3/4 [E,C]/4 [E,C]/2 [E,B,] [E,G,]/2 | [E,E]3/4 [E,E]/4 [E,E]/2 [E,E]/2 [E,E]/2 [E,E]/2 | [E,E]/2 [E,E]/2 [E,B,]/2 [B,,B,]3/2 |
+[E,B,]3/4 [E,B,]/4 [E,B,]/2 [E,B,]/2 [E,B,]/2 [E,B,]/2 | [E,C]3/4 [E,C]/4 [E,C]/2 [E,B,] [E,G,]/2 | [E,E]3/4 [E,E]/4 [E,E]/2 [E,E]/2 [E,E]/2 [E,B,]/2 | [G,B,]/2 B,/2 [B,,A,]/2 [E,G,]3/2 |
+[E,B,]3/4 [E,B,]/4 [E,B,]/2 [E,B,]/2 [E,B,]/2 [E,B,]/2 | [E,C]3/4 [E,C]/4 [E,C]/2 [E,B,] [E,G,]/2 | [E,E]3/4 [E,E]/4 [E,E]/2 [E,E]/2 [E,E]/2 [E,B,]/2 | [G,B,]/2 B,/2 [B,,A,]/2 [E,G,]3/2 |
+[C,G,]3/4 [C,G,]/4 [C,G,]/2 [C,G,]/2 [C,G,]/2 [C,G,]/2 | [G,C]3/4 [G,C]/4 [G,C]/2 [G,C] [G,C]/2 | [B,,B,]3/4 [B,,B,]/4 [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 [B,,B,]/2 | [F,=A,]3/4 [F,B,]/4 [F,C]/2 [B,,B,]3/2 |]

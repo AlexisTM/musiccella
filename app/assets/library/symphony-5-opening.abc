@@ -1,0 +1,16 @@
+X:1
+T:Symphony No. 5 (opening)
+C:Ludwig van Beethoven
+M:2/4
+L:1/8
+Q:1/2=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Cm
+V:RH
+z GGG | E4 | z FFF | D4- | D4 | z GGG | z AAA | z eee | c4 | [Ec] [Gc] G G | z AAA | z fff |
+[Gd]4 | [Gd] g g f | e4 | d g g f | e4 | d g g f | [CGe]2 z2 | [^Fc]2 z2 | [D=Bg]4 | z AAA | F4- | F4 |]
+V:LH
+z [G,,G,][G,,G,][G,,G,] | [E,,E,]4 | z [F,,F,][F,,F,][F,,F,] | [D,,D,]4- | [D,,D,]4 | z4 | [CE]4- | [CEG]4- | [CEG]4 | C4 | [=B,D]4- | [=B,DG]4- |
+[=B,DG]4 | [=B,DG]4 | [CG] E E F | [=B,G]4 | [CG] E E F | [=B,G] [=B,G] [=B,G] [=B,D] | [C,C]2 z2 | [A,,A,]2 z2 | [G,,G,]4 | z [A,,A,][A,,A,][A,,A,] | [F,,F,]4- | [F,,F,]4 |]

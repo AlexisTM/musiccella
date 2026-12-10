@@ -1,0 +1,18 @@
+X:1
+T:The Liberty Bell
+C:John Philip Sousa
+M:6/8
+L:1/8
+Q:3/8=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[Ff]2 [Ee] [Dd]2 [_D_d] | [Cc]2 [=B,=B] [_B,_B]2 [A,A] | [G,G] [A,A] [B,B] [A,A]2 [G,G] | C2 z z2 c |:
+[FA] z [FA] [FA] ^G [FA] | [Af] z [Ac] [Ac] z [FA] | [GB]2 [GB] [GB]2 [Ac] | [B-d-]3 [Bd]2 [GB] | [EG] z [EG] [EG] ^F [EG] | [Be] z [Bd] [Bd] z [GB] | [FA] z [FA] [FA] z [GB] | [A-c-]3 [Ac]2 [Ac] |
+[FA] z [FA] [FA] ^G [FA] | [ca] z [Af] [Af] z [Ac] | [G=B] z g [Bdg] z g | [=B-d-g-]3 [Bdg]2 f | [Gce] z g [Gcg] ^f g | [GBd] z g [Gdg] ^f g | [egc'] z [fg=b] [egc'] z [fgb] |1 [egc']3 [egc']3 :|2 [egc']3 z3 |]
+V:LH
+F,2 E, D,2 _D, | C,2 =B,, _B,,2 A,, | G,, A,, B,, A,,2 G,, | [C,,C,]2 z z2 z |:
+F,, z [F,A,C] [F,A,C] z [F,A,C] | F,, z [F,A,C] [F,A,C] z [F,A,C] | [E,,E,]2 [F,,F,] [G,,G,]2 [F,,F,] | [E,,E,]2 [D,,D,] [C,,C,]2 z | [C,,C,] z [B,C] [B,C] z [B,C] | [G,,G,] z [B,C] C, z [B,C] | [F,,F,]2 [G,,G,] [A,,A,]2 [G,,G,] | [F,,F,]2 [E,,E,] [D,,D,]2 [C,,C,] |
+[F,,F,] z [F,A,C] [F,A,C] z [F,A,C] | [F,,F,] z [F,A,C] [F,A,C] z [F,A,C] | [D,,D,]2 [E,,E,] [F,,F,]2 [E,,E,] | [D,,D,]2 [C,,C,] [=B,,,=B,,]2 [A,,,A,,] | [G,,,G,,] z [E,G,C] [E,G,C] z [E,G,C] | [G,,,G,,] z [F,G,=B,] [F,G,B,] z [F,G,B,] | [C,,C,] z [G,,,G,,] [C,,C,] z [G,,,G,,] |1 [C,,C,]2 z [C,E,G,C] z z :|2 [C,,C,]3 z3 |]

@@ -1,0 +1,22 @@
+X:1
+% Typeset by Alex O'S for the Mutopia Project (Mutopia-2005/11/22-635). Copyright © 2005 Alex O'S.
+% Licence: CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
+% Source: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=635
+% Changes: The Toreador theme from the Prelude (23 bars, with its four bars of accompaniment before the tune) transcribed to ABC for Musiccella; the piano reduction thinned to simple chords; grace notes, dynamics, articulation and pedal marks left out. These changes are shared under the same licence.
+T:Toreador Song
+C:Georges Bizet
+M:2/4
+L:1/16
+Q:1/4=116
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[FA]2 z2 [FA]2 z2 | [FA]2 z2 [FA]2 z2 | [FAc]4 [FAd]3 c | [FA]4 [FA]4 | [FA]3 G [FA]3 B | [FA]6 z2 | [FB]4 [EG]3 c | [FA]6 z2 |
+[CF]4 [G,=B,D]3 G | [G,C]6 z2 | G8 | G2 d2 c2 B2 | A2 G2 A2 B2 | A6 z2 | E4 [EA]4 | [EA]4 [E^G]3 =B |
+e8- | e8- | e2 (3ded c2 d2 | G2 A2 B4- | B2 (3ABA F2 d2 | c6 z2 | [FAc]4 z4 |]
+V:LH
+[F,A,C]2 z2 [C,A,C]2 z2 | [F,A,C]2 z2 [C,A,C]2 z2 | [F,A,C]2 z2 [C,A,C]2 z2 | [F,A,C]2 z2 [C,A,C]2 z2 | [F,A,C]2 z2 [C,A,C]2 z2 | [F,A,C]2 z2 [C,A,C]2 z2 | [G,B,D]2 z2 [C,B,C]2 z2 | [F,A,C]2 z2 [E,A,C]2 z2 |
+[D,A,]2 z2 [G,,F,]2 z2 | [C,E,]2 z2 [C,,C,]2 z2 | [B,D]2 z2 D2 z2 | [B,D]2 z2 [G,B,D]2 z2 | [F,A,D]2 z2 [A,D]2 z2 | [F,A,D]2 z2 [D,F,A,D]2 z2 | [E,A,C]2 z2 C2 z2 | [=B,D]2 z2 [E,=B,D]2 z2 |
+[A,^C]2 z2 [E,A,^C]2 z2 | [^C,E,A,^C]2 z2 [A,,^C,E,A,]2 z2 | [B,,D,F,G,]2 z2 [D,F,G,]2 z2 | [B,,D,F,G,]2 z2 [G,,D,F,G,]2 z2 | [C,C]2 z6 | z2 (3A,B,A, [C,F,]2 [B,D]2 | [F,,C,F,]4 z4 |]

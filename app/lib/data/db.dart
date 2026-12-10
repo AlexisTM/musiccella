@@ -14,8 +14,19 @@ class Pieces extends Table {
   TextColumn get cachePath => text().nullable()();
   IntColumn get cacheSchema => integer().withDefault(const Constant(0))();
   BoolColumn get builtIn => boolean().withDefault(const Constant(false))();
+
+  /// Difficulty band, 1 easy to 4 very hard, from [complexity].
   IntColumn get level => integer().nullable()();
   DateTimeColumn get importedAt => dateTime()();
+
+  /// nursery, pop, classical, folk or holiday for built-ins; null for imports.
+  TextColumn get style => text().nullable()();
+
+  /// Written tempo in quarter notes per minute.
+  RealColumn get bpm => real().nullable()();
+
+  /// 1 to 10, see Complexity in practice_engine.
+  RealColumn get complexity => real().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -155,11 +166,19 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'piano'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
-  MigrationStrategy get migration =>
-      MigrationStrategy(beforeOpen: (details) async => customStatement('PRAGMA foreign_keys = ON'));
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(pieces, pieces.style);
+        await m.addColumn(pieces, pieces.bpm);
+        await m.addColumn(pieces, pieces.complexity);
+      }
+    },
+    beforeOpen: (details) async => customStatement('PRAGMA foreign_keys = ON'),
+  );
 
   Future<String?> setting(String key) async =>
       (await (select(settings)..where((s) => s.key.equals(key))).getSingleOrNull())?.value;

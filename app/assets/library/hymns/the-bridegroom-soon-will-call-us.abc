@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/The_Bridegroom_Soon_Will_Call_Us-Act_Gott_Vom_Himmelreiche.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:The Bridegroom Soon Will Call Us (Ach Gott vom Himmelreiche)
+C:Michael Praetorius
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[B,D] | [DG]2 [B,G] | [DA]2 [Ec] | [E-B]3/2 [E-A]/2 [EB] |
+[^CA]2 [DA] | [DG]2 [CG] | [Cc]2 [DB] | !fermata![DA]2 [DB] |
+[B,E]2 [DF] | [EG]2 [EA] | [D-F]3/2 [D-E]/2 [DF] | D2 [DB] |
+[DB]2 [Dd] | [Ec]2 [Cc] | !fermata![DB]2 [DB] | [DB]2 [Fd] |
+[DA]2 [DB] | [Ec]3/2 [Dd]/2 [Ec] | [DB]2 [DB] | [DB]2 [Fd] |
+[Gc]2 [GB] | !fermata![FA]2 [GB] | [FA]2 [EG] | [EA]2 [DF] |
+[D-G]3/2 [DF]/2 [EG] | [FA]2 [DB] | [Dd]2 [DB] | [Ec] [DA]2 |
+!fermata![B,G]2 |]
+V:LH
+G, | [B,,G,]2 [E,G,] | [D,F,]2 [A,,A,] | [E,-^G,]3/2 [E,-F,]/2 [E,G,] |
+[A,,A,]2 [D,F,] | [B,,G,]2 [C,E,] | [A,,E,]2 [G,,G,] | [D,F,]2 [D,F,] |
+[E,G,]2 [D,A,] | [C,C]2 [A,,C] | [D,-A,]3/2 [D,-G,]/2 [D,A,] | [D,F,]2 [G,,G,] |
+[G,,G,]2 [B,,F,] | [A,,-A,] [A,,E,] [A,,F,] | [G,,G,]2 [G,B,] | [G,B,]2 [D,A,] |
+[D,F,]2 G, | [C,G,]3 | [G,,G,]2 G, | [G,B,]2 [D,A,] |
+[E,E]2 [G,D] | [D,D]2 [G,,D] | [D,D]2 [E,B,] | [A,,C]2 [D,A,] |
+[B,,G,]3/2 [A,,A,]/2 [G,,B,] | [D,A,]2 G, | [F,A,]2 G, | [C,G,] [D,F,]2 |
+[G,,G,]2 |]

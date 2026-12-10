@@ -1,0 +1,24 @@
+X:1
+T:Skyline Rush
+C:Musiccella
+M:4/4
+L:1/16
+Q:1/4=144
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:E
+V:RH
+E G B e g b e' g' e' b g e B G E G | D F B d f b d' f' d' b f d B F D F | C E G c e g c' e' c' g e c G E C E | C E A c e a c' e' c' a e c A E C E |
+[Bb]2 [Bb]2 z [Bb] [cc']2- [cc']2 [Bb]2 [Gg]4 | [Ff]2 [Ff]2 z [Ff] [Gg]2- [Gg]2 [Aa]2 [Bb]4 | [cc']2 [ee']2 z [cc'] [Bb]2- [Bb]2 [Aa]2 [Gg]4 | [Aa]2 [Gg]2 [Ff]2 [Ee]2 [Dd]2 [Ff]2 [Aa]2 [Bb]2 |
+a ^a b ^b ^c' =c' b ^a =a g f g a b ^c' e' | f' e' ^d' =d' ^c' =c' b ^a b f d B F D F B | g b ^d' g' ^d' b g ^d g b ^d' g' b' g' ^d' b | c' e' g' c'' g' e' c' g e c G E C E G c |
+[Aa]2 [Aa]2 z [Aa] [Bb]2- [Bb]2 [cc']2 [ee']4 | [ff']2 [ee']2 z [dd'] [ee']2- [ee']2 [dd']2 [Bb]4 | [gg']2 [ff']2 [ee']2 [dd']2 [cc']2 [Bb]2 [Aa]2 [Gg]2 | F A B d f a b d' f' a' b' a' f' d' b f |
+E G B e g b e' g' e' b g e B G E G | D F B d f b d' f' d' b f d B F D F | C E G c e g c' e' c' g e c G E C E | C E A c e a c' e' c' a e c A E C E |
+[ee']2 [ee']2 z [ee'] [ff']2- [ff']2 [gg']2 [bb']4 | [aa']2 [gg']2 [ff']2 [ee']2 [dd']2 [ff']2 [bb']4 | e' b g e B G E B, E G B e g b e' g' | [egbe']4 z12 |]
+V:LH
+[E,,,E,,]4 [E,G,B,]4 [B,,,B,,]4 [E,G,B,]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [C,,C,]4 [E,G,C]4 [G,,,G,,]4 [E,G,C]4 | [A,,,A,,]4 [E,A,C]4 [E,,,E,,]4 [E,A,C]4 |
+[E,,,E,,]4 [E,G,B,]4 [B,,,B,,]4 [E,G,B,]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [C,,C,]4 [E,G,C]4 [G,,,G,,]4 [E,G,C]4 | [A,,,A,,]4 [E,A,C]4 [E,,,E,,]4 [E,A,C]4 |
+[A,,,A,,]4 [E,A,C]4 [E,,,E,,]4 [E,A,C]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [G,,,G,,]4 [D,G,B,]4 [D,,D,]4 [D,G,B,]4 | [C,,C,]4 [E,G,C]4 [G,,,G,,]4 [E,G,C]4 |
+[A,,,A,,]4 [E,A,C]4 [E,,,E,,]4 [E,A,C]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [G,,,G,,]2 [D,G,B,]2 [D,,D,]2 [D,G,B,]2 [C,,C,]2 [E,G,C]2 [G,,,G,,]2 [E,G,C]2 | [B,,,B,,]4 [D,F,A,]4 [F,,,F,,]4 [D,F,A,]4 |
+[E,,,E,,]4 [E,G,B,]4 [B,,,B,,]4 [E,G,B,]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [C,,C,]4 [E,G,C]4 [G,,,G,,]4 [E,G,C]4 | [A,,,A,,]4 [E,A,C]4 [E,,,E,,]4 [E,A,C]4 |
+[E,,,E,,]4 [E,G,B,]4 [B,,,B,,]4 [E,G,B,]4 | [B,,,B,,]4 [D,F,B,]4 [F,,,F,,]4 [D,F,B,]4 | [E,,,E,,]4 [E,G,B,]4 [B,,,B,,]4 [E,G,B,]4 | [E,,,E,G,B,]16 |]

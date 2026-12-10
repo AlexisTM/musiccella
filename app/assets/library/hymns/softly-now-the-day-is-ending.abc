@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Softly_Now_the_Day_Is_Ending-Even_Song-Himlen_aabnes_Morket_Svinder.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2026 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Softly Now the Day Is Ending (Even Song)
+C:Andreas Peter Berggreen
+M:2/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EG] [EG] | [Ec] [Ec] | [Fd] [DF] | [CE] [CE] |
+[A,C] [A,C] | [CE] [CE] | [CA] [CA] | [CG] [CG] |
+[DG] [D-A]/2 [DB]/2 | [Ec] [DB]/2 [CA]/2 | [B,G] [CA] | [B,G] z |
+[DF] [D-F]/2 [DG]/2 | [EA] [FA] | [Gc] [A-c]/2 [Ad]/2 | [Ee] [EB] |
+[EA] [DA] | [DG] [CG] | [CF] [B,F] | [B,E] [CE] |
+[CD] [B,D] | [CG] [A,-C]/2 [A,D]/2 | [G,C] [G,B,] | !fermata![G,C] z |]
+V:LH
+[C,G,] [C,G,] | [C,G,] [C,G,] | [G,B,] [G,B,] | [A,C] [A,,A,] |
+[A,,E,] [F,,F,] | [C,G,] [C,G,] | [F,,F,] [A,,F,] | [C,E,] [C,E,] |
+[B,,G,] [B,,G,] | [A,,G,] [D,^F,] | [E,G,] [D,^F,] | [G,,G,] z |
+[D,A,] [D,A,] | [C,A,] [F,C] | [E,C] [A,E] | [G,B,] [G,B,] |
+[F,C] [F,C] | [F,B,] [E,B,] | [E,A,] [D,A,] | [D,^G,] [C,A,] |
+[F,A,] [F,G,] | [E,G,] [F,,-A,]/2 [F,,F,]/2 | [G,,E,] [G,,D,] | [C,E,] z |]

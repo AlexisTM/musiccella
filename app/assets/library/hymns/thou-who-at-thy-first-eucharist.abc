@@ -1,0 +1,26 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Thou_Who_At_Thy_First_Eucharist-Unde_Et_Memores.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Thou Who at Thy First Eucharist (Unde et Memores)
+C:William Henry Monk
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[DF] | [DF]3/2 D/2 D [DE] | [DF]3/2 [DF]/2 [DF] [CG] | [DA]3 [DF] |
+[CE] [DF] [EG]3/2 [EG]/2 | [EG] [DF] [DA] [DF] | [CE]3 [DF] | [DF]3/2 D/2 D [DE] |
+[DF]3/2 [DF]/2 [DF] [DG] | [DA]3 [DF] | [DB] [DA] [D^G]3/2 [DG]/2 | [CA] [FB] [Ec] [DB] |
+[CA]3 [CA] | [Dd] [DA] [CG] [DF] | [DB] [DB] [Dd] [GB] | [FA]3 [DA] |
+[CG] [DF] [CE] D | [DB]3/2 [EG]/2 [DF] [CE] | D3 |]
+V:LH
+[D,A,] | [D,A,]3/2 [D,F,]/2 [D,F,] [D,G,] | [D,A,]3/2 [D,A,]/2 [D,A,] [E,A,] | [F,A,]3 [D,A,] |
+[G,A,] [F,A,] [E,B,]3/2 [D,B,]/2 | [C,A,] [D,A,] [F,,-A,] [F,,A,-]/2 [G,,A,]/2 | [A,,A,]3 [D,A,] | [D,A,]3/2 [D,F,]/2 [D,F,] [D,G,] |
+[D,A,]3/2 [B,,D,]/2 [B,,D,] [B,,E,] | [F,,F,]3 [D,A,] | G, [F,A,] [E,B,]3/2 [E,B,]/2 | [F,A,] [D,A,] [E,A,] [E,^G,] |
+[A,,A,]3 [G,A,] | [F,A,] [F,A,] [E,A,] [D,A,] | [G,,G,] [G,,G,] [B,,G,] [G,,D] | [D,D]3 [F,A,] |
+[E,A,] [D,A,] [A,,G,] [B,,F,] | [G,,G,]3/2 [G,,B,]/2 [A,,A,] [A,,G,] | [D,F,]3 |]

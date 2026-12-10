@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/God_The_Father_Be_Our_Stay-Gott_Der_Vater_Wohn_uns_bei.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:God the Father, Be Our Stay (Gott der Vater wohn uns bei)
+C:Traditional German
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[FA] [FA] [FB] [Ac] | [Dd] [B,d] [Cc] [EB] | [Fd] [FA] [DF] [DG] | [DF] [CE] D2 |
+[FA] [FA] [FB] [Ac] | [Dd] [B,d] [Cc] [EB] | [Fd] [FA] [DF] [DG] | [DF] [CE] D2 |
+[A,D] [A,E] [A,F] [B,F] | [M:6/4] [B,D] [CE] [DF]3/2 [Fd]/2 [Ac] [Ad] | [Ge]3/2 [Dd]/2 [E-c] [EB] [CA]3/2 [A,D]/2 | [M:4/4] [DA] [Fd] [Fc] [CA] |
+[M:6/4] [E-B]3/4 [E-A]/4 [EG] [^DF]3/2 [B,E]/2 [=DF] [DF] | [M:4/4] [CA]3/2 [EG]/2 [DF] [CE] | [M:3/4] [A,D]2 z | [M:4/4] [B,D] [B,E] [DF] [A,F] |
+[M:6/4] [B,D] [B,E] [DF]3/2 [Ad]/2 [Ac] [Fd] | [Ge-]3/4 [Ae-]/4 [B-e]/2 [Bd]/2 [A-c] [AB-]/2 [^GB]/2 [EA]3/2 D/2 | [M:4/4] [FA] [Dd] [A,c] [DA] | [M:6/4] [E-B]3/4 [EA]/4 [CG] [DF]3/2 [CE]/2 [DF] [DF] |
+[M:4/4] [CA-] [A,-A]/2 [A,G]/2 [A,-F] [A,E] | [M:3/4] [A,D]2 z | [M:4/4] [A,D] [A,E] [A,F] [B,F] | [M:6/4] [B,D] [CE] [DF]3/2 [B,G]/2 [A,A-] [A,-A]/2 [A,G]/2 |
+[M:4/4] [A,F] [B,G] [A,F] [A,E] | [A,D]4 |]
+V:LH
+[D,D] [D,D] [B,,D] [A,,C] | [G,,B,] [B,,F,] [A,,A,] [E,G,] | [B,,F,] [D,F,] [D,A,] [G,,B,] | [A,,A,]2 [D,F,]2 |
+[D,D] [D,D] [B,,D] [A,,C] | [G,,B,] [B,,F,] [A,,A,] [E,G,] | [B,,F,] [D,F,] [D,A,] [G,,B,] | [A,,A,]2 [D,F,]2 |
+[D,F,] [C,E,] D, [B,,D,] | [M:6/4] [B,,F,] [A,,A,] [D,A,]3/2 [D,D]/2 [A,E] [F,F] | [E,-B,] [E,B,-]/2 [B,,B,]/2 [C,A,] [E,^G,] [A,,A,]3/2 [D,F,]/2 | [M:4/4] [D,F,] [B,,B,] [F,A,] F, |
+[M:6/4] [E,B,]2 [B,,B,]3/2 [E,G,]/2 [D,A,] [B,,B,] | [M:4/4] [A,,E,]3/2 [E,G,]/2 [B,,B,] [C,E,] | [M:3/4] [D,F,]2 z | [M:4/4] [B,,F,] [E,G,] [D,A,] [D,F,] |
+[M:6/4] [B,,F,] [E,G,] [D,A,]3/2 [D,F]/2 [A,E] [B,D] | [E,-B,] [E,B,-]/2 [G,B,]/2 [A,C-] [E,C] [A,,C]3/2 [D,F,]/2 | [M:4/4] [D,A,] [B,,B,] [F,C] [F,D] | [M:6/4] [E,-B,] [E,E] [D,A,]3/2 [A,,A,]/2 [D,A,] [B,,B,] |
+[M:4/4] [F,,-A,] [F,,D-]/2 [G,,D-]/2 [A,,-D] [A,,C] | [M:3/4] [D,D]2 z | [M:4/4] [D,F,] [C,A,] [D,F,] [B,,D,] | [M:6/4] [B,,F,] [A,,A,] [D,A,]3/2 [E,E]/2 [F,-C] [F,C-]/2 [E,C]/2 |
+[M:4/4] [D,D] [G,,D] [D,D] [A,,C] | [D,F,]4 |]

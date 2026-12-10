@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Awake_My_Heart_With_Gladness-Auf_Auf_Mein_Herz_mit_Freuden.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2011 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Awake, My Heart, with Gladness (Auf, auf, mein Herz)
+C:Johann Crüger
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EB] [EG] [EB] | [CA]2 [B,G] | [B,F]3 | [B,E]2 [EB] |
+[E-c]3/2 [Ed]/2 [Ee-]/2 [Fe]/2 | [G-d]3/2 [Gc]/2 [Gd] | [Ec]3 | [EB] [EG] [EB] |
+[CA]2 [B,G] | [B,F]3 | [B,E]2 [EB] | [E-c]3/2 [Ed]/2 [Ee-]/2 [Fe]/2 |
+[G-d]3/2 [Gc]/2 [Gd] | [Ec]3 | [B,G] [B,B] [G,E] | [B,-D]3/2 [B,E]/2 [B,F] |
+[B,E]3 | [FA] [Ec] [_DF] | [C-=E]3/2 [CF]/2 [CG] | [CF]2 [DF] |
+[E-G]3/2 [EA]/2 [FB] | [F-=A]3/2 [FB]/2 [Fc] | [DB]2 [EB] | [E-c]3/2 [Ed]/2 [Ee] |
+[F-d]3/2 [Fc]/2 [Fd] | [Ge]3 |]
+V:LH
+[E,G,] [E,B,] [G,,E,] | [A,,E,]2 E, | [B,,-D,]3/2 [B,,-C,]/2 [B,,D,] | [E,,G,]2 [E,G,] |
+[A,,A,-]3/2 [B,,A,]/2 [C,-G,]/2 [C,C]/2 | [G,,-=B,]3/2 [G,,=A,]/2 [G,,B,] | [C,G,]3 | [E,G,] [E,B,] [G,,E,] |
+[A,,E,]2 E, | [B,,-D,]3/2 [B,,-C,]/2 [B,,D,] | [E,,G,]2 [E,G,] | [A,,A,-]3/2 [B,,A,]/2 [C,-G,]/2 [C,C]/2 |
+[G,,-=B,]3/2 [G,,=A,]/2 [G,,B,] | [C,G,]3 | [E,G,] [D,F,] [C,E,] | [B,,-F,]3/2 [B,,E,]/2 [B,,D,] |
+[E,,G,]3 | [F,,C] [A,,C] [B,,B,] | [C,-G,]3/2 [C,F,]/2 [C,=E,] | [F,,=A,]2 [B,,B,] |
+[E,B,]2 [D,B,] | [F,-C]3/2 [F,B,]/2 [F,=A,] | [B,,B,]2 [E,G,] | [A,,A,-]3/2 [B,,A,]/2 [C,G,] |
+[B,,B,]2 [B,,B,] | [E,,B,]3 |]

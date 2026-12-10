@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Praise_To_The_Lord_The_Almighty-Lobe_Den_Herren.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Praise to the Lord, the Almighty (Lobe den Herren)
+C:Stralsund Gesangbuch
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DG] [EG] [Dd] | [GB]3/2 [FA]/2 [EG] | [DF] [CE] [B,D] | [B,E] [DF] [DG] |
+[DA]3 | [DG]3 | [DG] [EG] [Dd] | [GB]3/2 [FA]/2 [EG] |
+[DF] [CE] [B,D] | [B,E] [DF] [DG] | [DA]3 | [DG]3 |
+[Gd] [Dd] [Gd] | [Ge]3 | [GB]3/2 [Gc]/2 [Fd] | [Gd]3/2 [Ec]/2 [GB] |
+[FA]3 | [A,D] [CE] [CF] | [DG] [DA] [DB] | [EA-]2 [DA-]/2 [CA]/2 |
+[B,G]3 |]
+V:LH
+[G,B,] [E,B,] [F,A,] | [G,D]3/2 [D,C]/2 [E,B,] | [B,,B,] [C,G,] [G,,G,] | [E,G,] [D,F,] [G,,G,] |
+[D,-G,] [D,-F,]/2 [D,-E,]/2 [D,F,] | [G,,B,]3 | [G,B,] [E,B,] [F,A,] | [G,D]3/2 [D,C]/2 [E,B,] |
+[B,,B,] [C,G,] [G,,G,] | [E,G,] [D,F,] [G,,G,] | [D,-G,] [D,-F,]/2 [D,-E,]/2 [D,F,] | [G,,B,]3 |
+[G,B,] [F,A,] [G,B,] | [C,C]3 | [G,D]3/2 [E,C]/2 [D,A,] | [G,,B,]3/2 [A,,C]/2 [B,,D] |
+[D,D]3 | [D,F,] [C,G,] [A,,A,] | [B,,G,] [D,F,] G, | [C,-G,] [C,-F,]/2 [C,E,]/2 [D,F,] |
+[G,,G,]3 |]

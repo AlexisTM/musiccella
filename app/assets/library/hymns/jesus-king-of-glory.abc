@@ -1,0 +1,28 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_King_Of_Glory-St_Alban.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2005 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus, King of Glory (St. Alban)
+C:Franz Joseph Haydn
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[GB] [GB] [FA] [FA] | [DG]2 D2 | [Gd] [Gd] [Ge] [Ge] | [FA]4 |
+[Ec] [Dc] [DB] [DB] | [EA]2 E2 | [DG] [B,G] [EA] [FA] | G4 |
+[Gd] [Gd] [Gc] [=Fc] | [=FB-] [DB] E2 | [Ec] [Ec] [Ee] [Ee] | [D-G]2 [DF]2 |
+[Ec] [Ec] [DA] [DA] | [Dd]2 [GB]2 | [EA] [EA] [DF] [DF] | [DG-]2 [EG]2 |
+[DB] [DB] [DA] [DA] | [DG-] [CG] [B,D-] [CD] | [Dd] [Gd] [Ge] [Ge] | [FA]4 |
+[Ec] [Dc] [DB] [DB] | [CA-] [EA] [DE-] [CE] | [B,G] [B,G] [CA] [CA] | [B,G]4 |]
+V:LH
+[G,D] [G,D] [D,C] [D,C] | [G,B,]2 [G,B,]2 | [G,,B,] [G,,B,] [C,A,] [C,A,] | [D,D]4 |
+[E,G,] [F,A,] [G,B,] [G,B,] | [C,C]2 [C,C]2 | [D,B,] [E,G,] [C,C] [D,C] | [G,B,]4 |
+[B,D] B, [A,C] [A,C] | [^G,-D] [G,=F] [G,-E] [G,D] | [A,C] [A,C] [C,C] [C,-B,]/2 [C,A,]/2 | [D,-B,]2 [D,A,]2 |
+[A,,A,] [A,,G,] [D,F,] [C,F,] | [B,,G,]2 [B,,D]2 | [C,C] [C,C] [D,A,] [D,A,] | [G,-B,]2 [G,C]2 |
+[G,,B,] [B,,G,] [D,F,] [F,C] | [G,B,] [A,C] [B,D] [A,C] | [G,B,] [G,B,] [C,B,] [C,A,] | [D,D]4 |
+[E,G,] [F,A,] [G,B,] [B,,G,] | [C,E,]2 [B,,^G,] [A,,A,] | [D,B,] D, [D,E,] [D,F,] | [G,,G,]4 |]

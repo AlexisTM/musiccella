@@ -1,0 +1,22 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Come_God_Creator_Holy_Ghost-Komm_Gott_Schoepfer.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Come, God Creator, Holy Ghost (Komm, Gott Schöpfer)
+C:Traditional, Erfurt Enchiridion
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[EG]2 [FA] [EG] | [DF] [EG] [Ec] [Gd] | !fermata![Gc]2 z [Gc] | G [FA] [Gc] [Gd] |
+[Ge] [Ge] !fermata![Gd]2 | z [Gd] [Ge] [Gc] | [FA] G [FB] [Gc] | !fermata![Gd]2 z [DG] |
+[Cc] [CA] [CF] [F-A-] | [FA] [EG] [DG-] [EG-] | [DG]2 !fermata![EG]2 |]
+V:LH
+[C,C]2 [F,C] [C,C] | [D,A,] [C,C] [A,,C] [G,,B,] | [C,E]2 z [C,E] | [E,C] [F,C] [E,C] [D,B,] |
+[C,C] [C,C] [G,B,]2 | z [G,B,] [C,C] [E,C] | [F,C] [E,C] [D,D] [C,E] | [G,B,]2 z [G,B,] |
+[E,C] [F,C] [A,C] [F,-C-] | [F,C-] [C,C] [B,,D] [C,C-] | [G,,-C] [G,,B,] [C,C]2 |]

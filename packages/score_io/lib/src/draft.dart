@@ -452,7 +452,7 @@ class DraftScore {
             var cursor = 0;
             void fill(int from, int to) {
               var at = from;
-              for (final d in splitTicks(to - from, ppq)) {
+              for (final d in exactValues(to - from, ppq)) {
                 out.add(Rest(offset: at, duration: d, hidden: true));
                 at += d.ticks(ppq);
               }

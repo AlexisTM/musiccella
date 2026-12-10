@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/On_What_Has_Now_Been_Sown-Darwalls_148th.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2013 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Rejoice, the Lord Is King (Darwall's 148th)
+C:John Darwall
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+V:RH
+[A,D] | [DF] D [EA] F | [Fd]3 [Fc] | [GB] [DA] [CG] [DF] |
+[CE]3 [CE] | [DF] D [FB] [EA] | [E^G] E [Ee] [Fd] | [E-c]2 [EB-] [DB] |
+[CA]3 [DA] | [DB]2 [Gc]2 | [Fd]3 D | [CE] [DF] [DG] [DA] |
+[DB] [Gc] [Fd] [Ee] | [Fd]2 [Gc]2 | [Fd]3 |]
+V:LH
+[D,F,] | [D,A,] [D,F,] [C,A,] [D,A,] | [B,D]3 [A,D] | [G,D] [F,A,] [E,A,] [D,A,] |
+[A,,A,]3 [A,,A,] | [D,A,] [D,F,] [B,,D] [C,C-]/2 [D,C]/2 | [E,B,] [D,^G,] [C,A,] [D,A,] | [E,A,]2 [E,^G,]2 |
+[A,,A,]3 [D,F,] | G,2 [E,G,]2 | [D,A,]3 [F,A,] | [E,G,] [D,A,] [B,,G,] [D,F,] |
+G, [E,G,] [F,A,] [G,B,] | A,2 [A,,A,]2 | [D,A,]3 |]

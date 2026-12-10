@@ -92,6 +92,7 @@ struct ai_engine {
   ai_click clicks[AI_CLICKS];
   _Atomic uint32_t gain_bits;
   _Atomic uint32_t reverb_bits;
+  _Atomic uint32_t click_bits;
   ai_reverb* reverb;
 
   int64_t frame;
@@ -238,7 +239,7 @@ static void start_click(ai_engine* e, int accent) {
   c->im = 0.0f;
   c->cr = cosf(w);
   c->ci = sinf(w);
-  c->amp = accent ? 0.8f : 0.55f;
+  c->amp = (accent ? 0.8f : 0.55f) * u2f(atomic_load_explicit(&e->click_bits, memory_order_relaxed));
   c->decay = expf(-1.0f / (0.006f * (float)e->sample_rate));
   c->remaining = (int)(0.035f * (float)e->sample_rate);
 }
@@ -646,6 +647,7 @@ AI_API ai_engine* ai_engine_create(int32_t sample_rate, int32_t period_frames, i
     return NULL;
   }
   atomic_store(&e->gain_bits, f2u(0.7f));
+  atomic_store(&e->click_bits, f2u(1.0f));
   atomic_store(&e->loop_gain_bits, f2u(1.0f));
   e->clock.sample_rate = e->sample_rate;
   e->capture_period_ns = 10e6;
@@ -832,6 +834,10 @@ AI_API void ai_engine_set_gain(ai_engine* e, float gain) {
 
 AI_API void ai_engine_set_reverb(ai_engine* e, float wet) {
   if (e) atomic_store_explicit(&e->reverb_bits, f2u(wet < 0 ? 0 : wet), memory_order_relaxed);
+}
+
+AI_API void ai_engine_set_click_volume(ai_engine* e, float volume) {
+  if (e) atomic_store_explicit(&e->click_bits, f2u(volume < 0 ? 0 : volume), memory_order_relaxed);
 }
 
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain) {

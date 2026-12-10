@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/I_Am_Jesus_Little_Lamb-Weil_Ich_Jesu_Schaflein_Bin.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:I Am Jesus' Little Lamb (Weil ich Jesu Schäflein bin)
+C:Brüder Choral-Buch
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[CG] [Cc] | [CA] [CA] [CG] [CF-]/2 [B,F]/2 | [CE]2 [EG] [Gc] | [FA] [_EA] [=EG] [DF] |
+E2 [EG] [Cc] | [CA] [^CA] [DA] [D-d]/2 [D=c]/2 | [DB]/2 [CA]/2 [B,G] [CG] [Cc] | [CA] [^CA] [DA] [D-d]/2 [D_c]/2 |
+[DB]/2 [CA]/2 [B,G] [Cc] [CG] | [CA] [CG] [CF-]/2 [B,F]/2 [CE] | [B,D]2 [CG] [Ec] | [FA] [Fd] [Ec] [DB-]/2 [FB]/2 |
+[Ec]2 |]
+V:LH
+[C,E,] [E,G,] | F, [F,,F,] [G,,E,] [G,,-D,]/2 [G,,G,]/2 | [C,G,]2 [C,G,] [E,C] | [F,C] [^F,C] [G,C] [G,B,] |
+[C,C]2 [C,C] [E,G,] | F, [E,G,] [D,^F,] [F,A,] | G,- [G,,G,] [C,E,] [E,G,] | F, [E,G,] [D,^F,] [F,A,] |
+G,- [G,,G,] [E,G,] [C,E,] | [F,,F,] [C,E,] [D,G,] [E,G,-]/2 [F,G,]/2 | G,2 [E,G,] [C,G,] | F, [D,A,] G, [G,,G,] |
+[C,G,]2 |]

@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Is_All_The_World_to_Me-Jesus_Is_All_The_World_to_Me.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2015 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus Is All the World to Me
+C:Will Lamartine Thompson
+M:6/8
+L:1/8
+Q:3/8=56
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Ab
+V:RH
+[Ec]3/2 [DB]/2 [CA] [Fd]2 [Ec] | [Ec]2 [DB] [CA]2 [CE] | [EA]2 [EA] [EB]2 [EB] | [E-c-]3 [Ec]2 [Ee] |
+[Ge]2 [GB] [GB]2 [Ge] | [Ae]2 [Ac] [Ac]2 [Ac] | [GB]2 [FA] [=D-F] [DG] [DA] | [D-B-]3 [DB]2 z |
+[CE] [CF] [CA] [CF]2 [A,C] | [CE]2 [CF] [CE]3 | [CE] [CF] [CA] [CF]2 [A,C] | [CE]2 [CF] [CE]3 |
+[CA] [CA] [CA] [B,A]3 | [CA] [CA] [EA] !fermata![Ee]3 | [CA]3 [DB]3 | [C-A-]3 [CA]2 z |]
+V:LH
+[A,,A,]3/2 [A,,A,]/2 [A,,A,] [A,,A,]2 [A,,A,] | [E,A,]2 E, [A,,E,]2 [A,,A,] | [C,A,]2 [C,A,] [E,G,]2 [E,G,] | [A,,-A,-]3 [A,,A,]2 [A,C] |
+[E,B,]2 [E,E] [E,E]2 [E,B,] | [A,C]2 [A,E] [A,E]2 [A,E] | [B,E]2 [B,,B,] [B,,A,]2 [B,,F,] | [E,-G,-]3 [E,G,]2 z |
+[A,,A,] [A,,A,] [A,,E,] [A,,A,]2 [E,A,] | [A,,A,]2 [A,,A,] [A,,A,]3 | [A,,A,] [A,,A,] [A,,E,] [A,,A,]2 [E,A,] | [A,,A,]2 [A,,A,] [A,,A,]3 |
+[E,A,] [E,A,] [E,A,] [=E,A,]3 | [E,A,] [E,A,] [E,C] [C,A,]3 | [E,A,]3 [E,G,]3 | [A,,-E,-]3 [A,,E,]2 z |]

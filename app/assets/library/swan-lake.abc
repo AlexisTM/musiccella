@@ -1,0 +1,16 @@
+X:1
+T:Swan Lake Theme
+C:Pyotr Ilyich Tchaikovsky
+M:4/4
+L:1/8
+Q:1/4=72
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bm
+V:RH
+z8 | z8 | f4 Bcde | f3d f3d | f3B dBGd | B8 |
+f4 Bcde | f3d f3d | f3B dBGd | B8 | B,DFB dfb2 | [DFB]8 |]
+V:LH
+B,,F,B,F, B,,F,B,F, | B,,F,B,F, B,,F,B,F, | [B,,F,]8 | [B,,F,]8 | [B,,F,]4 [G,,D,]4 | [B,,F,]8 |
+[B,,F,]8 | [B,,F,]8 | [B,,F,]4 [G,,D,]4 | [B,,F,]8 | [B,,F,]8 | [B,,,B,,]8 |]

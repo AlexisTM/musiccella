@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Abide_With_Me-Eventide.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2008 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Abide with Me (Eventide)
+C:William Henry Monk
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Eb
+V:RH
+[EG]2 [DG] [DF] | E2 [EB]2 | [Ec] [DB] [EB] [FA] | [EG]4 |
+[EG]2 [EA] [EB] | [Ec]2 [EB]2 | [EA] F [EG] [E=A] | [DB]4 |
+[EG]2 [DG] [DF] | E2 [EB]2 | [EB] [EA] [=EA] [EG] | F4 |
+[DF]2 [EG] [DA] | [EG] [DF] E [FA] | [EG]2 [DF]2 | E4 |]
+V:LH
+[E,B,]2 [B,,B,] [B,,A,] | [C,G,]2 [G,,E,]2 | [A,,E,] [B,,B,] [C,B,] [D,B,] | [E,B,]4 |
+[E,B,-] [D,B,] [C,A,] [B,,G,] | [A,,A,]2 [E,G,]2 | [F,C] [D,B,] [E,B,] [C,E,] | [B,,F,]4 |
+[E,-G,] [E,A,] [B,,B,] [B,,A,] | [C,G,]2 [G,,-E] [G,,D] | [A,,-C] [A,,C-]/2 [B,,C]/2 [C,C] [C,B,] | [F,A,]4 |
+[A,B,]2 [G,B,] [F,B,] | [E,B,] [B,,A,] [C,G,] [A,,C] | [B,,B,-]2 [B,,-B,] [B,,A,] | [E,G,]4 |]

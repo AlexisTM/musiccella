@@ -1,0 +1,20 @@
+X:1
+T:Eine kleine Nachtmusik
+C:Wolfgang Amadeus Mozart
+M:4/4
+L:1/8
+Q:1/4=140
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+V:RH
+[DBg]2 z d g2 z d | g d g b d'2 z2 | c'2 z a c'2 z a | c' a f a d2 z2 |
+[DBg] z g3 b a g | a/4g/4a/4g/4 f f3 a c' f | a g g3 b a g | a/4g/4a/4g/4 f f3 a c' f |
+g g f e/f/ g g a g/a/ | b b c' b/c'/ d'2 z2 | d4 e4 | c2 c2 B2 B2 |
+A2 A2 G F E F | G z A z B z z2 | d4 e4 | d c c c c B B B | B A A A G F E F | [G,G]4 |]
+V:LH
+G,2 z D, G,2 z D, | G, D, G, B, D2 z2 | C2 z A, C2 z A, | C A, F, A, D,2 z2 |
+G,[B,D]G,[B,D] G,[B,D]G,[B,D] | G,[CD]G,[CD] G,[CD]G,[CD] | G,[B,D]G,[B,D] G,[B,D]G,[B,D] | G,[CD]G,[CD] G,[CD]G,[CD] |
+G, G, A, A, B, B, F, F, | G, G, A, A, B,2 z2 | [G,B,]4 [G,C]4 | D,4 E,4 |
+C,2 C,2 D,2 D,2 | B,, z D, z G,2 z2 | [G,B,]4 [G,C]4 | D,4 E,4 | C,2 C,2 D,2 D,2 | G,,4 |]

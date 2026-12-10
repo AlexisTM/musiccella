@@ -1,0 +1,32 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/O_Be_Glad_All_Nations_on_Earth-Gwalia.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "Music and Setting: public domain per CCEH. This score is a part of the Open Hymnal Project, 2009 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Gwalia
+C:Traditional Welsh
+M:3/2
+L:1/4
+Q:1/2=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[FA]4 [FB]2 | (3:2:2 [G-c]2 [GB] [FA]2 [EG]2 | [DF]4 [EG]2 | (3:2:2 [FA]2 [EG] [FA]4 |
+[F-B]2 [FA]2 [FG]2 | (3:2:2 [F-c]2 [F-B] [FA-] [EA] [DG]2 | [CF]4 [CE]2 | [CF]6 |
+[FA]4 [FB]2 | (3:2:2 [G-c]2 [GB] [FA]2 [EG]2 | [DF]4 [EG]2 | (3:2:2 [FA]2 [EG] [FA]4 |
+[F-B]2 [FA]2 [FG]2 | (3:2:2 [F-c]2 [F-B] [FA-] [EA] [DG]2 | [CF]4 [CE]2 | [CF]6 |
+[Fc]4 (3:2:2 [F-c]2 [FA] | [Gc]4 (3:2:3 [F-c] [F-d] [F_e] | (3:2:2 [F-d]2 [F-c] [FB]2 [FA]2 | [FA]2 [EG]4 |
+[Ec]4 (3:2:2 [F-c]2 [FA] | [Gc]4 (3:2:3 [F-c] [F-d] [F_e] | (3:2:2 [F-d]2 [F-c] [FB-] [EB] [FA]2 | [EG]6 |
+[FA]4 [FB]2 | (3:2:2 [G-c]2 [GB] [FA]2 [EG]2 | [DF]4 [DG]2 | (3:2:2 [D-A]2 [DG] [^CA]4 |
+[D-B]2 [DA]2 [DG-] [EG] | (3:2:2 [F-c]2 [F-B] [FA-] [EA] [DG]2 | [CF]4 [CE]2 | [CF]6 |]
+V:LH
+[F,C]4 [D,B,]2 | [E,G,]2 [F,C]2 [C,B,]2 | [D,A,]4 [C,C]2 | [F,C]2 [F,C]4 |
+[B,,D]4 [B,,D]2 | [A,,C]2 [D,F,]2 [B,,B,]2 | [C,-A,]2 [C,G,]2 [C,-C] [C,B,] | [F,A,]6 |
+[F,C]4 [D,B,]2 | [E,G,]2 [F,C]2 [C,B,]2 | [D,A,]4 [C,C]2 | [F,C]2 [F,C]4 |
+[B,,D]4 [B,,D]2 | [A,,C]2 [D,F,]2 [B,,B,]2 | [C,-A,]2 [C,G,]2 [C,-C] [C,B,] | [F,A,]6 |
+[A,C]4 (3:2:2 [F,-A,]2 [F,C] | [E,-C]3 [E,B,] [F,A,]2 | (3:2:2 [B,,-B,]2 [B,,-C] [B,,D]2 [=B,,D]2 | [C,C]2 [C,C]4 |
+[A,C]4 (3:2:2 [F,-A,]2 [F,C] | [C,-C]3 [C,B,] [F,A,]2 | (3:2:2 B,2- [A,B,-] [G,B,]2 [F,C]2 | [C,C]6 |
+[F,C]4 [D,B,]2 | [E,G,]2 [F,C]2 [C,B,]2 | [D,A,]4 [B,,D,]2 | [A,,F,]2 [A,,E,]4 |
+[G,,E,]2 [A,,F,]2 [B,,G,]2 | (3:2:2 [A,,-A,]2 [A,,B,] [F,,C]2 [B,,B,]2 | [C,-A,]2 [C,G,]2 [C,-C] [C,B,] | [F,,F,A,]6 |]

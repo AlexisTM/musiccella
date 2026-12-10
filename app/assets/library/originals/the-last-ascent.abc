@@ -1,0 +1,24 @@
+X:1
+T:The Last Ascent
+C:Musiccella
+M:4/4
+L:1/8
+Q:1/4=132
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:E
+V:RH
+G3/2 A3/2 B [CGc]2 [Ece]2 | [CAc]3 e [CAc]2 [Ece]2 | e3/2 f3/2 d [EBe]2 [Geg]2 | [Fdf]8 |
+G3/2 A3/2 B [CGc]2 [Ece]2 | [CAc]3 e [CAc]2 [Ece]2 | e3/2 f3/2 d [EBe]2 [Geg]2 | [Fdf]8 |
+[CAc] e [CAc]/2 B/2 d [Ece] d [Ece]2 | [DBd] e [Fdf] b2 g [Fdf]2 | [Ece] f [Ece]/2 d/2 e [Geg] a [Geg]2 | [Ece]8 |
+[CAc] d [Ece]/2 c/2 d [Ece] f [Ece]2 | [DBd] e [DBd] f2 e [DBd]2 | [Gdg] f [Gdg]/2 e/2 d [Gdg] f [Gdg]2 | [Gdg]8 |
+[Ece] c/2 B/2 [CGc] d/2 c/2 [Ece] c [Ece]2 | [CAc]3/2 d3/2 f [Aea]2 [cac']2 | [Bgb] a/2 g/2 [Bgb] a/2 g/2 [EBe] f [Geg]2 | [Fdf]8 |
+[CAc] B/2 c/2 [Ece] d/2 B/2 [A,EA] G [CAc]2 | [DBd]3/2 e3/2 c [DBd]2 [Fdf]2 | [DBd] e/2 d/2 [Fdf] e/2 f/2 [DBd] e [Fdf]2 | [GBe]8 |]
+V:LH
+[C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] |
+[C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] | [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] [G,,G,] |
+[C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] [C,,C,] | [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] [E,,E,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] |
+[A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] [A,,A,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] [B,,B,] | [E,,E,]8 |]

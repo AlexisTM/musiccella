@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -11,10 +12,13 @@ import '../curriculum/names.dart';
 import '../curriculum/course.dart';
 import '../session/play_request.dart';
 import '../session/session_controller.dart';
+import '../state/metronome.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
+import 'metronome_controls.dart';
+import 'score_info_sheet.dart';
 import 'tempo_controls.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
@@ -127,6 +131,13 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
+    // Clicks are scheduled when the session is built, so turning them on needs a new one.
+    ref.listen(metronomeProvider.select((m) => m.value?.on), (was, on) {
+      if (was != null && on != null && was != on && _built && _lastSize != null) {
+        c.pause();
+        unawaited(_buildFor(_lastSize!));
+      }
+    });
     if (c.error != null) {
       return Scaffold(
         appBar: AppBar(),
@@ -492,6 +503,27 @@ class _Toolbar extends StatelessWidget {
                 ),
               ],
               TempoControl(c: c),
+              const MetronomeButton(),
+              if (c.request case PieceRequest(:final pieceId))
+                Consumer(
+                  builder: (context, ref, _) => IconButton(
+                    key: const Key('scoreInfo'),
+                    tooltip: 'About this score',
+                    icon: const Icon(Icons.info_outline),
+                    onPressed: () async {
+                      c.pause();
+                      final db = ref.read(databaseProvider);
+                      final piece = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingleOrNull();
+                      if (piece == null || !context.mounted) return;
+                      await showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        showDragHandle: true,
+                        builder: (_) => ScoreInfoSheet(piece: piece),
+                      );
+                    },
+                  ),
+                ),
               if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
                 IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
               IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),

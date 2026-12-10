@@ -1,0 +1,24 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/While_Oer_Our_Guilty_Land-Federal_Street.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2010 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:While O'er Our Guilty Land (Federal Street)
+C:Henry Kemble Oliver
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+V:RH
+[FA]2 [FA] [FA] | [FB]2 [F-A] [Fc] | [Gc]2 [EB]2 | [FA]4 |
+[EB]2 [GB] [EB] | [CA]3 [CA] | [D=B]2 [FB]2 | [Ec]4 |
+[Fc]2 [Gc] [EB] | [FA]2 [CF]2 | [C-E] [CF] [EG] [FA] | [EB]4 |
+[CA]2 [Fd] [Fd] | [Fc]2 [FA]2 | F2 [EG]2 | F4 |]
+V:LH
+[F,C]2 [F,C] [F,C] | [F,D]2 [F,-C] [F,A,] | [E,C]2 [C,C]2 | [F,C]4 |
+[C,G,]2 [E,C] [C,G,] | F,3 F, | [D,F,]2 [D,G,]2 | [C,G,]4 |
+[F,A,]2 [E,C] [C,C] | [F,C]2 [F,,A,]2 | [C,-G,] [C,A,] [C,-B,] [C,A,] | [C,G,]4 |
+F,2 [B,,B,] [D,B,] | [F,A,]2 [F,,C]2 | [C,A,]2 [C,B,]2 | [F,,F,A,]4 |]

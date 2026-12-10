@@ -1,0 +1,16 @@
+X:1
+T:Can-Can (Galop infernal)
+C:Jacques Offenbach
+M:2/4
+L:1/8
+Q:1/4=160
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+V:RH
+[Ec]4 | d f e d | [Bg]2 [Bg]2 | g a e f | [Fd]2 [Fd]2 | d f e d | c c' b a | g f e d |
+[Ec]4 | d f e d | [Bg]2 [Bg]2 | g a e f | [Fd]2 [Fd]2 | d f e d | c G d e | [Ec]2 z2 |]
+V:LH
+C,2 [E,G,]2 | G,,2 [F,B,]2 | G,,2 [F,B,]2 | C,2 [E,G,]2 | G,,2 [F,B,]2 | G,,2 [F,B,]2 | C,2 [E,G,]2 | G,,2 [F,B,]2 |
+C,2 [E,G,]2 | G,,2 [F,B,]2 | G,,2 [F,B,]2 | C,2 [E,G,]2 | G,,2 [F,B,]2 | G,,2 [F,B,]2 | C,2 [E,G,]2 | [C,,C,]2 z2 |]

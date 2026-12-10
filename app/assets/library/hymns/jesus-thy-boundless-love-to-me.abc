@@ -1,0 +1,30 @@
+X:1
+% License: public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+% Source: https://openhymnal.org/Abc/Jesus_Thy_Boundless_Love_To_Me-Yoakley.abc
+% Attribution: Open Hymnal Project, edited by Brian J. Dumont. Copyright line: "public domain. This score is a part of the Open Hymnal Project, 2006 Revision."
+% Changes: Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), lyrics removed, tempo set for Musiccella.
+T:Jesus, Thy Boundless Love to Me (Yoakley)
+C:William Yoakley
+M:3/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:E
+V:RH
+[B,-E]3/4 [B,F]/4 | [B,G]2 [EG]3/4 [FA]/4 | [GB] [EG] E | [E-F]3/2 [EG]/2 [DA-]/2 [FA]/2 |
+[FA] [EG] [B,E]3/4 [EG]/4 | [GB]2 [Ac] | [GB]2 [EG] | [EG]2 [EF] |
+[DF]2 [B,-E]3/4 [B,F]/4 | [B,G]2 [EG]3/4 [FA]/4 | [GB] [EG] E | [E-F]3/2 [EG]/2 [DA-]/2 [FA]/2 |
+[FA] [EG] [B,E]3/4 [EG]/4 | [GB]2 [Ac] | [GB]2 [EG] | [EG]2 [EF] |
+[DF]2 [EG] | [EA]2 [EB] | [Ec]2 [EB] | [B,-B] [B,G] E |
+[EG] [DF] [DB] | [E-e] [EB] [E-B]/2 [Ee]/2 | [E-e] [Ec] [FA] | [EG]2 [DF] |
+E2 |]
+V:LH
+[E,-G,]3/4 [E,A,]/4 | [E,B,]2 [E,-B,]3/4 [E,E]/4 | [E,-E] [E,B,] [G,,B,] | [A,,C] [B,,B,] [B,,B,] |
+[E,B,]2 [E,-G,]3/4 [E,B,]/4 | [E,E]2 [E,E] | [E,E]2 [E,B,] | [C,C]2 [F,^A,] |
+[B,,B,]2 [E,-G,]3/4 [E,A,]/4 | [E,B,]2 [E,-B,]3/4 [E,E]/4 | [E,-E] [E,B,] [G,,B,] | [A,,C] [B,,B,] [B,,B,] |
+[E,B,]2 [E,-G,]3/4 [E,B,]/4 | [E,E]2 [E,E] | [E,E]2 [E,B,] | [C,C]2 [F,^A,] |
+[B,,B,]2 [E,B,] | [C,A,]2 [E,G,] | A,2 [E,G,] | [D,F,] E,/2- [E,F,]/2 [C,-G,]/2 [C,^A,]/2 |
+[B,,B,]2 B,/2- [A,B,]/2 | [G,-B,] [G,E] [G,B,] | [A,-C] [A,E] [A,,C] | [B,,B,]2 [B,,A,] |
+[E,G,]2 |]
