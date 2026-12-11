@@ -556,25 +556,31 @@ class SessionController extends ChangeNotifier {
     final req = request;
     if (req is! LessonStepRequest || req.step.kind != StepKind.intro || _watchedRecorded) return;
     _watchedRecorded = true;
-    await _ref
-        .read(progressRepoProvider)
-        .record(
-          lessonId: req.lesson.id,
-          stepIndex: req.stepIndex,
-          mode: Mode.listen,
-          tempoScale: tempoScale,
-          startedAt: _startedAt ?? DateTime.now(),
-          duration: Duration.zero,
-          result: SessionResult(
-            accuracy: 1,
-            timingHistogram: const {},
-            verdicts: const [],
-            stars: 3,
-            extras: 0,
-            recording: const [],
-          ),
-          skills: const [],
-        );
+    try {
+      await _ref
+          .read(progressRepoProvider)
+          .record(
+            lessonId: req.lesson.id,
+            stepIndex: req.stepIndex,
+            mode: Mode.listen,
+            tempoScale: tempoScale,
+            startedAt: _startedAt ?? DateTime.now(),
+            duration: Duration.zero,
+            result: SessionResult(
+              accuracy: 1,
+              timingHistogram: const {},
+              verdicts: const [],
+              stars: 3,
+              extras: 0,
+              recording: const [],
+            ),
+            skills: const [],
+          );
+    } catch (_) {
+      // Lets the next call try the write again.
+      _watchedRecorded = false;
+      rethrow;
+    }
   }
 
   void attachTicker(TickerProvider vsync) {
