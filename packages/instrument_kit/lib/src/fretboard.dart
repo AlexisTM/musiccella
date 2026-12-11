@@ -19,6 +19,12 @@ class GuitarTuning {
 
   static GuitarTuning byId(String? id) => all.firstWhere((t) => t.id == id, orElse: () => standard);
 
+  /// Frets the app places notes on, the same for every view and the profile range.
+  static const frets = 22;
+
+  int get lowest => open.reduce(math.min);
+  int get highest => open.reduce(math.max) + frets;
+
   int get strings => open.length;
 
   int openPitch(int stringNumber) => open[stringNumber - 1];
@@ -50,11 +56,7 @@ class FretCell {
   double get centre => left + width / 2;
 }
 
-/// Neck geometry for a visible fret window, normalized to 0..1 across.
-///
-/// The open column always sits at the left, then frets [firstFret]..[lastFret]
-/// with real fret spacing eased towards even spacing, so high frets stay tappable.
-/// The highway and the neck view both read this, so their columns line up.
+/// Open column then frets [firstFret]..[lastFret] across 0..1; the highway and neck share it so columns line up.
 class FretboardLayout implements LaneLayout {
   FretboardLayout({this.tuning = GuitarTuning.standard, this.firstFret = 1, this.lastFret = 5})
     : assert(firstFret >= 1 && lastFret >= firstFret) {
@@ -78,7 +80,7 @@ class FretboardLayout implements LaneLayout {
     Iterable<NoteEvent> notes, {
     GuitarTuning tuning = GuitarTuning.standard,
     int minFrets = 5,
-    int maxFret = 22,
+    int maxFret = GuitarTuning.frets,
   }) {
     var lo = maxFret, hi = 0;
     for (final n in notes) {

@@ -156,15 +156,14 @@ abstract final class Profiles {
     maxSpan: 0,
   );
 
-  /// Six-string guitar, E2 to E6 at the 24th fret; written as it sounds here, since
-  /// the library's scores are not guitar parts.
-  static InstrumentProfile guitar() => const InstrumentProfile(
+  /// Six-string guitar over [tuning]'s reach, written as it sounds since library scores aren't guitar parts.
+  static InstrumentProfile guitar([GuitarTuning tuning = GuitarTuning.standard]) => InstrumentProfile(
     id: 'guitar',
     name: 'Guitar',
-    range: PitchRange(40, 88),
+    range: PitchRange(tuning.lowest, tuning.highest),
     polyphonic: true,
-    clefs: [Clef.treble],
-    roles: [GuitarRoles.melody, GuitarRoles.bass],
+    clefs: const [Clef.treble],
+    roles: const [GuitarRoles.melody, GuitarRoles.bass],
     visualizer: VisualizerKind.fretboard,
     // Open low E under a high melody note.
     maxSpan: 36,

@@ -25,7 +25,7 @@ const neckInset = 16.0;
 typedef FretPlace = ({int stringNumber, int fret});
 
 /// Where [n] is played: its own position when it fits [tuning], else the lowest fret that reaches it.
-FretPlace? placeOf(NoteEvent n, GuitarTuning tuning, {int maxFret = 24}) {
+FretPlace? placeOf(NoteEvent n, GuitarTuning tuning, {int maxFret = GuitarTuning.frets}) {
   final s = n.stringNumber, f = n.fret;
   if (s != null && f != null && s >= 1 && s <= tuning.strings && tuning.pitchAt(s, f) == n.pitch) {
     return (stringNumber: s, fret: f);
@@ -33,7 +33,7 @@ FretPlace? placeOf(NoteEvent n, GuitarTuning tuning, {int maxFret = 24}) {
   return placeOfPitch(n.pitch, tuning, maxFret: maxFret);
 }
 
-FretPlace? placeOfPitch(int pitch, GuitarTuning tuning, {int maxFret = 24}) {
+FretPlace? placeOfPitch(int pitch, GuitarTuning tuning, {int maxFret = GuitarTuning.frets}) {
   FretPlace? best;
   for (var s = 1; s <= tuning.strings; s++) {
     final f = pitch - tuning.openPitch(s);
@@ -284,6 +284,7 @@ class _FretboardViewState extends State<FretboardView> {
   final _fingers = <int, FretPlace>{};
   // String to the pitch it is sounding, so a new note on a string stops the old one.
   final _ringing = <int, int>{};
+  final _owner = <int, int>{};
 
   @override
   void dispose() {
@@ -308,6 +309,7 @@ class _FretboardViewState extends State<FretboardView> {
     final old = _ringing.remove(p.stringNumber);
     if (old != null) widget.onNote?.call(old, false);
     _ringing[p.stringNumber] = pitch;
+    _owner[p.stringNumber] = pointer;
     widget.onNote?.call(pitch, true);
     _pressed.value = {..._fingers.values};
   }
@@ -317,6 +319,9 @@ class _FretboardViewState extends State<FretboardView> {
     if (p == null) return;
     _pressed.value = {..._fingers.values};
     if (widget.letRing) return;
+    // Another finger may have taken this string since; its note keeps sounding.
+    if (_owner[p.stringNumber] != pointer) return;
+    _owner.remove(p.stringNumber);
     final pitch = _ringing.remove(p.stringNumber);
     if (pitch != null) widget.onNote?.call(pitch, false);
   }

@@ -1665,8 +1665,7 @@ class Engraver {
     _items.add(Item.line(-1, endTick, thickDx, top, endTick, thickDx, bottom, thick));
   }
 
-  /// Fret numbers under their heads. Every chord shares one column, the one most of
-  /// its heads use, so a head pushed aside by a second does not drag its number along.
+  /// Fret numbers under their heads, one column per chord so a head pushed aside keeps its number in line.
   List<PlacedFret> _frets() {
     final strings = tab!.strings;
     final byId = {for (final n in part.notes) n.id: n};

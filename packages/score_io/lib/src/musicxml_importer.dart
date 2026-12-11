@@ -721,8 +721,7 @@ class _PartReader {
     }
   }
 
-  /// A tab staff that repeats the notation staff's notes (Guitar Pro, linked MuseScore staves) would
-  /// double every note: its positions move onto the matching notes and the staff goes.
+  /// Folds a tab staff that repeats the notation staff onto its notes, so nothing plays twice.
   void _foldTabStaves() {
     final tabs = _tabStaves.where((i) => i < part.staves.length).toList()..sort();
     if (tabs.isEmpty || tabs.length == part.staves.length) return;

@@ -50,10 +50,15 @@ void main() {
       final b = ScoreBuilder()..addPart('P', staves: [Clef.treble, Clef.bass]);
       b.chord([60, 64, 67, 72, 76, 79], 2);
       b.chord([36, 48, 52], 2, staff: 1);
-      final notes = _arrange(b.build());
+      final all = _arrange(b.build());
+      final notes = [
+        for (final n in all)
+          if (n.fret != null) n,
+      ];
       expect(notes.length, lessThanOrEqualTo(6));
       expect({for (final n in notes) n.stringNumber}.length, notes.length);
       expect(notes.map((n) => n.pitch), containsAll([79, 48]), reason: 'top and bottom kept, 36 folded to 48');
+      expect(all, hasLength(9), reason: 'the rest stay, unplaced, so their heads still sound');
     });
 
     test('positions a score gives are kept', () {
@@ -64,6 +69,46 @@ void main() {
         (p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(stringNumber: 2, fret: 5)]),
       );
       expect(_positions(_arrange(given)), [(2, 5)]);
+    });
+
+    test('a given position high on the neck keeps its pitch and fret', () {
+      final b = ScoreBuilder()..addPart('P');
+      b.note(64 + GuitarTuning.frets, 1);
+      final given = b.build().mapParts(
+        (p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(stringNumber: 1, fret: GuitarTuning.frets)]),
+      );
+      final notes = _arrange(given);
+      expect(notes.single.pitch, 64 + GuitarTuning.frets);
+      expect(_positions(notes), [(1, GuitarTuning.frets)]);
+    });
+
+    test('two folded bass notes only string 6 reaches never share it', () {
+      final b = ScoreBuilder()..addPart('P', staves: [Clef.bass]);
+      b.chord([28, 31], 2);
+      final all = _arrange(b.build());
+      final notes = [
+        for (final n in all)
+          if (n.fret != null) n,
+      ];
+      expect(notes, isNotEmpty);
+      expect({for (final n in notes) n.stringNumber}.length, notes.length);
+      expect(all, hasLength(2), reason: 'the note no string reaches is kept without a position');
+    });
+
+    test('a folded note moves its engraved head too', () {
+      final b = ScoreBuilder()..addPart('P', staves: [Clef.bass]);
+      b.note(36, 1);
+      final part = const GuitarArranger().arrange(b.build()).parts.first;
+      final n = part.notes.single;
+      expect(n.pitch, 48);
+      final heads = [
+        for (final st in part.staves)
+          for (final m in st.measures)
+            for (final v in m.voices)
+              for (final e in v.elements)
+                if (e is Chord) ...e.heads,
+      ];
+      expect(heads.firstWhere((h) => h.id == n.head).spelling.pitch, 48);
     });
 
     test('a 2000-note piece arranges quickly', () {
@@ -79,9 +124,22 @@ void main() {
       final watch = Stopwatch()..start();
       final notes = const GuitarArranger().arrange(s).parts.first.notes;
       watch.stop();
-      expect(notes.every((n) => n.fret != null), isTrue);
+      final placed = {
+        for (final n in notes)
+          if (n.fret != null) (n.start, n.pitch),
+      };
+      expect(
+        notes.where((n) => n.fret == null).every((n) => placed.contains((n.start, n.pitch))),
+        isTrue,
+        reason: 'only unison doubles of a placed note stay off the neck',
+      );
       expect(watch.elapsedMilliseconds, lessThan(200));
     });
+  });
+
+  test('the guitar profile reaches the tuning\'s lowest string', () {
+    expect(Profiles.guitar(GuitarTuning.dropD).range.low, 38);
+    expect(Profiles.guitar().range, const PitchRange(40, 64 + GuitarTuning.frets));
   });
 
   group('FretboardLayout', () {

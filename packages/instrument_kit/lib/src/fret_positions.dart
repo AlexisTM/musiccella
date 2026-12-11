@@ -5,14 +5,9 @@ import 'package:score_model/score_model.dart';
 import 'fretboard.dart';
 import 'profile.dart' show GuitarRoles;
 
-/// Turns any score into something a guitar can play and says where: every note gets a string and fret.
-///
-/// Pitches outside the neck move by octaves, notes doubled on one pitch merge, and an onset keeps at
-/// most one note per string. Positions come from a beam search over onsets that weighs hand stretch,
-/// hand moves, height on the neck and open strings, and never puts a new note on a string still ringing
-/// unless it has to. Positions a score already gives (tablature) are kept.
+/// Gives every note a string and fret, moving what the neck can't reach by octaves.
 class GuitarArranger {
-  const GuitarArranger({this.tuning = GuitarTuning.standard, this.maxFret = 20, this.handSpan = 4});
+  const GuitarArranger({this.tuning = GuitarTuning.standard, this.maxFret = GuitarTuning.frets, this.handSpan = 4});
 
   final GuitarTuning tuning;
   final int maxFret;
@@ -23,11 +18,33 @@ class GuitarArranger {
   static const _beam = 48;
   static const _perGroup = 40;
 
-  int get _low => tuning.open.reduce(math.min);
+  int get _low => tuning.lowest;
   int get _high => tuning.open.reduce(math.max) + maxFret;
 
-  Score arrange(Score score) =>
-      score.mapParts((p) => p.midiChannel == 9 ? p : p.copyWith(notes: _place(_fit(p.notes))));
+  Score arrange(Score score) => score.mapParts((p) {
+    if (p.midiChannel == 9) return p;
+    final folded = _fold(p);
+    final kept = _merge(folded.notes);
+    final placed = {for (final n in _place(kept)) n.id: n};
+    // Notes the neck can't take stay, without a position, so their heads still have a sound.
+    return folded.copyWith(notes: [for (final n in folded.notes) placed[n.id] ?? n.copyWith(clearPosition: true)]);
+  });
+
+  /// Octave moves go through [shiftOctaves] so the staff shows the pitch the tab and judge use.
+  Part _fold(Part p) {
+    final shifts = <NoteEventId, int>{};
+    for (final n in p.notes) {
+      var q = n.pitch;
+      while (q < _low) {
+        q += 12;
+      }
+      while (q > _high) {
+        q -= 12;
+      }
+      if (q != n.pitch) shifts[n.id] = q - n.pitch;
+    }
+    return shifts.isEmpty ? p : shiftOctaves(p, shifts);
+  }
 
   bool _valid(NoteEvent n) {
     final s = n.stringNumber, f = n.fret;
@@ -40,18 +57,7 @@ class GuitarArranger {
         tuning.pitchAt(s, f) == n.pitch;
   }
 
-  List<NoteEvent> _fit(List<NoteEvent> notes) {
-    final folded = <NoteEvent>[];
-    for (final n in notes) {
-      var p = n.pitch;
-      while (p < _low) {
-        p += 12;
-      }
-      while (p > _high) {
-        p -= 12;
-      }
-      folded.add(p == n.pitch ? n : n.copyWith(pitch: p, clearPosition: true));
-    }
+  List<NoteEvent> _merge(List<NoteEvent> folded) {
     final byStart = <Tick, List<NoteEvent>>{};
     for (final n in folded) {
       byStart.putIfAbsent(n.start, () => []).add(n);
@@ -115,12 +121,11 @@ class GuitarArranger {
     }
     return [
       for (final n in notes)
-        if (placed[n] case (final s, final f)) n.copyWith(stringNumber: s, fret: f) else n,
+        if (placed[n] case (final s, final f) when s > 0) n.copyWith(stringNumber: s, fret: f),
     ];
   }
 
-  /// Ways to finger one onset, cheapest first. Notes arrive highest first and take strings in the
-  /// same order, so a chord never crosses itself.
+  /// Fingerings of one onset, cheapest first; higher notes take higher strings so a chord never crosses.
   List<_Option> _options(List<NoteEvent> group) {
     if (group.every(_valid)) {
       final strings = [for (final n in group) n.stringNumber!], frets = [for (final n in group) n.fret!];
@@ -153,18 +158,25 @@ class GuitarArranger {
 
     walk(0, 1);
     if (out.isEmpty) {
-      // More notes than strings can order; place each note on its own nearest string.
-      final used = <int>{};
+      // Given positions first, then a free string each; string 0 drops a note no free string reaches.
+      final used = {
+        for (final n in group)
+          if (_valid(n)) n.stringNumber!,
+      };
       for (var i = 0; i < group.length; i++) {
         final n = group[i];
-        var best = 1, bestFret = 0, bestScore = 1 << 30;
+        if (_valid(n)) {
+          strings[i] = n.stringNumber!;
+          frets[i] = n.fret!;
+          continue;
+        }
+        var best = 0, bestFret = 0;
         for (var s = 1; s <= tuning.strings; s++) {
           final f = n.pitch - tuning.openPitch(s);
-          if (f < 0 || f > maxFret) continue;
-          final score = f + (used.contains(s) ? 100 : 0);
-          if (score < bestScore) (best, bestFret, bestScore) = (s, f, score);
+          if (f < 0 || f > maxFret || used.contains(s)) continue;
+          if (best == 0 || f < bestFret) (best, bestFret) = (s, f);
         }
-        used.add(best);
+        if (best > 0) used.add(best);
         strings[i] = best;
         frets[i] = bestFret;
       }
@@ -240,6 +252,7 @@ class _State {
     final ring = List<Tick>.of(ringing);
     for (var i = 0; i < g.length; i++) {
       final s = o.strings[i] - 1;
+      if (s < 0) continue;
       // Cutting a ringing note short is allowed only when nothing else fits.
       if (ring[s] > at) cost += 6;
       ring[s] = g[i].end;

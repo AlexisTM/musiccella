@@ -162,6 +162,34 @@ void main() {
     expect(heard, [(64, true), (64, false), (67, true)]);
   });
 
+  testWidgets('lifting a finger does not stop the note another finger took over on that string', (tester) async {
+    tester.view.physicalSize = const Size(900, 240);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final layout = FretboardLayout();
+    final heard = <(int, bool)>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FretboardView(layout: layout, onNote: (p, down) => heard.add((p, down))),
+        ),
+      ),
+    );
+    final box = tester.getRect(find.byType(FretboardView));
+    final neck = FretboardPainter.neckRect(box.size);
+    Offset at(int s, int f) =>
+        box.topLeft +
+        Offset(neck.left + layout.cell(f).centre * neck.width, neck.top + layout.stringY(s) * neck.height);
+    final a = await tester.startGesture(at(1, 3), pointer: 1);
+    final b = await tester.startGesture(at(1, 5), pointer: 2);
+    await a.up();
+    await tester.pump();
+    expect(heard, [(67, true), (67, false), (69, true)], reason: 'the fifth fret keeps sounding');
+    await b.up();
+    await tester.pump();
+    expect(heard.last, (69, false));
+  });
+
   test('a note whose stored position does not fit the tuning falls back to the lowest fret', () {
     const n = NoteEvent(id: 1, pitch: 50, start: 0, duration: 480, stringNumber: 1, fret: 3);
     expect(placeOf(n, GuitarTuning.standard), (stringNumber: 4, fret: 0));

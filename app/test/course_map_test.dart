@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:musiccella/curriculum/course.dart';
 import 'package:musiccella/screens/course_map_screen.dart';
 import 'package:musiccella/screens/lesson_screen.dart';
+import 'package:musiccella/state/guitar.dart';
 import 'package:musiccella/state/providers.dart';
 import 'package:musiccella/theme.dart';
 
@@ -29,7 +30,11 @@ Future<void> _pump(WidgetTester tester, Size size, {bool tv = false, List<Overri
   final stars = _stars();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [lessonStarsProvider.overrideWith((ref) => Stream.value(stars)), ...overrides],
+      overrides: [
+        lessonStarsProvider.overrideWith((ref) => Stream.value(stars)),
+        instrumentIdProvider.overrideWith(_Piano.new),
+        ...overrides,
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light, tv: tv),
@@ -117,4 +122,9 @@ void main() {
       await expectLater(find.byType(CourseMapScreen), matchesGoldenFile('goldens/course_map_$name.png'));
     });
   }
+}
+
+class _Piano extends InstrumentIdController {
+  @override
+  Future<String?> build() async => 'piano';
 }

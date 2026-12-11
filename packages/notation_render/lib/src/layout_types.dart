@@ -174,8 +174,7 @@ class TickMap {
   }
 }
 
-/// A tablature staff under the part's staves: one line per string, labels
-/// from string 1 (the highest-pitched) down, as tab draws them top to bottom.
+/// A tab staff under the part's staves, labels from string 1 (the highest) down.
 class TabStaff {
   const TabStaff({required this.labels});
 

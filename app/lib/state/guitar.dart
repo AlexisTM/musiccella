@@ -1,6 +1,8 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 
+import '../data/db.dart';
 import 'providers.dart';
 
 /// Guitar-only choices: the tuning and whether the highway is drawn in perspective.
@@ -39,7 +41,37 @@ final guitarProvider = AsyncNotifierProvider<GuitarController, GuitarSettings>(G
 /// The instrument the player picked: 'piano', 'guitar' or 'recorder'; null until the first choice.
 class InstrumentIdController extends AsyncNotifier<String?> {
   @override
-  Future<String?> build() => ref.watch(databaseProvider).setting('instrument');
+  Future<String?> build() async {
+    final db = ref.watch(databaseProvider);
+    final id = await db.setting('instrument');
+    if (id != null || !await _hasHistory(db)) return id;
+    // Someone who used the app before it asked was playing the piano.
+    await db.putSetting('instrument', 'piano');
+    return 'piano';
+  }
+
+  static Future<bool> _hasHistory(AppDatabase db) async {
+    final checks = <Selectable<Object?>>[
+      // The library index stamp is written on every first launch, so it says nothing about the user.
+      (db.select(db.settings)
+        ..where((t) => t.key.equals('libraryIndex').not())
+        ..limit(1)),
+      (db.select(db.pieces)
+        ..where((t) => t.builtIn.equals(false))
+        ..limit(1)),
+      (db.select(db.sessions)..limit(1)),
+      (db.select(db.instrumentProfiles)..limit(1)),
+      (db.select(db.deviceLatencies)..limit(1)),
+      (db.select(db.sessionConfigs)..limit(1)),
+      (db.select(db.soundSources)..limit(1)),
+      (db.select(db.skillMasteryRows)..limit(1)),
+      (db.select(db.keyLightProfileRows)..limit(1)),
+    ];
+    for (final q in checks) {
+      if ((await q.get()).isNotEmpty) return true;
+    }
+    return false;
+  }
 
   Future<void> set(String id) async {
     state = AsyncData(id);
