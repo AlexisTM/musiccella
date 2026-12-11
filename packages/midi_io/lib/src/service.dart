@@ -37,6 +37,8 @@ class MidiService {
   MidiBleStatus _ble = MidiBleStatus.idle;
   var _disposed = false;
   var _refreshGen = 0;
+  var _wantScan = false;
+  Future<MidiBleStatus>? _starting;
 
   /// The current device list on listen, then every change.
   Stream<List<MidiDeviceInfo>> get devices => Stream.multi((c) {
@@ -64,14 +66,33 @@ class MidiService {
   Future<void> startScan({bool ble = true}) async {
     await refresh();
     if (!ble || _ble == MidiBleStatus.scanning || _disposed) return;
-    _setBle(await _backend.startBle());
+    _wantScan = true;
+    final pending = _starting;
+    if (pending != null) {
+      await pending;
+      return;
+    }
+    final start = _starting = _backend.startBle();
+    final MidiBleStatus status;
+    try {
+      status = await start;
+    } finally {
+      _starting = null;
+    }
+    // Stopped or disposed while Bluetooth was starting.
+    if (!_wantScan || _disposed) {
+      if (status == MidiBleStatus.scanning) await _backend.stopBle();
+      return;
+    }
+    _setBle(status);
     await refresh();
   }
 
   Future<void> stopScan() async {
+    _wantScan = false;
     if (_ble != MidiBleStatus.scanning) return;
-    await _backend.stopBle();
     _setBle(MidiBleStatus.idle);
+    await _backend.stopBle();
   }
 
   void _setBle(MidiBleStatus s) {
@@ -125,6 +146,7 @@ class MidiService {
     _connections[d.id] = c;
     if (c._input && c._output) await c._probe(probeTimeout);
     if (_disposed) throw StateError('MidiService disposed');
+    if (!c.isOpen) throw StateError('MIDI device ${d.id} disconnected while connecting');
     return c;
   }
 
@@ -140,15 +162,27 @@ class MidiService {
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;
+    Object? error;
+    StackTrace? stack;
+    Future<void> step(Future<void> Function() f) async {
+      try {
+        await f();
+      } on Object catch (e, s) {
+        error ??= e;
+        stack ??= s;
+      }
+    }
+
     for (final c in _connections.values.toList()) {
-      await c.close();
+      await step(c.close);
     }
-    await stopScan();
+    await step(stopScan);
     for (final s in _subs) {
-      await s.cancel();
+      await step(s.cancel);
     }
-    await _backend.dispose();
-    await _devicesCtrl.close();
-    await _bleCtrl.close();
+    await step(_backend.dispose);
+    await step(_devicesCtrl.close);
+    await step(_bleCtrl.close);
+    if (error != null) Error.throwWithStackTrace(error!, stack!);
   }
 }

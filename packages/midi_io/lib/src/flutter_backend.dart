@@ -18,11 +18,17 @@ class FlutterMidiBackend implements MidiBackend {
     : _command = command ?? MidiCommand(),
       _platform = defaultTargetPlatform {
     // The plugin merges BLE streams only if the transport is set before they are read.
-    if (ble && !kIsWeb) _command.configureBleTransport(bleTransport ?? UniversalBleMidiTransport());
+    if (ble && !kIsWeb && _bleConfigured[_command] == null) {
+      _command.configureBleTransport(bleTransport ?? UniversalBleMidiTransport());
+      _bleConfigured[_command] = true;
+    }
     _mach = _platform == TargetPlatform.iOS || _platform == TargetPlatform.macOS ? MachTimebase.query() : null;
     _packetSub = _command.onMidiPacketReceived?.listen(_onPacket);
     _setupSub = _command.onMidiSetupChanged?.listen((_) => _setup.add(null));
   }
+
+  /// Once per [MidiCommand]: reconfiguring swaps the transport under earlier backends' streams.
+  static final _bleConfigured = Expando<bool>();
 
   final MidiCommand _command;
   final bool ownsCommand;
