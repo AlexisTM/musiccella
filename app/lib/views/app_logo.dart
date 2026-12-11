@@ -6,8 +6,18 @@ class AppLogo extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(size * 0.24),
-    child: Image.asset('assets/icon/icon.png', width: size, height: size, filterQuality: FilterQuality.medium),
-  );
+  Widget build(BuildContext context) {
+    final px = (size * MediaQuery.devicePixelRatioOf(context)).round();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.24),
+      child: Image.asset(
+        'assets/icon/icon.png',
+        width: size,
+        height: size,
+        cacheWidth: px,
+        cacheHeight: px,
+        filterQuality: FilterQuality.medium,
+      ),
+    );
+  }
 }

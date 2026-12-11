@@ -19,18 +19,28 @@ List<String> cutTexts(WidgetTester tester, Finder root, {double minScale = 0.75}
         cut.add('$text: wider than its box');
       }
       if (scale < minScale) cut.add('$text: scaled to ${scale.toStringAsFixed(2)}');
-      // Content inside a scroll view can be scrolled to, so clips only count up to it.
-      Rect? visible = screen;
+      // Content can be scrolled to, so from a scroll view up only its cross axis is checked.
+      var free = (h: false, v: false);
+      Rect relax(Rect r) => Rect.fromLTRB(
+        free.h ? -double.infinity : r.left,
+        free.v ? -double.infinity : r.top,
+        free.h ? double.infinity : r.right,
+        free.v ? double.infinity : r.bottom,
+      );
+      var visible = Rect.largest;
       for (RenderObject child = o, parent = o.parent!; ; child = parent, parent = parent.parent!) {
         if (parent is RenderAbstractViewport) {
-          visible = null;
-          break;
+          final scroll = _scrollAxes(parent, child);
+          free = (h: free.h || scroll.h, v: free.v || scroll.v);
         }
         final clip = parent.describeApproximatePaintClip(child);
-        if (clip != null) visible = visible!.intersect(MatrixUtils.transformRect(parent.getTransformTo(null), clip));
+        if (clip != null) {
+          visible = visible.intersect(relax(MatrixUtils.transformRect(parent.getTransformTo(null), clip)));
+        }
         if (parent.parent == null) break;
       }
-      if (visible != null && !_contains(visible, box)) cut.add('$text: clipped or off screen at $box');
+      visible = visible.intersect(relax(screen));
+      if (!_contains(visible, box)) cut.add('$text: clipped or off screen at $box');
     }
     o.visitChildren(visit);
   }
@@ -39,6 +49,17 @@ List<String> cutTexts(WidgetTester tester, Finder root, {double minScale = 0.75}
     visit(e.renderObject!);
   }
   return cut;
+}
+
+/// The axes [viewport] scrolls [child] along. A box viewport only counts the
+/// axes its child overflows, since content that fits cannot scroll.
+({bool h, bool v}) _scrollAxes(RenderObject viewport, RenderObject child) {
+  if (viewport is RenderViewportBase) return (h: viewport.axis == Axis.horizontal, v: viewport.axis == Axis.vertical);
+  if (viewport is RenderListWheelViewport) return (h: false, v: true);
+  if (viewport is RenderBox && child is RenderBox) {
+    return (h: child.size.width > viewport.size.width + 0.5, v: child.size.height > viewport.size.height + 0.5);
+  }
+  return (h: true, v: true);
 }
 
 bool _contains(Rect outer, Rect inner) =>

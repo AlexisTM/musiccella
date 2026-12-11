@@ -40,7 +40,7 @@ class HomeLesson {
 /// unfinished one, else the first unfinished one.
 final homeLessonProvider = FutureProvider<HomeLesson?>((ref) async {
   final courses = await ref.watch(coursesProvider.future);
-  final progress = [for (final c in courses) await ref.watch(courseProgressForProvider(c.id).future)];
+  final progress = await Future.wait([for (final c in courses) ref.watch(courseProgressForProvider(c.id).future)]);
   final open = [
     for (var i = 0; i < courses.length; i++)
       if (progress[i].next != null) i,
@@ -220,6 +220,22 @@ class _HeroState extends State<_Hero> {
   var _focused = false;
 
   @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_onHighlightMode);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_onHighlightMode);
+    super.dispose();
+  }
+
+  void _onHighlightMode(FocusHighlightMode _) {
+    if (_focused) setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson, onTap = widget.onTap;
     final ring = _focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
@@ -249,7 +265,10 @@ class _HeroState extends State<_Hero> {
           onFocusChange: (f) => setState(() => _focused = f),
           child: LayoutBuilder(
             builder: (context, box) {
-              final keysHeight = math.min(110.0, math.min(box.maxWidth * 0.22, box.maxHeight * 0.3));
+              // Short heroes drop the keys so the text keeps a readable size.
+              final keysHeight = box.maxHeight < 160
+                  ? 0.0
+                  : math.min(110.0, math.min(box.maxWidth * 0.22, box.maxHeight * 0.3));
               return Stack(
                 children: [
                   Positioned(
@@ -267,8 +286,6 @@ class _HeroState extends State<_Hero> {
                         children: [
                           Text(
                             started ? 'Up next in ${l?.course ?? ''}'.toUpperCase() : 'WELCOME',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelLarge?.copyWith(
                               color: on.withValues(alpha: 0.8),
                               letterSpacing: 1.2,
@@ -277,8 +294,6 @@ class _HeroState extends State<_Hero> {
                           const SizedBox(height: 6),
                           Text(
                             started ? (l?.title ?? '') : 'Learn the piano, one small step at a time',
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: on,
                               fontWeight: FontWeight.w700,
