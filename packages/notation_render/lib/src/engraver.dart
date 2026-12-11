@@ -1412,10 +1412,8 @@ class Engraver {
       if (h.grace || h.head.tiedBackward) continue;
       final chord = score.index.chordOf(h.head.id);
       if (chord == null || chord.lyrics.isEmpty || !seen.add((chord, h.pass))) continue;
-      final lyric =
-          chord.lyrics.where((l) => l.verse == h.pass).firstOrNull ??
-          (chord.lyrics.any((l) => l.verse > 1) ? null : chord.lyrics.first);
-      if (lyric == null || lyric.text.isEmpty) continue;
+      final lyric = lyricForPass(chord, h.pass);
+      if (lyric == null) continue;
       sung.add((h.staff, h.tick, h.dx, lyric));
     }
     final baseline = <int, double>{};

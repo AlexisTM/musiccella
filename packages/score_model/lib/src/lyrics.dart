@@ -19,6 +19,15 @@ class LyricEvent {
   String toString() => 'LyricEvent($start, $text)';
 }
 
+/// The syllable [chord] sings on [pass]: that verse, or verse 1 when the chord
+/// has no other. Null when nothing is sung.
+Lyric? lyricForPass(Chord chord, int pass) {
+  final lyric =
+      chord.lyrics.where((l) => l.verse == pass).firstOrNull ??
+      (chord.lyrics.any((l) => l.verse > 1) ? null : chord.lyrics.firstOrNull);
+  return lyric == null || lyric.text.isEmpty ? null : lyric;
+}
+
 /// The syllables of [part] in playing order. A repeated passage takes the verse
 /// of its pass, and verse 1 when it has no other.
 List<LyricEvent> lyricEvents(Score score, PartId part) {
@@ -30,10 +39,8 @@ List<LyricEvent> lyricEvents(Score score, PartId part) {
     if (head == null || n.ornament) continue;
     final chord = score.index.chordOf(head);
     if (chord == null || chord.lyrics.isEmpty || !seen.add((chord, n.pass))) continue;
-    final lyric =
-        chord.lyrics.where((l) => l.verse == n.pass).firstOrNull ??
-        (chord.lyrics.any((l) => l.verse > 1) ? null : chord.lyrics.first);
-    if (lyric == null || lyric.text.isEmpty) continue;
+    final lyric = lyricForPass(chord, n.pass);
+    if (lyric == null) continue;
     found.add((n.start, n.start + n.duration, lyric));
   }
   return [
