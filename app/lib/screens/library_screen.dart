@@ -67,17 +67,20 @@ Future<void> _import(BuildContext context, WidgetRef ref) async {
   final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: importExtensions);
   final file = picked.singleOrNull;
   if (file == null) return;
+  final String id;
   try {
-    final id = await ref.read(libraryRepoProvider).import(await file.readAsBytes(), file.name);
-    if (context.mounted) {
-      await Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => TrackMappingScreen(pieceId: id, firstTime: true)));
-    }
-  } on ImportException catch (e) {
+    id = await ref.read(libraryRepoProvider).import(await file.readAsBytes(), file.name);
+  } on Object catch (e) {
+    final why = e is ImportException ? e.message : '$e';
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Could not import ${file.name}: ${e.message}')));
+          .showSnackBar(SnackBar(content: Text(why.contains(file.name) ? why : 'Could not import ${file.name}: $why')));
     }
+    return;
+  }
+  if (context.mounted) {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => TrackMappingScreen(pieceId: id, firstTime: true)));
   }
 }
 
@@ -287,13 +290,24 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
 
   static String _fold(String s) => s
       .toLowerCase()
-      .replaceAll(RegExp('[àáâä]'), 'a')
-      .replaceAll(RegExp('[èéêë]'), 'e')
-      .replaceAll(RegExp('[ìíîï]'), 'i')
-      .replaceAll(RegExp('[òóôö]'), 'o')
-      .replaceAll(RegExp('[ùúûü]'), 'u')
-      .replaceAll(RegExp('[çč]'), 'c')
-      .replaceAll(RegExp('[řŕ]'), 'r');
+      .replaceAll(RegExp('[àáâãäåāăą]'), 'a')
+      .replaceAll(RegExp('[èéêëēėęě]'), 'e')
+      .replaceAll(RegExp('[ìíîïīį]'), 'i')
+      .replaceAll(RegExp('[òóôõöøōő]'), 'o')
+      .replaceAll(RegExp('[ùúûüūůűų]'), 'u')
+      .replaceAll(RegExp('[ýÿ]'), 'y')
+      .replaceAll(RegExp('[çćč]'), 'c')
+      .replaceAll(RegExp('[ďđ]'), 'd')
+      .replaceAll('ğ', 'g')
+      .replaceAll(RegExp('[ľĺł]'), 'l')
+      .replaceAll(RegExp('[ñńň]'), 'n')
+      .replaceAll(RegExp('[řŕ]'), 'r')
+      .replaceAll(RegExp('[śšş]'), 's')
+      .replaceAll(RegExp('[ťţ]'), 't')
+      .replaceAll(RegExp('[źżž]'), 'z')
+      .replaceAll('ß', 'ss')
+      .replaceAll('æ', 'ae')
+      .replaceAll('œ', 'oe');
 
   bool _matches(Piece p) {
     if (_query.isEmpty) return true;
@@ -356,6 +370,28 @@ class _PieceTile extends ConsumerWidget {
   const _PieceTile({required this.piece, this.autofocus = false});
   final Piece piece;
   final bool autofocus;
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Delete ${piece.title}?'),
+        content: const Text('The imported file and its settings will be removed.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    try {
+      await ref.read(libraryRepoProvider).delete(piece.id);
+    } on Object catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not delete ${piece.title}: $e')));
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -462,7 +498,7 @@ class _PieceTile extends ConsumerWidget {
                 IconButton(
                   tooltip: 'Delete',
                   icon: const Icon(Icons.delete_outline),
-                  onPressed: () => ref.read(libraryRepoProvider).delete(piece.id),
+                  onPressed: () => _delete(context, ref),
                 ),
             ],
           ),
