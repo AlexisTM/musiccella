@@ -34,7 +34,11 @@ class MainActivity : FlutterActivity() {
                 it.type == AudioDeviceInfo.TYPE_USB_HEADSET
         }
         val bluetooth = outputs.any {
-            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
+            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+                it.type == AudioDeviceInfo.TYPE_HEARING_AID ||
+                it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
+                it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
         }
         return mapOf(
             "tv" to tv,
