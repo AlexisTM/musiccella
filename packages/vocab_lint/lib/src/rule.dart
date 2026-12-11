@@ -12,12 +12,15 @@ class InstrumentNeutralVocabulary extends AnalysisRule {
     'instrument_neutral_vocabulary',
     "'{0}' is instrument specific and not allowed in this package.",
     correctionMessage: 'Use role, instrument or visualizer, and keep the specifics in instrument_kit or the app.',
+    severity: DiagnosticSeverity.WARNING,
   );
 
   InstrumentNeutralVocabulary()
     : super(
         name: 'instrument_neutral_vocabulary',
-        description: 'Forbids piano, hand and keyboard in score_model, score_io and practice_engine.',
+        description:
+            'Forbids piano, hand and keyboard anywhere in score_model, score_io and practice_engine, '
+            'comments and strings included.',
       );
 
   @override
