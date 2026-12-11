@@ -179,12 +179,13 @@ class Tuner {
   /// Feeds captured samples and returns the reading after them.
   TunerReading? process(Float32List samples) {
     final mask = _ring.length - 1;
-    for (var k = 0; k < samples.length; k++) {
-      _ring[(_written + k) & mask] = samples[k];
-    }
     var i = 0;
     while (i < samples.length) {
       final n = math.min(hop - _hopFill, samples.length - i);
+      // Fill the ring per hop so a large block can't overwrite a window not yet fitted.
+      for (var k = i; k < i + n; k++) {
+        _ring[(_written + k) & mask] = samples[k];
+      }
       _hopBuf.setRange(_hopFill, _hopFill + n, samples, i);
       _hopFill += n;
       i += n;
