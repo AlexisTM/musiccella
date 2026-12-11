@@ -15,7 +15,7 @@ class ProgressScreen extends ConsumerWidget {
     final sessions = ref.watch(recentSessionsProvider).value ?? const [];
     final mastery = ref.watch(masteryProvider).value ?? const {};
     final stars = ref.watch(lessonStarsProvider).value ?? const {};
-    final lessons = ref.watch(courseLessonsProvider).value ?? const {};
+    final lessons = ref.watch(allLessonsProvider).value ?? const {};
     final pieces = <String, String>{for (final p in ref.watch(piecesProvider).value ?? const <Piece>[]) p.id: p.title};
     final now = DateTime.now();
     final skills = mastery.entries.toList()
