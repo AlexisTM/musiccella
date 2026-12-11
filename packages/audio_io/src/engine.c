@@ -17,6 +17,7 @@ int ai_tsf_preset_info(tsf* f, int index, int* bank, int* program, char* name, i
 #define AI_CLICKS 8
 #define AI_CAPTURE_CAP (1u << 18)
 #define AI_GAP_NS 30000000.0
+#define AI_GAP_CALLBACKS 3
 #define AI_TIMESTAMP_PERIOD_NS 50000000LL
 
 typedef struct ai_event {
@@ -100,6 +101,10 @@ struct ai_engine {
   _Atomic uint32_t clock_seq;
   ai_clock clock;
   ai_stamp out_stamp;
+  int out_source;
+  double out_lat_ns;
+  int late_callbacks;
+  int skipped;
   double buffer_latency_ns;
   int64_t gap_count;
 
@@ -373,7 +378,7 @@ static void swap_font(ai_engine* e) {
   tsf* old = e->font;
   e->font = next;
   apply_presets(e);
-  atomic_store_explicit(&e->retired_font, old, memory_order_release);
+  if (old != next) atomic_store_explicit(&e->retired_font, old, memory_order_release);
 }
 
 static void loopback_push(ai_engine* e, const float* out, uint32_t n) {
@@ -416,16 +421,24 @@ static void loopback_push(ai_engine* e, const float* out, uint32_t n) {
 static void engine_render(ai_engine* e, float* out, uint32_t n) {
   swap_font(e);
   ai_event ev;
-  while (queue_pop(e, &ev)) {
+  while (e->heap_n < AI_HEAP_CAP && queue_pop(e, &ev)) {
     if (ev.type == AI_EV_ALL_OFF) {
       all_off_now(e);
     } else if (ev.type == AI_EV_CANCEL_AFTER) {
       heap_drop_after(e, ev.frame);
-    } else if (!heap_push(e, &ev)) {
-      apply_event(e, &ev);
+    } else {
+      heap_push(e, &ev);
     }
   }
   int64_t start = e->frame;
+  if (e->skipped) {
+    // Events the stall skipped over keep their state changes but make no sound.
+    while (e->heap_n > 0 && e->heap[0].frame < start) {
+      ai_event late = heap_pop(e);
+      if (late.type != AI_EV_NOTE_ON && late.type != AI_EV_CLICK) apply_event(e, &late);
+    }
+    e->skipped = 0;
+  }
   uint32_t pos = 0;
   while (e->heap_n > 0 && e->heap[0].frame < start + (int64_t)n) {
     ai_event next = heap_pop(e);
@@ -508,6 +521,7 @@ static void playback_callback(ma_device* device, void* output, const void* input
   int64_t now = ai_platform_monotonic_ns();
   double sr = (double)e->sample_rate;
   double measured;
+  double lat = e->buffer_latency_ns;
   int source = AI_LAT_BUFFER;
   int exact = 0;
 
@@ -528,28 +542,47 @@ static void playback_callback(ma_device* device, void* output, const void* input
       double dev_rate = (double)device->playback.internalSampleRate;
       double present = (double)st->ts_time + (double)(written - st->ts_frame) * 1e9 / dev_rate;
       measured = present - (double)e->frame * 1e9 / sr;
+      lat = 0;
       source = AI_LAT_AAUDIO;
       exact = 1;
     } else {
       measured = (double)now + e->buffer_latency_ns - (double)e->frame * 1e9 / sr;
     }
   } else if (atomic_load_explicit(&e->plat_valid, memory_order_acquire)) {
-    double lat = (double)atomic_load_explicit(&e->plat_out_ns, memory_order_relaxed) +
-                 (double)atomic_load_explicit(&e->plat_io_ns, memory_order_relaxed);
+    lat = (double)atomic_load_explicit(&e->plat_out_ns, memory_order_relaxed) +
+          (double)atomic_load_explicit(&e->plat_io_ns, memory_order_relaxed);
     measured = (double)now + lat - (double)e->frame * 1e9 / sr;
     source = AI_LAT_APPLE;
   } else {
     measured = (double)now + e->buffer_latency_ns - (double)e->frame * 1e9 / sr;
   }
 
-  if (e->out_stamp.init && measured - e->out_stamp.smoothed > AI_GAP_NS) {
-    // The stream stalled (reroute, interruption): skip ahead so frames stay locked to time.
-    int64_t skip = (int64_t)((measured - e->out_stamp.smoothed) * sr / 1e9);
-    e->frame += skip;
-    measured -= (double)skip * 1e9 / sr;
-    e->gap_count++;
+  if (source != e->out_source || lat != e->out_lat_ns) {
+    // A new latency estimate is not a stall: re-anchor instead of skipping.
+    e->out_stamp.init = 0;
+    e->late_callbacks = 0;
+    e->out_source = source;
+    e->out_lat_ns = lat;
   }
-  double offset = stamp_update(&e->out_stamp, measured, exact);
+  double offset;
+  if (e->out_stamp.init && measured - e->out_stamp.smoothed > AI_GAP_NS) {
+    if (++e->late_callbacks < AI_GAP_CALLBACKS) {
+      // One late callback is jitter; only a run of them is a stall.
+      offset = e->out_stamp.smoothed;
+    } else {
+      // The stream stalled (reroute, interruption): skip ahead so frames stay locked to time.
+      int64_t skip = (int64_t)((measured - e->out_stamp.smoothed) * sr / 1e9);
+      e->frame += skip;
+      measured -= (double)skip * 1e9 / sr;
+      e->gap_count++;
+      e->late_callbacks = 0;
+      e->skipped = 1;
+      offset = stamp_update(&e->out_stamp, measured, exact);
+    }
+  } else {
+    e->late_callbacks = 0;
+    offset = stamp_update(&e->out_stamp, measured, exact);
+  }
   publish_clock(e, e->frame, now, offset, source);
   engine_render(e, (float*)output, n);
 }
@@ -615,6 +648,8 @@ static void capture_callback(ma_device* device, void* output, const void* input,
   for (ma_uint32 i = 0; i < n; i++) {
     if (w - r >= AI_CAPTURE_CAP) {
       atomic_fetch_add_explicit(&e->cap_dropped, (int64_t)(n - i), memory_order_relaxed);
+      // Dropped samples break index continuity, so re-anchor the offset next callback.
+      e->in_stamp.init = 0;
       break;
     }
     e->cap_ring[w & (AI_CAPTURE_CAP - 1)] = x[i];
@@ -812,13 +847,13 @@ AI_API int32_t ai_font_preset(void* font, int32_t index, int32_t* bank, int32_t*
 AI_API int32_t ai_engine_set_font(ai_engine* e, void* font) {
   if (e == NULL || font == NULL) return 0;
   if (e->flags & AI_FLAG_OFFLINE) {
-    if (e->font) tsf_close(e->font);
+    if (e->font && e->font != (tsf*)font) tsf_close(e->font);
     e->font = (tsf*)font;
     apply_presets(e);
     return 1;
   }
   tsf* prev = atomic_exchange_explicit(&e->pending_font, (tsf*)font, memory_order_acq_rel);
-  if (prev) tsf_close(prev);
+  if (prev && prev != (tsf*)font) tsf_close(prev);
   return 1;
 }
 
