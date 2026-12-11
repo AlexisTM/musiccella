@@ -58,26 +58,37 @@ abstract final class Complexity {
     final last = notes.map((n) => n.start + n.duration).reduce(math.max);
     final seconds = math.max(1.0, sec(last) - sec(first));
 
-    final onsets = <int, List<NoteEvent>>{};
-    for (final n in notes) {
-      (onsets[n.start] ??= []).add(n);
+    final partOnsets = <int, Set<int>>{};
+    for (final e in byStaff.entries) {
+      (partOnsets[e.key.$1] ??= {}).addAll(e.value.map((n) => n.start));
     }
+    final onsetCount = partOnsets.values.fold<int>(0, (a, o) => a + o.length);
+    final onsetTicks = {for (final o in partOnsets.values) ...o};
     final staffOnsets = {
       for (final e in byStaff.entries) e.key: (e.value.map((n) => n.start).toSet().toList()..sort()),
     };
 
-    final speed = onsets.length / seconds;
+    final speed = partOnsets.values.map((o) => o.length).reduce(math.max) / seconds;
     final perSecond = notes.length / seconds;
-    final stavesPerPart = <int, int>{};
+    // Hands imported as separate one-staff keyboard parts count as one instrument.
+    Object instrumentOf(int part) {
+      final p = score.parts[part];
+      final program = p.midiProgram;
+      final keyboard = program != null && (program < 8 || (program >= 16 && program < 24));
+      return p.staves.length <= 1 && keyboard ? ('keyboard', program) : part;
+    }
+
+    final stavesPerInstrument = <Object, int>{};
     for (final (part, _) in staffOnsets.keys) {
-      stavesPerPart[part] = (stavesPerPart[part] ?? 0) + 1;
+      final k = instrumentOf(part);
+      stavesPerInstrument[k] = (stavesPerInstrument[k] ?? 0) + 1;
     }
     final staffRates = [
       for (final e in staffOnsets.entries)
-        if (stavesPerPart[e.key.$1]! > 1) e.value.length / seconds,
+        if (stavesPerInstrument[instrumentOf(e.key.$1)]! > 1) e.value.length / seconds,
     ];
     final lowerStaff = staffRates.isEmpty ? 0.0 : staffRates.reduce(math.min);
-    final chordSize = notes.length / onsets.length;
+    final chordSize = notes.length / onsetCount;
 
     final pitches = notes.map((n) => n.pitch);
     final range = pitches.reduce(math.max) - pitches.reduce(math.min);
@@ -96,18 +107,34 @@ abstract final class Complexity {
     }
     final meanLeap = leapCount == 0 ? 0.0 : leapSum / leapCount;
 
+    final keys = <KeySignature>[];
+    for (final m in score.measures) {
+      keys.add(m.key ?? (keys.isEmpty ? KeySignature.cMajor : keys.last));
+    }
+    final scales = <KeySignature, Set<int>>{};
+    // Measure keys come from a concert-pitch part; with none, from the first part's written key.
+    final keyShift = score.parts.any((p) => p.transposeChromatic == 0) ? 0 : score.parts.first.transposeChromatic;
     var accidentalCount = 0, fifthsSum = 0;
     for (final n in notes) {
       final measure = score.unrolledAt(n.start)?.measure;
-      final fifths = measure == null ? 0 : score.keyAt(measure).fifths;
-      fifthsSum += fifths.abs();
-      if (!_scale(fifths).contains(n.pitch % 12)) accidentalCount++;
+      final key = measure == null ? KeySignature.cMajor : keys[measure];
+      fifthsSum += key.fifths.abs();
+      if (!scales.putIfAbsent(key, () => _scale(key)).contains((n.pitch - keyShift) % 12)) accidentalCount++;
     }
     final accidentals = accidentalCount / notes.length;
 
     final tpq = score.ticksPerQuarter;
     final durations = notes.map((n) => n.duration).toSet().length;
-    final offBeat = onsets.keys.where((t) => t % tpq != 0).length / onsets.length;
+    bool isOffBeat(int t) {
+      final u = score.unrolledAt(t);
+      if (u == null) return t % tpq != 0;
+      final ts = score.timeAt(u.measure);
+      final beat = math.max(1, ts.beatTicks(tpq));
+      final pickup = u.length < ts.measureTicks(tpq) && (u.measure == 0 || score.measures[u.measure].implicit);
+      return (t - u.performanceStart - (pickup ? u.length % beat : 0)) % beat != 0;
+    }
+
+    final offBeat = onsetTicks.where(isOffBeat).length / onsetTicks.length;
 
     var fastest = double.infinity;
     for (final o in staffOnsets.values) {
@@ -137,9 +164,12 @@ abstract final class Complexity {
     return ComplexityReport(((1 + 9 * sum) * 10).round() / 10, factors);
   }
 
-  /// Pitch classes of the major scale with [fifths] sharps (negative: flats).
-  static Set<int> _scale(int fifths) {
-    final tonic = (fifths * 7) % 12;
-    return {for (final s in const [0, 2, 4, 5, 7, 9, 11]) (tonic + s) % 12};
+  /// Pitch classes of [key]'s scale; minor keys also allow the raised 6th and 7th.
+  static Set<int> _scale(KeySignature key) {
+    final major = (key.fifths * 7) % 12;
+    return {
+      for (final s in const [0, 2, 4, 5, 7, 9, 11]) (major + s) % 12,
+      if (key.mode == KeyMode.minor) ...[(key.tonic + 9) % 12, (key.tonic + 11) % 12],
+    };
   }
 }

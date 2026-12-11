@@ -62,8 +62,9 @@ class ExerciseGenerator {
     return low <= high ? PitchRange(low, high) : r;
   }
 
-  /// The tags of [weakSkills] that [generate] uses for [role]; the rest are dropped,
-  /// e.g. notes or chords outside the role's playable range.
+  /// The tags of [weakSkills] that [generate] may use for [role]; the rest are dropped,
+  /// e.g. notes or chords outside the role's playable range. A drill can still leave
+  /// some out: [generateDrill] says which ones it placed.
   Set<String> keptSkills(Map<String, double> weakSkills, GeneratorRole role) {
     final range = playableRange(role);
     return _parse(weakSkills, range, _pool(range).length).kept;
@@ -84,6 +85,7 @@ class ExerciseGenerator {
     Map<String, double> rhythms,
     Map<List<int>, double> chords,
     Set<String> kept,
+    Map<Object, String> tags,
   })
   _parse(Map<String, double> weakSkills, PitchRange range, int poolSize) {
     final notes = <int, double>{};
@@ -91,6 +93,7 @@ class ExerciseGenerator {
     final rhythms = <String, double>{};
     final chords = <List<int>, double>{};
     final kept = <String>{};
+    final tags = <Object, String>{};
     for (final tag in weakSkills.keys.toList()..sort()) {
       final w = weakSkills[tag]!;
       if (w <= 0) continue;
@@ -103,31 +106,45 @@ class ExerciseGenerator {
           final p = _tryPitch(value);
           if (p == null || !range.contains(p)) continue;
           notes[p] = w;
+          tags[('note', p)] = tag;
         case 'interval':
           final steps = _stepsByInterval[value];
-          if (steps == null || steps >= poolSize) continue;
+          // Shorter pools have pitches with no room for the interval either way.
+          if (steps == null || steps * 2 > poolSize) continue;
           intervals[steps] = w;
+          tags[('interval', steps)] = tag;
         case 'rhythm':
           if (!_patterns.containsKey(value)) continue;
           rhythms[value] = w;
+          tags[('rhythm', value)] = tag;
         case 'chord':
           final voicing = _voiceChord(value, range);
           if (voicing == null) continue;
           chords[voicing] = w;
+          tags[('chord', voicing)] = tag;
         default:
           continue;
       }
       kept.add(tag);
     }
-    return (notes: notes, intervals: intervals, rhythms: rhythms, chords: chords, kept: kept);
+    return (notes: notes, intervals: intervals, rhythms: rhythms, chords: chords, kept: kept, tags: tags);
   }
 
-  Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) {
+  Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) =>
+      generateDrill(weakSkills, role, bars, seed).score;
+
+  /// Like [generate], with the tags of [weakSkills] the drill actually practises.
+  ({Score score, Set<String> placed}) generateDrill(
+    Map<String, double> weakSkills,
+    GeneratorRole role,
+    int bars,
+    int seed,
+  ) {
     final rng = math.Random(seed);
     final range = playableRange(role);
     final pool = _pool(range);
 
-    final (:notes, :intervals, :rhythms, :chords, kept: _) = _parse(weakSkills, range, pool.length);
+    final (:notes, :intervals, :rhythms, :chords, kept: _, :tags) = _parse(weakSkills, range, pool.length);
 
     final plan = _plan(bars, rhythms, chords, rng);
     final slots = plan.fold<int>(0, (a, b) => a + (b is _MelodyBar ? _patterns[b.rhythm]!.length : 0));
@@ -186,22 +203,41 @@ class ExerciseGenerator {
       staves: [for (var s = 0; s <= role.staff; s++) s == role.staff ? role.clef : Clef.treble],
       id: 'drill',
     );
+    final placed = <String>{};
+    void place(Object key) {
+      final tag = tags[key];
+      if (tag != null) placed.add(tag);
+    }
+
+    int? prev;
     for (final bar in plan) {
       switch (bar) {
         case _ChordBar(:final pitches):
           b.chord(pitches, 2, staff: role.staff);
           b.chord(pitches, 2, staff: role.staff);
+          place(('chord', pitches));
+          prev = null;
         case _MelodyBar(:final rhythm):
+          place(('rhythm', rhythm));
           for (final q in _patterns[rhythm]!) {
             final p = nextPitch();
             cur = p;
             used++;
             b.note(p, q, staff: role.staff);
+            place(('note', p));
+            final last = prev;
+            if (last != null && pool.contains(last) && pool.contains(p)) {
+              place(('interval', (pool.indexOf(p) - pool.indexOf(last)).abs()));
+            }
+            prev = p;
           }
       }
     }
     final score = b.build();
-    return score.mapParts((p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(role: role.id)]));
+    return (
+      score: score.mapParts((p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(role: role.id)])),
+      placed: placed,
+    );
   }
 
   List<_Bar> _plan(int bars, Map<String, double> rhythms, Map<List<int>, double> chords, math.Random rng) {
