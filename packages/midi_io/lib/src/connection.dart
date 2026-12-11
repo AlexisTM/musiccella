@@ -45,8 +45,8 @@ class MidiConnection {
 
   MidiPortCapabilities get capabilities => _caps;
 
-  /// Fires when a capability changes after connect: a late echo, or a
-  /// timestamp that turned out unusable.
+  /// Fires when a capability changes after connect: a late echo, or input
+  /// timestamps turning unusable or usable again.
   Stream<MidiPortCapabilities> get capabilityChanges => _capsCtrl.stream;
 
   SourceId get sourceId => 'midi:${device.id}';
@@ -157,17 +157,23 @@ class MidiConnection {
         continue;
       }
       if (_guard.drop(m, arrival)) continue;
+      // An echo the probe missed; note-offs are too easy to play to count.
+      if (!_guard.enabled && !LoopGuard.isNoteOff(m) && _guard.take(m, arrival)) {
+        _markEcho();
+        continue;
+      }
       _handle(m, at ??= _timeOf(raw, arrival));
     }
   }
 
   Timestamp _timeOf(int raw, Timestamp arrival) {
-    if (!_caps.timestampedIn) return arrival;
+    if (!_timing.timestampedIn) return arrival;
     final t = _timing.receivedAt(raw, clock, arrival);
-    if (t != null) return t;
-    _caps = _caps.copyWith(timestampedIn: false);
-    _capsCtrl.add(_caps);
-    return arrival;
+    if ((t != null) != _caps.timestampedIn) {
+      _caps = _caps.copyWith(timestampedIn: t != null);
+      _capsCtrl.add(_caps);
+    }
+    return t ?? arrival;
   }
 
   void _handle(List<int> m, Timestamp at) {
