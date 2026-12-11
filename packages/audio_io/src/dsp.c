@@ -282,6 +282,10 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
     }
   }
   s->buflen = s->len[SAL_RES - 1];
+  if (hop > s->buflen) {
+    ai_sal_destroy(s);
+    return NULL;
+  }
   s->buf = (float*)calloc((size_t)s->buflen, sizeof(float));
   s->tmp = (float*)calloc((size_t)s->buflen, sizeof(float));
   s->comb = (float*)calloc((size_t)SAL_HIST * (size_t)s->np, sizeof(float));
@@ -627,6 +631,7 @@ AI_API void ai_sal_template(void* h, int32_t pitch, float* out) {
 #define ONS_HIST 8
 #define ONS_RAW 8192
 #define ONS_SUB 32
+#define ONS_QUEUE 64
 
 typedef struct ai_onset {
   int sr, hop, n;
@@ -647,6 +652,9 @@ typedef struct ai_onset {
   float threshold, gate;
   int64_t refractory;
   int64_t last_onset;
+  int64_t q_at[ONS_QUEUE];
+  float q_strength[ONS_QUEUE], q_level[ONS_QUEUE];
+  int qn;
 } ai_onset;
 
 AI_API void ai_onset_destroy(void* h) {
@@ -825,19 +833,38 @@ AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, fl
   ai_onset* o = (ai_onset*)h;
   if (o == NULL || x == NULL) return 0;
   int found = 0;
+  while (found < max_out && found < o->qn) {
+    at[found] = o->q_at[found];
+    strength[found] = o->q_strength[found];
+    level_db[found] = o->q_level[found];
+    found++;
+  }
+  o->qn -= found;
+  memmove(o->q_at, o->q_at + found, sizeof(int64_t) * (size_t)o->qn);
+  memmove(o->q_strength, o->q_strength + found, sizeof(float) * (size_t)o->qn);
+  memmove(o->q_level, o->q_level + found, sizeof(float) * (size_t)o->qn);
   for (int i = 0; i < n; i++) {
     o->raw[o->total % ONS_RAW] = x[i];
     o->total++;
     o->since_hop++;
     if (o->since_hop >= o->hop && o->total >= o->n) {
       o->since_hop = 0;
-      int64_t t;
+      int64_t t, prev = o->last_onset;
       float s, l;
-      if (onset_frame(o, &t, &s, &l) && found < max_out) {
+      if (!onset_frame(o, &t, &s, &l)) continue;
+      if (found < max_out) {
         at[found] = t;
         strength[found] = s;
         level_db[found] = l;
         found++;
+      } else if (o->qn < ONS_QUEUE) {
+        o->q_at[o->qn] = t;
+        o->q_strength[o->qn] = s;
+        o->q_level[o->qn] = l;
+        o->qn++;
+      } else {
+        // Dropped, so it must not hold off the next real onset.
+        o->last_onset = prev;
       }
     }
   }
