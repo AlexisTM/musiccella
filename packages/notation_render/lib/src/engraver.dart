@@ -519,10 +519,10 @@ class Engraver {
 
     _accidentals(all, score.keyAt(u.measure));
     final groups = [for (final list in byVoice) ..._groups(list)];
-    if (multi) _collisions(all);
     for (final j in all) {
       if (!j.grace) _layout(j);
     }
+    if (multi) _collisions(all);
     for (final list in byVoice) {
       _placeGraces(list);
     }
@@ -682,7 +682,7 @@ class Engraver {
               d.glyphs.first == up.glyphs.first &&
               d.chord.duration.dots == up.chord.duration.dots;
           if (unison) continue;
-          d.base = math.max(d.base, up.width);
+          d.base = math.max(d.base, up.base + up.headRight - d.headLeft);
         }
       }
     }
@@ -793,7 +793,12 @@ class Engraver {
     final ideal = math.max(3.5, 3.0 + 0.75 * (maxBeams - 1)) * sc;
     double near(_Job j) => up ? _y(j.highPos) : _y(j.lowPos);
     final t0 = g.first.tick, t1 = g.last.tick;
-    double frac(_Job j) => t1 == t0 ? 0 : (j.tick - t0) / (t1 - t0);
+    final x0 = g.first.base, x1 = g.last.base;
+    double frac(_Job j) => t1 != t0
+        ? (j.tick - t0) / (t1 - t0)
+        : x1 == x0
+        ? 0
+        : (j.base - x0) / (x1 - x0);
     final yA = near(g.first), yB = near(g.last);
     var rise = (yB - yA).clamp(-2.0, 2.0) * 0.5 * sc;
     final inner = g.sublist(1, g.length - 1);
@@ -1037,7 +1042,7 @@ class Engraver {
     var top = math.min(_y(j.highPos) - 0.5 * sc, stemUp ? j.stemEndY : double.infinity);
     var bottom = math.max(_y(j.lowPos) + 0.5 * sc, stemDown ? j.stemEndY : double.negativeInfinity);
     if (c.articulations.isEmpty && c.ornament == null) return (top, bottom);
-    final above = j.forced != null ? j.forced == _up : !stemUp;
+    final above = j.forced != null ? j.forced == _up : (j.hasStem ? !stemUp : j.dir == _down);
     const order = [
       Articulation.staccato,
       Articulation.staccatissimo,
@@ -1149,10 +1154,7 @@ class Engraver {
     }
     final v = r.duration.value;
     final g = _restGlyph(v);
-    final long = v == NoteValue.whole || v == NoteValue.half || v == NoteValue.breve;
-    var y = v == NoteValue.whole ? 1.0 : 2.0;
-    if (forced == _up) y = long ? 0 : 1;
-    if (forced == _down) y = v == NoteValue.half ? 4 : 3;
+    final y = _restY(v, forced);
     final t = u.performanceStart + r.offset;
     _glyphAt(s, t, -g.width / 2, y, g);
     final dotY = y == y.roundToDouble() ? y - 0.5 : y;
@@ -1160,6 +1162,13 @@ class Engraver {
       _glyphAt(s, t, g.width / 2 + 0.3 + k * 0.5, dotY, Smufl.augmentationDot);
     }
     return g.width / 2;
+  }
+
+  double _restY(NoteValue v, StemDirection? forced) {
+    final long = v == NoteValue.whole || v == NoteValue.half || v == NoteValue.breve;
+    if (forced == _up) return long ? 0 : 1;
+    if (forced == _down) return v == NoteValue.half ? 4 : 3;
+    return v == NoteValue.whole ? 1 : 2;
   }
 
   void _tuplets(Voice v, List<_Job> jobs, StemDirection? forced, UnrolledMeasure u, int s) {
@@ -1182,6 +1191,12 @@ class Engraver {
         final e = els[i];
         if (e is Chord && e.grace) {
           i++;
+          continue;
+        }
+        if (e is Rest && e.hidden && e.tuplet?.group == ref.group) {
+          i++;
+          final p = e.tuplet!.position;
+          if (p == TupletPosition.stop || p == TupletPosition.only) break;
           continue;
         }
         final r = refOf(e);
@@ -1221,8 +1236,9 @@ class Engraver {
         bottom = math.max(_y(j.lowPos) + 0.5, stemDown ? j.stemEndY : double.negativeInfinity);
       } else {
         final g = _restGlyph(e.duration.value);
-        top = 2 - g.top;
-        bottom = 2 - g.bottom;
+        final ry = _restY(e.duration.value, forced);
+        top = ry - g.top;
+        bottom = ry - g.bottom;
       }
       edge = above ? math.min(edge, top) : math.max(edge, bottom);
     }
@@ -1288,7 +1304,9 @@ class Engraver {
     for (final c in clefChange) {
       if (c != null) clefW = math.max(clefW, clefGlyph(c).width * _clefChangeScale);
     }
-    final keyW = from == null || _staves == 0 ? 0.0 : keySignature(clefs.first, from.fifths, to.fifths).width;
+    final keyW = from == null
+        ? 0.0
+        : clefs.fold(0.0, (w, c) => math.max(w, keySignature(c, from.fifths, to.fifths).width));
     final timeW = time == null ? 0.0 : timeSignature(time).width;
     final widths = [clefW, keyW, timeW].where((w) => w > 0).toList();
     const gap = 0.6;
@@ -1349,7 +1367,9 @@ class Engraver {
       final h = _heads[hi];
       final key = (h.staff, h.head.spelling.pitch);
       final prev = pending[key];
-      if (prev != null) {
+      // A same-pitch grace before the tie target must not break the tie.
+      final passing = h.grace && !h.head.tiedBackward;
+      if (prev != null && !passing) {
         final p = _heads[prev];
         if (h.head.tiedBackward && h.tick <= p.end + tpq ~/ 8 && h.tick > p.tick) {
           final dy = p.tieUp ? -0.6 : 0.6;
@@ -1374,7 +1394,10 @@ class Engraver {
           pending.remove(key);
         }
       }
-      if (h.head.tiedForward) pending[key] = hi;
+      if (h.head.tiedForward) {
+        if (passing && prev != null) stub(prev);
+        pending[key] = hi;
+      }
     }
     for (final hi in pending.values) {
       stub(hi);
