@@ -57,14 +57,16 @@ class MetronomeButton extends ConsumerWidget {
       isSelected: on,
       icon: const Icon(Icons.timer_off_outlined),
       selectedIcon: const Icon(Icons.av_timer),
-      onPressed: () => showDialog<void>(
-        context: context,
-        builder: (d) => AlertDialog(
-          contentPadding: const EdgeInsets.symmetric(vertical: 16),
-          content: const SizedBox(width: 360, child: MetronomeControls()),
-          actions: [TextButton(autofocus: true, onPressed: () => Navigator.pop(d), child: const Text('Done'))],
-        ),
-      ),
+      onPressed: () => showMetronomeDialog(context),
     );
   }
 }
+
+Future<void> showMetronomeDialog(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (d) => AlertDialog(
+    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+    content: const SizedBox(width: 360, child: MetronomeControls()),
+    actions: [TextButton(autofocus: true, onPressed: () => Navigator.pop(d), child: const Text('Done'))],
+  ),
+);

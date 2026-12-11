@@ -16,6 +16,7 @@ import 'progress_screen.dart';
 import 'tuner_screen.dart';
 import 'workout_screen.dart';
 import '../views/app_logo.dart';
+import '../views/fit_box.dart';
 
 /// Where the big button leads: the next lesson, and whether any was played.
 class HomeLesson {
@@ -260,71 +261,70 @@ class _HeroState extends State<_Hero> {
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(24, 24, 24, keysHeight + 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          started ? 'Up next in ${l?.course ?? ''}'.toUpperCase() : 'WELCOME',
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: on.withValues(alpha: 0.8),
-                            letterSpacing: 1.2,
+                    child: FitBox(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            started ? 'Up next in ${l?.course ?? ''}'.toUpperCase() : 'WELCOME',
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: on.withValues(alpha: 0.8),
+                              letterSpacing: 1.2,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6),
-                        Flexible(
-                          child: Text(
+                          const SizedBox(height: 6),
+                          Text(
                             started ? (l?.title ?? '') : 'Learn the piano, one small step at a time',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: on,
                               fontWeight: FontWeight.w700,
                               height: 1.2,
                             ),
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                        const Spacer(),
-                        if (started && l != null && l.total > 0) ...[
-                          Text(
-                            '${l.done} of ${l.total} lessons done',
-                            style: theme.textTheme.bodyMedium?.copyWith(color: on.withValues(alpha: 0.85)),
-                          ),
-                          const SizedBox(height: 8),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(4),
-                            child: LinearProgressIndicator(
-                              value: l.done / l.total,
-                              minHeight: 6,
-                              color: _Brand.orange,
-                              backgroundColor: on.withValues(alpha: 0.25),
+                          const Spacer(),
+                          const SizedBox(height: 12),
+                          if (started && l != null && l.total > 0) ...[
+                            Text(
+                              '${l.done} of ${l.total} lessons done',
+                              style: theme.textTheme.bodyMedium?.copyWith(color: on.withValues(alpha: 0.85)),
                             ),
-                          ),
-                          const SizedBox(height: 14),
-                        ],
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: _Brand.orange,
-                            borderRadius: BorderRadius.circular(24),
-                            boxShadow: const [
-                              BoxShadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4)),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.play_arrow_rounded, color: on),
-                                const SizedBox(width: 8),
-                                Text(
-                                  started ? 'Continue' : 'Start learning',
-                                  style: theme.textTheme.labelLarge?.copyWith(color: on, fontWeight: FontWeight.w700),
-                                ),
+                            const SizedBox(height: 8),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: LinearProgressIndicator(
+                                value: l.done / l.total,
+                                minHeight: 6,
+                                color: _Brand.orange,
+                                backgroundColor: on.withValues(alpha: 0.25),
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: _Brand.orange,
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: const [
+                                BoxShadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4)),
                               ],
                             ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.play_arrow_rounded, color: on),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    started ? 'Continue' : 'Start learning',
+                                    style: theme.textTheme.labelLarge?.copyWith(color: on, fontWeight: FontWeight.w700),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -449,47 +449,46 @@ class _Tile extends StatelessWidget {
                 final titleText = Text(
                   title,
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.15),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                 );
                 final subtitleText = Text(
                   subtitle,
                   style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                 );
-                // Narrow tiles put the words under the icon row so nothing is cut.
+                // Narrow tiles put the words under the icon row; FitBox shrinks what still does not fit.
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 16, vertical: 8),
-                  child: narrow
-                      ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                badge,
-                                const SizedBox(width: 10),
-                                Expanded(child: titleText),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Flexible(child: subtitleText),
-                          ],
-                        )
-                      : Row(
-                          children: [
-                            badge,
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [titleText, const SizedBox(height: 2), subtitleText],
+                  child: FitBox(
+                    alignment: Alignment.centerLeft,
+                    child: narrow
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  badge,
+                                  const SizedBox(width: 10),
+                                  Expanded(child: titleText),
+                                ],
                               ),
-                            ),
-                          ],
-                        ),
+                              const SizedBox(height: 6),
+                              subtitleText,
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              badge,
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [titleText, const SizedBox(height: 2), subtitleText],
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
                 );
               },
             ),

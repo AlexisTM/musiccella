@@ -14,6 +14,8 @@ import 'package:musiccella/state/services.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
+import 'support/text_fit.dart';
+
 class _FakeAudio extends AudioService {
   _FakeAudio(super.ref, this.clock);
   final ManualClock clock;
@@ -38,14 +40,14 @@ class _Rig {
   final ManualClock clock;
   final String pieceId;
 
-  Future<void> open() async {
+  Future<void> open({String title = 'Steps'}) async {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
           home: PlayerScreen(
             key: UniqueKey(),
-            request: PieceRequest(pieceId: pieceId, title: 'Steps'),
+            request: PieceRequest(pieceId: pieceId, title: title),
           ),
         ),
       ),
@@ -77,7 +79,7 @@ class _Rig {
 
 Future<_Rig> _rig(
   WidgetTester tester, {
-  Size size = const Size(1280, 800),
+  Size size = const Size(1600, 900),
   bool autoplay = false,
   bool touch = false,
 }) async {
@@ -170,6 +172,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await r.tap(find.byTooltip('Faster'));
     expect(_tempo('105%'), findsWidgets);
+  });
+
+  testWidgets('on a phone the toolbar fits: menus for the choices, nothing cut or off screen', (tester) async {
+    final r = await _rig(tester, size: const Size(730, 352));
+    await r.open(title: 'Gracefulness, Op. 100 No. 8');
+    await tester.pump();
+    expect(find.byKey(const Key('modeMenu')), findsOneWidget);
+    expect(cutTexts(tester, find.byType(PlayerScreen)), isEmpty);
+    await r.tap(find.byKey(const Key('modeMenu')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await r.tap(find.text('Listen'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.descendant(of: find.byKey(const Key('modeMenu')), matching: find.text('Listen')), findsOneWidget);
+    await r.tap(find.byTooltip('More'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('About this score'), findsOneWidget);
   });
 
   testWidgets('the speed trainer on an A-B loop starts at its start tempo', (tester) async {

@@ -15,6 +15,7 @@ import '../session/session_controller.dart';
 import '../state/metronome.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
+import '../views/fit_box.dart';
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
 import 'metronome_controls.dart';
@@ -412,7 +413,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   }
 }
 
-class _Toolbar extends StatelessWidget {
+class _Toolbar extends StatefulWidget {
   const _Toolbar({
     required this.c,
     required this.loopA,
@@ -431,121 +432,287 @@ class _Toolbar extends StatelessWidget {
   final FocusNode playFocus;
 
   @override
+  State<_Toolbar> createState() => _ToolbarState();
+}
+
+class _ToolbarState extends State<_Toolbar> {
+  final _scroll = ScrollController();
+  final _fullRow = GlobalKey();
+
+  /// Toolbar width the full row needed when it last did not fit; narrower than that, the dense row is shown.
+  double _fullWidth = 0;
+
+  /// Room for controls that come and go, so pressing one never flips the layout under the finger.
+  static const _tempoResetRoom = 96.0, _trainerRoom = 48.0;
+
+  SessionController get c => widget.c;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _checkFit(double toolbarWidth) {
+    final row = _fullRow.currentContext?.findRenderObject();
+    if (!mounted || !_scroll.hasClients || row is! RenderBox || !row.hasSize) return;
+    final viewport = _scroll.position.viewportDimension;
+    final offTarget = (c.tempoScale - c.targetTempo).abs() > 1e-6;
+    final need = row.size.width + (offTarget ? 0 : _tempoResetRoom) + (c.loop != null ? 0 : _trainerRoom);
+    if (need > viewport + 0.5) setState(() => _fullWidth = toolbarWidth - viewport + need);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final roles = c.piece.roles;
     return Material(
       color: theme.colorScheme.surfaceContainer,
       child: SizedBox(
         width: double.infinity,
         height: 52,
-        child: Row(
-          children: [
-            Expanded(child: _scroller(context, roles, theme)),
-            // Kept out of the scrolling row so it is always one tap away.
-            if (onHide != null)
-              IconButton(tooltip: 'Hide toolbar', icon: const Icon(Icons.expand_less), onPressed: onHide),
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final dense = box.maxWidth < _fullWidth;
+            if (!dense) WidgetsBinding.instance.addPostFrameCallback((_) => _checkFit(box.maxWidth));
+            return Row(
+              children: [
+                Expanded(child: dense ? _dense(context, theme) : _full(context, theme)),
+                // Kept out of the scrolling row so it is always one tap away.
+                if (widget.onHide != null)
+                  IconButton(tooltip: 'Hide toolbar', icon: const Icon(Icons.expand_less), onPressed: widget.onHide),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _scroller(BuildContext context, List<RoleId> roles, ThemeData theme) {
-    return SizedBox(
-      height: 52,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
-            Text(c.request.title, style: theme.textTheme.titleSmall),
-            const SizedBox(width: 12),
-            ValueListenableBuilder(
-              valueListenable: c.transport,
-              builder: (_, state, _) => IconButton(
-                autofocus: true,
-                focusNode: playFocus,
-                tooltip: 'Play or pause',
-                icon: Icon(switch (state) {
-                  TransportState.running || TransportState.waiting || TransportState.countIn => Icons.pause,
-                  TransportState.finished => Icons.replay,
-                  _ => Icons.play_arrow,
-                }),
-                onPressed: c.togglePlay,
-              ),
+  Widget _back(BuildContext context) => IconButton(
+    tooltip: 'Back',
+    icon: const Icon(Icons.arrow_back),
+    onPressed: () => Navigator.of(context).maybePop(),
+  );
+
+  Widget _play() => ValueListenableBuilder(
+    valueListenable: c.transport,
+    builder: (_, state, _) => IconButton(
+      autofocus: true,
+      focusNode: widget.playFocus,
+      tooltip: 'Play or pause',
+      icon: Icon(switch (state) {
+        TransportState.running || TransportState.waiting || TransportState.countIn => Icons.pause,
+        TransportState.finished => Icons.replay,
+        _ => Icons.play_arrow,
+      }),
+      onPressed: c.togglePlay,
+    ),
+  );
+
+  String get _loopLabel => c.loop != null ? 'A-B on' : (widget.loopA != null ? 'Set B' : 'Loop A-B');
+
+  Widget _trainer(BuildContext context) => IconButton(
+    tooltip: 'Speed trainer',
+    isSelected: c.trainer != null,
+    icon: const Icon(Icons.trending_up),
+    onPressed: () => showSpeedTrainerDialog(context, c),
+  );
+
+  bool get _hasHands => c.piece.roles.length > 1;
+  bool get _isPiece => c.request is PieceRequest;
+  bool get _isEar => switch (c.request) {
+    LessonStepRequest(:final step) => step.kind == StepKind.ear,
+    _ => false,
+  };
+
+  String get _handsValue => c.played.length == c.piece.roles.length ? '*' : c.played.first;
+  void _setHands(String v) => c.setPlayed(v == '*' ? c.piece.roles.toSet() : {v});
+  String _handsName(String v) => v == '*' ? 'Both' : roleName(v);
+
+  static const _modeNames = {Mode.wait: 'Wait', Mode.tempo: 'In tempo', Mode.listen: 'Listen'};
+
+  Future<void> _scoreInfo(BuildContext context, String pieceId) async {
+    c.pause();
+    final db = ProviderScope.containerOf(context, listen: false).read(databaseProvider);
+    final piece = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingleOrNull();
+    if (piece == null || !context.mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => ScoreInfoSheet(piece: piece),
+    );
+  }
+
+  Widget _full(BuildContext context, ThemeData theme) {
+    final roles = c.piece.roles;
+    return SingleChildScrollView(
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        key: _fullRow,
+        children: [
+          _back(context),
+          Text(c.request.title, style: theme.textTheme.titleSmall),
+          const SizedBox(width: 12),
+          _play(),
+          TextButton.icon(onPressed: widget.onLoop, icon: const Icon(Icons.repeat), label: Text(_loopLabel)),
+          if (c.loop != null) _trainer(context),
+          if (_hasHands)
+            SegmentedButton<String>(
+              showSelectedIcon: false,
+              segments: [
+                for (final r in [...roles, '*']) ButtonSegment(value: r, label: Text(_handsName(r))),
+              ],
+              selected: {_handsValue},
+              onSelectionChanged: (s) => _setHands(s.first),
             ),
-            TextButton.icon(
-              onPressed: onLoop,
-              icon: const Icon(Icons.repeat),
-              label: Text(c.loop != null ? 'A-B on' : (loopA != null ? 'Set B' : 'Loop A-B')),
-            ),
-            if (c.loop != null)
-              IconButton(
-                tooltip: 'Speed trainer',
-                isSelected: c.trainer != null,
-                icon: const Icon(Icons.trending_up),
-                onPressed: () => showSpeedTrainerDialog(context, c),
-              ),
-            if (roles.length > 1)
-              SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: [
-                  for (final r in roles) ButtonSegment(value: r, label: Text(roleName(r))),
-                  const ButtonSegment(value: '*', label: Text('Both')),
-                ],
-                selected: {c.played.length == roles.length ? '*' : c.played.first},
-                onSelectionChanged: (s) => c.setPlayed(s.first == '*' ? roles.toSet() : {s.first}),
-              ),
-            if (c.request is PieceRequest) ...[
-              const SizedBox(width: 8),
-              SegmentedButton<Mode>(
-                key: const Key('mode'),
-                showSelectedIcon: false,
-                style: const ButtonStyle(visualDensity: VisualDensity.compact),
-                segments: const [
-                  ButtonSegment(
-                    value: Mode.wait,
-                    label: Text('Wait'),
-                    tooltip: 'Wait for me: the music waits for the right note',
-                  ),
-                  ButtonSegment(value: Mode.tempo, label: Text('In tempo'), tooltip: 'In tempo: the music keeps going'),
-                  ButtonSegment(value: Mode.listen, label: Text('Listen'), tooltip: 'Listen: hear the piece played'),
-                ],
-                selected: {c.mode},
-                onSelectionChanged: (m) => c.setMode(m.single),
-              ),
-            ],
-            TempoControl(c: c),
-            const MetronomeButton(),
-            if (c.request case PieceRequest(:final pieceId))
-              Consumer(
-                builder: (context, ref, _) => IconButton(
-                  key: const Key('scoreInfo'),
-                  tooltip: 'About this score',
-                  icon: const Icon(Icons.info_outline),
-                  onPressed: () async {
-                    c.pause();
-                    final db = ref.read(databaseProvider);
-                    final piece = await (db.select(db.pieces)..where((t) => t.id.equals(pieceId))).getSingleOrNull();
-                    if (piece == null || !context.mounted) return;
-                    await showModalBottomSheet<void>(
-                      context: context,
-                      isScrollControlled: true,
-                      showDragHandle: true,
-                      builder: (_) => ScoreInfoSheet(piece: piece),
-                    );
-                  },
+          if (_isPiece) ...[
+            const SizedBox(width: 8),
+            SegmentedButton<Mode>(
+              key: const Key('mode'),
+              showSelectedIcon: false,
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
+              segments: const [
+                ButtonSegment(
+                  value: Mode.wait,
+                  label: Text('Wait'),
+                  tooltip: 'Wait for me: the music waits for the right note',
                 ),
-              ),
-            if (c.request is LessonStepRequest && (c.request as LessonStepRequest).step.kind == StepKind.ear)
-              IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
-            IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: onSettings),
+                ButtonSegment(value: Mode.tempo, label: Text('In tempo'), tooltip: 'In tempo: the music keeps going'),
+                ButtonSegment(value: Mode.listen, label: Text('Listen'), tooltip: 'Listen: hear the piece played'),
+              ],
+              selected: {c.mode},
+              onSelectionChanged: (m) => c.setMode(m.single),
+            ),
           ],
-        ),
+          TempoControl(c: c),
+          const MetronomeButton(),
+          if (c.request case PieceRequest(:final pieceId))
+            IconButton(
+              key: const Key('scoreInfo'),
+              tooltip: 'About this score',
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => _scoreInfo(context, pieceId),
+            ),
+          if (_isEar) IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
+          IconButton(tooltip: 'Settings', icon: const Icon(Icons.settings), onPressed: widget.onSettings),
+        ],
       ),
     );
   }
+
+  /// The same controls for narrow screens: choices become menus, the rarely used ones go under "More".
+  Widget _dense(BuildContext context, ThemeData theme) {
+    final roles = c.piece.roles;
+    return Row(
+      children: [
+        _back(context),
+        Expanded(
+          child: FitBox(
+            alignment: Alignment.centerLeft,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(c.request.title, style: theme.textTheme.titleSmall?.copyWith(height: 1.15)),
+            ),
+          ),
+        ),
+        const SizedBox(width: 4),
+        _play(),
+        IconButton(
+          tooltip: _loopLabel,
+          isSelected: c.loop != null || widget.loopA != null,
+          icon: Icon(widget.loopA != null && c.loop == null ? Icons.start : Icons.repeat),
+          selectedIcon: Icon(c.loop != null ? Icons.repeat_on : Icons.start),
+          onPressed: widget.onLoop,
+        ),
+        if (c.loop != null) _trainer(context),
+        if (_hasHands)
+          _ChoiceMenu<String>(
+            key: const Key('hands'),
+            tooltip: 'Hands to play',
+            value: _handsValue,
+            values: [...roles, '*'],
+            name: _handsName,
+            onSelected: _setHands,
+          ),
+        if (_isPiece)
+          _ChoiceMenu<Mode>(
+            key: const Key('modeMenu'),
+            tooltip: 'How the music moves',
+            value: c.mode,
+            values: Mode.values,
+            name: (m) => _modeNames[m]!,
+            onSelected: c.setMode,
+          ),
+        const SizedBox(width: 4),
+        TempoChip(c: c),
+        if (_isEar) IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
+        MenuAnchor(
+          menuChildren: [
+            MenuItemButton(
+              leadingIcon: const Icon(Icons.av_timer),
+              onPressed: () => showMetronomeDialog(context),
+              child: const Text('Metronome'),
+            ),
+            if (c.request case PieceRequest(:final pieceId))
+              MenuItemButton(
+                leadingIcon: const Icon(Icons.info_outline),
+                onPressed: () => _scoreInfo(context, pieceId),
+                child: const Text('About this score'),
+              ),
+            MenuItemButton(
+              leadingIcon: const Icon(Icons.settings),
+              onPressed: widget.onSettings,
+              child: const Text('Settings'),
+            ),
+          ],
+          builder: (context, menu, _) => IconButton(
+            tooltip: 'More',
+            icon: const Icon(Icons.more_vert),
+            onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A one-of-several choice shown as its current value, opening a menu of the others.
+class _ChoiceMenu<T> extends StatelessWidget {
+  const _ChoiceMenu({
+    super.key,
+    required this.tooltip,
+    required this.value,
+    required this.values,
+    required this.name,
+    required this.onSelected,
+  });
+  final String tooltip;
+  final T value;
+  final List<T> values;
+  final String Function(T) name;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => MenuAnchor(
+    menuChildren: [
+      for (final v in values)
+        MenuItemButton(
+          leadingIcon: Icon(v == value ? Icons.check : null),
+          onPressed: () => onSelected(v),
+          child: Text(name(v)),
+        ),
+    ],
+    builder: (context, menu, _) => Tooltip(
+      message: tooltip,
+      child: TextButton(
+        style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.only(left: 8)),
+        onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [Text(name(value)), const Icon(Icons.arrow_drop_down)]),
+      ),
+    ),
+  );
 }
 
 /// What is left of the toolbar while playing on a small screen: a way back
@@ -600,14 +767,7 @@ class _IssueStrip extends StatelessWidget {
           children: [
             const Icon(Icons.info_outline, size: 16),
             const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                shown.map((i) => i.reason).join('  '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
+            Expanded(child: Text(shown.map((i) => i.reason).join('  '), style: Theme.of(context).textTheme.bodySmall)),
           ],
         ),
       ),
