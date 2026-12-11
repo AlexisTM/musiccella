@@ -8,6 +8,7 @@ import '../data/db.dart';
 import '../data/library_repository.dart';
 import '../session/play_request.dart';
 import '../state/providers.dart';
+import '../views/fast_scroller.dart';
 import 'player_screen.dart';
 import 'score_info_sheet.dart';
 import 'track_mapping_screen.dart';
@@ -279,6 +280,17 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
+/// What the piece list is ordered by.
+enum PieceOrder {
+  title('Title', Icons.sort_by_alpha),
+  composer('Composer', Icons.person_outline),
+  complexity('Complexity', Icons.signal_cellular_alt);
+
+  const PieceOrder(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
 /// The scores of one category, easiest first, with a search on title and composer.
 class PieceListScreen extends ConsumerStatefulWidget {
   const PieceListScreen({super.key, required this.category, this.search = false});
@@ -293,6 +305,25 @@ class PieceListScreen extends ConsumerStatefulWidget {
 
 class _PieceListScreenState extends ConsumerState<PieceListScreen> {
   var _query = '';
+  final _scroll = ScrollController();
+
+  // Kept for the app's lifetime so every category opens in the order last picked.
+  static var _order = PieceOrder.complexity;
+  static var _ascending = true;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(PieceOrder order) {
+    setState(() {
+      _ascending = order == _order ? !_ascending : true;
+      _order = order;
+    });
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
 
   static final _foldMap = {
     for (final (from, to) in const [
@@ -331,11 +362,88 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
     return out.toString();
   }
 
+  static final _titleKey = Expando<String>();
+  static final _composerKey = Expando<String>();
+  static final _leading = RegExp(r'^[^a-z0-9]+');
+
+  // Folded, with leading quotes and brackets dropped so "(The) Ash Grove" files under A.
+  static String _sortKey(String s) => _fold(s).replaceFirst(_leading, '');
+
+  static String _titleOf(Piece p) => _titleKey[p] ??= _sortKey(p.title);
+  static String _composerOf(Piece p) => _composerKey[p] ??= _sortKey(p.composer);
+
+  static String _letter(String key) {
+    if (key.isEmpty) return '–';
+    final c = key.codeUnitAt(0);
+    return c >= 0x61 && c <= 0x7A ? String.fromCharCode(c - 0x20) : '#';
+  }
+
+  static String _sectionOf(Piece p, PieceOrder order) => switch (order) {
+    PieceOrder.title => _letter(_titleOf(p)),
+    PieceOrder.composer => _letter(_composerOf(p)),
+    PieceOrder.complexity => p.complexity == null ? '–' : '${p.complexity!.floor().clamp(0, 10)}',
+  };
+
+  static int _compare(Piece a, Piece b, PieceOrder order, bool ascending) {
+    int byTitle() => _titleOf(a).compareTo(_titleOf(b));
+    switch (order) {
+      case PieceOrder.title:
+        final c = byTitle();
+        return ascending ? c : -c;
+      case PieceOrder.composer:
+        // Scores without a composer stay at the end either way.
+        final ea = _composerOf(a).isEmpty, eb = _composerOf(b).isEmpty;
+        if (ea != eb) return ea ? 1 : -1;
+        final c = _composerOf(a).compareTo(_composerOf(b));
+        return c != 0 ? (ascending ? c : -c) : byTitle();
+      case PieceOrder.complexity:
+        if ((a.complexity == null) != (b.complexity == null)) return a.complexity == null ? 1 : -1;
+        final c = (a.complexity ?? 0).compareTo(b.complexity ?? 0);
+        return c != 0 ? (ascending ? c : -c) : byTitle();
+    }
+  }
+
+  static List<ScrollSection> _sections(List<Piece> list, PieceOrder order) {
+    final out = <ScrollSection>[];
+    for (var i = 0; i < list.length; i++) {
+      final label = _sectionOf(list[i], order);
+      if (out.isEmpty || out.last.label != label) out.add(ScrollSection(label, i));
+    }
+    return out;
+  }
+
+  static Widget _gap(Widget tile) => Padding(padding: const EdgeInsets.only(bottom: 8), child: tile);
+
   static bool _matches(Piece p, List<String> words) {
     if (words.isEmpty) return true;
     final hay = _folded[p] ??= _fold('${p.title} ${p.composer}');
     return words.every(hay.contains);
   }
+
+  Widget _sortButton() => PopupMenuButton<PieceOrder>(
+    key: const Key('librarySort'),
+    tooltip: 'Order by ${_order.label.toLowerCase()}, ${_ascending ? 'ascending' : 'descending'}',
+    icon: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [Icon(_order.icon), Icon(_ascending ? Icons.arrow_upward : Icons.arrow_downward, size: 16)],
+    ),
+    onSelected: _pick,
+    itemBuilder: (_) => [
+      for (final o in PieceOrder.values)
+        PopupMenuItem(
+          key: ValueKey('sort-${o.name}'),
+          value: o,
+          child: Row(
+            children: [
+              Icon(o.icon),
+              const SizedBox(width: 12),
+              Expanded(child: Text(o.label)),
+              if (o == _order) Icon(_ascending ? Icons.arrow_upward : Icons.arrow_downward, size: 18),
+            ],
+          ),
+        ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -350,10 +458,7 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
         data: (all) {
           final words = _fold(_query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
           final list = all.where((p) => category.contains(p) && _matches(p, words)).toList()
-            ..sort((a, b) {
-              final c = (a.complexity ?? 99).compareTo(b.complexity ?? 99);
-              return c != 0 ? c : a.title.compareTo(b.title);
-            });
+            ..sort((a, b) => _compare(a, b, _order, _ascending));
           return Column(
             children: [
               Padding(
@@ -363,6 +468,7 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
                   autofocus: widget.search,
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.search, color: category.colour),
+                    suffixIcon: _sortButton(),
                     hintText: 'Search title or composer',
                     filled: true,
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide.none),
@@ -374,11 +480,18 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
               Expanded(
                 child: list.isEmpty
                     ? Center(child: Text('Nothing here yet', style: theme.textTheme.bodyLarge))
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    : FastScroller(
+                        controller: _scroll,
+                        sections: _sections(list, _order),
                         itemCount: list.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 8),
-                        itemBuilder: (context, i) => _PieceTile(piece: list[i], autofocus: !widget.search && i == 0),
+                        child: ListView.builder(
+                          controller: _scroll,
+                          padding: const EdgeInsets.fromLTRB(16, 0, FastScroller.gutter + 4, 16),
+                          itemCount: list.length,
+                          prototypeItem: _gap(_PieceTile(piece: list.first)),
+                          itemBuilder: (context, i) =>
+                              _gap(_PieceTile(piece: list[i], autofocus: !widget.search && i == 0)),
+                        ),
                       ),
               ),
             ],
@@ -494,14 +607,19 @@ class _PieceTile extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        if (piece.bpm != null) pill('♩ = ${piece.bpm!.round()}', scheme.primary, icon: Icons.speed),
-                        if (difficulty != null) pill(difficultyName(difficulty), accent),
-                        if (style != null) pill(style.title, style.colour),
-                      ],
+                    // One line of pills, clipped, so every tile has the same height and the list can scrub exactly.
+                    UnconstrainedBox(
+                      alignment: Alignment.centerLeft,
+                      constrainedAxis: Axis.vertical,
+                      clipBehavior: Clip.hardEdge,
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          if (piece.bpm != null) pill('♩ = ${piece.bpm!.round()}', scheme.primary, icon: Icons.speed),
+                          if (difficulty != null) pill(difficultyName(difficulty), accent),
+                          if (style != null) pill(style.title, style.colour),
+                        ],
+                      ),
                     ),
                   ],
                 ),

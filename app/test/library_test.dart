@@ -204,5 +204,91 @@ void main() {
         reason: 'every score in the list has its information button',
       );
     });
+
+    testWidgets('the list orders by title, composer or complexity and scrubs by section', (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final storage = Directory.systemTemp.createTempSync('library_order_test');
+      addTearDown(() => storage.deleteSync(recursive: true));
+      late List<Piece> rows;
+      await tester.runAsync(() async {
+        await LibraryRepository(db, storage).seedBuiltIns();
+        rows = await db.select(db.pieces).get();
+      });
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            storageDirProvider.overrideWithValue(storage),
+            piecesProvider.overrideWith((ref) => Stream.value(rows)),
+          ],
+          child: const MaterialApp(home: PieceListScreen(category: LibraryCategory.all)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final byId = {for (final r in rows) r.id: r};
+
+      List<Piece> shown() {
+        final cards = find.byWidgetPredicate(
+          (w) => w is Card && w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('piece-'),
+        );
+        final els = cards.evaluate().toList()
+          ..sort(
+            (a, b) =>
+                tester.getTopLeft(find.byWidget(a.widget)).dy.compareTo(tester.getTopLeft(find.byWidget(b.widget)).dy),
+          );
+        return [for (final e in els) byId[(e.widget.key! as ValueKey<String>).value.substring('piece-'.length)]!];
+      }
+
+      Future<void> order(String name) async {
+        await tester.tap(find.byKey(const Key('librarySort')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(ValueKey('sort-$name')));
+        await tester.pumpAndSettle();
+      }
+
+      String first(String s) => s.toLowerCase().replaceFirst(RegExp(r'^[^a-z0-9]+'), '');
+
+      final easiest = shown();
+      expect([for (final p in easiest) p.complexity!], orderedEquals([...easiest.map((p) => p.complexity!)]..sort()));
+
+      await order('title');
+      final az = [for (final p in shown()) first(p.title)];
+      expect(az.first.compareTo(az.last), lessThanOrEqualTo(0), reason: 'titles A to Z');
+      expect(az.first.compareTo('b'), lessThan(0), reason: 'the list starts at the top of the alphabet');
+
+      await order('title');
+      final za = [for (final p in shown()) first(p.title)];
+      expect(za.first.compareTo(za.last), greaterThanOrEqualTo(0), reason: 'tapping the same order flips it');
+
+      await order('composer');
+      final composers = [for (final p in shown()) first(p.composer)];
+      expect(composers, orderedEquals([...composers]..sort()), reason: 'composers A to Z');
+
+      // Scrubbing halfway shows the bubble and only letters some title starts with.
+      await order('title');
+      final scroller = find.byKey(const Key('fastScroller'));
+      final box = tester.getRect(scroller);
+      final drag = await tester.startGesture(box.center.translate(0, -box.height / 2 + 14));
+      await drag.moveTo(box.center);
+      await tester.pump();
+      expect(find.byKey(const Key('fastScrollerBubble')), findsOneWidget);
+      final present = {for (final r in rows) first(r.title)}.map((t) => t.isEmpty ? '–' : t[0]).map((c) {
+        final u = c.codeUnitAt(0);
+        return u >= 0x61 && u <= 0x7A ? c.toUpperCase() : '#';
+      }).toSet();
+      for (final c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')) {
+        if (!present.contains(c)) expect(find.text(c), findsNothing, reason: 'no title starts with $c');
+      }
+      final top = shown().first;
+      expect(first(top.title).compareTo(az.first), greaterThan(0), reason: 'the list jumped into the middle');
+      await drag.up();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.byKey(const Key('fastScrollerBubble')), findsNothing, reason: 'labels fade once idle');
+    });
   });
 }
