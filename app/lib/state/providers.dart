@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart';
 
@@ -26,10 +27,10 @@ final progressRepoProvider = Provider((ref) => ProgressRepository(ref.watch(data
 
 final coursesProvider = FutureProvider<List<Course>>((ref) => CurriculumLoader().courses());
 
-/// A course by id; the first listed course when [id] is null.
+/// A course by id; the first listed course when [id] is null or unknown.
 final courseByIdProvider = FutureProvider.family<Course, String?>((ref, id) async {
   final all = await ref.watch(coursesProvider.future);
-  return id == null ? all.first : all.firstWhere((c) => c.id == id);
+  return id == null ? all.first : all.firstWhere((c) => c.id == id, orElse: () => all.first);
 });
 
 /// The course a new learner starts with.
@@ -44,7 +45,7 @@ final libraryIndexProvider = FutureProvider<Map<String, LibraryEntry>>(
 final piecesProvider = StreamProvider<List<Piece>>((ref) async* {
   final repo = ref.watch(libraryRepoProvider);
   await repo.seedBuiltIns();
-  unawaited(repo.measureImports());
+  unawaited(repo.measureImports().catchError((Object e) => debugPrint('measureImports failed: $e')));
   yield* repo.watchPieces();
 });
 
