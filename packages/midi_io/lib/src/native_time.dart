@@ -61,9 +61,15 @@ class MachTimebase {
 /// System.nanoTime (CLOCK_MONOTONIC) on Android and Linux, mach_absolute_time
 /// in nanoseconds on Apple platforms. Master clock micros are those nanos / 1000.
 class MonotonicClock implements MasterClock {
-  MonotonicClock() : _source = _nativeSource();
+  MonotonicClock() : _source = _native ?? _stopwatchSource();
 
   final int Function() _source;
+
+  /// False when the native clock lookup failed and [nanos] is process-local,
+  /// so platform send timestamps must not be derived from it.
+  static bool get isNative => _native != null;
+
+  static final int Function()? _native = _nativeSource();
 
   int nanos() => _source();
 
@@ -78,7 +84,7 @@ class MonotonicClock implements MasterClock {
 
   static Pointer<_Timespec>? _timespec;
 
-  static int Function() _nativeSource() {
+  static int Function()? _nativeSource() {
     try {
       if (Platform.isIOS || Platform.isMacOS) {
         final timebase = MachTimebase.query();
@@ -97,9 +103,13 @@ class MonotonicClock implements MasterClock {
         };
       }
     } on Object {
-      // Fall through to the process-local clock.
+      return null;
     }
-    // Platforms where MidiTiming never converts platform time.
+    return null;
+  }
+
+  // Platforms where MidiTiming never converts platform time.
+  static int Function() _stopwatchSource() {
     final watch = Stopwatch()..start();
     return () => watch.elapsedMicroseconds * 1000;
   }
