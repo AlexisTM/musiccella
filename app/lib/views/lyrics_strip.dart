@@ -69,11 +69,9 @@ class LyricsStrip extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text.rich(
-                span(lines[i], current: true),
-                style: theme.textTheme.titleMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text.rich(span(lines[i], current: true), style: theme.textTheme.titleMedium, maxLines: 1),
               ),
               if (i + 1 < lines.length)
                 Text.rich(
