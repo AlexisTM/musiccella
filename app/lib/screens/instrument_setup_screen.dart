@@ -4,6 +4,7 @@ import 'package:audio_io/audio_io.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:midi_io/midi_io.dart';
@@ -197,7 +198,12 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
             ),
             subtitle: const Text('Notes outside your range are still shown; the app plays them for you.'),
           ),
-          if (midi.connection != null) _MidiCalibration(connection: midi.connection!, onDone: _saveRange),
+          if (midi.connection != null)
+            _MidiCalibration(
+              key: ValueKey(midi.connection!.device.id),
+              connection: midi.connection!,
+              onDone: _saveRange,
+            ),
           if (midi.connection == null && _input == 'mic') _MicCalibration(onDone: _saveRange),
           if (midi.connection == null && _input != 'mic')
             _SizePicker(onDone: (n) => _saveRange(KeyboardSizes.rangeFor(n))),
@@ -244,7 +250,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
 }
 
 class _MidiCalibration extends StatefulWidget {
-  const _MidiCalibration({required this.connection, required this.onDone});
+  const _MidiCalibration({super.key, required this.connection, required this.onDone});
   final MidiConnection connection;
   final ValueChanged<PitchRange> onDone;
 
@@ -371,6 +377,11 @@ class _MicCalibrationState extends ConsumerState<_MicCalibration> {
                     _cal.confirm();
                     widget.onDone(_cal.result!);
                     _sub?.cancel();
+                    _sub = null;
+                    if (_mic != null) {
+                      _mic = null;
+                      unawaited(_mics.close());
+                    }
                     setState(() {});
                   },
                   child: const Text('Looks right'),
@@ -380,6 +391,11 @@ class _MicCalibrationState extends ConsumerState<_MicCalibration> {
                     _cal.skipCheck();
                     widget.onDone(_cal.result!);
                     _sub?.cancel();
+                    _sub = null;
+                    if (_mic != null) {
+                      _mic = null;
+                      unawaited(_mics.close());
+                    }
                     setState(() {});
                   },
                   child: const Text('Skip'),
@@ -566,6 +582,7 @@ class _SoundSources extends ConsumerWidget {
       final dir = Directory(p.join(ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
       final source = await SoundSourceImporter.import(await file.readAsBytes(), file.name, dir);
       final db = ref.read(databaseProvider);
+      await ref.read(audioServiceProvider).reloadSound(source);
       await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
       await db
           .into(db.soundSources)
@@ -579,7 +596,6 @@ class _SoundSources extends ConsumerWidget {
               importedAt: DateTime.now(),
             ),
           );
-      await ref.read(audioServiceProvider).reloadSound(source);
     } on Object catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not use ${file.name}: $e')));
@@ -600,8 +616,29 @@ class _SoundSources extends ConsumerWidget {
               title: const Text('Built-in piano'),
               trailing: rows.any((r) => r.selected) ? null : const Icon(Icons.check),
               onTap: () async {
+                try {
+                  final file = File(p.join(ref.read(storageDirProvider).path, 'sounds', 'piano.sf3'));
+                  if (!file.existsSync()) {
+                    final data = await rootBundle.load(bundledSoundAsset);
+                    await file.parent.create(recursive: true);
+                    await file.writeAsBytes(
+                      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+                      flush: true,
+                    );
+                  }
+                  await ref
+                      .read(audioServiceProvider)
+                      .reloadSound(
+                        SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path),
+                      );
+                } on Object catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text('Could not use Built-in piano: $e')));
+                  }
+                  return;
+                }
                 await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
-                ref.invalidate(audioServiceProvider);
               },
             ),
             for (final r in rows)

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,9 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
       ? KeyLightProfileDraft.fromProfile(widget.existing!)
       : KeyLightProfileDraft.forDevice(widget.deviceName);
   bool _saving = false;
+  KeyLightDriver? _testDriver;
+  Timer? _testEnd;
+  late final ProviderContainer _container;
 
   static const _issueText = {
     KeyLightDraftIssue.labelEmpty: 'Give the profile a name.',
@@ -38,7 +42,8 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
   Future<void> _test() async {
     final c = ref.read(midiProvider).connection;
     if (c == null || !_draft.isValid) return;
-    final driver = KeyLightDriver(c, _draft.build());
+    _endTest();
+    final driver = _testDriver = KeyLightDriver(c, _draft.build());
     final clock = ref.read(clockHubProvider);
     final now = clock.now();
     for (var i = 0; i < 8; i++) {
@@ -46,6 +51,33 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
       driver.lightOn(60 + [0, 2, 4, 5, 7, 9, 11, 12][i], 'rh', at);
       driver.lightOff(60 + [0, 2, 4, 5, 7, 9, 11, 12][i], at + const Duration(milliseconds: 140));
     }
+    _testEnd = Timer(const Duration(milliseconds: 1500), _endTest);
+  }
+
+  /// Disposing the test driver turns local control back on, so the live driver gets it off again.
+  void _endTest() {
+    _testEnd?.cancel();
+    _testEnd = null;
+    final driver = _testDriver;
+    _testDriver = null;
+    if (driver == null) return;
+    driver.dispose();
+    final live = _container.read(midiProvider).lights;
+    if (live != null && live.connection == driver.connection && live.profile.requiresLocalControlOff) {
+      driver.connection.setLocalControl(false);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _container = ProviderScope.containerOf(context, listen: false);
+  }
+
+  @override
+  void dispose() {
+    _endTest();
+    super.dispose();
   }
 
   Future<void> _save() async {
@@ -69,6 +101,8 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
       });
       await midi.reloadLights();
       if (mounted) Navigator.of(context).pop();
+    } on Object catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not save: $e')));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
