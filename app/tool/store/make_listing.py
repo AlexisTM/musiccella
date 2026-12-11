@@ -8,7 +8,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(next(p / 'tool' for p in Path(__file__).resolve().parents if (p / 'tool/store_kit.py').is_file())))
+_KIT = next((p / 'tool' for p in Path(__file__).resolve().parents if (p / 'tool/store_kit.py').is_file()), None)
+if _KIT is None:
+    sys.exit('make_listing.py needs tool/store_kit.py in a parent directory (it lives in the enclosing flauk checkout).')
+sys.path.insert(0, str(_KIT))
 import store_kit as kit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
