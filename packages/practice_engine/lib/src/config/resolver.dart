@@ -41,27 +41,25 @@ abstract final class ConfigResolver {
     var touch = switch (c.touch) {
       TouchMode.on => true,
       TouchMode.off => false,
-      TouchMode.auto => caps.midiIn == null && !mic,
+      TouchMode.auto => !midiIn && !mic,
     };
     if (!caps.touchAvailable) {
       add(ConfigRule.touchUnavailable, ConfigSwitch.touch, IssueKind.block, 'This device has no touch screen.');
       touch = false;
     } else if (caps.keyWidthMm < minTouchKeyWidthMm) {
       touchDisplayOnly = true;
-      if (touch) {
-        add(
-          ConfigRule.touchSmallKeys,
-          ConfigSwitch.touch,
-          IssueKind.fix,
-          'Keys are narrower than 6 mm, so the visualizer is display only.',
-        );
-        touch = false;
-      }
+      add(
+        ConfigRule.touchSmallKeys,
+        ConfigSwitch.touch,
+        IssueKind.block,
+        'Keys are narrower than 6 mm, so the visualizer is display only.',
+      );
+      touch = false;
     }
 
-    if (!caps.midiOutAvailable) {
-      add(ConfigRule.midiOutUnavailable, ConfigSwitch.sound, IssueKind.block, 'No MIDI output device is connected.');
-      if (sound == SoundOutput.midiOut) sound = SoundOutput.speakerSynth;
+    if (!caps.midiOutAvailable && sound == SoundOutput.midiOut) {
+      add(ConfigRule.midiOutUnavailable, ConfigSwitch.sound, IssueKind.fix, 'No MIDI output device is connected.');
+      sound = SoundOutput.speakerSynth;
     }
 
     if (!caps.visualizerHasLanes) {
