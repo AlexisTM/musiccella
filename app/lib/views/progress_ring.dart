@@ -20,10 +20,16 @@ class ProgressRing extends StatelessWidget {
         curve: Curves.easeOutCubic,
         builder: (context, v, _) => CustomPaint(
           painter: _RingPainter(v, colour, colour.withValues(alpha: 0.18), size * 0.11),
-          child: Center(
-            child: Text(
-              '${(v * 100).round()}%',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: colour),
+          child: Padding(
+            padding: EdgeInsets.all(size * 0.16),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '${v >= 1 ? 100 : math.min((v * 100).round(), 99)}%',
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: colour),
+                ),
+              ),
             ),
           ),
         ),
