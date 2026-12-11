@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:isolate';
+import 'dart:typed_data';
 
 import 'package:audio_io/audio_io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
+import 'package:score_model/score_model.dart' show PitchRange;
 
 import '../state/note_system.dart';
 import '../state/providers.dart';
@@ -29,11 +32,21 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
   final mics = ref.read(micServiceProvider);
   if (!ref.read(deviceInfoProvider).microphone) throw const TunerMicException(MicProblem.missing);
   if (!await mics.available()) throw const TunerMicException(MicProblem.denied);
-  final profile = await ref.read(activeInstrumentProvider.future);
+  final profile = await ref.watch(activeInstrumentProvider.future);
   var tuning = await ref.read(instrumentTuningProvider.future);
   if (!ref.mounted) return;
-  ref.listen(instrumentTuningProvider, (_, next) => tuning = next.value ?? tuning);
-  final learn = ref.read(instrumentTuningProvider.notifier);
+  final strike = _StrikeBest();
+  SendPort? toWorker;
+  ref.listen(instrumentTuningProvider, (_, next) {
+    final t = next.value;
+    if (t == null) return;
+    // Start over, or another instrument: the strike held belongs to what came before.
+    if (t.profile.id != profile.id || t.notesLearned < tuning.notesLearned) strike.take();
+    tuning = t;
+    toWorker?.send(_targets(t));
+  });
+  // Commits also run on dispose, when ref can no longer read.
+  final container = ref.container;
   final mic = await mics.open();
   if (mic == null) {
     if (!ref.mounted) return;
@@ -49,33 +62,85 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
   if (!mics.shared) {
     mic.setInstrument(profile.range, polyphonic: false, stretchCentsPerOctave: profile.stretchCentsPerOctave);
   }
-  final tuner = Tuner(
-    sampleRate: ref.read(audioServiceProvider).engine?.sampleRate ?? 48000,
-    range: profile.range,
-    target: (p) => tuning.targetHz(p),
-    priorB: (p) => tuning.expectedB(p),
-  );
-  final strike = _StrikeBest();
   void commit() {
     final best = strike.take();
-    if (best != null) unawaited(learn.record(best.$1, best.$2.b, best.$2.sigmaB));
+    if (best == null) return;
+    // On an instrument switch the notifier is already loading the new profile by the next event.
+    unawaited(
+      Future(() async {
+        if ((await container.read(instrumentTuningProvider.future)).profile.id != profile.id) return;
+        // Read the notifier now: a rebuild replaces it, and the old one no longer learns.
+        await container.read(instrumentTuningProvider.notifier).record(best.$1, best.$2.b, best.$2.sigmaB);
+      }),
+    );
   }
 
+  final replies = ReceivePort();
+  Isolate? worker;
   ref.onDispose(() {
+    // The worker builds its tuner on the first block, so killing it before the handshake leaks nothing.
+    final port = toWorker;
+    port == null ? worker?.kill() : port.send(null);
+    replies.close();
     commit();
-    tuner.dispose();
   });
+  worker = await Isolate.spawn(_tunerWorker, (
+    replies.sendPort,
+    ref.read(audioServiceProvider).engine?.sampleRate ?? 48000,
+    profile.range,
+  ));
+  if (!ref.mounted) {
+    worker.kill();
+    return;
+  }
+  final inbox = StreamIterator<Object?>(replies);
+  if (!await inbox.moveNext()) return;
+  final port = toWorker = inbox.current! as SendPort;
+  port.send(_targets(tuning));
+  final blocks = mic.blocks.listen((b) => port.send(TransferableTypedData.fromList([b.samples])));
+  ref.onDispose(() => unawaited(blocks.cancel()));
   yield null;
-  TunerReading? last;
-  await for (final block in mic.blocks) {
-    // A block already queued when the screen closed must not reach the disposed tuner.
-    if (!ref.mounted) break;
-    final r = tuner.process(block.samples);
+  while (await inbox.moveNext()) {
+    final r = inbox.current as TunerReading?;
     if (strike.ends(r)) commit();
     strike.offer(r);
-    if (!identical(r, last)) yield last = r;
+    yield r;
   }
 }, retry: (_, _) => null);
+
+/// Target first partial and expected stiffness of every MIDI pitch.
+(Float64List, Float64List) _targets(InstrumentTuning t) => (
+  Float64List.fromList([for (var p = 0; p < 128; p++) t.targetHz(p)]),
+  Float64List.fromList([for (var p = 0; p < 128; p++) t.expectedB(p)]),
+);
+
+/// Runs the tuner off the UI isolate. Takes targets, mic blocks, and null to
+/// stop; sends its port first, then each new reading.
+void _tunerWorker((SendPort, int, PitchRange) args) {
+  final (out, sampleRate, range) = args;
+  late (Float64List, Float64List) targets;
+  Tuner? tuner;
+  TunerReading? last;
+  final inbox = ReceivePort();
+  out.send(inbox.sendPort);
+  inbox.listen((m) {
+    switch (m) {
+      case final (Float64List, Float64List) t:
+        targets = t;
+      case final TransferableTypedData samples:
+        final r = (tuner ??= Tuner(
+          sampleRate: sampleRate,
+          range: range,
+          target: (p) => targets.$1[p.clamp(0, 127)],
+          priorB: (p) => targets.$2[p.clamp(0, 127)],
+        )).process(samples.materialize().asFloat32List());
+        if (!identical(r, last)) out.send(last = r);
+      case null:
+        tuner?.dispose();
+        inbox.close();
+    }
+  });
+}
 
 /// The best stiffness measured during one strike. A strike ends when the note
 /// stops or changes, or when the fit starts over (a new strike, a pin turning).
@@ -112,7 +177,6 @@ class TunerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final readings = ref.watch(tunerReadingsProvider);
     final transposition = ref.watch(activeInstrumentProvider).value?.transposition ?? 0;
     final tuning = ref.watch(instrumentTuningProvider).value;
     final stiff = tuning?.profile.stiffStrings ?? false;
@@ -140,16 +204,21 @@ class TunerScreen extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: readings.when(
-          loading: () => const _Message(icon: Icons.mic, text: 'Starting the microphone', busy: true),
-          error: (e, _) => _Message(icon: Icons.mic_off, text: _problemText(e)),
-          data: (r) => _Readout(
-            reading: r,
-            transposition: transposition,
-            learned: stiff ? tuning!.notesLearned : null,
-            instrument: tuning?.profile.name.toLowerCase() ?? '',
-            system: ref.watchNoteSystem(),
-          ),
+        // Readings arrive every few milliseconds; only the readout rebuilds for them.
+        child: Consumer(
+          builder: (context, ref, _) => ref
+              .watch(tunerReadingsProvider)
+              .when(
+                loading: () => const _Message(icon: Icons.mic, text: 'Starting the microphone', busy: true),
+                error: (e, _) => _Message(icon: Icons.mic_off, text: _problemText(e)),
+                data: (r) => _Readout(
+                  reading: r,
+                  transposition: transposition,
+                  learned: stiff ? tuning!.notesLearned : null,
+                  instrument: tuning?.profile.name.toLowerCase() ?? '',
+                  system: ref.watchNoteSystem(),
+                ),
+              ),
         ),
       ),
     );
