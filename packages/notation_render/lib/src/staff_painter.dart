@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:score_model/score_model.dart';
 
 import 'engraving.dart';
+import 'layout_types.dart';
 import 'smufl.dart';
 import 'staff_layout.dart';
 
@@ -135,6 +136,50 @@ abstract final class _Words {
       ..addText(text);
     final p = b.build()..layout(const ui.ParagraphConstraints(width: double.infinity));
     return _cache[key] = p;
+  }
+}
+
+/// Per lyric list: next syllable on the same staff, and a running max of the
+/// tick each syllable's drawing reaches, to skip the ones left of the view.
+final class _LyricIndex {
+  _LyricIndex(List<PlacedLyric> lyrics)
+    : next = Int32List(lyrics.length)..fillRange(0, lyrics.length, -1),
+      reach = Float64List(lyrics.length) {
+    final last = <int, int>{};
+    for (var i = lyrics.length - 1; i >= 0; i--) {
+      final l = lyrics[i];
+      next[i] = last[l.staff] ?? -1;
+      last[l.staff] = i;
+      if (l.dx.abs() > maxDx) maxDx = l.dx.abs();
+    }
+    var m = double.negativeInfinity;
+    for (var i = 0; i < lyrics.length; i++) {
+      final n = next[i];
+      final t = (n < 0 ? lyrics[i].tick : lyrics[n].tick).toDouble();
+      if (t > m) m = t;
+      reach[i] = m;
+    }
+  }
+
+  static final _byList = Expando<_LyricIndex>();
+
+  static _LyricIndex of(List<PlacedLyric> lyrics) => _byList[lyrics] ??= _LyricIndex(lyrics);
+
+  final Int32List next;
+  final Float64List reach;
+  double maxDx = 0;
+
+  int firstReaching(double tick) {
+    var lo = 0, hi = reach.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (reach[mid] < tick) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo;
   }
 }
 
@@ -290,11 +335,14 @@ class StaffPainter extends CustomPainter {
     final lyrics = layout.engraving.lyrics;
     final now = position.value;
     final fontSize = (sp * 1.45).clamp(10.0, 26.0);
-    for (var i = 0; i < lyrics.length; i++) {
+    final index = _LyricIndex.of(lyrics);
+    final tLo = (-sp * 8 - originX - index.maxDx * sp) / pxPerTick;
+    for (var i = index.firstReaching(tLo); i < lyrics.length; i++) {
       final l = lyrics[i];
       final x = originX + l.tick * pxPerTick + l.dx * sp;
       if (x > size.width + sp * 8) break;
-      final next = lyrics.skip(i + 1).where((n) => n.staff == l.staff).firstOrNull;
+      final n = index.next[i];
+      final next = n < 0 ? null : lyrics[n];
       final nextX = next == null ? null : originX + next.tick * pxPerTick + next.dx * sp;
       if ((nextX ?? x) < -sp * 8) continue;
       final sungNow = l.tick <= now;
