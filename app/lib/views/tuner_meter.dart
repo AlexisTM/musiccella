@@ -41,7 +41,9 @@ class TunerMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final heard = cents?.clamp(-50.0, 50.0);
+    // Remount after silence so the first reading lands directly instead of gliding up from 0.
     return TweenAnimationBuilder<double>(
+      key: ValueKey(heard == null),
       tween: Tween(end: heard ?? 0),
       duration: glide,
       curve: Curves.easeOut,
