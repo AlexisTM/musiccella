@@ -724,7 +724,12 @@ class SessionController extends ChangeNotifier {
     final s = session;
     if (s == null) return;
     final hub = _ref.read(clockHubProvider);
-    final start = hub.now() + const Duration(milliseconds: 250);
+    var start = hub.now() + const Duration(milliseconds: 250);
+    final sound = _sound;
+    if (sound is RenderHorizon) {
+      final earliest = sound.earliestOnTime;
+      if (earliest > start) start = earliest;
+    }
     final score = s.presentedScore;
     final tempo = score.tempoMap;
     final from = loop == null ? 0.0 : tempo.secondsAt(loop!.start);
