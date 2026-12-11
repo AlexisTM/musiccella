@@ -63,8 +63,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final items = <PlayRequest>[];
     for (final (i, d) in plan.drills.indexed) {
       final role = _roles[d.role] ?? _roles['rh']!;
-      final score = generator.generate(d.skills, role, d.bars, d.seed);
-      final kept = generator.keptSkills(d.skills, role);
+      final (:score, placed: kept) = generator.generateDrill(d.skills, role, d.bars, d.seed);
       items.add(
         DrillRequest(
           score: score,
