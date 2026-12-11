@@ -94,11 +94,20 @@ class LoopbackCalibrator {
       e.synth.noteOffAtFrame(pitch, f + frames(noteLength));
     }
     final end = (notes.isEmpty ? clickFrames.last : notes.last.$2) + frames(const Duration(milliseconds: 700));
-    while (e.synth.presentedFrame < end) {
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+    final deadline = DateTime.now().add(
+      Duration(microseconds: ((end - e.synth.presentedFrame) * 1e6 / sr).round()) + const Duration(seconds: 3),
+    );
+    try {
+      while (e.synth.presentedFrame < end) {
+        if (DateTime.now().isAfter(deadline)) {
+          throw CalibrationException('audio output stopped advancing');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    } finally {
+      await sub.cancel();
     }
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    await sub.cancel();
 
     if (captured.isEmpty) throw CalibrationException('no audio captured');
     final first = captured.first.firstIndex;
