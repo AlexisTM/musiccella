@@ -18,6 +18,7 @@ class _DemoPageState extends State<DemoPage> {
   MicStream? _mic;
   double _level = 0;
   Timer? _ticker;
+  StreamSubscription<double>? _levelSub;
   String _status = 'starting';
 
   @override
@@ -27,12 +28,24 @@ class _DemoPageState extends State<DemoPage> {
   }
 
   Future<void> _start() async {
+    final AudioEngine e;
     try {
-      final e = await AudioEngine.start();
+      e = await AudioEngine.start();
+    } on AudioException catch (err) {
+      if (mounted) setState(() => _status = '$err');
+      return;
+    }
+    if (!mounted) {
+      unawaited(e.dispose());
+      return;
+    }
+    _engine = e;
+    try {
       await e.synth.loadSoundFontBytes(_squareFont());
+      if (!mounted) return;
       try {
         final mic = await e.openMic();
-        mic.level.listen((l) => _level = l);
+        _levelSub = mic.level.listen((l) => _level = l);
         _mic = mic;
       } on AudioException catch (err) {
         debugPrint('audio_io: no mic: $err');
@@ -47,11 +60,12 @@ class _DemoPageState extends State<DemoPage> {
         }
         setState(() {});
       });
-      setState(() {
-        _engine = e;
-        _status = 'running on ${e.backend}';
-      });
-    } on AudioException catch (err) {
+      setState(() => _status = 'running on ${e.backend}');
+    } catch (err) {
+      // dispose() already tore the engine down if the page is gone.
+      if (!mounted) return;
+      _engine = null;
+      unawaited(e.dispose());
       setState(() => _status = '$err');
     }
   }
@@ -74,6 +88,7 @@ class _DemoPageState extends State<DemoPage> {
   @override
   void dispose() {
     _ticker?.cancel();
+    _levelSub?.cancel();
     _engine?.dispose();
     super.dispose();
   }
@@ -105,9 +120,10 @@ class _DemoPageState extends State<DemoPage> {
 }
 
 Uint8List _squareFont() {
-  final pcm = Int16List(96 * 50);
+  // 183 samples at 48 kHz is about 262 Hz, so rootKey 60 plays in tune.
+  final pcm = Int16List(183 * 50);
   for (var i = 0; i < pcm.length; i++) {
-    pcm[i] = (i % 96) < 48 ? 8000 : -8000;
+    pcm[i] = (i % 183) < 92 ? 8000 : -8000;
   }
   return Sf2Writer.write(
     name: 'square',
