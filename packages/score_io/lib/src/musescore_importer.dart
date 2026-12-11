@@ -31,11 +31,14 @@ class _Marker {
 }
 
 class _Span {
-  _Span(this.staff, this.from, this.to, this.shift);
+  _Span(this.staff, this.from, this.to, this.shift, {this.end});
   final DraftStaff staff;
   final Frac from;
-  final Frac to;
+  final Frac? to;
   final int shift;
+
+  /// End as (measure, offset) when it lies in a measure not read yet.
+  final (int, Frac)? end;
 }
 
 /// What the staves of one file share: measure layout, roadmap, cross-staff
@@ -220,9 +223,10 @@ class MuseScoreImporter implements ScoreImporter {
     final map = score.child('SpannerMap');
     if (map != null) _spannerMap(ctx, map, staffOrder);
     for (final o in ctx.ottavas) {
+      final to = o.to ?? ctx.start(o.end!.$1) + o.end!.$2;
       for (final e in o.staff.elements) {
         final at = ctx.start(e.measure) + e.offset;
-        if (at >= o.from && at < o.to) {
+        if (at >= o.from && at < to) {
           for (final h in e.heads) {
             h.shift += o.shift;
           }
@@ -739,9 +743,7 @@ class _StaffReader {
         final e = end();
         if (isStart && e != null) {
           final shift = _ottavaShift(c.child('Ottava')?.txt('subtype') ?? '8va');
-          final from = ctx.start(mi) + cursor;
-          final to = ctx.start(e.$1) + e.$2;
-          ctx.ottavas.add(_Span(staff, from, to, shift));
+          ctx.ottavas.add(_Span(staff, ctx.start(mi) + cursor, null, shift, end: e));
         }
       case 'Trill':
         if (isStart) trill();

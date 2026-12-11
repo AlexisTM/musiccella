@@ -180,6 +180,7 @@ class _PartReader {
   var transposeSet = false;
   var sawPitched = false;
   var sawUnpitched = false;
+  static const _maxStaff = 15;
 
   final _openPedals = <ControlKind>[];
   final _markers = <RoadMarker>[];
@@ -192,7 +193,10 @@ class _PartReader {
 
   /// Octave lines: staff, start, end (exclusive, null to the end), semitones.
   final _ottavas = <(int, (int, Frac), (int, Frac)?, int)>[];
-  int? _measureRepeat;
+
+  /// Measure-repeat length per staff index, null for every staff.
+  final _measureRepeat = <int?, int>{};
+  int? _repeatOn(int staff) => _measureRepeat[staff] ?? _measureRepeat[null];
   int? _voltaStart;
   Set<int> _voltaPasses = {};
 
@@ -211,25 +215,19 @@ class _PartReader {
           ? null
           : inside.map((e) => (e.measure, e.offset)).reduce((a, b) => before(a, b) ? a : b);
       inside.sort((a, b) => before((a.measure, a.offset), (b.measure, b.offset)) ? -1 : 1);
-      final tied = <int, (int, Frac)>{};
+      // Written pitches per voice whose tie continues into that voice's next note.
+      final tied = <int, Set<int>>{};
       for (final e in inside) {
         // Sibelius writes the first note under the line (and its tied notes) at
         // sounding pitch, later ones as shown.
         final at = (e.measure, e.offset);
-        final sounding = !octaveDisplayed || at == first || e.heads.any((h) => tied[h.spelling.pitch] == at);
+        final cont = e.grace ? const <int>{} : tied.remove(e.voice) ?? const <int>{};
+        final sounding = !octaveDisplayed || at == first || e.heads.any((h) => cont.contains(h.spelling.pitch));
         for (final h in e.heads) {
           final written = h.spelling.pitch;
           h.shift += semis;
           if (sounding) h.spelling = h.spelling.copyWith(octave: h.spelling.octave - semis ~/ 12);
-          if (sounding && h.tieStart) {
-            var m = e.measure;
-            var off = e.offset + e.length;
-            while (off >= _nominal(m) && _nominal(m).isPositive) {
-              off = off - _nominal(m);
-              m++;
-            }
-            tied[written] = (m, off);
-          }
+          if (sounding && h.tieStart && !e.grace) tied.putIfAbsent(e.voice, () => {}).add(written);
         }
       }
     }
@@ -327,12 +325,19 @@ class _PartReader {
         case 'barline':
           _barline(mi, c);
         case 'sound':
-          _sound(mi, c, cursor, (c.intAttr('staff') ?? 1) - 1, pedals: const {}, hasMarks: const {});
+          _sound(
+            mi,
+            c,
+            cursor,
+            ((c.intAttr('staff') ?? 1) - 1).clamp(0, _maxStaff),
+            pedals: const {},
+            hasMarks: const {},
+          );
         case 'note':
           final grace = c.has('grace');
           final chord = c.has('chord');
           final dur = _dur(c.intOf('duration'));
-          final staff = max(0, (c.intOf('staff') ?? 1) - 1);
+          final staff = ((c.intOf('staff') ?? 1) - 1).clamp(0, _maxStaff);
           final voice = _voiceNumber(c.txt('voice'));
           final head = _head(c, staff);
           if (head != null && c.has('cue')) head.silent = true;
@@ -425,7 +430,7 @@ class _PartReader {
             if (!chord && !grace) cursor = cursor + length;
             continue;
           }
-          if (_measureRepeat == null) part.staff(staff).elements.add(e);
+          if (_repeatOn(staff) == null) part.staff(staff).elements.add(e);
           _decorate(e, c, notations, mi, staff);
           _lyrics(e, c);
 
@@ -474,11 +479,9 @@ class _PartReader {
           if (!chord && !grace) cursor = cursor + length;
       }
     }
-    final rep = _measureRepeat;
-    if (rep != null) {
-      for (final st in part.staves) {
-        if (mi - rep >= 0) repeatMeasureContent(st, mi - rep, mi);
-      }
+    for (var si = 0; si < part.staves.length; si++) {
+      final rep = _repeatOn(si);
+      if (rep != null && mi - rep >= 0) repeatMeasureContent(part.staves[si], mi - rep, mi);
     }
   }
 
@@ -662,16 +665,20 @@ class _PartReader {
       if (sl != null) _slash = sl.attr('type') == 'start';
       final mr = ms.child('measure-repeat');
       if (mr == null) continue;
+      final n = ms.intAttr('number');
+      final staff = n == null ? null : (n - 1).clamp(0, _maxStaff);
       if (mr.attr('type') == 'start') {
-        _measureRepeat = parseIntLoose(mr.innerText) ?? 1;
+        _measureRepeat[staff] = parseIntLoose(mr.innerText) ?? 1;
+      } else if (staff == null) {
+        _measureRepeat.clear();
       } else {
-        _measureRepeat = null;
+        _measureRepeat.remove(staff);
       }
     }
     final staves = a.intOf('staves');
-    if (staves != null && staves > 0) part.staff(staves - 1);
+    if (staves != null && staves > 0) part.staff(min(staves - 1, _maxStaff));
     for (final c in a.kids('clef')) {
-      final n = max(0, (c.intAttr('number') ?? 1) - 1);
+      final n = ((c.intAttr('number') ?? 1) - 1).clamp(0, _maxStaff);
       final sign = (c.txt('sign') ?? 'G').toUpperCase();
       final oct = c.intOf('clef-octave-change') ?? 0;
       final clef = switch (sign) {
@@ -684,7 +691,7 @@ class _PartReader {
     }
     for (final sd in a.kids('staff-details')) {
       final lines = sd.intOf('staff-lines');
-      final n = max(0, (sd.intAttr('number') ?? 1) - 1);
+      final n = ((sd.intAttr('number') ?? 1) - 1).clamp(0, _maxStaff);
       if (lines != null) part.staff(n).lines = lines;
     }
     final tr = a.child('transpose');
@@ -695,7 +702,7 @@ class _PartReader {
   }
 
   void _direction(int mi, XmlElement dir, Frac cursor, {required Frac end, required bool notesSeen}) {
-    final staff = max(0, (dir.intOf('staff') ?? 1) - 1);
+    final staff = ((dir.intOf('staff') ?? 1) - 1).clamp(0, _maxStaff);
     final off = dir.intOf('offset');
     var at = off == null ? cursor : cursor + Frac(off, divisions);
     if (at.isNegative) at = Frac.zero;

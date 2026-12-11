@@ -47,6 +47,12 @@ class RoleSplitter {
       }
       final group = order.sublist(i, j)..sort((a, b) => notes[a].pitch - notes[b].pitch);
       active.removeWhere((k) => notes[k].end <= t);
+      var held0 = t;
+      for (final k in active) {
+        if (notes[k].start < held0) held0 = notes[k].start;
+      }
+      // Nothing that ended before the oldest held note began can overlap a later flip candidate.
+      done.removeWhere((x) => notes[x].end <= held0);
       final pitches = [for (final k in group) notes[k].pitch];
       final splitPoint = (upperRef + lowerRef) / 2;
 

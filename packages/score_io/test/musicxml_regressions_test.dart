@@ -254,4 +254,13 @@ void main() {
       expect(order(dss), [0, 1, 2, 3, 4, 0, 1, 5, 6, 2, 3, 7]);
     });
   });
+
+  test('huge staff numbers are clamped instead of allocating that many staves', () {
+    final s = mx(
+      '<measure number="1">${attrs(1, extra: '<staves>1000000</staves>')}'
+      '${note('C', 4, 4, 'whole', staff: 1000000)}</measure>',
+    );
+    expect(s.parts.single.staves.length, lessThanOrEqualTo(16));
+    expect(s.parts.single.notes.single.pitch, 60);
+  });
 }

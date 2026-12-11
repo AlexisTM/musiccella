@@ -242,4 +242,14 @@ void main() {
     expect(back.tempoMap.changes.single.bpm, closeTo(90, 0.01));
     expect(back.parts.first.notes.map((n) => (n.pitch, n.start, n.duration)), [(60, 0, 480), (64, 480, 960)]);
   });
+
+  test('a note far past any real length is rejected instead of filling memory', () {
+    final bytes = smf(0, 96, [
+      track([
+        (0, [0x90, 60, 100]),
+        (1 << 27, [0x80, 60, 0]),
+      ]),
+    ]);
+    expect(() => MidiImporter().read(bytes), throwsA(isA<ImportException>()));
+  });
 }

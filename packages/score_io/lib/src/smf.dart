@@ -107,8 +107,8 @@ List<SmfEvent> _readTrack(_Reader r) {
     if (status == 0xFF) {
       final type = r.byte();
       final data = r.take(r.vlq());
-      if (type == 0x2F) break;
       out.add(SmfEvent(tick, 0xFF, 0, 0, metaType: type, data: data));
+      if (type == 0x2F) break;
     } else if (status == 0xF0 || status == 0xF7) {
       out.add(SmfEvent(tick, status, 0, 0, data: r.take(r.vlq())));
     } else if (status >= 0xF1) {

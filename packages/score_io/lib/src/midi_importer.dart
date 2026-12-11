@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:score_model/score_model.dart';
@@ -219,7 +220,14 @@ class MidiImporter implements ScoreImporter {
     for (final n in notes) {
       if (n.end > end) end = n.end;
     }
-    final measures = _measures(ppq, timeSigs, keySigs, end);
+    var reach = end;
+    for (final c in ccs) {
+      if (c.$3 > reach) reach = c.$3;
+    }
+    for (final t in tempos) {
+      if (t.at > reach) reach = t.at;
+    }
+    final measures = _measures(ppq, timeSigs, keySigs, end, reach);
     final title = (single || !noteTracks.contains(0)) ? trackNames[0] ?? '' : '';
     final perf = Score(
       meta: ScoreMeta(
@@ -248,6 +256,8 @@ class MidiImporter implements ScoreImporter {
     return below >= notes.length * 0.15 && above >= notes.length * 0.15 && hi - lo >= 19;
   }
 
+  static const _maxMeasures = 20000;
+
   static String _text(Uint8List d) => utf8.decode(d, allowMalformed: true).replaceAll('\u0000', '');
 
   static List<MeasureInfo> _measures(
@@ -255,6 +265,7 @@ class MidiImporter implements ScoreImporter {
     List<(int, TimeSignature)> sigs,
     List<(int, KeySignature)> keys,
     int end,
+    int reach,
   ) {
     final byTick = <int, TimeSignature>{};
     for (final (t, s) in sigs) {
@@ -274,6 +285,7 @@ class MidiImporter implements ScoreImporter {
     var ci = 0;
     var ki = 0;
     while (t < end || out.isEmpty) {
+      if (out.length >= _maxMeasures) throw ImportException('MIDI file is too long');
       while (ci < changes.length && changes[ci] <= t) {
         ts = byTick[changes[ci]]!;
         ci++;
@@ -298,6 +310,11 @@ class MidiImporter implements ScoreImporter {
       );
       prev = ts;
       t += len;
+    }
+    // The quantizer extends the last measure's meter out to the last pedal or tempo event.
+    final tail = math.max(1, ts.measureTicks(ppq));
+    if (reach > t && out.length + (reach - t) ~/ tail >= _maxMeasures) {
+      throw ImportException('MIDI file is too long');
     }
     return out;
   }
