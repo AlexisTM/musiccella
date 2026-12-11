@@ -65,13 +65,6 @@ final courseLessonsProvider = FutureProvider<Map<String, Lesson>>(
   (ref) => ref.watch(courseLessonsForProvider(null).future),
 );
 
-/// Lessons of every course, by id, for showing titles anywhere.
-final allLessonsProvider = FutureProvider<Map<String, Lesson>>((ref) async {
-  final courses = await ref.watch(coursesProvider.future);
-  final maps = await Future.wait([for (final c in courses) ref.watch(courseLessonsForProvider(c.id).future)]);
-  return {for (final m in maps) ...m};
-});
-
 final courseProgressForProvider = FutureProvider.family<CourseProgress, String?>((ref, id) async {
   final course = await ref.watch(courseByIdProvider(id).future);
   final lessons = await ref.watch(courseLessonsForProvider(id).future);
