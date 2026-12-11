@@ -24,11 +24,15 @@ class MetronomeController extends AsyncNotifier<MetronomeSettings> {
     );
   }
 
-  Future<void> setOn(bool on) => _save(MetronomeSettings(on: on, volume: _now.volume));
+  Future<void> setOn(bool on) async {
+    final now = await future;
+    await _save(MetronomeSettings(on: on, volume: now.volume));
+  }
 
-  Future<void> setVolume(double volume) => _save(MetronomeSettings(on: _now.on, volume: volume.clamp(0, 1)));
-
-  MetronomeSettings get _now => state.value ?? const MetronomeSettings();
+  Future<void> setVolume(double volume) async {
+    final now = await future;
+    await _save(MetronomeSettings(on: now.on, volume: volume.clamp(0, 1)));
+  }
 
   Future<void> _save(MetronomeSettings s) async {
     state = AsyncData(s);

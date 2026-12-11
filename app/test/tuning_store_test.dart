@@ -54,4 +54,21 @@ void main() {
     expect((await c.read(instrumentTuningProvider.future)).notesLearned, 0);
     expect((await _container(db, Profiles.piano()).read(instrumentTuningProvider.future)).notesLearned, 0);
   });
+
+  test('two strikes recorded at once both count', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final c = _container(db, Profiles.piano());
+    final n = c.read(instrumentTuningProvider.notifier);
+    await Future.wait([n.record(60, 4e-4, 1e-5), n.record(72, 6e-4, 1e-5)]);
+    expect((await c.read(instrumentTuningProvider.future)).notesLearned, 2);
+  });
+
+  test('a corrupt saved value starts the tuner fresh', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await db.putSetting('inharmonicity:${Profiles.piano().id}', '{not json');
+    final t = await _container(db, Profiles.piano()).read(instrumentTuningProvider.future);
+    expect(t.notesLearned, 0);
+  });
 }
