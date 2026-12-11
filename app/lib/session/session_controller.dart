@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:audio_io/audio_io.dart' show MicStream;
@@ -110,6 +111,7 @@ class SessionController extends ChangeNotifier {
   MicStream? _mic;
   DateTime? _startedAt;
   Map<int, List<NoteEvent>> _byPitch = const {};
+  var _colours = <NoteEventId, Color>{};
   int _buildGen = 0;
   bool _disposed = false;
   bool _watchedRecorded = false;
@@ -247,6 +249,7 @@ class SessionController extends ChangeNotifier {
 
   Future<Capabilities> capabilities() async {
     final midi = _ref.read(midiProvider);
+    final device = _device;
     final c = midi.connection;
     return Capabilities(
       midiIn: c == null
@@ -255,8 +258,8 @@ class SessionController extends ChangeNotifier {
               timestamped: c.capabilities.timestampedIn,
               makesOwnSound: midi.makesOwnSound,
             ),
-      micAvailable: await _ref.read(micServiceProvider).available(),
-      touchAvailable: _device.touch && !_device.tv,
+      micAvailable: await _micService.available(),
+      touchAvailable: device.touch && !device.tv,
       keyWidthMm: keyWidthMm,
       visualizerHasLanes: profile.lanes() != null,
       keyLightDriver: midi.lights != null,
@@ -269,6 +272,7 @@ class SessionController extends ChangeNotifier {
   Future<void> resolve() async {
     // The metronome is one setting for the whole app, not per piece.
     final on = (await _ref.read(metronomeProvider.future)).on;
+    if (_disposed) return;
     final sounding = {...requested.sounding}..remove(Sounding.metronome);
     final r = ConfigResolver.resolve(
       requested.copyWith(sounding: {...sounding, if (on) Sounding.metronome}),
@@ -281,116 +285,142 @@ class SessionController extends ChangeNotifier {
     mode = config.mode;
   }
 
-  Future<void> build() async {
+  /// Returns false when a newer build or dispose superseded this one, or it failed.
+  Future<bool> build() async {
     final gen = ++_buildGen;
     bool stale() => _disposed || gen != _buildGen;
-    await _teardown();
-    if (stale()) return;
-    await resolve();
-    if (stale()) return;
-    final hub = _ref.read(clockHubProvider);
-    final midi = _ref.read(midiProvider);
-    switch (config.sound) {
-      case SoundOutput.speakerSynth:
-        final (clock, sink) = await _ref.read(audioServiceProvider).speaker();
-        if (stale()) return;
-        hub.current = clock;
-        _sound = sink;
-      case SoundOutput.midiOut:
-        hub.current = _ref.read(monotonicClockProvider);
-        final c = midi.connection;
-        final latency = c == null
-            ? null
-            : await _ref.read(latencyRepoProvider).get(c.device.name, LatencyDirection.midiOut);
-        if (stale()) return;
-        _sound = c != null
-            ? MidiOutSink(c, latency: latency ?? MidiOutSink.defaultLatency, avoidChannels: c.transmitChannels)
-            : const NullSink();
-      case SoundOutput.none:
-        hub.current = _ref.read(monotonicClockProvider);
-        _sound = const NullSink();
-    }
-    final sources = <SourceId, InputCapabilities>{};
-    if (config.midiIn && midi.connection != null) {
-      final c = midi.connection!;
-      sources['midi:${c.device.id}'] = InputCapabilities.midi.copyWith(
-        timestamped: c.capabilities.timestampedIn,
-        makesOwnSound: midi.makesOwnSound,
-      );
-    }
-    if (config.touch) sources[touchSource] = InputCapabilities.touch;
-    if (config.mic) {
-      sources['mic'] = InputCapabilities.mic;
-      if (_mic == null) {
-        final m = await _micService.open();
-        if (m != null && (_mic != null || _disposed)) {
-          await _micService.close();
+    try {
+      await _teardown();
+      if (stale()) return false;
+      await resolve();
+      if (stale()) return false;
+      final hub = _ref.read(clockHubProvider);
+      final midi = _ref.read(midiProvider);
+      switch (config.sound) {
+        case SoundOutput.speakerSynth:
+          final (clock, sink) = await _ref.read(audioServiceProvider).speaker();
+          if (stale()) return false;
+          hub.current = clock;
+          _sound = sink;
+        case SoundOutput.midiOut:
+          hub.current = _ref.read(monotonicClockProvider);
+          final c = midi.connection;
+          final latency = c == null
+              ? null
+              : await _ref.read(latencyRepoProvider).get(c.device.name, LatencyDirection.midiOut);
+          if (stale()) return false;
+          _sound = c != null
+              ? MidiOutSink(c, latency: latency ?? MidiOutSink.defaultLatency, avoidChannels: c.transmitChannels)
+              : const NullSink();
+        case SoundOutput.none:
+          hub.current = _ref.read(monotonicClockProvider);
+          _sound = const NullSink();
+      }
+      if (config.mic) {
+        if (_mic == null) {
+          final m = await _micService.open();
+          if (m != null) {
+            if (_mic != null || stale()) {
+              await _micService.close();
+            } else {
+              _mic = m;
+            }
+          }
+        }
+      } else if (_mic != null) {
+        _mic = null;
+        await _micService.close();
+      }
+      if (stale()) return false;
+      final sources = <SourceId, InputCapabilities>{};
+      if (config.midiIn && midi.connection != null) {
+        final c = midi.connection!;
+        sources['midi:${c.device.id}'] = InputCapabilities.midi.copyWith(
+          timestamped: c.capabilities.timestampedIn,
+          makesOwnSound: midi.makesOwnSound,
+        );
+      }
+      if (config.touch) sources[touchSource] = InputCapabilities.touch;
+      if (config.mic) {
+        if (_mic != null) {
+          sources['mic'] = InputCapabilities.mic;
         } else {
-          _mic = m;
+          issues = [
+            ...issues,
+            const ConfigIssue(
+              target: ConfigSwitch.mic,
+              kind: IssueKind.hint,
+              reason: 'The microphone could not be opened.',
+              rule: ConfigRule.micUnavailable,
+            ),
+          ];
         }
       }
-    } else if (_mic != null) {
-      _mic = null;
-      await _micService.close();
-    }
-    if (stale()) return;
 
-    final step =
-        mode == Mode.wait && request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear
-        ? piece.step
-        : StepOptions(
-            anyPitch: piece.step.anyPitch,
-            hideNotes: false,
-            forceJudgeOrnaments: piece.step.forceJudgeOrnaments,
-            revealAfterFailures: piece.step.revealAfterFailures,
-            stars: piece.step.stars,
-            countInBars: piece.step.countInBars,
-          );
+      final step =
+          mode == Mode.wait && request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear
+          ? piece.step
+          : StepOptions(
+              anyPitch: piece.step.anyPitch,
+              hideNotes: false,
+              forceJudgeOrnaments: piece.step.forceJudgeOrnaments,
+              revealAfterFailures: piece.step.revealAfterFailures,
+              stars: piece.step.stars,
+              countInBars: piece.step.countInBars,
+            );
 
-    final s = PracticeSession(
-      score: piece.score,
-      selection: PracticeSelection(
-        partId: piece.partId,
-        played: played,
-        accompanied: {...piece.defaultAccompanied, ...piece.roles.where((r) => !played.contains(r))},
-        loop: loop,
-      ),
-      config: config,
-      clock: hub,
-      sources: sources,
-      step: step,
-      tempoScale: tempoScale,
-      range: profile.visualizer == VisualizerKind.keyboard ? profile.range : null,
-      sound: _sound,
-      lights: _lights = config.highlightPhysical == HighlightPhysical.expected && midi.lights != null
-          ? LightAdapter(midi.lights!)
-          : null,
-    );
-    session = s;
-    _indexPitches(s.presentedScore);
+      final s = PracticeSession(
+        score: piece.score,
+        selection: PracticeSelection(
+          partId: piece.partId,
+          played: played,
+          accompanied: {...piece.defaultAccompanied, ...piece.roles.where((r) => !played.contains(r))},
+          loop: loop,
+        ),
+        config: config,
+        clock: hub,
+        sources: sources,
+        step: step,
+        tempoScale: tempoScale,
+        range: profile.visualizer == VisualizerKind.keyboard ? profile.range : null,
+        sound: _sound,
+        lights: _lights = config.highlightPhysical == HighlightPhysical.expected && midi.lights != null
+            ? LightAdapter(midi.lights!)
+            : null,
+      );
+      session = s;
+      _indexPitches(s.presentedScore);
 
-    if (config.midiIn && midi.connection != null) {
-      _subs.add(midi.connection!.notes.listen(_userInput));
-      _subs.add(midi.connection!.controls.listen((c) => session?.control(c)));
-    }
-    if (config.mic) {
-      if (_mic != null) {
-        _mic!.setInstrument(
-          profile.range,
-          polyphonic: profile.polyphonic,
-          stretchCentsPerOctave: profile.stretchCentsPerOctave,
-        );
-        _subs.add(_mic!.notes.listen(_userInput));
+      if (config.midiIn && midi.connection != null) {
+        _subs.add(midi.connection!.notes.listen(_userInput));
+        _subs.add(midi.connection!.controls.listen((c) => session?.control(c)));
       }
+      if (config.mic) {
+        if (_mic != null) {
+          _mic!.setInstrument(
+            profile.range,
+            polyphonic: profile.polyphonic,
+            stretchCentsPerOctave: profile.stretchCentsPerOctave,
+          );
+          _subs.add(_mic!.notes.listen(_userInput));
+        }
+      }
+      _subs.add(s.feedback.listen(_onFeedback));
+      if (trainer != null && loop != null) s.setSpeedTrainer(trainer);
+      _colours = {};
+      noteColours.value = const {};
+      result = null;
+      _watchedRecorded = false;
+      position.value = s.positionTicks;
+      transport.value = s.state;
+      notifyListeners();
+      return true;
+    } on Object catch (e) {
+      if (stale()) return false;
+      error = '$e';
+      notifyListeners();
+      return false;
     }
-    _subs.add(s.feedback.listen(_onFeedback));
-    if (trainer != null && loop != null) s.setSpeedTrainer(trainer);
-    noteColours.value = const {};
-    result = null;
-    _watchedRecorded = false;
-    position.value = s.positionTicks;
-    transport.value = s.state;
-    notifyListeners();
   }
 
   void _indexPitches(Score score) {
@@ -401,6 +431,9 @@ class SessionController extends ChangeNotifier {
         if (played.contains(n.role)) (map[n.pitch] ??= []).add(n);
       }
     }
+    for (final l in map.values) {
+      l.sort((a, b) => a.start - b.start);
+    }
     _byPitch = map;
   }
 
@@ -410,11 +443,21 @@ class SessionController extends ChangeNotifier {
       return played.isNotEmpty ? played.first : piece.roles.firstOrNull ?? unassignedRole;
     }
     final at = position.value;
-    var best = list.first;
-    for (final n in list) {
-      if ((n.start - at).abs() < (best.start - at).abs()) best = n;
+    var lo = 0;
+    var hi = list.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (list[mid].start < at) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
     }
-    return best.role;
+    if (lo == list.length) return list.last.role;
+    if (lo == 0) return list.first.role;
+    final before = list[lo - 1];
+    final after = list[lo];
+    return at - before.start <= after.start - at ? before.role : after.role;
   }
 
   Color roleColour(RoleId id) => id == accompanimentRole ? const Color(0xFF8A8F98) : Color(profile.role(id).colour);
@@ -457,7 +500,9 @@ class SessionController extends ChangeNotifier {
           NoteVerdict(onset: OnsetVerdict.early) || NoteVerdict(onset: OnsetVerdict.late) => FeedbackColours.early,
           _ => FeedbackColours.good,
         };
-        noteColours.value = {...noteColours.value, verdict.note: c};
+        // A new view over the same map: painters compare identity, and copying is O(n) per note.
+        _colours[verdict.note] = c;
+        noteColours.value = UnmodifiableMapView(_colours);
       case WrongNote(:final pitch):
         if (pitch != null) _flash[pitch] = (FeedbackColours.wrong, DateTime.now());
       case TempoChanged(:final scale):
@@ -481,9 +526,7 @@ class SessionController extends ChangeNotifier {
     if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear && earPhase == 1) {
       earPhase = 2;
       requestedMode = Mode.wait;
-      await build();
-      if (_disposed) return;
-      start();
+      if (await build()) start();
       return;
     }
     if (_disposed) return;
@@ -492,6 +535,7 @@ class SessionController extends ChangeNotifier {
     notifyListeners();
     if (mode == Mode.listen) return;
     final progress = _ref.read(progressRepoProvider);
+    final presets = _ref.read(presetRepoProvider);
     final req = request;
     await progress.record(
       pieceId: req is PieceRequest ? req.pieceId : null,
@@ -504,13 +548,13 @@ class SessionController extends ChangeNotifier {
       result: r,
       skills: piece.skills,
     );
-    if (req is PieceRequest) await _ref.read(presetRepoProvider).saveLastUsed(req.pieceId, requested);
+    if (req is PieceRequest) await presets.saveLastUsed(req.pieceId, requested);
   }
 
   /// Lesson intro steps are watched, not graded, but still count as done.
   Future<void> markWatched() async {
     final req = request;
-    if (req is! LessonStepRequest || _watchedRecorded) return;
+    if (req is! LessonStepRequest || req.step.kind != StepKind.intro || _watchedRecorded) return;
     _watchedRecorded = true;
     await _ref
         .read(progressRepoProvider)
@@ -604,8 +648,7 @@ class SessionController extends ChangeNotifier {
   Future<void> restart() async {
     earPhase = 1;
     if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) requestedMode = Mode.listen;
-    await build();
-    start();
+    if (await build()) start();
   }
 
   void seek(Tick t) => session?.seek(t);
@@ -660,7 +703,7 @@ class SessionController extends ChangeNotifier {
       earPhase = m == Mode.listen ? 1 : 2;
     }
     if (request is PieceRequest) unawaited(_ref.read(databaseProvider).putSetting(_pieceModeKey, m.name));
-    await build();
+    if (!await build()) return;
     if (at != null) seek(at);
     if (playing || m == Mode.listen) start();
   }
@@ -693,10 +736,9 @@ class SessionController extends ChangeNotifier {
   }
 
   Future<void> _teardown() async {
-    for (final s in _subs) {
-      await s.cancel();
-    }
+    final subs = [..._subs];
     _subs.clear();
+    await Future.wait(subs.map((s) => s.cancel()));
     session?.stop();
     session = null;
     _sound.allNotesOff();
