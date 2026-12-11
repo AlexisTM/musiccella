@@ -26,11 +26,13 @@ class RangeAdaptation {
 /// Fits a part into an instrument range as a session-time transform (10.1).
 /// The given score is never changed.
 class RangeAdapter {
-  static RangeAdaptation adapt(Score s, PartId part, PitchRange range, OutOfRangePolicy policy) {
+  /// Only notes of [played] roles are fitted; null fits every role.
+  static RangeAdaptation adapt(Score s, PartId part, PitchRange range, OutOfRangePolicy policy, {Set<RoleId>? played}) {
     final p = s.part(part);
     final original = {for (final n in p.notes) n.id: n.pitch};
+    final fitted = played == null ? p.notes : p.notes.where((n) => played.contains(n.role)).toList();
     final outside = {
-      for (final n in p.notes)
+      for (final n in fitted)
         if (!range.contains(n.pitch)) n.id,
     };
     if (outside.isEmpty) {
@@ -40,7 +42,7 @@ class RangeAdapter {
       case OutOfRangePolicy.appPlays:
         return RangeAdaptation(presented: s, originalPitch: original, appPlays: outside);
       case OutOfRangePolicy.transpose:
-        final k = _fittingShift(p.notes.map((n) => n.pitch), range);
+        final k = _fittingShift(fitted.map((n) => n.pitch), range);
         if (k == null) {
           return RangeAdaptation(presented: s, originalPitch: original, appPlays: outside);
         }
@@ -54,7 +56,7 @@ class RangeAdapter {
       case OutOfRangePolicy.fold:
         final shifts = <NoteEventId, int>{};
         final stuck = <NoteEventId>{};
-        for (final n in p.notes) {
+        for (final n in fitted) {
           if (range.contains(n.pitch)) continue;
           var q = n.pitch;
           while (q < range.low) {
