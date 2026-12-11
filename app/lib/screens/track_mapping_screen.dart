@@ -37,9 +37,21 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
       final score = await repo.load(widget.pieceId);
       final parts = await repo.mapping(widget.pieceId);
       if (!mounted) return;
+      final roleIds = [for (final r in _profile.roles) r.id];
       setState(() {
         _score = score;
-        _parts = parts;
+        _parts = [
+          for (final m in parts)
+            if (m.staffRoles case final roles?)
+              m.copyWith(
+                staffRoles: [
+                  for (var s = 0; s < (score.partOrNull(m.partId)?.staves.length ?? 1); s++)
+                    s < roles.length && roleIds.contains(roles[s]) ? roles[s] : roleIds[s.clamp(0, roleIds.length - 1)],
+                ],
+              )
+            else
+              m,
+        ];
       });
     } on Object catch (e) {
       if (mounted) setState(() => _error = e);
@@ -75,6 +87,11 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
                     try {
                       await ref.read(libraryRepoProvider).saveMapping(widget.pieceId, parts);
                       if (context.mounted) Navigator.of(context).pop();
+                    } on Object catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(SnackBar(content: Text('Could not save the tracks: $e')));
+                      }
                     } finally {
                       if (mounted) setState(() => _saving = false);
                     }
@@ -149,13 +166,10 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
                     Text('Staff ${s + 1}'),
                     const SizedBox(width: 16),
                     DropdownButton<String>(
-                      value: m.staffRoles![s.clamp(0, m.staffRoles!.length - 1)],
+                      value: m.staffRoles![s],
                       items: [for (final r in _profile.roles) DropdownMenuItem(value: r.id, child: Text(r.label))],
                       onChanged: (v) => setState(() {
                         final roles = [...m.staffRoles!];
-                        while (roles.length < staves) {
-                          roles.add(roleIds.last);
-                        }
                         roles[s] = v!;
                         _parts![i] = m.copyWith(staffRoles: roles);
                       }),

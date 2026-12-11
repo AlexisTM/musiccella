@@ -131,7 +131,13 @@ class LibraryScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) {
-          int count(LibraryCategory c) => list.where(c.contains).length;
+          final counts = <LibraryCategory, int>{};
+          for (final p in list) {
+            for (final c in LibraryCategory.values) {
+              if (c.contains(p)) counts[c] = (counts[c] ?? 0) + 1;
+            }
+          }
+          int count(LibraryCategory c) => counts[c] ?? 0;
           final hasImports = count(LibraryCategory.imports) > 0;
           Widget grid(List<LibraryCategory> cats, {bool first = false}) => LayoutBuilder(
             builder: (context, box) {
@@ -288,31 +294,47 @@ class PieceListScreen extends ConsumerStatefulWidget {
 class _PieceListScreenState extends ConsumerState<PieceListScreen> {
   var _query = '';
 
-  static String _fold(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp('[àáâãäåāăą]'), 'a')
-      .replaceAll(RegExp('[èéêëēėęě]'), 'e')
-      .replaceAll(RegExp('[ìíîïīį]'), 'i')
-      .replaceAll(RegExp('[òóôõöøōő]'), 'o')
-      .replaceAll(RegExp('[ùúûüūůűų]'), 'u')
-      .replaceAll(RegExp('[ýÿ]'), 'y')
-      .replaceAll(RegExp('[çćč]'), 'c')
-      .replaceAll(RegExp('[ďđ]'), 'd')
-      .replaceAll('ğ', 'g')
-      .replaceAll(RegExp('[ľĺł]'), 'l')
-      .replaceAll(RegExp('[ñńň]'), 'n')
-      .replaceAll(RegExp('[řŕ]'), 'r')
-      .replaceAll(RegExp('[śšş]'), 's')
-      .replaceAll(RegExp('[ťţ]'), 't')
-      .replaceAll(RegExp('[źżž]'), 'z')
-      .replaceAll('ß', 'ss')
-      .replaceAll('æ', 'ae')
-      .replaceAll('œ', 'oe');
+  static final _foldMap = {
+    for (final (from, to) in const [
+      ('àáâãäåāăą', 'a'),
+      ('èéêëēėęě', 'e'),
+      ('ìíîïīįı', 'i'),
+      ('òóôõöøōő', 'o'),
+      ('ùúûüūůűų', 'u'),
+      ('ýÿ', 'y'),
+      ('çćč', 'c'),
+      ('ďđ', 'd'),
+      ('ğ', 'g'),
+      ('ľĺł', 'l'),
+      ('ñńň', 'n'),
+      ('řŕ', 'r'),
+      ('śšşș', 's'),
+      ('ťţț', 't'),
+      ('źżž', 'z'),
+      ('ß', 'ss'),
+      ('æ', 'ae'),
+      ('œ', 'oe'),
+    ])
+      for (final c in from.runes) c: to,
+  };
 
-  bool _matches(Piece p) {
-    if (_query.isEmpty) return true;
-    final hay = _fold('${p.title} ${p.composer}');
-    return _fold(_query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).every(hay.contains);
+  // Folded "title composer" per piece object, so typing does not refold the whole library.
+  static final _folded = Expando<String>();
+
+  static String _fold(String s) {
+    final out = StringBuffer();
+    for (final c in s.toLowerCase().runes) {
+      if (c >= 0x300 && c <= 0x36F) continue;
+      final to = _foldMap[c];
+      to == null ? out.writeCharCode(c) : out.write(to);
+    }
+    return out.toString();
+  }
+
+  static bool _matches(Piece p, List<String> words) {
+    if (words.isEmpty) return true;
+    final hay = _folded[p] ??= _fold('${p.title} ${p.composer}');
+    return words.every(hay.contains);
   }
 
   @override
@@ -326,7 +348,8 @@ class _PieceListScreenState extends ConsumerState<PieceListScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (all) {
-          final list = all.where((p) => category.contains(p) && _matches(p)).toList()
+          final words = _fold(_query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+          final list = all.where((p) => category.contains(p) && _matches(p, words)).toList()
             ..sort((a, b) {
               final c = (a.complexity ?? 99).compareTo(b.complexity ?? 99);
               return c != 0 ? c : a.title.compareTo(b.title);

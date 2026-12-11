@@ -23,7 +23,7 @@ class SyncScreen extends ConsumerStatefulWidget {
 class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProviderStateMixin {
   static const period = Duration(milliseconds: 1000);
   AudioEngine? _engine;
-  late final Ticker _ticker = createTicker(_tick);
+  Ticker? _ticker;
   final _phase = ValueNotifier<double>(0);
   Timestamp? _origin;
   int _scheduled = 0;
@@ -52,7 +52,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
       _engine = engine;
       _origin = engine.clock.now() + const Duration(milliseconds: 500);
       _scheduled = 0;
-      _ticker.start();
+      _ticker = createTicker(_tick)..start();
       setState(() {});
     } on Object catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Audio did not start: $e')));
@@ -81,7 +81,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
 
   @override
   void dispose() {
-    _ticker.dispose();
+    _ticker?.dispose();
     final repo = _repo;
     final key = _deviceKey;
     if (repo != null && key != null) {
