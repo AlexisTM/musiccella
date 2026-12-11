@@ -7,8 +7,10 @@ class BMeasurement {
   const BMeasurement(this.b, this.sigmaLog10, this.at);
 
   /// From a fit's coefficient and its one standard deviation.
-  factory BMeasurement.fromFit(double b, double sigmaB, DateTime at) =>
-      BMeasurement(b, math.max(sigmaB / (b * math.ln10), 0.005), at);
+  factory BMeasurement.fromFit(double b, double sigmaB, DateTime at) {
+    if (!(b > 0 && b.isFinite)) throw ArgumentError.value(b, 'b', 'must be positive');
+    return BMeasurement(b, math.max(sigmaB / (b * math.ln10), 0.005), at);
+  }
 
   final double b;
 
@@ -30,8 +32,11 @@ class BMeasurement {
 
   Map<String, Object?> toJson() => {'b': b, 'sigma': sigmaLog10, 'at': at.toIso8601String()};
 
-  factory BMeasurement.fromJson(Map<String, Object?> j) =>
-      BMeasurement((j['b'] as num).toDouble(), (j['sigma'] as num).toDouble(), DateTime.parse(j['at'] as String));
+  factory BMeasurement.fromJson(Map<String, Object?> j) {
+    final b = (j['b'] as num).toDouble();
+    if (!(b > 0 && b.isFinite)) throw FormatException('b must be positive', b);
+    return BMeasurement(b, (j['sigma'] as num).toDouble(), DateTime.parse(j['at'] as String));
+  }
 }
 
 /// Inharmonicity across the instrument: a typical curve, pulled towards the
@@ -103,7 +108,9 @@ class InharmonicityModel {
   InharmonicityModel withMeasuredJson(Map<String, Object?> j) => InharmonicityModel(
     typical: typical,
     measured: {
-      for (final e in j.entries) int.parse(e.key): BMeasurement.fromJson((e.value! as Map).cast<String, Object?>()),
+      for (final e in j.entries)
+        if ((e.value as Map?)?['b'] case final num b when b > 0 && b.isFinite)
+          int.parse(e.key): BMeasurement.fromJson((e.value! as Map).cast<String, Object?>()),
     },
     typicalSigma: typicalSigma,
     reachSemitones: reachSemitones,
@@ -118,7 +125,8 @@ class InharmonicityModel {
 /// inharmonicity of both notes is known. Each request is weighted by how
 /// audible its partials are, so the bass leans on 6:3 octaves and the treble
 /// on 2:1. A light curvature penalty keeps the curve smooth, and A4's first
-/// partial is held at the reference. One linear least squares solve.
+/// partial is held at the reference. One linear least squares solve, over
+/// the whole keyboard and [range] so every key and A4 get a real target.
 class TuningCurve {
   TuningCurve._(this.range, this.a4, this._x, this._b);
 
@@ -128,6 +136,7 @@ class TuningCurve {
     double a4 = 440,
     double smoothness = 0.05,
   }) {
+    range = PitchRange(math.min(range.low, 21), math.max(range.high, 108));
     final lo = range.low, n = range.high - range.low + 1;
     final bs = [for (var i = 0; i < n; i++) b(lo + i)];
     final m = List.generate(n, (_) => List<double>.filled(n, 0));
@@ -168,7 +177,7 @@ class TuningCurve {
       m[i][i] += 1e-9;
       r[i] += 1e-9 * et(i);
     }
-    final anchor = (69 - lo).clamp(0, n - 1);
+    final anchor = 69 - lo;
     const pin = 1e6;
     m[anchor][anchor] += pin;
     r[anchor] += pin * (et(anchor) - 0.5 * _log2(1 + bs[anchor]));
