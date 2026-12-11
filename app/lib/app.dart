@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'platform/device_info.dart';
 import 'screens/home_screen.dart';
 import 'state/providers.dart';
 import 'theme.dart';
@@ -31,11 +30,6 @@ class PianoApp extends ConsumerWidget {
         darkTheme: buildTheme(Brightness.dark, tv: device.tv),
         themeMode: device.tv ? ThemeMode.dark : ThemeMode.system,
         home: const HomeScreen(),
-        builder: (context, child) {
-          final ff = device.formFactor(MediaQuery.sizeOf(context));
-          // Focus starts somewhere visible on TV, where nothing is tapped.
-          return FocusTraversalGroup(policy: ff == FormFactor.tv ? ReadingOrderTraversalPolicy() : null, child: child!);
-        },
       ),
     );
   }
