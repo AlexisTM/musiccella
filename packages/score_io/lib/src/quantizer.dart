@@ -68,11 +68,14 @@ class _Grid {
     final mi = measures.length;
     measures.add(m);
     final ts = m.time;
-    final wl = ts.isCompound
-        ? ts.beatTicks(ppq)
-        : ts.beatType <= 4
-        ? ppq
-        : ppq * 4 ~/ ts.beatType;
+    final wl = math.max(
+      1,
+      ts.isCompound
+          ? ts.beatTicks(ppq)
+          : ts.beatType <= 4
+          ? ppq
+          : ppq * 4 ~/ ts.beatType,
+    );
     var w = m.start;
     while (w < m.end) {
       final len = math.min(wl, m.end - w);
@@ -87,7 +90,7 @@ class _Grid {
     }
     while (measures.last.end <= tick) {
       final last = measures.last;
-      _add(_Measure(last.end, last.time.measureTicks(ppq), last.time, null, false));
+      _add(_Measure(last.end, math.max(1, last.time.measureTicks(ppq)), last.time, null, false));
     }
   }
 
@@ -158,8 +161,8 @@ class Quantizer {
     grid.ensure(maxEnd + ppq * 8);
 
     final givenKeys = perf.measures.any((m) => m.key != null);
-    final key0 = givenKeys
-        ? perf.measures.firstWhere((m) => m.key != null).key!
+    final key0 = givenKeys && perf.measures.first.key != null
+        ? perf.measures.first.key!
         : options.estimateKey
         ? estimateKey(perf.parts.where((p) => p.midiChannel != 9).expand((p) => p.notes))
         : KeySignature.cMajor;
@@ -349,7 +352,7 @@ class Quantizer {
       for (final c in part.controls) {
         if (c.down == (down[c.kind] ?? false)) continue;
         down[c.kind] = c.down;
-        final at = (c.at / step).round() * step.round();
+        final at = ((c.at / step).round() * step).round();
         final mi = grid.measureAt(at);
         dp
             .staff(staffCount - 1)

@@ -279,6 +279,7 @@ class MidiImporter implements ScoreImporter {
         ci++;
       }
       var len = ts.measureTicks(ppq);
+      if (len <= 0) len = 1;
       if (ci < changes.length && changes[ci] < t + len) len = changes[ci] - t;
       KeySignature? key;
       while (ki < keyTicks.length && keyTicks[ki] < t + len) {
