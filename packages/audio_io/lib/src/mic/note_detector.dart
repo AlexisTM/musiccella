@@ -35,6 +35,7 @@ class SalienceSettings {
     this.maxHz = 5000,
     this.cycles = 66.7,
     this.tail = 0.5,
+    this.tailMs = 0,
   });
 
   /// Samples between analysis frames at 48 kHz; scaled to the actual rate.
@@ -57,11 +58,15 @@ class SalienceSettings {
   /// the newest samples most, so a strike counts fully within the latency budget.
   final double tail;
 
+  /// The fall as a time in ms, the same for every window, instead of [tail]
+  /// when above 0; a window shorter than twice this stays Hann.
+  final double tailMs;
+
   static const standard = SalienceSettings();
 
-  /// Windows weighted to their newest tenth, so a strike counts fully within
-  /// any of the [MicResponse] budgets: better chords in all three.
-  static const recent = SalienceSettings(tail: 0.1);
+  /// Windows falling over their newest 10 ms, so a strike counts fully within
+  /// any of the [MicResponse] budgets: better precision and chords in all three.
+  static const recent = SalienceSettings(tailMs: 10);
 
   @override
   bool operator ==(Object other) =>
@@ -71,10 +76,11 @@ class SalienceSettings {
       other.harmonics == harmonics &&
       other.maxHz == maxHz &&
       other.cycles == cycles &&
-      other.tail == tail;
+      other.tail == tail &&
+      other.tailMs == tailMs;
 
   @override
-  int get hashCode => Object.hash(hop, resolutions, harmonics, maxHz, cycles, tail);
+  int get hashCode => Object.hash(hop, resolutions, harmonics, maxHz, cycles, tail, tailMs);
 }
 
 /// A note (or unpitched strike) found in the mic signal.
@@ -298,6 +304,7 @@ class NoteDetector {
       maxHz: analysis.maxHz,
       cycles: analysis.cycles,
       tail: analysis.tail,
+      tailMs: analysis.tailMs,
     );
     // The verification frame is placed for the 170 ms window; a longer one only serves the late look.
     _mainWindow = _salience.windowOf(math.min(2, _salience.resolutions - 1));

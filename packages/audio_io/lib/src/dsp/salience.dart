@@ -66,6 +66,7 @@ class SalienceDetector implements Finalizable {
     int harmonics = 20,
     double cycles = 66.7,
     double tail = 0.5,
+    double tailMs = 0,
     int rivalReach = 19,
   }) : range = range,
        lowPitch = (range.low - rivalReach).clamp(0, 127),
@@ -83,6 +84,7 @@ class SalienceDetector implements Finalizable {
       harmonics,
       cycles,
       tail,
+      tailMs,
     );
     if (_handle == nullptr) throw StateError('salience detector allocation failed');
     _finalizer.attach(this, _handle, detach: this);
@@ -154,6 +156,13 @@ class SalienceDetector implements Finalizable {
   int windowOf(int r) {
     _check();
     return aiSalResWindow(_handle, r);
+  }
+
+  /// Samples from the peak of window [r] to its newest sample: half of a
+  /// Hann window, the fall of an asymmetric one.
+  int delayOf(int r) {
+    _check();
+    return aiSalResDelay(_handle, r);
   }
 
   /// Sample index just past the last sample of [frame]; windows end there.

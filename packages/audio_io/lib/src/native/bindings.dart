@@ -156,9 +156,9 @@ external int aiFontPreset(
   int cap,
 );
 
-@Native<Pointer<Void> Function(Int32, Int32, Int32, Int32, Float, Float, Float, Float, Int32, Int32, Float, Float)>(
-  symbol: 'ai_sal_create',
-)
+@Native<
+  Pointer<Void> Function(Int32, Int32, Int32, Int32, Float, Float, Float, Float, Int32, Int32, Float, Float, Float)
+>(symbol: 'ai_sal_create')
 external Pointer<Void> aiSalCreate(
   int sampleRate,
   int hop,
@@ -172,10 +172,14 @@ external Pointer<Void> aiSalCreate(
   int harmonics,
   double cycles,
   double tail,
+  double tailMs,
 );
 
 @Native<Int32 Function(Pointer<Void>, Int32)>(symbol: 'ai_sal_res_window', isLeaf: true)
 external int aiSalResWindow(Pointer<Void> h, int r);
+
+@Native<Int32 Function(Pointer<Void>, Int32)>(symbol: 'ai_sal_res_delay', isLeaf: true)
+external int aiSalResDelay(Pointer<Void> h, int r);
 
 @Native<Void Function(Pointer<Void>)>(symbol: 'ai_sal_destroy')
 external void aiSalDestroy(Pointer<Void> h);

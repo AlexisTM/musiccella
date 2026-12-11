@@ -79,6 +79,17 @@ class BenchCounts {
     return 310;
   }
 
+  /// Latency under which the share [q] of hits came out, read inside its bin.
+  double latencyQuantileMs(double q) {
+    final total = latencyBins.fold(0, (a, b) => a + b);
+    var seen = 0;
+    for (var i = 0; i < latencyBins.length && total > 0; i++) {
+      if (seen + latencyBins[i] >= q * total) return 10.0 * (i + (q * total - seen) / latencyBins[i]);
+      seen += latencyBins[i];
+    }
+    return 0;
+  }
+
   double get realtime => cpuSeconds == 0 ? 0 : audioSeconds / cpuSeconds;
   double get meanErrorMs => hits == 0 ? 0 : 1000 * absError / hits;
 
@@ -154,7 +165,7 @@ final NoteDetectorTuning benchTuning = () {
 }();
 
 /// Analysis settings from MIC_SAL over the standard ones, e.g.
-/// `tail=0.1,cycles=40,hop=256,harm=30,maxHz=8000,res=2`.
+/// `tail=0.1,tailMs=20,cycles=40,hop=256,harm=30,maxHz=8000,res=2`.
 final SalienceSettings benchAnalysis = () {
   final tokens = (Platform.environment['MIC_SAL'] ?? 'standard').split(',');
   final d =
@@ -171,6 +182,7 @@ final SalienceSettings benchAnalysis = () {
     maxHz: v['maxHz'] ?? d.maxHz,
     cycles: v['cycles'] ?? d.cycles,
     tail: v['tail'] ?? d.tail,
+    tailMs: v['tailMs'] ?? d.tailMs,
   );
 }();
 

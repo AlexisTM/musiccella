@@ -150,14 +150,12 @@ static float* hann(int n, float* scale) {
   return w;
 }
 
-/* Low-delay window: a sin^2 rise over the first (1 - tail) of it and a fall
-   over the last tail, so the newest samples weigh most. tail 0.5 is Hann. */
-static float* rise_fall(int n, double tail, float* scale) {
-  if (tail >= 0.5) return hann(n, scale);
+/* Low-delay window: a sin^2 rise and a fall over the last m samples, so the
+   newest samples weigh most. m of half the window is Hann. */
+static float* rise_fall(int n, int m, float* scale) {
+  if (m >= n / 2) return hann(n, scale);
   float* w = (float*)malloc(sizeof(float) * (size_t)n);
   if (w == NULL) return NULL;
-  int m = (int)(tail * n);
-  if (m < 2) m = 2;
   int up = n - m;
   double sum = 0;
   for (int i = 0; i < n; i++) {
@@ -239,6 +237,9 @@ typedef struct ai_sal {
   int bins[SAL_RES];
   rfft* plan[SAL_RES];
   float* win[SAL_RES];
+  int fall[SAL_RES];
+  float* kern[SAL_RES];
+  int span[SAL_RES];
   float scale[SAL_RES];
   float* buf;
   int buflen;
@@ -277,6 +278,39 @@ static double inharmonicity_model(double pitch) {
 
 static double partial_hz(double f0, int n, double b) { return n * f0 * sqrt((1.0 + b * n * n) / (1.0 + b)); }
 
+#define KERN_BINS 8
+#define KERN_STEP 16
+
+/* Magnitude response of a window by distance in bins, peak 1: what a partial
+   leaks into its neighbours. */
+static float* window_kernel(const float* w, int n) {
+  int count = KERN_BINS * KERN_STEP + 1;
+  float* out = (float*)malloc(sizeof(float) * (size_t)count);
+  if (out == NULL) return NULL;
+  int stride = n / 512;
+  double sum = 0;
+  for (int i = 0; i < n; i += stride) sum += w[i];
+  for (int j = 0; j < count; j++) {
+    double a = 2.0 * AI_PI * j / KERN_STEP / n, re = 0, im = 0;
+    for (int i = 0; i < n; i += stride) {
+      re += w[i] * cos(a * i);
+      im += w[i] * sin(a * i);
+    }
+    out[j] = (float)(sqrt(re * re + im * im) / sum);
+  }
+  return out;
+}
+
+static float hann_kernel(double d);
+
+static float sal_kernel(const ai_sal* s, int r, double d) {
+  if (s->kern[r] == NULL) return hann_kernel(d);
+  double x = fabs(d) * KERN_STEP;
+  int j = (int)x;
+  if (j >= KERN_BINS * KERN_STEP) return 0;
+  return (float)(s->kern[r][j] + (x - j) * (s->kern[r][j + 1] - s->kern[r][j]));
+}
+
 static int sal_res_for(const ai_sal* s, double f) {
   double need = s->cycles * s->sr / f;
   for (int r = 0; r < s->nres; r++)
@@ -290,6 +324,7 @@ AI_API void ai_sal_destroy(void* h) {
   for (int r = 0; r < s->nres; r++) {
     rfft_free(s->plan[r]);
     free(s->win[r]);
+    free(s->kern[r]);
     free(s->mags[r]);
     free(s->work[r]);
     free(s->tpl[r]);
@@ -307,7 +342,7 @@ AI_API void ai_sal_destroy(void* h) {
 
 AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, int32_t high_pitch,
                            float stretch_cents, float inharmonicity, float fmin, float fmax, int32_t resolutions,
-                           int32_t harmonics, float cycles, float tail) {
+                           int32_t harmonics, float cycles, float tail, float tail_ms) {
   if (sample_rate <= 0 || hop <= 0 || high_pitch < low_pitch) return NULL;
   ai_sal* s = (ai_sal*)calloc(1, sizeof(ai_sal));
   if (s == NULL) return NULL;
@@ -328,7 +363,19 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
     s->len[r] = base << r;
     s->bins[r] = s->len[r] / 2 + 1;
     s->plan[r] = rfft_new(s->len[r]);
-    s->win[r] = rise_fall(s->len[r], tail, &s->scale[r]);
+    int fall = tail_ms > 0 ? (int)lround(tail_ms * 1e-3 * sample_rate) : (int)((double)tail * s->len[r]);
+    s->fall[r] = fall < 2 ? 2 : (fall > s->len[r] / 2 ? s->len[r] / 2 : fall);
+    s->win[r] = rise_fall(s->len[r], s->fall[r], &s->scale[r]);
+    s->span[r] = 2;
+    if (s->win[r] && s->fall[r] < s->len[r] / 2) {
+      s->kern[r] = window_kernel(s->win[r], s->len[r]);
+      if (s->kern[r] == NULL) {
+        ai_sal_destroy(s);
+        return NULL;
+      }
+      for (int j = 2 * KERN_STEP; j <= 6 * KERN_STEP; j++)
+        if (s->kern[r][j] >= 0.05f) s->span[r] = (j + KERN_STEP - 1) / KERN_STEP;
+    }
     s->mags[r] = (float*)calloc((size_t)SAL_HIST * (size_t)s->bins[r], sizeof(float));
     s->work[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
     s->tpl[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
@@ -591,6 +638,12 @@ AI_API int32_t ai_sal_res_window(void* h, int32_t r) {
   return s->len[r];
 }
 
+AI_API int32_t ai_sal_res_delay(void* h, int32_t r) {
+  ai_sal* s = (ai_sal*)h;
+  if (s == NULL || r < 0 || r >= s->nres) return 0;
+  return s->fall[r];
+}
+
 static int sal_has(const ai_sal* s, int64_t frame) {
   return frame >= 0 && frame < s->frames && frame >= s->frames - SAL_HIST;
 }
@@ -702,8 +755,6 @@ AI_API int32_t ai_sal_rival(void* h, int32_t rival, int32_t divisor, const int32
   return 1;
 }
 
-static float hann_kernel(double d);
-
 static int peak_bin(const float* mag, int lo, int hi) {
   int best = lo;
   for (int k = lo + 1; k <= hi; k++)
@@ -795,10 +846,10 @@ AI_API int32_t ai_sal_estimate(void* h, int32_t low, int32_t high, int32_t max_v
       float a = amp[c] < smooth ? amp[c] : smooth;
       for (int r = 0; r < s->nres; r++) {
         double centre = freq[c] * s->len[r] / s->sr;
-        int k0 = (int)floor(centre) - 2, k1 = (int)ceil(centre) + 2;
+        int k0 = (int)floor(centre) - s->span[r], k1 = (int)ceil(centre) + s->span[r];
         for (int k = k0; k <= k1; k++) {
           if (k < 0 || k >= s->bins[r]) continue;
-          float v = s->resid[r][k] - a * hann_kernel(k - centre);
+          float v = s->resid[r][k] - a * sal_kernel(s, r, k - centre);
           s->resid[r][k] = v > 0 ? v : 0;
         }
       }
@@ -831,10 +882,10 @@ AI_API void ai_sal_template(void* h, int32_t pitch, float* out) {
     float amp = 1.0f / (float)n;
     for (int r = 0; r < s->nres; r++) {
       double c = fn * s->len[r] / s->sr;
-      int k0 = (int)floor(c) - 2, k1 = (int)ceil(c) + 2;
+      int k0 = (int)floor(c) - s->span[r], k1 = (int)ceil(c) + s->span[r];
       for (int k = k0; k <= k1; k++) {
         if (k < 0 || k >= s->bins[r]) continue;
-        float v = amp * hann_kernel(k - c);
+        float v = amp * sal_kernel(s, r, k - c);
         if (v > s->tpl[r][k]) s->tpl[r][k] = v;
       }
     }

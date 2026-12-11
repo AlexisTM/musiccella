@@ -85,4 +85,42 @@ void main() {
     expect(t[61 - s.lowPitch], lessThan(0.5 * self));
     expect(t[48 - s.lowPitch], greaterThan(0.3 * self));
   });
+
+  test('a short absolute tail hears a tone within two hops of its start', () {
+    const start = 24000;
+    final x = mix(1.0, [(sine(440, 0.5, amplitude: 0.3), start)]);
+    final s = SalienceDetector(tailMs: 10);
+    final hann = SalienceDetector();
+    addTearDown(s.dispose);
+    addTearDown(hann.dispose);
+    for (var r = 0; r < s.resolutions; r++) {
+      expect(s.delayOf(r), 480);
+      expect(hann.delayOf(r), hann.windowOf(r) ~/ 2);
+    }
+    final frame = s.frameEndingAfter(start + s.delayOf(2) + 2 * s.hop);
+    s.push(Float32List.sublistView(x, 0, s.frameEnd(frame)));
+    hann.push(Float32List.sublistView(x, 0, s.frameEnd(frame)));
+    final scores = s.scores(frame);
+    var top = 0;
+    for (var i = 1; i < scores.length; i++) {
+      if (scores[i] > scores[top]) top = i;
+    }
+    expect(top + s.lowPitch, 69);
+    expect(scores[top], greaterThan(5 * hann.scores(frame)[top]));
+  });
+
+  test('symmetric and asymmetric windows agree on a chord once they are full', () {
+    final x = mix(1.5, [
+      for (final p in [57, 64]) (pianoTone(p, 1.2, amplitude: 0.3), onset),
+    ]);
+    for (final tailMs in [0.0, 10.0, 30.0]) {
+      final s = SalienceDetector(tailMs: tailMs);
+      addTearDown(s.dispose);
+      final after = s.frameEndingAfter(onset + s.window + s.hop);
+      s.push(Float32List.sublistView(x, 0, s.frameEnd(after)));
+      s.rise(after: after, before: onset ~/ s.hop - 1);
+      final top = s.estimate(maxVoices: 2).pitches.map((e) => e.$1).toSet();
+      expect(top, {57, 64}, reason: 'tail $tailMs ms');
+    }
+  });
 }

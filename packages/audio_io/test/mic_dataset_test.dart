@@ -94,7 +94,7 @@ String _table(Map<String, BenchCounts> results, Map<String, BenchCounts>? base) 
 
   final b = StringBuffer()
     ..writeln(
-      '${'set | category'.padRight(30)} files  notes  recall    prec      F1  noOnset noVerify  wrongs falseAcc  caught  err ms  lat ms  p95 ms    xRT',
+      '${'set | category'.padRight(30)} files  notes  recall    prec      F1  noOnset noVerify  wrongs falseAcc  caught  err ms  lat ms  med ms  p90 ms  p95 ms    xRT',
     );
   final keys = results.keys.toList()..sort();
   final totals = <String, BenchCounts>{};
@@ -116,7 +116,7 @@ String _table(Map<String, BenchCounts> results, Map<String, BenchCounts>? base) 
       ' ${pct(c.f1)}${delta(c.f1, was?.f1)}'
       ' ${pct(c.notes == 0 ? 0 : c.noOnset / c.notes)} ${pct(c.notes == 0 ? 0 : c.notVerified / c.notes)}'
       ' ${pct(c.wrongRate)}${delta(c.wrongRate, was?.wrongRate)}'
-      ' ${pct(c.falseAccept)}${delta(c.falseAccept, was?.falseAccept)} ${pct(c.caught)} ${c.meanErrorMs.toStringAsFixed(1).padLeft(7)} ${c.meanLatencyMs.toStringAsFixed(0).padLeft(7)} ${c.p95LatencyMs.toStringAsFixed(0).padLeft(7)} ${c.realtime.toStringAsFixed(0).padLeft(6)}',
+      ' ${pct(c.falseAccept)}${delta(c.falseAccept, was?.falseAccept)} ${pct(c.caught)} ${c.meanErrorMs.toStringAsFixed(1).padLeft(7)} ${c.meanLatencyMs.toStringAsFixed(0).padLeft(7)} ${c.latencyQuantileMs(0.5).toStringAsFixed(0).padLeft(7)} ${c.latencyQuantileMs(0.9).toStringAsFixed(0).padLeft(7)} ${c.p95LatencyMs.toStringAsFixed(0).padLeft(7)} ${c.realtime.toStringAsFixed(0).padLeft(6)}',
     );
   }
   return b.toString();

@@ -40,7 +40,7 @@ Per category and per set (`| ALL`):
 | falseAcc | second pass, where each note is replaced by a near miss (+1, -1, +12, -12 in turn) that is expected instead: share of those wrong notes accepted |
 | caught | second pass: share of those wrong notes the player is told are wrong |
 | err ms | mean onset time error of the hits |
-| lat ms, p95 ms | delay from each hit's labelled strike to the end of the 10 ms block it came out of: what the player waits for a verdict, mic latency of the device excluded |
+| lat ms, med ms, p90 ms, p95 ms | delay from each hit's labelled strike to the end of the 10 ms block it came out of (mean, median, 90% and 95% of hits): what the player waits for a verdict, mic latency of the device excluded |
 | xRT | how many times faster than real time the detector ran (one isolate per core, so compare runs, not devices) |
 | unjudged | (scenarios) outputs marked `ambiguous` over the app's own sound |
 
@@ -54,7 +54,7 @@ Run from `packages/audio_io`.
   - `MIC_BENCH_OUT=path.json` report (default `build/mic_bench/latest.json`); `MIC_BENCH_BASE=old.json` prints deltas against it. Compare only reports made with the same `MAPS_LIMIT` and filter.
   - `MIC_RESPONSE=fast|medium|slow` runs a `MicResponse` preset (latency budget and analysis); without it the plain `NoteDetectorTuning` and `SalienceSettings.standard` run.
   - `MIC_TUNE='neighbour=1.1,weakOnsetDb=3'` overrides `NoteDetectorTuning` fields over the preset, without recompiling (durations in ms: `expectedLeadMs`, `minRepeatMs`, `maxLatencyMs`).
-  - `MIC_SAL='tail=0.1,cycles=40,hop=256,harm=30,maxHz=8000,res=2'` overrides `SalienceSettings` (window fall share, periods per window, hop at 48 kHz, partials per comb, highest partial, FFT sizes).
+  - `MIC_SAL='tail=0.1,tailMs=10,cycles=40,hop=256,harm=30,maxHz=8000,res=2'` overrides `SalienceSettings` (window fall as a share or, when above 0, as a time in ms for every window, periods per window, hop at 48 kHz, partials per comb, highest partial, FFT sizes).
   - `MIC_BENCH_LOG=1` prints every miss, extra, wrong output and accepted near miss with its time; filter with `MAPS_ONLY` and a small `MAPS_LIMIT`.
   - `MAPS_APP=1` mixes a looped app accompaniment and metronome into every recording through the simulated phone speaker (bass cut at 300 Hz, 3 ms flight, three early reflections) and passes the clean render as the reference, as `MicStream` does.
 - Timing: chords only at `MAPS_LIMIT=10` take about 1 minute; everything at `MAPS_LIMIT=10` about 10 minutes on 16 cores.
@@ -90,9 +90,24 @@ Chord recall against the budget, recent windows, room / close: 100 ms 46.8 / 39.
 
 A guess equal to an expected pitch is no longer a wrong verdict: close-mic repeats wrongs 25.3 to 14.7, with pedal 16.0 to 6.7, staccato 20 to 0.
 
+### Window fall as a time
+
+`tailMs` gives every window the same fall instead of a tenth of its length (4.6, 9.3 and 18.6 ms at 44.1 kHz). All categories, precision / recall, room then close:
+
+| Mode | tail 0.1 | 10 ms | 20 ms | 30 ms |
+|---|---|---|---|---|
+| fast | 86.0 / 36.4, 84.2 / 46.5 | 86.6 / 37.0, 85.0 / 47.2 | 86.6 / 36.8, 85.0 / 47.3 | 86.1 / 36.0, 84.6 / 46.8 |
+| medium | 79.9 / 37.0, 77.0 / 44.5 | 80.4 / 37.4, 77.4 / 44.8 | | |
+| slow | 78.5 / 38.4, 71.5 / 48.1 | 78.9 / 38.7, 71.5 / 48.3 | | |
+
+50 ms loses 3 to 7 points of chord precision and recall. `falseAcc` and `wrongs` stay within 0.1 of the share. `recent` is now 10 ms. With the app's sound mixed in (`MAPS_APP=1`, fast, no pieces) precision goes 90.0 to 90.8 and 86.8 to 87.3.
+
+A shorter budget on top of it (fast, `maxLatencyMs`, isolated notes, room / close): 100 ms recall 85 / 85 at a median of 78 ms; 80 ms 75 / 65 at 59 ms; 65 ms 60 / 58 at 45 ms. Precision drops 4 points in the room and 8 close at 65 ms; the notes are lost because their partials are read from windows that 36 ms of sound does not fill. The fall does not change this.
+
 ### What did not help
 
 Measured and dropped, so not to retry blindly:
+- With the 10 ms fall: `neighbour` 1.1 (chord `falseAcc` 3.3 to 6.7 and 6.3 to 8.1) or 1.3 (chord recall down 6 points), `relativeRise` 0.25 or 0.35 (under 1 point of precision for up to 2.7 of chord recall), ending the frame before the strike 5 or 10 ms earlier (chord precision down 1.7 in the room), a fall capped at the look's reach under a 70 ms budget (no change).
 - More analysis at the same latency: partials to 10 kHz, 40 harmonics, a fourth 341 ms window, all together: F1 down 1 to 18 points (thresholds are tuned for a 20 partial comb); hop 256 alone: under 1 point for half the speed. No compute-based quality setting.
 - Shorter windows per partial (`cycles` 40, 34, 25) under the 100 ms budget: no gain or worse.
 - Following each expected pitch's comb between onsets to catch notes with no onset: precision on pieces 78 to 55 for 3 points of recall.
