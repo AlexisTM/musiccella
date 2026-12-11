@@ -15,9 +15,9 @@ class FitBox extends StatelessWidget {
       fit: BoxFit.scaleDown,
       alignment: alignment,
       child: SizedBox(
-        width: box.maxWidth,
+        width: box.hasBoundedWidth ? box.maxWidth : null,
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
+          constraints: BoxConstraints(minHeight: box.hasBoundedHeight ? box.maxHeight : 0),
           child: IntrinsicHeight(child: child),
         ),
       ),
