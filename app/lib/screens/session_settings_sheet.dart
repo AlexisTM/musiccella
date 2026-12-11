@@ -19,10 +19,13 @@ class SessionSettingsSheet extends ConsumerStatefulWidget {
 class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
   SessionController get c => widget.controller;
   SessionConfig get r => c.requested;
+  Future<void> _resolving = Future.value();
 
+  // One resolve at a time, so a slow older one cannot land after a newer one.
   Future<void> _set(SessionConfig next) async {
     c.requested = next;
-    await c.resolve();
+    final run = _resolving = _resolving.catchError((_) {}).then((_) => c.resolve());
+    await run;
     if (mounted) setState(() {});
   }
 

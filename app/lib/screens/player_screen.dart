@@ -38,7 +38,14 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   bool _built = false;
   bool _briefed = false;
   bool _toolbarVisible = true;
-  PitchRange? _visible;
+  bool _inSettings = false;
+  int _buildGen = 0;
+  (PracticeSession?, PitchRange)? _fitted;
+
+  /// The keys the user panned or zoomed to; null follows the piece.
+  final _panned = ValueNotifier<PitchRange?>(null);
+  PitchRange? _gestureStart;
+  double _gestureFocal = 0;
   Tick? _loopA;
   Size? _lastSize;
   final _playFocus = FocusNode(debugLabel: 'play');
@@ -53,7 +60,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   }
 
   void _changed() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (c.result != null && c.mode == Mode.listen && widget.request is LessonStepRequest) {
+      unawaited(c.markWatched().catchError((Object e) => debugPrint('markWatched failed: $e')));
+    }
   }
 
   @override
@@ -62,6 +73,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     c.dispose();
     _playFocus.dispose();
     _toolbarFit.dispose();
+    _panned.dispose();
     super.dispose();
   }
 
@@ -83,20 +95,67 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     return step.kind == StepKind.rhythm ? 'Tap the beat on any key.' : '';
   }
 
-  Future<void> _buildFor(Size size) async {
+  void _measure(Size size) {
     _lastSize = size;
     c.layoutClass = size.height < 480 ? LayoutClass.compact : LayoutClass.regular;
     final kb = KeyboardLayout(_visibleRange());
     final device = ref.read(deviceInfoProvider);
     c.keyWidthMm = device.mmFromLogical(size.width * kb.whiteKeyWidth);
-    await c.build();
-    _built = true;
-    if (!_needsBrief) c.start();
   }
 
+  /// Where the music is and whether it is moving, to carry over a rebuild.
+  (Tick?, bool) _where() {
+    final state = c.session?.state;
+    final playing =
+        state == TransportState.running || state == TransportState.waiting || state == TransportState.countIn;
+    final at = playing || state == TransportState.paused ? c.session!.positionTicks.round() : null;
+    return (at, playing);
+  }
+
+  /// Builds the session; with [keep] it goes back to where the music was, playing only if it was.
+  Future<void> _buildFor(Size size, {(Tick?, bool)? keep}) async {
+    if (!mounted) return;
+    final gen = ++_buildGen;
+    _measure(size);
+    await c.build();
+    if (!mounted || gen != _buildGen) return;
+    _built = true;
+    if (keep == null) {
+      if (!_needsBrief) c.start();
+      return;
+    }
+    final (at, play) = keep;
+    if (at == null) return;
+    c.seek(at);
+    c.start();
+    if (!play) c.pause();
+  }
+
+  void _resized(Size size) {
+    if (!mounted || size == _lastSize) return;
+    final cls = c.layoutClass, mm = c.keyWidthMm;
+    _measure(size);
+    const min = ConfigResolver.minTouchKeyWidthMm;
+    if (cls != c.layoutClass || (mm < min) != (c.keyWidthMm < min)) {
+      final keep = _where();
+      c.pause();
+      unawaited(_buildFor(size, keep: keep));
+    }
+  }
+
+  /// Refitted for each new session, whose presented score can move the notes.
   PitchRange _visibleRange() {
-    if (_visible != null) return _visible!;
-    final span = c.piece.score.pitchRange(part: c.piece.partId) ?? const PitchRange(60, 72);
+    if (_panned.value case final r?) return r;
+    if (_fitted case (final s, final r) when s == c.session) return r;
+    final r = _fitRange();
+    _fitted = (c.session, r);
+    return r;
+  }
+
+  PitchRange _fitRange() {
+    final score = c.session?.presentedScore ?? c.piece.score;
+    final roles = c.played.isEmpty ? null : c.played;
+    final span = score.pitchRange(part: c.piece.partId, roles: roles) ?? const PitchRange(60, 72);
     final range = c.profile.range;
     var lo = math.max(range.low, span.low - 2);
     var hi = math.min(range.high, span.high + 2);
@@ -105,7 +164,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
       lo = math.max(range.low, mid - 12);
       hi = math.min(range.high, lo + 24);
     }
-    return _visible = PitchRange(lo, hi);
+    return PitchRange(lo, hi);
   }
 
   void _loopTap() {
@@ -126,9 +185,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   Widget build(BuildContext context) {
     // Clicks are scheduled when the session is built, so turning them on needs a new one.
     ref.listen(metronomeProvider.select((m) => m.value?.on), (was, on) {
-      if (was != null && on != null && was != on && _built && _lastSize != null) {
+      if (was != null && on != null && was != on && _built && _lastSize != null && !_inSettings) {
+        final keep = _where();
         c.pause();
-        unawaited(_buildFor(_lastSize!));
+        unawaited(_buildFor(_lastSize!, keep: keep));
       }
     });
     if (c.error != null) {
@@ -164,6 +224,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
               final size = Size(box.maxWidth, box.maxHeight);
               if (!_built && _lastSize == null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) => _buildFor(size));
+              } else if (_built && size != _lastSize) {
+                WidgetsBinding.instance.addPostFrameCallback((_) => _resized(size));
               }
               if (!_built || c.session == null) {
                 return const Center(child: CircularProgressIndicator());
@@ -208,48 +270,52 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
 
   Widget _views(BuildContext context) {
     final s = c.session!;
-    return PlayerViewStack(
-      config: c.config,
-      score: s.presentedScore,
-      part: c.piece.partId,
-      played: c.played.isEmpty ? {...c.piece.roles} : c.played,
-      shownRoles: {...c.played, ...c.piece.roles},
-      position: c.position,
-      highlights: c.highlights,
-      noteColours: c.noteColours,
-      keys: KeyboardLayout(_visibleRange()),
-      roleColour: c.roleColour,
-      visualizer: c.profile.visualizer,
-      appPlays: s.appPlays,
-      hideNotes: c.piece.step.hideNotes && c.earPhase == 2,
-      onKey: c.touchKey,
-      expected: c.expectedNotifier,
-      heard: c.heardNotifier,
-      rangeBar: _rangeBar,
-      system: ref.watchNoteSystem(),
+    final system = ref.watchNoteSystem();
+    // Only the views follow a pan or pinch, not the toolbar.
+    return ValueListenableBuilder(
+      valueListenable: _panned,
+      builder: (context, _, _) => PlayerViewStack(
+        config: c.config,
+        score: s.presentedScore,
+        part: c.piece.partId,
+        played: c.played.isEmpty ? {...c.piece.roles} : c.played,
+        shownRoles: {...c.played, ...c.piece.roles},
+        position: c.position,
+        highlights: c.highlights,
+        noteColours: c.noteColours,
+        keys: KeyboardLayout(_visibleRange()),
+        roleColour: c.roleColour,
+        visualizer: c.profile.visualizer,
+        appPlays: s.appPlays,
+        hideNotes: c.piece.step.hideNotes && c.earPhase == 2,
+        onKey: c.touchKey,
+        expected: c.expectedNotifier,
+        heard: c.heardNotifier,
+        rangeBar: _rangeBar,
+        system: system,
+      ),
     );
   }
 
   /// Drag to pan the visible keys, pinch to zoom.
   Widget _rangeBar(Widget child) {
     final full = c.profile.range;
-    PitchRange? startRange;
-    double startFocal = 0;
     return LayoutBuilder(
       builder: (context, box) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onScaleStart: (d) {
-          startRange = _visibleRange();
-          startFocal = d.localFocalPoint.dx;
+          _gestureStart = _visibleRange();
+          _gestureFocal = d.localFocalPoint.dx;
         },
         onScaleUpdate: (d) {
-          final r = startRange!;
+          final r = _gestureStart;
+          if (r == null) return;
           final span = (r.span / d.scale).clamp(12, full.span.toDouble()).round();
           final perPx = r.span / box.maxWidth;
-          final shift = ((startFocal - d.localFocalPoint.dx) * perPx).round();
+          final shift = ((_gestureFocal - d.localFocalPoint.dx) * perPx).round();
           var lo = r.low + (r.span - span) ~/ 2 + shift;
           lo = lo.clamp(full.low, full.high - span + 1);
-          setState(() => _visible = PitchRange(lo, lo + span - 1));
+          _panned.value = PitchRange(lo, lo + span - 1);
         },
         child: child,
       ),
@@ -302,7 +368,6 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     final req = widget.request;
     final listen = c.mode == Mode.listen;
     final hasNext = (req is LessonStepRequest && req.hasNext) || widget.onNext != null;
-    if (listen && req is LessonStepRequest) c.markWatched();
     final buckets = r.timingHistogram.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
     final maxCount = buckets.fold<int>(1, (a, e) => math.max(a, e.value));
     final actions = _resultActions(context, listen: listen, hasNext: hasNext);
@@ -406,13 +471,27 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   }
 
   Future<void> _openSettings() async {
+    final keep = _where();
+    final requested = c.requested;
+    final metronome = ref.read(metronomeProvider).value?.on;
     c.pause();
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => SessionSettingsSheet(controller: c),
-    );
-    if (_lastSize != null) await _buildFor(_lastSize!);
+    _inSettings = true;
+    try {
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => SessionSettingsSheet(controller: c),
+      );
+    } finally {
+      _inSettings = false;
+    }
+    if (!mounted) return;
+    final changed = c.requested != requested || ref.read(metronomeProvider).value?.on != metronome;
+    if (changed && _lastSize != null) {
+      await _buildFor(_lastSize!, keep: keep);
+    } else if (keep.$2) {
+      c.resume();
+    }
   }
 }
 
@@ -445,6 +524,7 @@ class _Toolbar extends StatefulWidget {
 class _ToolbarState extends State<_Toolbar> {
   final _scroll = ScrollController();
   final _fullRow = GlobalKey();
+  (double, Object)? _checked;
 
   /// Room for controls that come and go, so pressing one never flips the layout under the finger.
   static const _tempoResetRoom = 96.0, _trainerRoom = 48.0;
@@ -480,6 +560,7 @@ class _ToolbarState extends State<_Toolbar> {
   void _checkFit(double toolbarWidth) {
     final row = _fullRow.currentContext?.findRenderObject();
     if (!mounted || !_scroll.hasClients || row is! RenderBox || !row.hasSize) return;
+    _checked = (toolbarWidth, _fitBasis(context));
     final viewport = _scroll.position.viewportDimension;
     final offTarget = (c.tempoScale - c.targetTempo).abs() > 1e-6;
     final need =
@@ -499,7 +580,9 @@ class _ToolbarState extends State<_Toolbar> {
           builder: (context, box) {
             final (fullWidth, basis) = widget.fit.value;
             final dense = basis == _fitBasis(context) && box.maxWidth < fullWidth;
-            if (!dense) WidgetsBinding.instance.addPostFrameCallback((_) => _checkFit(box.maxWidth));
+            if (!dense && _checked != (box.maxWidth, _fitBasis(context))) {
+              WidgetsBinding.instance.addPostFrameCallback((_) => _checkFit(box.maxWidth));
+            }
             return Row(
               children: [
                 Expanded(child: dense ? _dense(context, theme) : _full(context, theme)),
@@ -553,6 +636,7 @@ class _ToolbarState extends State<_Toolbar> {
 
   /// `*` for every hand, a role for one, and the roles joined by `+` for some.
   String get _handsValue => c.played.isEmpty || c.played.containsAll(c.piece.roles) ? '*' : c.played.join('+');
+  List<String> get _handsValues => [...c.piece.roles, if (c.played.length > 1 && _handsValue != '*') _handsValue, '*'];
   void _setHands(String v) => c.setPlayed(v == '*' ? c.piece.roles.toSet() : v.split('+').toSet());
   String _handsName(String v) => v == '*' ? 'Both' : v.split('+').map(roleName).join(' + ');
 
@@ -572,7 +656,6 @@ class _ToolbarState extends State<_Toolbar> {
   }
 
   Widget _full(BuildContext context, ThemeData theme) {
-    final roles = c.piece.roles;
     return SingleChildScrollView(
       controller: _scroll,
       scrollDirection: Axis.horizontal,
@@ -588,9 +671,7 @@ class _ToolbarState extends State<_Toolbar> {
           if (_hasHands)
             SegmentedButton<String>(
               showSelectedIcon: false,
-              segments: [
-                for (final r in [...roles, '*']) ButtonSegment(value: r, label: Text(_handsName(r))),
-              ],
+              segments: [for (final r in _handsValues) ButtonSegment(value: r, label: Text(_handsName(r)))],
               selected: {_handsValue},
               onSelectionChanged: (s) => _setHands(s.first),
             ),
@@ -631,7 +712,6 @@ class _ToolbarState extends State<_Toolbar> {
 
   /// The same controls for narrow screens: choices become menus, the rarely used ones go under "More".
   Widget _dense(BuildContext context, ThemeData theme) {
-    final roles = c.piece.roles;
     return LayoutBuilder(
       builder: (context, box) => Row(
         children: [
@@ -668,7 +748,7 @@ class _ToolbarState extends State<_Toolbar> {
                       key: const Key('hands'),
                       tooltip: 'Hands to play',
                       value: _handsValue,
-                      values: [...roles, '*'],
+                      values: _handsValues,
                       name: _handsName,
                       onSelected: _setHands,
                     ),
@@ -691,7 +771,8 @@ class _ToolbarState extends State<_Toolbar> {
           MenuAnchor(
             menuChildren: [
               Consumer(
-                builder: (context, ref, _) {
+                // The menu's own context goes away when it closes; the dialog needs the toolbar's.
+                builder: (_, ref, _) {
                   final on = ref.watch(metronomeProvider).value?.on ?? true;
                   return MenuItemButton(
                     leadingIcon: Icon(on ? Icons.av_timer : Icons.timer_off_outlined),
