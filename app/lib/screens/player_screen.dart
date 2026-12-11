@@ -42,6 +42,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   Tick? _loopA;
   Size? _lastSize;
   final _playFocus = FocusNode(debugLabel: 'play');
+  final _toolbarFit = ValueNotifier<(double, Object?)>((0, null));
 
   @override
   void initState() {
@@ -60,6 +61,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     c.removeListener(_changed);
     c.dispose();
     _playFocus.dispose();
+    _toolbarFit.dispose();
     super.dispose();
   }
 
@@ -182,6 +184,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                             onLoop: _loopTap,
                             onSettings: _openSettings,
                             playFocus: _playFocus,
+                            fit: _toolbarFit,
                             onHide: compact ? () => setState(() => _toolbarVisible = false) : null,
                           )
                         else
@@ -420,8 +423,12 @@ class _Toolbar extends StatefulWidget {
     required this.onLoop,
     required this.onSettings,
     required this.playFocus,
+    required this.fit,
     this.onHide,
   });
+
+  /// The width the full row needs and what it was measured for; kept by the screen so unhiding starts in the right layout.
+  final ValueNotifier<(double, Object?)> fit;
 
   /// Folds the toolbar into a thin handle, on small screens.
   final VoidCallback? onHide;
@@ -439,9 +446,6 @@ class _ToolbarState extends State<_Toolbar> {
   final _scroll = ScrollController();
   final _fullRow = GlobalKey();
 
-  /// Toolbar width the full row needed when it last did not fit; narrower than that, the dense row is shown.
-  double _fullWidth = 0;
-
   /// Room for controls that come and go, so pressing one never flips the layout under the finger.
   static const _tempoResetRoom = 96.0, _trainerRoom = 48.0;
 
@@ -453,13 +457,34 @@ class _ToolbarState extends State<_Toolbar> {
     super.dispose();
   }
 
+  /// What a measured width depends on besides the toolbar's own width.
+  Object _fitBasis(BuildContext context) => (widget.onHide != null, MediaQuery.textScalerOf(context).scale(100));
+
+  /// How much wider the tempo readout can grow than it is now.
+  double _readoutRoom() {
+    final bpm = c.piece.score.tempoMap.bpmAt(math.max(0, c.position.value)) * c.tempoScale;
+    double width(String text) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: Theme.of(context).textTheme.bodyMedium),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      final w = painter.width;
+      painter.dispose();
+      return w;
+    }
+
+    return math.max(0, width('♩=999 (150%)') - width('♩=${bpm.round()} (${tempoPercent(c.tempoScale)})'));
+  }
+
   void _checkFit(double toolbarWidth) {
     final row = _fullRow.currentContext?.findRenderObject();
     if (!mounted || !_scroll.hasClients || row is! RenderBox || !row.hasSize) return;
     final viewport = _scroll.position.viewportDimension;
     final offTarget = (c.tempoScale - c.targetTempo).abs() > 1e-6;
-    final need = row.size.width + (offTarget ? 0 : _tempoResetRoom) + (c.loop != null ? 0 : _trainerRoom);
-    if (need > viewport + 0.5) setState(() => _fullWidth = toolbarWidth - viewport + need);
+    final need =
+        row.size.width + (offTarget ? 0 : _tempoResetRoom) + (c.loop != null ? 0 : _trainerRoom) + _readoutRoom();
+    if (need > viewport + 0.5) setState(() => widget.fit.value = (toolbarWidth - viewport + need, _fitBasis(context)));
   }
 
   @override
@@ -472,7 +497,8 @@ class _ToolbarState extends State<_Toolbar> {
         height: 52,
         child: LayoutBuilder(
           builder: (context, box) {
-            final dense = box.maxWidth < _fullWidth;
+            final (fullWidth, basis) = widget.fit.value;
+            final dense = basis == _fitBasis(context) && box.maxWidth < fullWidth;
             if (!dense) WidgetsBinding.instance.addPostFrameCallback((_) => _checkFit(box.maxWidth));
             return Row(
               children: [
@@ -525,9 +551,10 @@ class _ToolbarState extends State<_Toolbar> {
     _ => false,
   };
 
-  String get _handsValue => c.played.length == c.piece.roles.length ? '*' : c.played.first;
-  void _setHands(String v) => c.setPlayed(v == '*' ? c.piece.roles.toSet() : {v});
-  String _handsName(String v) => v == '*' ? 'Both' : roleName(v);
+  /// `*` for every hand, a role for one, and the roles joined by `+` for some.
+  String get _handsValue => c.played.isEmpty || c.played.containsAll(c.piece.roles) ? '*' : c.played.join('+');
+  void _setHands(String v) => c.setPlayed(v == '*' ? c.piece.roles.toSet() : v.split('+').toSet());
+  String _handsName(String v) => v == '*' ? 'Both' : v.split('+').map(roleName).join(' + ');
 
   static const _modeNames = {Mode.wait: 'Wait', Mode.tempo: 'In tempo', Mode.listen: 'Listen'};
 
@@ -605,75 +632,94 @@ class _ToolbarState extends State<_Toolbar> {
   /// The same controls for narrow screens: choices become menus, the rarely used ones go under "More".
   Widget _dense(BuildContext context, ThemeData theme) {
     final roles = c.piece.roles;
-    return Row(
-      children: [
-        _back(context),
-        Expanded(
-          child: FitBox(
-            alignment: Alignment.centerLeft,
-            child: Align(
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        children: [
+          _back(context),
+          Expanded(
+            child: FitBox(
               alignment: Alignment.centerLeft,
-              child: Text(c.request.title, style: theme.textTheme.titleSmall?.copyWith(height: 1.15)),
-            ),
-          ),
-        ),
-        const SizedBox(width: 4),
-        _play(),
-        IconButton(
-          tooltip: _loopLabel,
-          isSelected: c.loop != null || widget.loopA != null,
-          icon: Icon(widget.loopA != null && c.loop == null ? Icons.start : Icons.repeat),
-          selectedIcon: Icon(c.loop != null ? Icons.repeat_on : Icons.start),
-          onPressed: widget.onLoop,
-        ),
-        if (c.loop != null) _trainer(context),
-        if (_hasHands)
-          _ChoiceMenu<String>(
-            key: const Key('hands'),
-            tooltip: 'Hands to play',
-            value: _handsValue,
-            values: [...roles, '*'],
-            name: _handsName,
-            onSelected: _setHands,
-          ),
-        if (_isPiece)
-          _ChoiceMenu<Mode>(
-            key: const Key('modeMenu'),
-            tooltip: 'How the music moves',
-            value: c.mode,
-            values: Mode.values,
-            name: (m) => _modeNames[m]!,
-            onSelected: c.setMode,
-          ),
-        const SizedBox(width: 4),
-        TempoChip(c: c),
-        if (_isEar) IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
-        MenuAnchor(
-          menuChildren: [
-            MenuItemButton(
-              leadingIcon: const Icon(Icons.av_timer),
-              onPressed: () => showMetronomeDialog(context),
-              child: const Text('Metronome'),
-            ),
-            if (c.request case PieceRequest(:final pieceId))
-              MenuItemButton(
-                leadingIcon: const Icon(Icons.info_outline),
-                onPressed: () => _scoreInfo(context, pieceId),
-                child: const Text('About this score'),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(c.request.title, style: theme.textTheme.titleSmall?.copyWith(height: 1.15)),
               ),
-            MenuItemButton(
-              leadingIcon: const Icon(Icons.settings),
-              onPressed: widget.onSettings,
-              child: const Text('Settings'),
             ),
-          ],
-          builder: (context, menu, _) => IconButton(
-            tooltip: 'More',
-            icon: const Icon(Icons.more_vert),
-            onPressed: () => menu.isOpen ? menu.close() : menu.open(),
           ),
-        ),
-      ],
+          const SizedBox(width: 4),
+          // Scrolls rather than overflows when even the dense controls are too wide; back, title and More stay put.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: math.max(0, box.maxWidth - 3 * kMinInteractiveDimension - 4)),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _play(),
+                  IconButton(
+                    tooltip: _loopLabel,
+                    isSelected: c.loop != null || widget.loopA != null,
+                    icon: Icon(widget.loopA != null && c.loop == null ? Icons.start : Icons.repeat),
+                    selectedIcon: Icon(c.loop != null ? Icons.repeat_on : Icons.start),
+                    onPressed: widget.onLoop,
+                  ),
+                  if (c.loop != null) _trainer(context),
+                  if (_hasHands)
+                    _ChoiceMenu<String>(
+                      key: const Key('hands'),
+                      tooltip: 'Hands to play',
+                      value: _handsValue,
+                      values: [...roles, '*'],
+                      name: _handsName,
+                      onSelected: _setHands,
+                    ),
+                  if (_isPiece)
+                    _ChoiceMenu<Mode>(
+                      key: const Key('modeMenu'),
+                      tooltip: 'How the music moves',
+                      value: c.mode,
+                      values: Mode.values,
+                      name: (m) => _modeNames[m]!,
+                      onSelected: c.setMode,
+                    ),
+                  const SizedBox(width: 4),
+                  TempoChip(c: c),
+                  if (_isEar) IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
+                ],
+              ),
+            ),
+          ),
+          MenuAnchor(
+            menuChildren: [
+              Consumer(
+                builder: (context, ref, _) {
+                  final on = ref.watch(metronomeProvider).value?.on ?? true;
+                  return MenuItemButton(
+                    leadingIcon: Icon(on ? Icons.av_timer : Icons.timer_off_outlined),
+                    onPressed: () => showMetronomeDialog(context),
+                    child: Text(on ? 'Metronome on' : 'Metronome off'),
+                  );
+                },
+              ),
+              if (c.request case PieceRequest(:final pieceId))
+                MenuItemButton(
+                  leadingIcon: const Icon(Icons.info_outline),
+                  onPressed: () => _scoreInfo(context, pieceId),
+                  child: const Text('About this score'),
+                ),
+              MenuItemButton(
+                leadingIcon: const Icon(Icons.settings),
+                onPressed: widget.onSettings,
+                child: const Text('Settings'),
+              ),
+            ],
+            builder: (context, menu, _) => IconButton(
+              tooltip: 'More',
+              icon: const Icon(Icons.more_vert),
+              onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -752,23 +798,40 @@ class _ToolbarHandle extends StatelessWidget {
   );
 }
 
-class _IssueStrip extends StatelessWidget {
+class _IssueStrip extends StatefulWidget {
   const _IssueStrip({required this.issues});
   final List<ConfigIssue> issues;
 
   @override
+  State<_IssueStrip> createState() => _IssueStripState();
+}
+
+class _IssueStripState extends State<_IssueStrip> {
+  bool _open = false;
+
+  @override
   Widget build(BuildContext context) {
-    final shown = issues.where((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint).toList();
+    final shown = widget.issues.where((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint).toList();
     return Material(
       color: Theme.of(context).colorScheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: Row(
-          children: [
-            const Icon(Icons.info_outline, size: 16),
-            const SizedBox(width: 8),
-            Expanded(child: Text(shown.map((i) => i.reason).join('  '), style: Theme.of(context).textTheme.bodySmall)),
-          ],
+      child: InkWell(
+        onTap: shown.length > 1 ? () => setState(() => _open = !_open) : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
+            children: [
+              const Icon(Icons.info_outline, size: 16),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _open || shown.length == 1
+                      ? shown.map((i) => i.reason).join('  ')
+                      : '${shown.first.reason}  +${shown.length - 1} more',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

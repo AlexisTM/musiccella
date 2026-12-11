@@ -32,6 +32,21 @@ K:C
 CDEF|G4|]
 ''';
 
+const _twoHands = '''X:1
+T:Hands
+M:4/4
+L:1/4
+Q:1/4=120
+%%score {R | L}
+V:R
+V:L clef=bass
+K:C
+V:R
+CDEF|G4|]
+V:L
+C,D,E,F,|G,4|]
+''';
+
 class _Rig {
   _Rig(this.tester, this.container, this.db, this.clock, this.pieceId);
   final WidgetTester tester;
@@ -82,6 +97,7 @@ Future<_Rig> _rig(
   Size size = const Size(1600, 900),
   bool autoplay = false,
   bool touch = false,
+  String tune = _tune,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -102,7 +118,7 @@ Future<_Rig> _rig(
   addTearDown(container.dispose);
   late String pieceId;
   await tester.runAsync(() async {
-    pieceId = await container.read(libraryRepoProvider).import(Uint8List.fromList(utf8.encode(_tune)), 'steps.abc');
+    pieceId = await container.read(libraryRepoProvider).import(Uint8List.fromList(utf8.encode(tune)), 'steps.abc');
     await container
         .read(presetRepoProvider)
         .saveLastUsed(
@@ -189,6 +205,30 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('About this score'), findsOneWidget);
+  });
+
+  testWidgets('a 1280 by 800 window gets the dense toolbar in the wide test font, with nothing cut', (tester) async {
+    final r = await _rig(tester, size: const Size(1280, 800));
+    await r.open();
+    await tester.pump();
+    expect(find.byKey(const Key('modeMenu')), findsOneWidget);
+    expect(find.byKey(const Key('mode')), findsNothing);
+    expect(cutTexts(tester, find.byType(PlayerScreen)), isEmpty);
+  });
+
+  testWidgets('on a small phone the dense toolbar with hands, a loop and the trainer fits', (tester) async {
+    final r = await _rig(tester, size: const Size(568, 320), autoplay: true, tune: _twoHands);
+    await r.open(title: 'Gracefulness, Op. 100 No. 8');
+    await tester.pump();
+    expect(find.byKey(const Key('hands')), findsOneWidget);
+    await r.tap(find.byTooltip('Loop A-B'));
+    await r.advance(const Duration(seconds: 1));
+    await r.tap(find.byTooltip('Set B'));
+    expect(find.byTooltip('Speed trainer'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(find.byTooltip('More').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Hide toolbar').hitTestable(), findsOneWidget);
+    expect(cutTexts(tester, find.byType(PlayerScreen)), isEmpty);
   });
 
   testWidgets('the speed trainer on an A-B loop starts at its start tempo', (tester) async {
