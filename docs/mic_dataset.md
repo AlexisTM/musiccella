@@ -92,6 +92,6 @@ What each change bought, as measured:
 - Rival test on partials above the local attack noise, partials of other expected notes left out across the rival's whole comb bins: synthetic chords from 83% to 100%.
 
 Open, as measured on the current code:
-- Pieces: soft accompaniment notes under a melody are still the largest miss (noOnset). A sweep of `weakFreshness`, `weakOnsetDb`, `strongOnsetDb` and `strongFreshness` on pieces is the next step.
+- Pieces: soft accompaniment notes under a melody are still the largest miss (noOnset 40 to 60%). Threshold knobs do not fix it: on `MUS`, `MAPS_LIMIT=3`, current code at 32.3 / 71.7 recall / prec (room) and 47.3 / 71.5 (close), every one of `weakFreshness` 0 or 0.4, `weakOnsetDb` 3, `strongOnsetDb` 7, `strongFreshness` 0.3 and their mixes moved F1 by at most 1.8 points, trading precision for recall. It needs a structural change, for example verifying expected pitches from the salience between onsets.
 - Close-mic chords: precision 79% against 90% at baseline.
 - App's own sound at the same pitch and instant (scenario "app plays the expected notes too"): those notes come out `ambiguous` (unjudged), never wrong, as design 7.3 asks.
