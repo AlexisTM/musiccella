@@ -67,6 +67,7 @@ class PlayerViewStack extends StatefulWidget {
 class _PlayerViewStackState extends State<PlayerViewStack> {
   FallingNotesModel? _model;
   LyricsStrip? _lyrics;
+  final _noExpected = ValueNotifier<Set<int>>(const {});
 
   FallingNotesModel get model =>
       _model ??= FallingNotesModel(widget.score, part: widget.part, played: widget.played, shown: widget.shownRoles);
@@ -81,6 +82,12 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
       _model = null;
     }
     if (!sameScore || old.position != widget.position) _lyrics = null;
+  }
+
+  @override
+  void dispose() {
+    _noExpected.dispose();
+    super.dispose();
   }
 
   @override
@@ -160,7 +167,13 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
       views.add(
         Expanded(
           flex: 2,
-          child: PitchMeter(expected: expected, heard: heard, noteNames: cfg.noteNames, system: system),
+          // Ear steps hide the note to play, so the meter gets nothing to show or match.
+          child: PitchMeter(
+            expected: hideNotes ? _noExpected : expected,
+            heard: heard,
+            noteNames: cfg.noteNames,
+            system: system,
+          ),
         ),
       );
     } else if (cfg.keyRuler) {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
@@ -41,80 +42,46 @@ class TunerMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final heard = cents?.clamp(-50.0, 50.0);
-    // Remount after silence so the first reading lands directly instead of gliding up from 0.
-    return TweenAnimationBuilder<double>(
-      key: ValueKey(heard == null),
-      tween: Tween(end: heard ?? 0),
-      duration: glide,
-      curve: Curves.easeOut,
-      builder: (context, v, _) => _draw(context, heard == null ? null : v),
-    );
-  }
-
-  Widget _draw(BuildContext context, double? c) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final mid = bars ~/ 2;
-    final step = 50 / mid;
-    final lit = c == null ? null : tuneColour(c);
-
-    bool on(double v) {
-      if (c == null) return false;
-      if (isInTune(c)) return v.abs() <= inTuneCents;
-      return c > 0 ? v >= 0 && v <= c + step / 2 : v <= 0 && v >= c - step / 2;
-    }
-
     final label = theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant);
     return Semantics(
-      label: c == null
+      label: heard == null
           ? 'No note heard'
-          : isInTune(c)
+          : isInTune(heard)
           ? 'In tune'
-          : '${c.round().abs()} cents ${c > 0 ? 'sharp' : 'flat'}',
+          : '${heard.round().abs()} cents ${heard > 0 ? 'sharp' : 'flat'}',
       excludeSemantics: true,
       child: Column(
         children: [
           Expanded(
-            child: Stack(
-              children: [
-                Row(
+            // Remount after silence so the first reading lands directly instead of gliding up from 0.
+            child: TweenAnimationBuilder<double>(
+              key: ValueKey(heard == null),
+              tween: Tween(end: heard ?? 0),
+              duration: glide,
+              curve: Curves.easeOut,
+              builder: (context, v, _) {
+                final c = heard == null ? null : v;
+                return Stack(
                   children: [
-                    for (var i = 0; i < bars; i++)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          child: FractionallySizedBox(
-                            heightFactor: i == mid ? 1 : 0.45 + 0.4 * (1 - (i - mid).abs() / mid),
-                            child: DecoratedBox(
-                              key: barKey(i),
-                              decoration: BoxDecoration(
-                                color: on((i - mid) * step)
-                                    ? lit
-                                    : ((i - mid) * step).abs() <= inTuneCents
-                                    ? FeedbackColours.good.withValues(alpha: i == mid ? 0.45 : 0.25)
-                                    : scheme.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
+                    _Bars(cents: c, bars: bars),
+                    if (c != null)
+                      Align(
+                        alignment: Alignment(c / 50 * (bars - 1) / bars, 0),
+                        child: Container(
+                          key: needleKey,
+                          width: 6,
+                          decoration: BoxDecoration(
+                            color: scheme.onSurface,
+                            borderRadius: BorderRadius.circular(3),
+                            boxShadow: [BoxShadow(color: tuneColour(c).withValues(alpha: 0.8), blurRadius: 6)],
                           ),
                         ),
                       ),
                   ],
-                ),
-                if (c != null)
-                  Align(
-                    alignment: Alignment(c / 50 * (bars - 1) / bars, 0),
-                    child: Container(
-                      key: needleKey,
-                      width: 6,
-                      decoration: BoxDecoration(
-                        color: scheme.onSurface,
-                        borderRadius: BorderRadius.circular(3),
-                        boxShadow: [BoxShadow(color: lit!.withValues(alpha: 0.8), blurRadius: 6)],
-                      ),
-                    ),
-                  ),
-              ],
+                );
+              },
             ),
           ),
           const SizedBox(height: 6),
@@ -129,6 +96,65 @@ class TunerMeter extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The bars, rebuilt only when the needle crosses into another bar.
+class _Bars extends StatefulWidget {
+  const _Bars({required this.cents, required this.bars});
+  final double? cents;
+  final int bars;
+
+  @override
+  State<_Bars> createState() => _BarsState();
+}
+
+class _BarsState extends State<_Bars> {
+  List<Color>? _colours;
+  Widget? _row;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.cents;
+    final bars = widget.bars;
+    final scheme = Theme.of(context).colorScheme;
+    final mid = bars ~/ 2;
+    final step = 50 / mid;
+    final lit = c == null ? null : tuneColour(c);
+
+    bool on(double v) {
+      if (c == null) return false;
+      if (isInTune(c)) return v.abs() <= inTuneCents;
+      return c > 0 ? v >= 0 && v <= c + step / 2 : v <= 0 && v >= c - step / 2;
+    }
+
+    final colours = [
+      for (var i = 0; i < bars; i++)
+        on((i - mid) * step)
+            ? lit!
+            : ((i - mid) * step).abs() <= inTuneCents
+            ? FeedbackColours.good.withValues(alpha: i == mid ? 0.45 : 0.25)
+            : scheme.surfaceContainerHighest,
+    ];
+    if (_row != null && listEquals(colours, _colours)) return _row!;
+    _colours = colours;
+    return _row = Row(
+      children: [
+        for (var i = 0; i < bars; i++)
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: FractionallySizedBox(
+                heightFactor: i == mid ? 1 : 0.45 + 0.4 * (1 - (i - mid).abs() / mid),
+                child: DecoratedBox(
+                  key: TunerMeter.barKey(i),
+                  decoration: BoxDecoration(color: colours[i], borderRadius: BorderRadius.circular(3)),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

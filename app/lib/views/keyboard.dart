@@ -45,6 +45,13 @@ class KeyboardPainter extends CustomPainter {
 
   static const blackHeight = 0.62;
 
+  // Highlight changes repaint this same painter, so keys and labels are kept.
+  late final _keys = layout.keys.toList();
+  late final _whites = _keys.where((k) => !k.black).toList();
+  late final _blacks = _keys.where((k) => k.black).toList();
+  final _labels = <int, TextPainter>{};
+  Size? _labelSize;
+
   Color? _tint(int pitch) {
     final h = highlights.value;
     return h.flash[pitch] ?? (h.pressed.contains(pitch) ? pressedColour : h.expected[pitch]);
@@ -59,8 +66,14 @@ class KeyboardPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     final tint = Paint();
-    final keys = layout.keys.toList();
-    for (final k in keys.where((k) => !k.black)) {
+    if (size != _labelSize) {
+      for (final tp in _labels.values) {
+        tp.dispose();
+      }
+      _labels.clear();
+      _labelSize = size;
+    }
+    for (final k in _whites) {
       final r = Rect.fromLTWH(k.left * size.width, 0, k.width * size.width, size.height);
       canvas.drawRect(r, white);
       final c = _tint(k.pitch);
@@ -68,16 +81,15 @@ class KeyboardPainter extends CustomPainter {
       canvas.drawRect(r, edge);
       final showName = noteNames != NoteNames.off || k.pitch % 12 == 0;
       if (showName && r.width > 12) {
-        _label(
-          canvas,
+        final tp = _labels[k.pitch] ??= _label(
           noteLabel(k.pitch, noteNames == NoteNames.off ? system : noteNames, octave: k.pitch % 12 == 0),
-          Offset(r.center.dx, size.height - 6),
           r.width,
           Colors.black54,
         );
+        tp.paint(canvas, Offset(r.center.dx - tp.width / 2, size.height - 6 - tp.height));
       }
     }
-    for (final k in keys.where((k) => k.black)) {
+    for (final k in _blacks) {
       final r = Rect.fromLTWH(k.left * size.width, 0, k.width * size.width, size.height * blackHeight);
       final rr = RRect.fromRectAndCorners(
         r,
@@ -90,17 +102,14 @@ class KeyboardPainter extends CustomPainter {
     }
   }
 
-  void _label(Canvas canvas, String text, Offset bottomCentre, double maxWidth, Color colour) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(fontFamily: font, fontSize: (maxWidth * 0.36).clamp(8, 16), color: colour),
-      ),
-      textDirection: TextDirection.ltr,
-      maxLines: 1,
-    )..layout(maxWidth: maxWidth);
-    tp.paint(canvas, Offset(bottomCentre.dx - tp.width / 2, bottomCentre.dy - tp.height));
-  }
+  TextPainter _label(String text, double maxWidth, Color colour) => TextPainter(
+    text: TextSpan(
+      text: text,
+      style: TextStyle(fontFamily: font, fontSize: (maxWidth * 0.36).clamp(8, 16), color: colour),
+    ),
+    textDirection: TextDirection.ltr,
+    maxLines: 1,
+  )..layout(maxWidth: maxWidth);
 
   @override
   bool shouldRepaint(KeyboardPainter old) =>
@@ -139,30 +148,31 @@ class _KeyboardViewState extends State<KeyboardView> {
   int? _pitchAt(Offset local, Size size) =>
       widget.layout.pitchAt(local.dx / size.width, inBlackZone: local.dy < size.height * KeyboardPainter.blackHeight);
 
+  // A key sounds from the first finger on it until the last one leaves.
+  void _press(int pointer, int p) {
+    final held = _fingers.containsValue(p);
+    _fingers[pointer] = p;
+    if (!held) widget.onKey!(p, true);
+  }
+
+  void _lift(int pointer) {
+    final old = _fingers.remove(pointer);
+    if (old != null && !_fingers.containsValue(old)) widget.onKey!(old, false);
+  }
+
   void _down(int pointer, Offset local, Size size) {
     final p = _pitchAt(local, size);
-    if (p == null) return;
-    _fingers[pointer] = p;
-    widget.onKey!(p, true);
+    if (p != null) _press(pointer, p);
   }
 
   void _move(int pointer, Offset local, Size size) {
     final p = _pitchAt(local, size);
-    final old = _fingers[pointer];
-    if (p == old) return;
-    if (old != null) widget.onKey!(old, false);
-    if (p == null) {
-      _fingers.remove(pointer);
-    } else {
-      _fingers[pointer] = p;
-      widget.onKey!(p, true);
-    }
+    if (p == _fingers[pointer]) return;
+    _lift(pointer);
+    if (p != null) _press(pointer, p);
   }
 
-  void _up(int pointer) {
-    final old = _fingers.remove(pointer);
-    if (old != null) widget.onKey!(old, false);
-  }
+  void _up(int pointer) => _lift(pointer);
 
   ModalRoute<Object?>? _route;
 
