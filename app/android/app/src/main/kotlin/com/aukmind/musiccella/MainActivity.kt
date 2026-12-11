@@ -4,6 +4,8 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
+import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import io.flutter.embedding.android.FlutterActivity
@@ -33,18 +35,30 @@ class MainActivity : FlutterActivity() {
                 it.type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
                 it.type == AudioDeviceInfo.TYPE_USB_HEADSET
         }
-        val bluetooth = outputs.any {
-            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
-                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
-                it.type == AudioDeviceInfo.TYPE_HEARING_AID ||
-                it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
-                it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
+        val bluetooth = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val media = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+            audio.getAudioDevicesForAttributes(media).any {
+                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+                    it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+                    it.type == AudioDeviceInfo.TYPE_HEARING_AID ||
+                    it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
+                    it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
+            }
+        } else {
+            // SCO and hearing aids show up whenever connected, not only when media plays through them.
+            outputs.any {
+                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+                    it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
+                    it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
+            }
         }
+        val dpi = metrics.densityDpi.toFloat()
+        val xdpi = if (tv || metrics.xdpi <= 0f || kotlin.math.abs(metrics.xdpi - dpi) > dpi * 0.25f) dpi else metrics.xdpi
         return mapOf(
             "tv" to tv,
             "touch" to packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN),
             "microphone" to packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE),
-            "xdpi" to metrics.xdpi.toDouble(),
+            "xdpi" to xdpi.toDouble(),
             "density" to metrics.density.toDouble(),
             "headphones" to headphones,
             "bluetoothAudio" to bluetooth,
