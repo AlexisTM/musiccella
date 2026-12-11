@@ -39,7 +39,7 @@ class RoleAssigner {
   Part _byStaff(Part part, List<RoleId> roles) =>
       part.copyWith(notes: [for (final n in part.notes) n.copyWith(role: roles[n.staff.clamp(0, roles.length - 1)])]);
 
-  static bool _isPianoProgram(Part p) => p.midiProgram == null || p.midiProgram! <= 7;
+  static bool _isPianoProgram(Part p) => p.midiChannel != 9 && (p.midiProgram == null || p.midiProgram! <= 7);
 
   Score _mergeTwinTracks(Score s) {
     final candidates = [
@@ -76,17 +76,27 @@ class RoleAssigner {
   }
 
   static bool _singleRoleCan(List<NoteEvent> notes, int maxSpan) {
-    for (final n in notes) {
-      var lo = n.pitch, hi = n.pitch, count = 0;
-      for (final m in notes) {
-        if (m.start > n.start) break;
-        if (m.end > n.start) {
-          count++;
+    final active = <NoteEvent>[];
+    var i = 0;
+    while (i < notes.length) {
+      final t = notes[i].start;
+      var j = i;
+      while (j < notes.length && notes[j].start == t) {
+        j++;
+      }
+      active
+        ..addAll(notes.getRange(i, j))
+        ..removeWhere((m) => m.end <= t);
+      if (active.length > 5) return false;
+      for (var k = i; k < j; k++) {
+        var lo = notes[k].pitch, hi = notes[k].pitch;
+        for (final m in active) {
           if (m.pitch < lo) lo = m.pitch;
           if (m.pitch > hi) hi = m.pitch;
         }
+        if (hi - lo > maxSpan) return false;
       }
-      if (hi - lo > maxSpan || count > 5) return false;
+      i = j;
     }
     return true;
   }
