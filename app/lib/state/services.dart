@@ -37,22 +37,33 @@ final clockHubProvider = Provider<ClockHub>((ref) => ClockHub(ref.watch(monotoni
 
 const bundledSoundAsset = 'assets/sounds/piano.sf3';
 
+/// Byte size of [bundledSoundAsset]; update it with the asset.
+const bundledSoundBytes = 5350664;
+
 /// Starts the native engine once and loads the selected sound.
 class AudioService {
   AudioService(this._ref);
   final Ref _ref;
   AudioEngine? _engine;
   Future<AudioEngine>? _starting;
+  bool _disposed = false;
 
   AudioEngine? get engine => _engine;
 
-  Future<AudioEngine> ensure() => _starting ??= _start().catchError((Object e) {
-    _starting = null;
-    throw e;
-  });
+  Future<AudioEngine> ensure() {
+    if (_disposed) return Future.error(StateError('AudioService is disposed'));
+    return _starting ??= _start().catchError((Object e) {
+      _starting = null;
+      throw e;
+    });
+  }
 
   Future<AudioEngine> _start() async {
     final engine = await AudioEngine.start();
+    if (_disposed) {
+      await engine.dispose();
+      throw StateError('AudioService is disposed');
+    }
     try {
       final db = _ref.read(databaseProvider);
       final selected = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
@@ -64,11 +75,17 @@ class AudioService {
               path: selected.path,
             )
           : await _bundled();
-      await engine.synth.loadInstrument(source);
+      try {
+        await engine.synth.loadInstrument(source);
+      } on Object catch (e) {
+        if (source.id == 'bundled-piano') rethrow;
+        debugPrint('Sound ${source.name} did not load, using the bundled piano: $e');
+        await engine.synth.loadInstrument(await _bundled());
+      }
       engine.synth.setReverb(0.3);
       engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
-      final correction = await _ref.read(latencyRepoProvider).get(await outputDeviceKey(), LatencyDirection.correction);
-      if (correction != null) engine.setLatencyCorrection(correction);
+      await _applyCorrection(engine);
+      if (_disposed) throw StateError('AudioService is disposed');
     } on Object {
       await engine.dispose();
       rethrow;
@@ -81,14 +98,17 @@ class AudioService {
   }
 
   Future<SoundSource> _bundled() async {
-    final dir = Directory(p.join(_ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
+    final dir = await Directory(p.join(_ref.read(storageDirProvider).path, 'sounds')).create(recursive: true);
     final file = File(p.join(dir.path, 'piano.sf3'));
-    final data = await rootBundle.load(bundledSoundAsset);
     // Size stands in for a version: catches an updated asset and a copy cut short.
-    if (!file.existsSync() || file.lengthSync() != data.lengthInBytes) {
-      final tmp = File('${file.path}.tmp');
-      await tmp.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
-      await tmp.rename(file.path);
+    if (kDebugMode || !await file.exists() || await file.length() != bundledSoundBytes) {
+      final data = await rootBundle.load(bundledSoundAsset);
+      assert(data.lengthInBytes == bundledSoundBytes, 'bundledSoundBytes is stale: ${data.lengthInBytes}');
+      if (!await file.exists() || await file.length() != data.lengthInBytes) {
+        final tmp = File('${file.path}.tmp');
+        await tmp.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
+        await tmp.rename(file.path);
+      }
     }
     return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path);
   }
@@ -98,10 +118,18 @@ class AudioService {
   /// Clock and sink for sessions that sound on this device.
   Future<(MasterClock, SoundSink)> speaker() async {
     final e = await ensure();
+    // The route may have changed since the engine started.
+    await _applyCorrection(e);
     return (e.clock, e.synth as SoundSink);
   }
 
+  Future<void> _applyCorrection(AudioEngine e) async {
+    final correction = await _ref.read(latencyRepoProvider).get(await outputDeviceKey(), LatencyDirection.correction);
+    e.setLatencyCorrection(correction ?? Duration.zero);
+  }
+
   Future<void> dispose() async {
+    _disposed = true;
     try {
       await _starting;
     } on Object {
@@ -148,21 +176,37 @@ final midiServiceProvider = Provider<MidiService>((ref) {
 });
 
 class MidiController extends Notifier<MidiState> {
+  int _generation = 0;
+
   @override
   MidiState build() => const MidiState();
 
   Future<void> connect(MidiDeviceInfo device) async {
+    final gen = ++_generation;
     if (device.link == MidiLink.ble && defaultTargetPlatform == TargetPlatform.android) {
       final statuses = await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
       if (!statuses.values.every((s) => s.isGranted)) {
         throw StateError('Bluetooth permission is needed to connect ${device.name}.');
       }
     }
-    await disconnect();
+    if (gen != _generation) return;
+    await _close();
+    if (gen != _generation) return;
     final c = await ref.read(midiServiceProvider).connect(device);
-    final db = ref.read(databaseProvider);
-    final ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
-    final profile = KeyLightProfiles.match(device.name) ?? await _manualProfile(device.name);
+    final bool ownSound;
+    final KeyLightProfile? profile;
+    try {
+      final db = ref.read(databaseProvider);
+      ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
+      profile = KeyLightProfiles.match(device.name) ?? await _manualProfile(device.name);
+    } on Object {
+      await c.close();
+      rethrow;
+    }
+    if (gen != _generation) {
+      await c.close();
+      return;
+    }
     state = MidiState(
       connection: c,
       lights: profile == null || !device.hasOutput ? null : KeyLightDriver(c, profile),
@@ -201,6 +245,11 @@ class MidiController extends Notifier<MidiState> {
   }
 
   Future<void> disconnect() async {
+    _generation++;
+    await _close();
+  }
+
+  Future<void> _close() async {
     state.lights?.allOff();
     try {
       await state.connection?.close();
@@ -218,7 +267,9 @@ class MicService {
   final Ref _ref;
   MicStream? _stream;
   Future<MicStream?>? _opening;
+  Future<void>? _closing;
   int _users = 0;
+  bool _disposed = false;
 
   Future<bool> available() async {
     if (!_ref.read(deviceInfoProvider).microphone) return false;
@@ -241,21 +292,36 @@ class MicService {
   bool get shared => _users > 1;
 
   Future<MicStream?> _open() async {
+    await _closing;
     if (_stream != null) return _stream;
     if (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) {
       if (!(await Permission.microphone.request()).isGranted) return null;
     }
     final engine = await _ref.read(audioServiceProvider).ensure();
     final latency = await _ref.read(latencyRepoProvider).get('mic', LatencyDirection.input);
+    final levels = await _ownLevels();
+    if (_disposed) return null;
     final stream = await engine.openMic(micLatency: latency);
-    final levels = await _ref.read(databaseProvider).setting('micOwnLevels');
-    if (levels != null) {
-      stream.setOwnLevels({
-        for (final e in (jsonDecode(levels) as Map<String, Object?>).entries)
-          int.parse(e.key): (e.value as num).toDouble(),
-      });
+    if (_disposed) {
+      await stream.close();
+      return null;
     }
+    if (levels != null) stream.setOwnLevels(levels);
     return _stream = stream;
+  }
+
+  Future<Map<int, double>?> _ownLevels() async {
+    final raw = await _ref.read(databaseProvider).setting('micOwnLevels');
+    if (raw == null) return null;
+    try {
+      return {
+        for (final e in (jsonDecode(raw) as Map<String, Object?>).entries)
+          int.parse(e.key): (e.value as num).toDouble(),
+      };
+    } on Object catch (e) {
+      debugPrint('Ignoring bad micOwnLevels: $e');
+      return null;
+    }
   }
 
   /// Keeps what loopback calibration measured for every later mic session.
@@ -273,10 +339,17 @@ class MicService {
     if (_users > 0) return;
     final s = _stream;
     _stream = null;
-    await s?.close();
+    if (s == null) return;
+    final closing = _closing = s.close();
+    try {
+      await closing;
+    } finally {
+      if (identical(_closing, closing)) _closing = null;
+    }
   }
 
   Future<void> dispose() {
+    _disposed = true;
     _users = 0;
     return close();
   }
@@ -291,16 +364,13 @@ final micServiceProvider = Provider<MicService>((ref) {
 /// Instrument profile for whatever is connected: the MIDI device's own
 /// calibration, else the mic or no-instrument profile.
 final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
-  final midi = ref.watch(midiProvider);
+  final midiDevice = ref.watch(midiProvider.select((m) => m.connection?.device.name));
   final repo = ref.watch(instrumentRepoProvider);
   final db = ref.watch(databaseProvider);
-  final key = midi.connection?.device.name ?? (await db.setting('inputDevice') ?? 'none');
-  return await repo.forDevice(key) ?? Profiles.piano();
+  final key = midiDevice ?? (await db.setting('inputDevice') ?? 'none');
+  return await repo.forDevice(key) ??
+      (await db.setting('instrument') == 'recorder' ? Profiles.recorder() : Profiles.piano());
 });
-
-final instrumentChoiceProvider = FutureProvider<String>(
-  (ref) async => await ref.watch(databaseProvider).setting('instrument') ?? 'piano',
-);
 
 /// Lets a session adapt practice_engine light cues to the MIDI driver.
 class LightAdapter implements LightSink {

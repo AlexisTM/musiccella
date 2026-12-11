@@ -70,7 +70,8 @@ class DeviceInfo {
     }
     try {
       final m = await _channel.invokeMapMethod<String, Object?>('info') ?? const {};
-      final xdpi = (m['xdpi'] as num?)?.toDouble() ?? 160;
+      var xdpi = (m['xdpi'] as num?)?.toDouble() ?? 160;
+      if (!(xdpi > 0)) xdpi = 160;
       var density = (m['density'] as num?)?.toDouble() ?? 1;
       if (!(density > 0)) density = 1;
       return DeviceInfo(
@@ -83,7 +84,7 @@ class DeviceInfo {
       );
     } catch (_) {
       // OEM builds can send odd types; a bad reading must not block startup.
-      return desktop;
+      return simulated('phone');
     }
   }
 }
