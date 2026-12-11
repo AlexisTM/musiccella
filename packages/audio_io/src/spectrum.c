@@ -164,13 +164,14 @@ AI_API void ai_dtft_power(const double* x, int32_t n, const double* hz, int32_t 
 /* Low-passes x[0..n) with a linear phase windowed sinc and keeps every
    factor-th sample, only where the filter fully overlaps the input. The
    passband reaches 0.4 of the new rate with no frequency shift; what would
-   fold back is at least 80 dB down. Returns the output length. */
+   fold back onto it, from 0.6 up, is about 75 dB down. Returns the output
+   length. */
 AI_API int32_t ai_decimate(const double* x, int32_t n, int32_t factor, double* out) {
   if (factor <= 1) {
     memcpy(out, x, sizeof(double) * (size_t)n);
     return n;
   }
-  int taps = 18 * factor + 1;
+  int taps = 28 * factor + 1;
   double* h = (double*)malloc(sizeof(double) * (size_t)taps);
   if (h == NULL) return 0;
   double fc = 0.5 / factor;
