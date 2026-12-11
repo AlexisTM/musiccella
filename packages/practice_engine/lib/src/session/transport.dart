@@ -143,10 +143,11 @@ class Transport {
   ({int pass, double tick}) locate(double u) {
     if (_loop == null || u < _loopSb) return (pass: 0, tick: tickOfSeconds(u));
     final k = ((u - _loopSa) / _loopLen).floor();
-    return (pass: k, tick: tickOfSeconds(u - k * _loopLen));
+    return (pass: k, tick: tempoMap.tickAtSeconds(u - k * _loopLen));
   }
 
-  double uOf(num tick, int pass) => pass == 0 ? secondsOf(tick) : secondsOf(tick) + pass * _loopLen;
+  /// Only pass 0 runs the count-in, so later passes use the tempo map as is.
+  double uOf(num tick, int pass) => pass == 0 ? secondsOf(tick) : tempoMap.secondsAt(tick) + pass * _loopLen;
 
   /// When [u] is reached on the master clock, assuming no hold and no pause.
   Timestamp timeOfU(double u) => _t0 + Duration(microseconds: ((u - _u0) / _scale * 1e6).round());
