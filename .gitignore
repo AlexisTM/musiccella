@@ -29,3 +29,4 @@ coverage/
 
 # Written by flauk (make link).
 pubspec_overrides.yaml
+.puffins/
