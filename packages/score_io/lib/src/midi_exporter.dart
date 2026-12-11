@@ -54,16 +54,23 @@ class MidiExporter {
     }
 
     final tracks = <List<(int, int, int, List<int>)>>[conductor];
+    final taken = {
+      for (final p in score.parts)
+        if (p.midiChannel != null) p.midiChannel! & 0x0F,
+    };
+    final free = [
+      for (var c = 0; c < 16; c++)
+        if (c != 9 && !taken.contains(c)) c,
+    ];
+    final melodic = free.isNotEmpty
+        ? free
+        : [
+            for (var c = 0; c < 16; c++)
+              if (c != 9) c,
+          ];
     var auto = 0;
     for (final part in score.parts) {
-      int ch;
-      if (part.midiChannel != null) {
-        ch = part.midiChannel! & 0x0F;
-      } else {
-        if (auto == 9) auto++;
-        ch = auto % 16;
-        auto++;
-      }
+      final ch = part.midiChannel != null ? part.midiChannel! & 0x0F : melodic[auto++ % melodic.length];
       final ev = <(int, int, int, List<int>)>[];
       var s = 0;
       if (part.name.isNotEmpty) ev.add((0, 0, s++, metaBytes(0x03, utf8.encode(part.name))));

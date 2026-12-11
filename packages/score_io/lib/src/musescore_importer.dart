@@ -184,6 +184,7 @@ class MuseScoreImporter implements ScoreImporter {
         staffOrder.add((dp, 0));
       }
       if (percussion) {
+        dp.channel = 9;
         drums[dp] = {
           for (final dr in inst?.kids('Drum') ?? const <XmlElement>[])
             if (dr.intAttr('pitch') != null && dr.intOf('line') != null) dr.intAttr('pitch')!: dr.intOf('line')!,
@@ -797,6 +798,8 @@ class _StaffReader {
     if (stem == 'up') e.stem = StemDirection.up;
     if (stem == 'down') e.stem = StemDirection.down;
     if (rest) return e;
+    // A chord with no pitched notes still takes its time, as a hidden rest.
+    if (!c.kids('Note').any((n) => n.intOf('pitch') != null)) return grace ? null : (e..hidden = true);
     for (final l in c.kids('Lyrics')) {
       final text = _flatText(l.child('text')).trim();
       final verse = (l.intOf('no') ?? 0) + 1;
@@ -853,7 +856,6 @@ class _StaffReader {
     for (final o in c.kids('Ornament')) {
       _articulation(e, (o.txt('subtype') ?? '').toLowerCase());
     }
-    if (e.heads.isEmpty) return null;
     return e;
   }
 
