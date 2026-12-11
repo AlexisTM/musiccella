@@ -5,8 +5,9 @@ import 'package:score_model/score_model.dart';
 import 'bytes.dart';
 
 /// Drops the copies an echoing device sends back (7.2). Every sent message
-/// is queued; a returned message cancels the oldest equal send and, since
-/// echoes keep wire order, the unechoed sends queued before it.
+/// is queued; a returned message cancels the oldest equal send among the
+/// first [window] and, since echoes keep wire order, the unechoed sends
+/// queued before it.
 class LoopGuard {
   LoopGuard({this.maxAge = const Duration(seconds: 2)});
 
@@ -16,6 +17,9 @@ class LoopGuard {
   /// Off until the device is flagged as echoing. Sends are queued either way
   /// so echoes that beat the flag can still be matched.
   bool enabled = false;
+
+  /// Echoes come back in order, so a match deeper than this is a key press.
+  static const window = 32;
 
   final _queue = Queue<({List<int> bytes, Timestamp at})>();
 
@@ -31,20 +35,20 @@ class LoopGuard {
   /// True when [message] is the returned copy of a pending send.
   bool drop(List<int> message, Timestamp now) => enabled && take(message, now);
 
-  /// Removes the oldest pending send equal to [message] and those before it,
-  /// whether or not the guard is enabled.
+  /// Removes the oldest of the first [window] pending sends equal to
+  /// [message] and those before it, whether or not the guard is enabled.
   bool take(List<int> message, Timestamp now) {
     _expire(now);
     final key = _key(message);
-    var n = 1;
+    var n = 0;
     for (final e in _queue) {
+      if (n++ == window) break;
       if (MidiBytes.equal(e.bytes, key)) {
         while (n-- > 0) {
           _queue.removeFirst();
         }
         return true;
       }
-      n++;
     }
     return false;
   }

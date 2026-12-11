@@ -37,6 +37,8 @@ class MidiConnection {
   final _done = Completer<void>();
   final _noteOns = List<int>.filled(16, 0);
   final _channels = <int>{};
+  Set<int>? _channelsView;
+  var _lateEchoes = 0;
   int? _transmitChannel;
   var _sustain = false;
   var _localControlOff = false;
@@ -72,7 +74,8 @@ class MidiConnection {
   int? get transmitChannel => _transmitChannel;
 
   /// Every channel the device has sent channel messages on.
-  Set<int> get transmitChannels => Set.unmodifiable(_channels);
+  /// The same instance until a new channel shows up.
+  Set<int> get transmitChannels => _channelsView ??= Set.unmodifiable(_channels);
 
   /// How far ahead of their due time sends may already be committed to the
   /// platform, out of reach of [cancelPending].
@@ -86,7 +89,8 @@ class MidiConnection {
   /// sends for [cancelPending].
   void send(List<int> bytes, {Timestamp? at, Object? tag}) {
     if (!_open || !_output || bytes.isEmpty) return;
-    if (at == null || at <= clock.now() + _scheduler.horizon) {
+    // Behind queued sends whose timer has not fired yet, so they keep wire order.
+    if (at == null || (at <= clock.now() + _scheduler.horizon && _scheduler.pending == 0)) {
       _write(bytes, at);
     } else {
       _scheduler.add(List.of(bytes), at, tag);
@@ -122,7 +126,7 @@ class MidiConnection {
     if (at != null && at > now && _usesOsTimestamps) {
       ts = _timing.sendTime(clock.toMonotonicNanos(at));
     }
-    _guard.sent(bytes, now);
+    if (_input) _guard.sent(bytes, now);
     _service._backend.send(device.id, Uint8List.fromList(bytes), timestamp: ts);
   }
 
@@ -156,11 +160,19 @@ class MidiConnection {
         _markEcho();
         continue;
       }
-      if (_guard.drop(m, arrival)) continue;
-      // An echo the probe missed; note-offs are too easy to play to count.
-      if (!_guard.enabled && !LoopGuard.isNoteOff(m) && _guard.take(m, arrival)) {
-        _markEcho();
-        continue;
+      final kind = m[0] & 0xF0;
+      // Only notes and CCs are ever sent, so nothing else can be an echo.
+      if (kind == 0x80 || kind == 0x90 || kind == 0xB0) {
+        if (_guard.drop(m, arrival)) continue;
+        // An echo the probe missed. Channels the keyboard plays on are its own; note-offs
+        // are too easy to play to count, and one match can be the user, so it takes two.
+        if (!_guard.enabled && !_channels.contains(m[0] & 0x0F)) {
+          final off = LoopGuard.isNoteOff(m);
+          if ((!off || _lateEchoes > 0) && _guard.take(m, arrival)) {
+            if (!off && ++_lateEchoes > 1) _markEcho();
+            continue;
+          }
+        }
       }
       _handle(m, at ??= _timeOf(raw, arrival));
     }
@@ -180,7 +192,7 @@ class MidiConnection {
     final status = m[0];
     if (status < 0x80 || status >= 0xF0) return;
     final ch = status & 0x0F;
-    _channels.add(ch);
+    if (_channels.add(ch)) _channelsView = null;
     _transmitChannel ??= ch;
     switch (status & 0xF0) {
       case 0x90 when m[2] > 0:

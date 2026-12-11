@@ -43,6 +43,9 @@ class MidiOutSink implements SoundSink {
   final _held = <int, Map<int, int>>{};
   final _touched = <(int, int)>{};
   final _usedChannels = <int>{};
+  Set<int>? _channelsFor;
+  List<int> _appChannels = const [];
+  Timestamp? _quietUntil;
 
   @override
   OutputCapabilities get capabilities =>
@@ -51,16 +54,21 @@ class MidiOutSink implements SoundSink {
   /// Physical channels for logical channels 0, 1, 2...
   List<int> get appChannels {
     final sent = connection.transmitChannels;
+    if (identical(sent, _channelsFor)) return _appChannels;
+    _channelsFor = sent;
     final busy = sent.isEmpty ? const {0} : sent;
     final free = [
       for (var ch = 0; ch < 16; ch++)
         if (ch != MidiBytes.percussionChannel && !busy.contains(ch) && !avoidChannels.contains(ch)) ch,
     ];
-    if (free.isNotEmpty) return free;
-    return [
-      for (var ch = 15; ch >= 0; ch--)
-        if (ch != MidiBytes.percussionChannel && !busy.contains(ch)) ch,
-    ];
+    return _appChannels = List.unmodifiable(
+      free.isNotEmpty
+          ? free
+          : [
+              for (var ch = 15; ch >= 0; ch--)
+                if (ch != MidiBytes.percussionChannel && !busy.contains(ch)) ch,
+            ],
+    );
   }
 
   int get appChannel => physicalChannel(0);
@@ -73,7 +81,13 @@ class MidiOutSink implements SoundSink {
 
   Timestamp _due(Timestamp at) => at - latency;
 
-  void _send(List<int> bytes, Timestamp? at) => connection.send(bytes, at: at, tag: this);
+  /// Nothing may land before the delayed silence of [allNotesOff].
+  Timestamp? _afterQuiet(Timestamp? at) {
+    final quiet = _quietUntil;
+    return at != null && quiet != null && at < quiet ? quiet : at;
+  }
+
+  void _send(List<int> bytes, Timestamp? at) => connection.send(bytes, at: _afterQuiet(at), tag: this);
 
   @override
   void scheduleNoteOn(int pitch, int velocity, Timestamp at, {int channel = 0}) {
@@ -119,7 +133,7 @@ class MidiOutSink implements SoundSink {
     _touched.add((ch, pitch));
     _send(MidiBytes.noteOn(ch, pitch, accent ? accentClickVelocity : clickVelocity), _due(at));
     // Untagged so cancelScheduledAfter never strands a click that already sounded.
-    connection.send(MidiBytes.noteOff(ch, pitch), at: _due(at + clickLength));
+    connection.send(MidiBytes.noteOff(ch, pitch), at: _afterQuiet(_due(at + clickLength)));
   }
 
   /// Sends already handed to the platform (one [MidiConnection.platformLookahead]
@@ -136,6 +150,8 @@ class MidiOutSink implements SoundSink {
       }
       for (final ch in _usedChannels) {
         _send(MidiBytes.controlChange(ch, MidiBytes.sustain, 0), at);
+        _send(MidiBytes.controlChange(ch, MidiBytes.sostenuto, 0), at);
+        _send(MidiBytes.controlChange(ch, MidiBytes.soft, 0), at);
         _send(MidiBytes.controlChange(ch, MidiBytes.allNotesOffController, 0), at);
       }
     }
@@ -143,7 +159,11 @@ class MidiOutSink implements SoundSink {
     silence(null);
     // Note-ons already handed to the platform still land; silence after them too.
     final ahead = connection.platformLookahead;
-    if (ahead > Duration.zero) silence(connection.clock.now() + ahead);
+    if (ahead > Duration.zero) {
+      final quiet = connection.clock.now() + ahead;
+      silence(quiet);
+      _quietUntil = quiet;
+    }
     _touched.clear();
     _live.clear();
     _routes.clear();
