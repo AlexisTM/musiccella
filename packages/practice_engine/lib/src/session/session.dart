@@ -143,7 +143,7 @@ class PracticeSession {
             originalPitch: {for (final n in score.part(selection.partId).notes) n.id: n.pitch},
             appPlays: const {},
           )
-        : RangeAdapter.adapt(score, selection.partId, range, config.outOfRange);
+        : RangeAdapter.adapt(score, selection.partId, range, config.outOfRange, played: selection.played);
     presentedScore = adaptation.presented;
     _originalPitch = adaptation.originalPitch;
     appPlays = Set.unmodifiable(adaptation.appPlays);
@@ -389,6 +389,7 @@ class PracticeSession {
   void _start() {
     if (_phase == _Phase.active || _phase == _Phase.paused) return;
     final now = clock.now();
+    _drainBrush();
     _history.clear();
     _latest.clear();
     _verdictMap.clear();
@@ -435,6 +436,7 @@ class PracticeSession {
   void _resume() {
     if (_phase != _Phase.paused) return;
     final now = clock.now();
+    _drainBrush();
     _transport.resume(now);
     _phase = _Phase.active;
     _schedU = _transport.uAt(now);
@@ -453,6 +455,11 @@ class PracticeSession {
     _lightsReset();
     _autoplay?._releaseAll(now);
     _currentOcc = null;
+    for (final w in _watches) {
+      w.record.verdict = w.record.verdict.withHold(HoldVerdict.notJudged);
+      _publish(w.record);
+    }
+    _watches.clear();
   }
 
   void seek(Tick t) => _guarded(() => _seek(t));
@@ -520,11 +527,12 @@ class PracticeSession {
 
   void _setLoop(TickRange? loop) {
     final now = clock.now();
-    final pos = positionTicks;
+    final running = _phase == _Phase.active || _phase == _Phase.paused;
+    final pos = running && _inCountIn(now) ? _runStart : positionTicks.floor();
     _setLoopIndices(loop);
     _transport.setLoop(loop);
-    if (_phase == _Phase.active || _phase == _Phase.paused) {
-      _restart(_clampToLoop(pos.floor()), now);
+    if (running) {
+      _restart(_clampToLoop(pos), now);
     } else {
       _startTick = _clampToLoop(_startTick);
     }
@@ -812,6 +820,14 @@ class PracticeSession {
       caps.releaseDetected &&
       e.velocity <= _brushVelocity;
 
+  /// Settles soft presses held back while not judging, so they are not judged later.
+  void _drainBrush() {
+    for (final b in _pendingBrush) {
+      _process(b);
+    }
+    _pendingBrush.clear();
+  }
+
   /// Processes held-back soft presses that lasted long enough to be real notes.
   void _flushBrush(Timestamp now) {
     while (_pendingBrush.isNotEmpty && now.difference(_pendingBrush.first.at) >= _brushLength) {
@@ -930,6 +946,7 @@ class PracticeSession {
     final h = _transport.holdU;
     if (h == null || _transport.uAt(at) >= h - 1e-9) return;
     if (_schedU < h) {
+      sound.cancelScheduledAfter(at);
       _endOutputs(at);
       _sent.clear();
       _schedU = h;
@@ -1137,9 +1154,9 @@ class PracticeSession {
     );
     if (holdJudged) {
       final pass = _passOf(run.occ);
-      final onsetTick = _transport.locate(_transport.uAt(e.at)).tick;
-      final from = math.max(onsetTick, n.start.toDouble());
-      _watches.add(_HoldWatch(r, e.source, n.pitch, _transport.uOf(from + _holdShare * n.duration, pass)));
+      final startU = _transport.uOf(n.start, pass);
+      final holdU = _transport.uOf(n.start + _holdShare * n.duration, pass) - startU;
+      _watches.add(_HoldWatch(r, e.source, n.pitch, math.max(_transport.uAt(e.at), startU) + holdU));
     }
     _emit(NoteJudged(r.verdict));
     _lightPlayed(run.occ, n, e.at);
@@ -1201,7 +1218,12 @@ class PracticeSession {
   void _finalizeDue(Timestamp now) {
     while (_finalizeOcc != null) {
       final occ = _finalizeOcc!;
-      if (now <= _occTime(occ) + _maxOuter(occ)) break;
+      var last = _occTime(occ);
+      for (final n in _groupOf(occ).notes) {
+        final t = _noteTime(n, occ);
+        if (t > last) last = t;
+      }
+      if (now <= last + _maxOuter(occ)) break;
       _finalize(occ);
       final next = _finalizeOcc = _nextOcc(occ);
       if (next == null || _passOf(next) > _passOf(occ)) _passDone(_passOf(occ));
@@ -1300,7 +1322,8 @@ class PracticeSession {
 
   void _extra(int pass) {
     _extras++;
-    _tally(pass).extras++;
+    // Extras after a pass's last window count toward the next pass.
+    _tally(math.max(pass, _passesDone)).extras++;
   }
 
   double _passAccuracy(_PassTally? t) {
@@ -1486,6 +1509,7 @@ class PracticeSession {
   }
 
   void _silence(Timestamp now) {
+    sound.cancelScheduledAfter(now);
     for (final e in _activeOut.entries) {
       final at = e.value > now ? e.value + const Duration(milliseconds: 1) : now;
       sound.scheduleNoteOff(e.key.$2, at, channel: e.key.$1);
@@ -1582,7 +1606,7 @@ class PracticeSession {
       final groupTime = _occTime(occ);
       if (groupTime - _lightLead(occ) > horizon) break;
       if (!step.hideNotes) {
-        final run = mode == Mode.tempo ? _run(occ) : null;
+        final run = mode == Mode.tempo ? _runs[occ] : null;
         for (var i = 0; i < _groupOf(occ).notes.length; i++) {
           final n = _groupOf(occ).notes[i];
           if (run != null && run.notes[i].matched) continue;
