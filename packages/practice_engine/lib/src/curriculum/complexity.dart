@@ -44,11 +44,13 @@ abstract final class Complexity {
       : Difficulty.veryHard;
 
   static ComplexityReport of(Score score) {
-    final notes = [
-      for (final p in score.parts)
-        for (final n in p.notes)
-          if (!n.ornament) n,
-    ];
+    final byStaff = <(int, int), List<NoteEvent>>{};
+    for (final (i, p) in score.parts.indexed) {
+      for (final n in p.notes) {
+        if (!n.ornament) (byStaff[(i, n.staff)] ??= []).add(n);
+      }
+    }
+    final notes = [for (final s in byStaff.values) ...s];
     if (notes.isEmpty) return const ComplexityReport(1, {});
     final tempo = score.tempoMap;
     double sec(int tick) => tempo.secondsAt(tick);
@@ -60,19 +62,21 @@ abstract final class Complexity {
     for (final n in notes) {
       (onsets[n.start] ??= []).add(n);
     }
-    final byStaff = <int, List<NoteEvent>>{};
-    for (final n in notes) {
-      (byStaff[n.staff] ??= []).add(n);
-    }
     final staffOnsets = {
       for (final e in byStaff.entries) e.key: (e.value.map((n) => n.start).toSet().toList()..sort()),
     };
 
     final speed = onsets.length / seconds;
     final perSecond = notes.length / seconds;
-    final lowerStaff = staffOnsets.length < 2
-        ? 0.0
-        : staffOnsets.values.map((o) => o.length / seconds).reduce(math.min);
+    final stavesPerPart = <int, int>{};
+    for (final (part, _) in staffOnsets.keys) {
+      stavesPerPart[part] = (stavesPerPart[part] ?? 0) + 1;
+    }
+    final staffRates = [
+      for (final e in staffOnsets.entries)
+        if (stavesPerPart[e.key.$1]! > 1) e.value.length / seconds,
+    ];
+    final lowerStaff = staffRates.isEmpty ? 0.0 : staffRates.reduce(math.min);
     final chordSize = notes.length / onsets.length;
 
     final pitches = notes.map((n) => n.pitch);
@@ -92,9 +96,14 @@ abstract final class Complexity {
     }
     final meanLeap = leapCount == 0 ? 0.0 : leapSum / leapCount;
 
-    final fifths = score.measures.isEmpty ? 0 : (score.measures.first.key?.fifths ?? 0);
-    final scale = _scale(fifths);
-    final accidentals = notes.where((n) => !scale.contains(n.pitch % 12)).length / notes.length;
+    var accidentalCount = 0, fifthsSum = 0;
+    for (final n in notes) {
+      final measure = score.unrolledAt(n.start)?.measure;
+      final fifths = measure == null ? 0 : score.keyAt(measure).fifths;
+      fifthsSum += fifths.abs();
+      if (!_scale(fifths).contains(n.pitch % 12)) accidentalCount++;
+    }
+    final accidentals = accidentalCount / notes.length;
 
     final tpq = score.ticksPerQuarter;
     final durations = notes.map((n) => n.duration).toSet().length;
@@ -119,7 +128,7 @@ abstract final class Complexity {
       'accidentals': clamp(accidentals / 0.3),
       'rhythm': clamp((durations - 1) / 6) * 0.5 + clamp(offBeat / 0.5) * 0.5,
       'fastest': clamp((0.5 - fastest) / 0.42),
-      'key': clamp(fifths.abs() / 6),
+      'key': clamp(fifthsSum / notes.length / 6),
     };
     var sum = 0.0;
     for (final e in _weights.entries) {
