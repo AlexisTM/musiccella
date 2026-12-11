@@ -14,6 +14,7 @@ import 'package:musiccella/data/db.dart';
 import 'package:musiccella/platform/device_info.dart';
 import 'package:musiccella/screens/tuner_screen.dart';
 import 'package:musiccella/state/providers.dart';
+import 'package:musiccella/theme.dart';
 import 'package:musiccella/views/keyboard.dart';
 import 'package:musiccella/views/player_views.dart';
 import 'package:score_model/score_model.dart';
@@ -206,7 +207,8 @@ void main() {
     }
     await _settle(tester);
     final judged = tester.widget<PlayerViewStack>(find.byType(PlayerViewStack)).noteColours.value;
-    expect(judged.length, greaterThanOrEqualTo(4), reason: 'four taps on C4 are four judged notes');
+    final hits = judged.values.where((c) => c == FeedbackColours.good || c == FeedbackColours.early);
+    expect(hits.length, greaterThanOrEqualTo(4), reason: 'four taps on C4 are four hit notes');
     await _screenshot(tester, 'played');
 
     if (find.byTooltip('Faster').evaluate().isEmpty) {

@@ -18,6 +18,8 @@ LAYERS = [(4, 0, 79), (2, 80, 103), (0, 104, 127)]
 CAP_S = 9.0
 FADE_S = 3.0
 QUALITY = '5'
+# Address offsets and sampleModes would point past or loop the trimmed samples.
+LOOP_OPS = {2, 3, 4, 12, 45, 50, 54}
 
 
 def chunks(data, off, end):
@@ -87,6 +89,8 @@ def main(src, dst):
                         new_shdr.append(struct.pack('<20sIIIIIBbHH', name, off, off + len(blob),
                                                     0, n, rate, pitch, corr, 0, 0x11))
                     amt = sample_map[amt]
+                elif op in LOOP_OPS:
+                    continue
                 new_igen.append(struct.pack('<HH', op, amt))
     new_inst.append(struct.pack('<20sH', b'EOI', len(new_ibag)))
     new_ibag.append(struct.pack('<HH', len(new_igen), 0))

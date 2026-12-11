@@ -3,6 +3,7 @@
 //   dart run tool/check_scores.dart --write          (also writes bpm and complexity into index.yaml)
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_io/score_io.dart';
 import 'package:score_model/score_model.dart';
@@ -64,7 +65,7 @@ List<String> _indexed() => [
 ];
 
 List<String> check(String path) {
-  final name = path.replaceFirst('assets/library/', '');
+  final name = p.posix.joinAll(p.split(p.relative(p.normalize(path), from: 'assets/library')));
   final file = File(path);
   if (!file.existsSync()) return ['$name: missing'];
   final text = path.endsWith('.abc') ? file.readAsStringSync() : '';
