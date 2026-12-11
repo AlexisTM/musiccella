@@ -26,8 +26,12 @@ class PitchMeter extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([expected, heard]),
       builder: (context, _) {
-        final want = expected.value.isEmpty ? null : expected.value.first;
         final got = heard.value;
+        final want = expected.value.isEmpty
+            ? null
+            : got == null
+            ? expected.value.first
+            : expected.value.reduce((a, b) => (a - got).abs() <= (b - got).abs() ? a : b);
         final ok = want != null && got == want;
         return Container(
           color: theme.colorScheme.surfaceContainerLow,
