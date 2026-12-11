@@ -145,7 +145,7 @@ class Score {
     parts: parts ?? this.parts,
     tempoMap: tempoMap ?? this.tempoMap,
     repeats: repeats ?? this.repeats,
-    playbackOrder: playbackOrder ?? this.playbackOrder,
+    playbackOrder: playbackOrder ?? (measures == null ? this.playbackOrder : null),
   );
 
   Score mapParts(Part Function(Part) f) => copyWith(parts: [for (final p in parts) f(p)]);
@@ -212,9 +212,13 @@ class Score {
   Iterable<({Tick at, bool downbeat})> beats() sync* {
     for (final u in unrolledMeasures) {
       final ts = timeAt(u.measure);
-      final beat = ts.beatTicks(ticksPerQuarter);
-      for (var t = 0; t < u.length; t += beat) {
-        yield (at: u.performanceStart + t, downbeat: t == 0);
+      final counted = ts.beatTicks(ticksPerQuarter);
+      final beat = counted > 0 ? counted : 1;
+      final info = measures[u.measure];
+      // A pickup counts back from the barline and has no downbeat.
+      final pickup = u.length < ts.measureTicks(ticksPerQuarter) && (u.measure == 0 || info.implicit);
+      for (var t = pickup ? u.length % beat : 0; t < u.length; t += beat) {
+        yield (at: u.performanceStart + t, downbeat: !pickup && t == 0);
       }
     }
   }

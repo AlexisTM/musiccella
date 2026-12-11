@@ -65,13 +65,21 @@ class ScoreBuilder {
     bool grace = false,
     Set<Articulation> articulations = const {},
   }) {
-    final heads = [for (final p in pitches) p is Spelling ? p : Spelling.fromPitch(p as int, fifths: key.fifths)]
-      ..sort((a, b) => a.pitch.compareTo(b.pitch));
+    if (fingers != null && fingers.length != pitches.length) {
+      throw ArgumentError.value(fingers, 'fingers', 'needs one entry per pitch');
+    }
+    final pairs = [
+      for (var i = 0; i < pitches.length; i++)
+        (
+          pitches[i] is Spelling ? pitches[i] as Spelling : Spelling.fromPitch(pitches[i] as int, fifths: key.fifths),
+          fingers?[i],
+        ),
+    ]..sort((a, b) => a.$1.pitch.compareTo(b.$1.pitch));
     _voice(part, staff, voice).add(
       _Item(
-        heads,
+        [for (final p in pairs) p.$1],
         grace ? 0 : (quarters * ticksPerQuarter).round(),
-        fingers ?? List.filled(heads.length, null),
+        [for (final p in pairs) p.$2],
         velocity,
         ornament || grace,
         grace,
@@ -100,7 +108,8 @@ class ScoreBuilder {
     var total = 0;
     for (final p in _parts) {
       for (final items in p.voices.values) {
-        final len = items.fold<int>(0, (a, i) => a + i.ticks);
+        // A trailing grace note needs a bar to sit in.
+        final len = items.fold<int>(0, (a, i) => a + i.ticks) + (items.isNotEmpty && items.last.grace ? 1 : 0);
         if (len > total) total = len;
       }
     }
@@ -180,9 +189,18 @@ class ScoreBuilder {
             final room = measures[mi].end - at;
             final take = remaining < room ? remaining : room;
             final parts = splitTicks(take, ticksPerQuarter);
+            if (parts.isEmpty && item.heads.isEmpty) {
+              at += take;
+              remaining -= take;
+              continue;
+            }
+            if (parts.isEmpty) throw ArgumentError('Cannot notate $take ticks at $ticksPerQuarter ppq');
+            // Ticks no plain value covers ride on the last piece.
+            final slack = take - parts.fold<int>(0, (a, d) => a + d.ticks(ticksPerQuarter));
             for (var k = 0; k < parts.length; k++) {
               final piece = parts[k];
-              final more = remaining - piece.ticks(ticksPerQuarter) > 0;
+              final pieceTicks = piece.ticks(ticksPerQuarter) + (k == parts.length - 1 ? slack : 0);
+              final more = remaining - pieceTicks > 0;
               if (item.heads.isEmpty) {
                 perMeasure[mi].add(Rest(offset: at - measures[mi].start, duration: piece));
               } else {
@@ -210,8 +228,8 @@ class ScoreBuilder {
                 );
               }
               first = false;
-              at += piece.ticks(ticksPerQuarter);
-              remaining -= piece.ticks(ticksPerQuarter);
+              at += pieceTicks;
+              remaining -= pieceTicks;
             }
           }
           for (var h = 0; h < item.heads.length; h++) {
@@ -235,9 +253,7 @@ class ScoreBuilder {
           final els = perMeasure[m];
           final filled = els.fold<int>(0, (a, e) => a + e.ticks(ticksPerQuarter));
           if (els.isEmpty && voiceNo == 1) {
-            els.add(
-              Rest(offset: 0, duration: splitTicks(measures[m].length, ticksPerQuarter).first, wholeMeasure: true),
-            );
+            els.add(Rest(offset: 0, duration: _wholeRest(measures[m].length), wholeMeasure: true));
           } else if (filled < measures[m].length && els.isNotEmpty) {
             var off = els.last.offset + els.last.ticks(ticksPerQuarter);
             for (final d in splitTicks(measures[m].length - filled, ticksPerQuarter)) {
@@ -265,13 +281,7 @@ class ScoreBuilder {
                       index: m,
                       voices: staffMeasures[s][m].isEmpty
                           ? [
-                              Voice(1, [
-                                Rest(
-                                  offset: 0,
-                                  duration: splitTicks(measures[m].length, ticksPerQuarter).first,
-                                  wholeMeasure: true,
-                                ),
-                              ]),
+                              Voice(1, [Rest(offset: 0, duration: _wholeRest(measures[m].length), wholeMeasure: true)]),
                             ]
                           : staffMeasures[s][m],
                     ),
@@ -289,6 +299,11 @@ class ScoreBuilder {
       parts: parts,
       tempoMap: TempoMap.constant(ticksPerQuarter, bpm),
     );
+  }
+
+  NotatedDuration _wholeRest(Tick length) {
+    final fit = splitTicks(length, ticksPerQuarter);
+    return fit.length == 1 ? fit.first : const NotatedDuration(NoteValue.whole);
   }
 
   static int _measureAt(List<MeasureInfo> measures, Tick t) {

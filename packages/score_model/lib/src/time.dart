@@ -90,14 +90,17 @@ class KeySignature {
 }
 
 class TempoChange {
-  const TempoChange(this.at, this.microsPerQuarter);
+  const TempoChange(this.at, this.microsPerQuarter) : assert(microsPerQuarter > 0, 'microsPerQuarter must be positive');
 
   final Tick at;
   final int microsPerQuarter;
 
   double get bpm => 60000000 / microsPerQuarter;
 
-  factory TempoChange.bpm(Tick at, double bpm) => TempoChange(at, (60000000 / bpm).round());
+  factory TempoChange.bpm(Tick at, double bpm) {
+    if (!(bpm > 0) || !bpm.isFinite) throw ArgumentError.value(bpm, 'bpm', 'must be positive and finite');
+    return TempoChange(at, (60000000 / bpm).round());
+  }
 
   Map<String, Object?> toJson() => {'at': at, 'mpq': microsPerQuarter};
   factory TempoChange.fromJson(Map<String, Object?> j) => TempoChange(j['at'] as int, j['mpq'] as int);
@@ -129,14 +132,13 @@ class TempoMap {
   late final List<double> _startSeconds;
 
   static List<TempoChange> _normalize(List<TempoChange> input) {
-    final sorted = [...input]..sort((a, b) => a.at.compareTo(b.at));
+    // Index tie-break: List.sort is not stable and the last change at a tick wins.
+    final sorted = [for (var i = 0; i < input.length; i++) (i, input[i])]
+      ..sort((a, b) => a.$2.at != b.$2.at ? a.$2.at.compareTo(b.$2.at) : a.$1 - b.$1);
     final out = <TempoChange>[];
-    for (final c in sorted) {
-      if (out.isNotEmpty && out.last.at == c.at) {
-        out[out.length - 1] = c;
-      } else if (out.isEmpty || out.last.microsPerQuarter != c.microsPerQuarter) {
-        out.add(c);
-      }
+    for (final (_, c) in sorted) {
+      if (out.isNotEmpty && out.last.at == c.at) out.removeLast();
+      if (out.isEmpty || out.last.microsPerQuarter != c.microsPerQuarter) out.add(c);
     }
     if (out.isEmpty || out.first.at != 0) {
       out.insert(0, TempoChange(0, out.isEmpty ? 500000 : out.first.microsPerQuarter));
