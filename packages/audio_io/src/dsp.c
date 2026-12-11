@@ -150,6 +150,25 @@ static float* hann(int n, float* scale) {
   return w;
 }
 
+/* Low-delay window: a sin^2 rise over the first (1 - tail) of it and a fall
+   over the last tail, so the newest samples weigh most. tail 0.5 is Hann. */
+static float* rise_fall(int n, double tail, float* scale) {
+  if (tail >= 0.5) return hann(n, scale);
+  float* w = (float*)malloc(sizeof(float) * (size_t)n);
+  if (w == NULL) return NULL;
+  int m = (int)(tail * n);
+  if (m < 2) m = 2;
+  int up = n - m;
+  double sum = 0;
+  for (int i = 0; i < n; i++) {
+    double v = i < up ? sin(AI_PI * 0.5 * i / up) : cos(AI_PI * 0.5 * (i - up) / m);
+    w[i] = (float)(v * v);
+    sum += w[i];
+  }
+  *scale = (float)(2.0 / sum);
+  return w;
+}
+
 static void sort_floats(float* v, int n) {
   for (int i = 1; i < n; i++) {
     float x = v[i];
@@ -174,7 +193,7 @@ static float median(float* v, int n) {
 
 #define SAL_RES 3
 #define SAL_HIST 64
-#define SAL_MAXH 20
+#define SAL_MAXH 48
 
 typedef struct sal_harm {
   int16_t n;
@@ -213,7 +232,8 @@ static void sal_ref_free(sal_ref* f) {
 }
 
 typedef struct ai_sal {
-  int sr, hop, low, np;
+  int sr, hop, low, np, nres, maxh;
+  float cycles;
   float stretch, inharm, fmin, fmax;
   int len[SAL_RES];
   int bins[SAL_RES];
@@ -258,16 +278,16 @@ static double inharmonicity_model(double pitch) {
 static double partial_hz(double f0, int n, double b) { return n * f0 * sqrt((1.0 + b * n * n) / (1.0 + b)); }
 
 static int sal_res_for(const ai_sal* s, double f) {
-  double need = 66.7 * s->sr / f;
-  for (int r = 0; r < SAL_RES; r++)
+  double need = s->cycles * s->sr / f;
+  for (int r = 0; r < s->nres; r++)
     if (s->len[r] >= need) return r;
-  return SAL_RES - 1;
+  return s->nres - 1;
 }
 
 AI_API void ai_sal_destroy(void* h) {
   ai_sal* s = (ai_sal*)h;
   if (s == NULL) return;
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     rfft_free(s->plan[r]);
     free(s->win[r]);
     free(s->mags[r]);
@@ -286,10 +306,15 @@ AI_API void ai_sal_destroy(void* h) {
 }
 
 AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, int32_t high_pitch,
-                           float stretch_cents, float inharmonicity, float fmin, float fmax) {
+                           float stretch_cents, float inharmonicity, float fmin, float fmax, int32_t resolutions,
+                           int32_t harmonics, float cycles, float tail) {
   if (sample_rate <= 0 || hop <= 0 || high_pitch < low_pitch) return NULL;
   ai_sal* s = (ai_sal*)calloc(1, sizeof(ai_sal));
   if (s == NULL) return NULL;
+  s->nres = resolutions < 1 ? 1 : (resolutions > SAL_RES ? SAL_RES : resolutions);
+  s->maxh = harmonics < 1 ? 1 : (harmonics > SAL_MAXH ? SAL_MAXH : harmonics);
+  // Periods of a partial its window must hold; about 34 resolve a semitone under a Hann window.
+  s->cycles = cycles > 1 ? cycles : 66.7f;
   s->sr = sample_rate;
   s->hop = hop;
   s->low = low_pitch;
@@ -299,11 +324,11 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
   s->fmin = fmin;
   s->fmax = fmax < 0.45f * sample_rate ? fmax : 0.45f * sample_rate;
   int base = sample_rate > 50000 ? 4096 : 2048;
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     s->len[r] = base << r;
     s->bins[r] = s->len[r] / 2 + 1;
     s->plan[r] = rfft_new(s->len[r]);
-    s->win[r] = hann(s->len[r], &s->scale[r]);
+    s->win[r] = rise_fall(s->len[r], tail, &s->scale[r]);
     s->mags[r] = (float*)calloc((size_t)SAL_HIST * (size_t)s->bins[r], sizeof(float));
     s->work[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
     s->tpl[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
@@ -313,7 +338,7 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
       return NULL;
     }
   }
-  s->buflen = s->len[SAL_RES - 1];
+  s->buflen = s->len[s->nres - 1];
   if (hop > s->buflen) {
     ai_sal_destroy(s);
     return NULL;
@@ -334,7 +359,7 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
     double p = s->low + i;
     double f0 = pitch_hz(p, s->stretch);
     double b = s->inharm * inharmonicity_model(p);
-    for (int n = 1; n <= SAL_MAXH; n++) {
+    for (int n = 1; n <= s->maxh; n++) {
       double fn = partial_hz(f0, n, b);
       if (fn > s->fmax) break;
       if (fn < s->fmin) continue;
@@ -451,7 +476,7 @@ static void sal_ref_frame(ai_sal* s, int r, int slot, float* mag) {
 static void sal_frame(ai_sal* s) {
   int slot = (int)(s->frames % SAL_HIST);
   float* spectra[SAL_RES];
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     int n = s->len[r];
     const float* src = s->buf + s->buflen - n;
     for (int i = 0; i < n; i++) s->tmp[i] = src[i] * s->win[r][i];
@@ -469,9 +494,9 @@ static sal_ref* sal_ref_new(ai_sal* s) {
   sal_ref* f = (sal_ref*)calloc(1, sizeof(sal_ref));
   if (f == NULL) return NULL;
   f->buf = (float*)calloc((size_t)s->buflen, sizeof(float));
-  f->mag = (float*)calloc((size_t)s->bins[SAL_RES - 1], sizeof(float));
+  f->mag = (float*)calloc((size_t)s->bins[s->nres - 1], sizeof(float));
   int ok = f->buf && f->mag;
-  for (int r = 0; r < SAL_RES && ok; r++) {
+  for (int r = 0; r < s->nres && ok; r++) {
     f->own[r] = (float*)calloc((size_t)SAL_HIST * (size_t)s->bins[r], sizeof(float));
     f->env[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
     f->band[r] = (int16_t*)malloc(sizeof(int16_t) * (size_t)s->bins[r]);
@@ -537,7 +562,7 @@ AI_API int32_t ai_sal_own_rise(void* h, int64_t after, int64_t before, float* ou
   if (!(after >= 0 && after < s->frames && after >= s->frames - SAL_HIST)) return 0;
   if (!(before >= 0 && before < s->frames && before >= s->frames - SAL_HIST)) return 0;
   float* spectra[SAL_RES];
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     const float* a = s->ref->own[r] + (size_t)(after % SAL_HIST) * (size_t)s->bins[r];
     const float* b = s->ref->own[r] + (size_t)(before % SAL_HIST) * (size_t)s->bins[r];
     for (int k = 0; k < s->bins[r]; k++) {
@@ -560,6 +585,12 @@ AI_API int64_t ai_sal_frames(void* h) { return h ? ((ai_sal*)h)->frames : 0; }
 
 AI_API int32_t ai_sal_window(void* h) { return h ? ((ai_sal*)h)->buflen : 0; }
 
+AI_API int32_t ai_sal_res_window(void* h, int32_t r) {
+  ai_sal* s = (ai_sal*)h;
+  if (s == NULL || r < 0 || r >= s->nres) return 0;
+  return s->len[r];
+}
+
 static int sal_has(const ai_sal* s, int64_t frame) {
   return frame >= 0 && frame < s->frames && frame >= s->frames - SAL_HIST;
 }
@@ -576,7 +607,7 @@ AI_API int32_t ai_sal_rise(void* h, int64_t after, int64_t before, float* rise, 
   ai_sal* s = (ai_sal*)h;
   if (s == NULL || !sal_has(s, after) || !sal_has(s, before)) return 0;
   float* spectra[SAL_RES];
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     const float* a = s->mags[r] + (size_t)(after % SAL_HIST) * (size_t)s->bins[r];
     const float* b = s->mags[r] + (size_t)(before % SAL_HIST) * (size_t)s->bins[r];
     for (int k = 0; k < s->bins[r]; k++) {
@@ -689,10 +720,10 @@ AI_API int32_t ai_sal_estimate(void* h, int32_t low, int32_t high, int32_t max_v
                                float* saliences, float* tonality) {
   ai_sal* s = (ai_sal*)h;
   if (s == NULL) return 0;
-  for (int r = 0; r < SAL_RES; r++) memcpy(s->resid[r], s->work[r], sizeof(float) * (size_t)s->bins[r]);
+  for (int r = 0; r < s->nres; r++) memcpy(s->resid[r], s->work[r], sizeof(float) * (size_t)s->bins[r]);
 
   if (tonality) {
-    int r = SAL_RES - 1;
+    int r = s->nres - 1;
     double bw = (double)s->sr / s->len[r];
     int k0 = (int)(60.0 / bw), k1 = (int)(5000.0 / bw);
     if (k1 > s->bins[r] - 1) k1 = s->bins[r] - 1;
@@ -762,7 +793,7 @@ AI_API int32_t ai_sal_estimate(void* h, int32_t low, int32_t high, int32_t max_v
       }
       float smooth = (float)(avg / m);
       float a = amp[c] < smooth ? amp[c] : smooth;
-      for (int r = 0; r < SAL_RES; r++) {
+      for (int r = 0; r < s->nres; r++) {
         double centre = freq[c] * s->len[r] / s->sr;
         int k0 = (int)floor(centre) - 2, k1 = (int)ceil(centre) + 2;
         for (int k = k0; k <= k1; k++) {
@@ -788,7 +819,7 @@ AI_API void ai_sal_template(void* h, int32_t pitch, float* out) {
   ai_sal* s = (ai_sal*)h;
   if (s == NULL || out == NULL) return;
   float* spectra[SAL_RES];
-  for (int r = 0; r < SAL_RES; r++) {
+  for (int r = 0; r < s->nres; r++) {
     memset(s->tpl[r], 0, sizeof(float) * (size_t)s->bins[r]);
     spectra[r] = s->tpl[r];
   }
@@ -798,7 +829,7 @@ AI_API void ai_sal_template(void* h, int32_t pitch, float* out) {
     double fn = partial_hz(f0, n, b);
     if (fn >= 0.45 * s->sr) break;
     float amp = 1.0f / (float)n;
-    for (int r = 0; r < SAL_RES; r++) {
+    for (int r = 0; r < s->nres; r++) {
       double c = fn * s->len[r] / s->sr;
       int k0 = (int)floor(c) - 2, k1 = (int)ceil(c) + 2;
       for (int k = k0; k <= k1; k++) {

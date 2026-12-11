@@ -12,7 +12,7 @@ export 'src/dsp/salience.dart' show RiseAnalysis, SalienceDetector;
 export 'src/engine.dart' show AudioEngine, AudioException, AudioTestBackend;
 export 'src/mic/mic_stream.dart' show MicBlock, MicStream;
 export 'src/mic/mono_tracker.dart' show MonophonicNoteTracker;
-export 'src/mic/note_detector.dart' show DetectedNote, NoteDetector, NoteDetectorTuning;
+export 'src/mic/note_detector.dart' show DetectedNote, MicResponse, NoteDetector, NoteDetectorTuning, SalienceSettings;
 export 'src/mic/tuner.dart' show Tuner, TunerReading;
 export 'src/npno.dart' show NpnoFormatException, NpnoLibrary, NpnoStroke;
 export 'src/own_sound.dart' show OwnNote, OwnSoundModel;

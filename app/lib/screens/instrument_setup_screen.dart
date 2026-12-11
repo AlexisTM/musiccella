@@ -16,6 +16,7 @@ import 'package:score_model/score_model.dart';
 import '../data/db.dart';
 import '../data/repositories.dart';
 import '../state/guitar.dart';
+import '../state/mic_response.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
@@ -220,6 +221,8 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               trailing: _input == 'mic' ? const Icon(Icons.check) : null,
               onTap: () => _setInput('mic'),
             ),
+          // The recorder goes through the one-note tracker, which has nothing to tune.
+          if (device.microphone && _input == 'mic' && _instrument != 'recorder') const _MicResponseTile(),
           ListTile(
             leading: const Icon(Icons.touch_app),
             title: Text(
@@ -744,6 +747,35 @@ class _SoundSources extends ConsumerWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _MicResponseTile extends ConsumerWidget {
+  const _MicResponseTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final response = ref.watch(micResponseProvider).value ?? MicResponse.fast;
+    final subtitle = switch (response) {
+      MicResponse.fast => 'Answers within a tenth of a second',
+      MicResponse.medium => 'A little later, hears more of each chord',
+      MicResponse.slow => 'Waits for low notes in chords to settle',
+    };
+    return ListTile(
+      contentPadding: const EdgeInsets.only(left: 56, right: 16),
+      title: const Text('Response'),
+      subtitle: Text(subtitle),
+      trailing: SegmentedButton<MicResponse>(
+        key: const Key('micResponse'),
+        segments: const [
+          ButtonSegment(value: MicResponse.fast, label: Text('Fast')),
+          ButtonSegment(value: MicResponse.medium, label: Text('Medium')),
+          ButtonSegment(value: MicResponse.slow, label: Text('Slow')),
+        ],
+        selected: {response},
+        onSelectionChanged: (s) => ref.read(micResponseProvider.notifier).set(s.single),
+      ),
     );
   }
 }

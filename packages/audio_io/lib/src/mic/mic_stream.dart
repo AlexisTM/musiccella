@@ -64,6 +64,7 @@ class MicStream {
   final _blocks = StreamController<MicBlock>.broadcast();
 
   PitchRange _range = const PitchRange(21, 108);
+  MicResponse _response = MicResponse.fast;
   bool _polyphonic = true;
   double _stretch = 0;
   NoteDetector? _detector;
@@ -121,10 +122,22 @@ class MicStream {
         stretchCentsPerOctave: stretchCentsPerOctave,
         own: _engine.synth.own,
         toTimeline: _masterFrame,
+        tuning: _response.tuning,
+        analysis: _response.analysis,
       )..setExpected(_expected);
     } else {
       _mono = MonophonicNoteTracker(sampleRate: _engine.sampleRate, range: range, stretchCentsPerOctave: _stretch);
     }
+  }
+
+  MicResponse get response => _response;
+
+  /// How soon the polyphonic detector answers a strike; see [MicResponse].
+  void setResponse(MicResponse response) {
+    _check();
+    if (response == _response) return;
+    _response = response;
+    if (_polyphonic) setInstrument(_range, polyphonic: true, stretchCentsPerOctave: _stretch);
   }
 
   /// Raw mic input latency from [LoopbackCalibrator] for this device.

@@ -24,7 +24,19 @@ class BenchCounts {
 
   /// Outputs marked too close to call over the app's own sound.
   int unjudged = 0;
+
+  /// Second pass: near-miss wrong notes the player is told are wrong.
+  int decoysCaught = 0;
   double absError = 0;
+
+  /// Detector time and audio length of the scored pass, for the real-time factor.
+  double cpuSeconds = 0;
+  double audioSeconds = 0;
+
+  /// Delay from each hit's labelled onset to the end of the block it came
+  /// out of, in 10 ms bins up to 300 ms.
+  List<int> latencyBins = List.filled(31, 0);
+  double latencySum = 0;
 
   void add(BenchCounts o) {
     files += o.files;
@@ -37,17 +49,40 @@ class BenchCounts {
     decoysAccepted += o.decoysAccepted;
     wrongs += o.wrongs;
     unjudged += o.unjudged;
+    decoysCaught += o.decoysCaught;
+    cpuSeconds += o.cpuSeconds;
+    audioSeconds += o.audioSeconds;
+    latencySum += o.latencySum;
+    for (var i = 0; i < latencyBins.length; i++) {
+      latencyBins[i] += o.latencyBins[i];
+    }
     absError += o.absError;
   }
 
   double get recall => notes == 0 ? 0 : hits / notes;
   double get precision => hits + extras == 0 ? 0 : hits / (hits + extras);
   double get f1 => recall + precision == 0 ? 0 : 2 * recall * precision / (recall + precision);
+  double get caught => decoys == 0 ? 0 : decoysCaught / decoys;
   double get falseAccept => decoys == 0 ? 0 : decoysAccepted / decoys;
   double get wrongRate => notes == 0 ? 0 : wrongs / notes;
+  double get meanLatencyMs => hits == 0 ? 0 : 1000 * latencySum / hits;
+
+  /// Bin edge under which 95% of hits came out.
+  double get p95LatencyMs {
+    final total = latencyBins.fold(0, (a, b) => a + b);
+    if (total == 0) return 0;
+    var seen = 0;
+    for (var i = 0; i < latencyBins.length; i++) {
+      seen += latencyBins[i];
+      if (seen >= 0.95 * total) return 10.0 * (i + 1);
+    }
+    return 310;
+  }
+
+  double get realtime => cpuSeconds == 0 ? 0 : audioSeconds / cpuSeconds;
   double get meanErrorMs => hits == 0 ? 0 : 1000 * absError / hits;
 
-  Map<String, num> toJson() => {
+  Map<String, Object> toJson() => {
     'files': files,
     'notes': notes,
     'hits': hits,
@@ -58,6 +93,11 @@ class BenchCounts {
     'decoysAccepted': decoysAccepted,
     'wrongs': wrongs,
     'unjudged': unjudged,
+    'decoysCaught': decoysCaught,
+    'cpuSeconds': cpuSeconds,
+    'latencySum': latencySum,
+    'latencyBins': latencyBins,
+    'audioSeconds': audioSeconds,
     'absError': absError,
   };
 
@@ -72,17 +112,23 @@ class BenchCounts {
     ..decoysAccepted = j['decoysAccepted'] as int
     ..wrongs = (j['wrongs'] as int?) ?? 0
     ..unjudged = (j['unjudged'] as int?) ?? 0
+    ..decoysCaught = (j['decoysCaught'] as int?) ?? 0
+    ..cpuSeconds = ((j['cpuSeconds'] as num?) ?? 0).toDouble()
+    ..latencySum = ((j['latencySum'] as num?) ?? 0).toDouble()
+    ..latencyBins = j['latencyBins'] == null ? List.filled(31, 0) : [for (final v in j['latencyBins'] as List) v as int]
+    ..audioSeconds = ((j['audioSeconds'] as num?) ?? 0).toDouble()
     ..absError = (j['absError'] as num).toDouble();
 }
 
-/// Detector tuning from MIC_TUNE, e.g. `strongOnsetDb=8,weakFreshness=1`.
+/// Detector tuning from MIC_RESPONSE (fast, medium, slow) and MIC_TUNE over it, e.g. `strongOnsetDb=8,weakFreshness=1`.
 final NoteDetectorTuning benchTuning = () {
   final v = <String, double>{};
   for (final kv in (Platform.environment['MIC_TUNE'] ?? '').split(',')) {
     final p = kv.split('=');
     if (p.length == 2) v[p[0].trim()] = double.parse(p[1]);
   }
-  const d = NoteDetectorTuning();
+  final response = MicResponse.values.asNameMap()[Platform.environment['MIC_RESPONSE'] ?? ''];
+  final d = response?.tuning ?? const NoteDetectorTuning();
   Duration ms(String k, Duration x) => v[k] == null ? x : Duration(microseconds: (v[k]! * 1000).round());
   return NoteDetectorTuning(
     relativeRise: v['relativeRise'] ?? d.relativeRise,
@@ -102,7 +148,29 @@ final NoteDetectorTuning benchTuning = () {
     weakFreshness: v['weakFreshness'] ?? d.weakFreshness,
     strongFreshness: v['strongFreshness'] ?? d.strongFreshness,
     minRepeat: ms('minRepeatMs', d.minRepeat),
-    lookAgain: (v['lookAgain'] ?? 1) != 0,
+    maxLatency: ms('maxLatencyMs', d.maxLatency),
+    partialEvidence: v['partialEvidence'] ?? d.partialEvidence,
+  );
+}();
+
+/// Analysis settings from MIC_SAL over the standard ones, e.g.
+/// `tail=0.1,cycles=40,hop=256,harm=30,maxHz=8000,res=2`.
+final SalienceSettings benchAnalysis = () {
+  final tokens = (Platform.environment['MIC_SAL'] ?? 'standard').split(',');
+  final d =
+      MicResponse.values.asNameMap()[Platform.environment['MIC_RESPONSE'] ?? '']?.analysis ?? SalienceSettings.standard;
+  final v = <String, double>{};
+  for (final kv in tokens) {
+    final p = kv.split('=');
+    if (p.length == 2) v[p[0].trim()] = double.parse(p[1]);
+  }
+  return SalienceSettings(
+    hop: v['hop']?.round() ?? d.hop,
+    resolutions: v['res']?.round() ?? d.resolutions,
+    harmonics: v['harm']?.round() ?? d.harmonics,
+    maxHz: v['maxHz'] ?? d.maxHz,
+    cycles: v['cycles'] ?? d.cycles,
+    tail: v['tail'] ?? d.tail,
   );
 }();
 
@@ -116,16 +184,17 @@ bool _accepted(DetectedNote d) => d.pitch != null && d.certainty == InputCertain
 
 /// Runs the detector over [samples] as the app feeds it: 10 ms blocks, the
 /// expected set refreshed before each block from [expectedAt].
-({List<(double, int)> accepted, int wrongs, int unjudged}) _detect(
+({List<(double, int, double)> accepted, int wrongs, int unjudged, List<double> wrongAt}) _detect(
   Float32List samples,
   int rate,
   Set<int> Function(double t) expectedAt, {
   Float32List? reference,
   void Function(String)? log,
 }) {
-  final d = NoteDetector(sampleRate: rate, tuning: benchTuning);
-  final out = <(double, int)>[];
+  final d = NoteDetector(sampleRate: rate, tuning: benchTuning, analysis: benchAnalysis);
+  final out = <(double, int, double)>[];
   var wrongs = 0, unjudged = 0;
+  final wrongAt = <double>[];
   final block = rate ~/ 100;
   try {
     for (var i = 0; i < samples.length; i += block) {
@@ -134,11 +203,12 @@ bool _accepted(DetectedNote d) => d.pitch != null && d.certainty == InputCertain
       final ref = reference == null ? null : Float32List.sublistView(reference, i, end);
       for (final n in d.process(Float32List.sublistView(samples, i, end), reference: ref)) {
         if (_accepted(n)) {
-          out.add((n.sample / rate, n.pitch!));
+          out.add((n.sample / rate, n.pitch!, end / rate));
         } else if (n.certainty == InputCertainty.ambiguous) {
           unjudged++;
         } else {
           wrongs++;
+          wrongAt.add(n.sample / rate);
           log?.call('wrong      ${n.pitch ?? 'onset'} @${(n.sample / rate).toStringAsFixed(3)} ${n.certainty.name}');
         }
       }
@@ -146,7 +216,7 @@ bool _accepted(DetectedNote d) => d.pitch != null && d.certainty == InputCertain
   } finally {
     d.dispose();
   }
-  return (accepted: out, wrongs: wrongs, unjudged: unjudged);
+  return (accepted: out, wrongs: wrongs, unjudged: unjudged, wrongAt: wrongAt);
 }
 
 List<double> _onsets(Float32List samples, int rate) {
@@ -243,7 +313,10 @@ BenchCounts benchAudio(
     ..files = 1
     ..notes = labels.length;
 
+  final clock = Stopwatch()..start();
   final pass = _detect(samples, rate, _sounding(labels, null), reference: reference, log: log);
+  c.cpuSeconds = clock.elapsedMicroseconds / 1e6;
+  c.audioSeconds = samples.length / rate;
   final found = pass.accepted;
   c.wrongs = pass.wrongs;
   c.unjudged = pass.unjudged;
@@ -259,6 +332,9 @@ BenchCounts benchAudio(
       used[best] = true;
       c.hits++;
       c.absError += (found[best].$1 - l.onset).abs();
+      final delay = math.max(0.0, found[best].$3 - l.onset);
+      c.latencySum += delay;
+      c.latencyBins[math.min(30, (delay * 100).floor())]++;
     } else if (onsets.isEmpty || _nearest(onsets, l.onset).abs() > matchWindow) {
       c.noOnset++;
       log?.call('no onset   ${l.pitch} @${l.onset.toStringAsFixed(3)}');
@@ -289,6 +365,7 @@ BenchCounts benchAudio(
   for (final e in decoy.entries) {
     c.decoys++;
     final at = labels[e.key].onset;
+    if (wrong.wrongAt.any((w) => (w - at).abs() <= matchWindow)) c.decoysCaught++;
     if (wrong.accepted.any((w) => w.$2 == e.value && (w.$1 - at).abs() <= matchWindow)) {
       c.decoysAccepted++;
       log?.call(

@@ -38,7 +38,10 @@ Per category and per set (`| ALL`):
 | noVerify | missed notes that had an onset (a verification problem) |
 | wrongs | guessed or unpitched outputs while every played note was expected: wrong notes the player would see without having played one |
 | falseAcc | second pass, where each note is replaced by a near miss (+1, -1, +12, -12 in turn) that is expected instead: share of those wrong notes accepted |
+| caught | second pass: share of those wrong notes the player is told are wrong |
 | err ms | mean onset time error of the hits |
+| lat ms, p95 ms | delay from each hit's labelled strike to the end of the 10 ms block it came out of: what the player waits for a verdict, mic latency of the device excluded |
+| xRT | how many times faster than real time the detector ran (one isolate per core, so compare runs, not devices) |
 | unjudged | (scenarios) outputs marked `ambiguous` over the app's own sound |
 
 ## Commands
@@ -49,7 +52,9 @@ Run from `packages/audio_io`.
 - Environment:
   - `MAPS_SETS=ENSTDkAm` one set; `MAPS_ONLY='RAND|UCHO'` regex on the category; `MAPS_LIMIT=10` files per category, evenly picked (pieces dominate the run time).
   - `MIC_BENCH_OUT=path.json` report (default `build/mic_bench/latest.json`); `MIC_BENCH_BASE=old.json` prints deltas against it. Compare only reports made with the same `MAPS_LIMIT` and filter.
-  - `MIC_TUNE='neighbour=1.1,weakOnsetDb=3'` overrides `NoteDetectorTuning` fields without recompiling (durations in ms: `expectedLeadMs`, `minRepeatMs`; `lookAgain=0` turns the late look off).
+  - `MIC_RESPONSE=fast|medium|slow` runs a `MicResponse` preset (latency budget and analysis); without it the plain `NoteDetectorTuning` and `SalienceSettings.standard` run.
+  - `MIC_TUNE='neighbour=1.1,weakOnsetDb=3'` overrides `NoteDetectorTuning` fields over the preset, without recompiling (durations in ms: `expectedLeadMs`, `minRepeatMs`, `maxLatencyMs`).
+  - `MIC_SAL='tail=0.1,cycles=40,hop=256,harm=30,maxHz=8000,res=2'` overrides `SalienceSettings` (window fall share, periods per window, hop at 48 kHz, partials per comb, highest partial, FFT sizes).
   - `MIC_BENCH_LOG=1` prints every miss, extra, wrong output and accepted near miss with its time; filter with `MAPS_ONLY` and a small `MAPS_LIMIT`.
   - `MAPS_APP=1` mixes a looped app accompaniment and metronome into every recording through the simulated phone speaker (bass cut at 300 Hz, 3 ms flight, three early reflections) and passes the clean render as the reference, as `MicStream` does.
 - Timing: chords only at `MAPS_LIMIT=10` take about 1 minute; everything at `MAPS_LIMIT=10` about 10 minutes on 16 cores.
@@ -57,41 +62,54 @@ Run from `packages/audio_io`.
 Tuning workflow:
 1. Reproduce on a small filter with `MIC_BENCH_LOG=1` and read what fails.
 2. Sweep with `MIC_TUNE` on that filter, then confirm on all categories, both sets.
-3. A change must not raise `falseAcc` or `wrongs` above the baseline: accepting a wrong note teaches the player something false.
+3. A change must not raise `falseAcc` or `wrongs` above the baseline: accepting a wrong note teaches the player something false, and calling a right one wrong is worse. Check `lat ms` and `p95 ms` against the mode's budget.
 4. For a baseline of older code, check it out in a git worktree, copy the four test files above in, and run there.
 
 ## Results
 
-Baseline is commit `f031cbe` (before this work).
+Baseline is commit `f031cbe` (before this work). All runs `MAPS_LIMIT=10`.
 
-All categories, `MAPS_LIMIT=10`, 239 recordings per set. The "intermediate" row is the new code before the late look, the weak onset guard and `neighbour` 1.2 were added; rerun for current numbers.
+### Response modes on chords
 
-| Set | Code | recall | prec | F1 | noOnset | wrongs | falseAcc | err ms |
-|---|---|---|---|---|---|---|---|---|
-| ENSTDkAm | baseline | 6.5 | 97.0 | 12.2 | 89.0 | 1.3 | 0.5 | 5.8 |
-| ENSTDkAm | intermediate | 38.6 | 77.8 | 51.6 | 55.3 | 0.8 | 5.0 | 11.5 |
-| ENSTDkCl | baseline | 13.8 | 88.0 | 23.9 | 68.2 | 5.0 | 1.2 | 6.9 |
-| ENSTDkCl | intermediate | 46.2 | 72.9 | 56.6 | 35.6 | 2.0 | 6.4 | 10.6 |
+`RAND` and `UCHO`, 100 recordings per set, on the code of this commit (fast with `partialEvidence` 0.3 measured separately below):
 
-Chords (`RAND` and `UCHO`), `MAPS_LIMIT=10`, 100 recordings per set, current code:
+| Mode | Set | recall | prec | F1 | falseAcc | wrongs | lat ms |
+|---|---|---|---|---|---|---|---|
+| baseline | room | 50.5 | 97.6 | 66.6 | 6.9 | 1.5 | not measured |
+| fast | room | 46.8 | 91.4 | 61.9 | 3.6 | 3.4 | 78 |
+| medium | room | 54.4 | 92.1 | 68.4 | 3.3 | 1.7 | 123 |
+| slow | room | 67.1 | 95.5 | 78.8 | 6.4 | 0.7 | 134 |
+| baseline | close | 47.6 | 90.3 | 62.3 | 8.4 | 2.9 | not measured |
+| fast | close | 39.5 | 87.6 | 54.5 | 6.3 | 7.1 | 78 |
+| medium | close | 47.6 | 83.3 | 60.6 | 3.9 | 1.2 | 120 |
+| slow | close | 54.4 | 78.8 | 64.4 | 5.2 | 0.0 | 134 |
 
-| Set | Code | recall | prec | falseAcc | err ms |
-|---|---|---|---|---|---|
-| ENSTDkAm | baseline | 50.5 | 97.6 | 6.9 | |
-| ENSTDkAm | current | 68.5 | 94.0 | 6.9 | 1.2 |
-| ENSTDkCl | baseline | 47.6 | 90.3 | 8.4 | |
-| ENSTDkCl | current | 56.8 | 78.7 | 8.1 | 1.3 |
+Chord recall against the budget, recent windows, room / close: 100 ms 46.8 / 39.3, 120 ms 51.0 / 44.6, 140 ms and over (first look capped at 0.6 of the 170 ms window) 54.4 / 47.6; the late look of `slow` adds 13 and 7 points. Low notes in chords set this: their low partials need about 170 ms to separate semitones.
 
-`neighbour` sweep on the same chords (recall / falseAcc, room set): 0.9 gave 79.0 / 15.3, 1.05 gave 73.9 / 10.8, 1.1 gave 72.9 / 9.4, 1.2 gave 68.5 / 6.9, 1.5 gave 57.8 / 3.1. 1.2 is the highest recall that keeps false accepts at the baseline.
+`partialEvidence` in fast (chords, repeats, staccato and normal notes; room / close): 0 gives wrongs 3.5 / 13.1 and caught 71 / 74; 0.3 gives 0.3 / 4.5 and 18 / 20, the drop being whole wrong chords a semitone or octave off, which then get no verdict and do not advance. Recall and precision unchanged. Fast ships with 0.3.
 
-What each change bought, as measured:
-- Expected history (onsets judged against pitches expected since 60 ms before them): staccato from 0% to 92 to 100%.
-- Two-tier onsets (strong 9 dB judged in full, weak 4 dB only for expected pitches that verify and are freshly struck): pieces recall from 5 to 14% to 38 to 46%; repeats and trills +20 to +40 points.
-- Weak onsets dropped from 120 ms before to 60 ms after a strong one (key noise ahead of the hammer): chord precision 76 to 96% (room), time error 9 to 1.2 ms.
-- Late look (expected pitches a strong onset left open, re-judged once the 170 ms window is wholly past the strike; guesses wait for it): bass notes in chords, chord recall +7 to +9 points.
-- Rival test on partials above the local attack noise, partials of other expected notes left out across the rival's whole comb bins: synthetic chords from 83% to 100%.
+A guess equal to an expected pitch is no longer a wrong verdict: close-mic repeats wrongs 25.3 to 14.7, with pedal 16.0 to 6.7, staccato 20 to 0.
 
-Open, as measured on the current code:
-- Pieces: soft accompaniment notes under a melody are still the largest miss (noOnset 40 to 60%). Threshold knobs do not fix it: on `MUS`, `MAPS_LIMIT=3`, current code at 32.3 / 71.7 recall / prec (room) and 47.3 / 71.5 (close), every one of `weakFreshness` 0 or 0.4, `weakOnsetDb` 3, `strongOnsetDb` 7, `strongFreshness` 0.3 and their mixes moved F1 by at most 1.8 points, trading precision for recall. It needs a structural change, for example verifying expected pitches from the salience between onsets.
-- Close-mic chords: precision 79% against 90% at baseline.
-- App's own sound at the same pitch and instant (scenario "app plays the expected notes too"): those notes come out `ambiguous` (unjudged), never wrong, as design 7.3 asks.
+### What did not help
+
+Measured and dropped, so not to retry blindly:
+- More analysis at the same latency: partials to 10 kHz, 40 harmonics, a fourth 341 ms window, all together: F1 down 1 to 18 points (thresholds are tuned for a 20 partial comb); hop 256 alone: under 1 point for half the speed. No compute-based quality setting.
+- Shorter windows per partial (`cycles` 40, 34, 25) under the 100 ms budget: no gain or worse.
+- Following each expected pitch's comb between onsets to catch notes with no onset: precision on pieces 78 to 55 for 3 points of recall.
+- On pieces, `weakFreshness`, `weakOnsetDb`, `strongOnsetDb`, `strongFreshness`: at most 1.8 points of F1 either way.
+- Relative check against the strongest pitch with odd partials only (ignoring sub-octave ghost combs): no change.
+
+### Earlier milestones
+
+All categories before the latency budget (old 102 ms look plus a 170 ms late look), room / close: baseline F1 12.2 / 23.9, recall 6.5 / 13.8; new code F1 51.6 / 56.6, recall 38.6 / 46.2. What each change bought:
+- Expected history: staccato from 0% to 92 to 100%.
+- Two-tier onsets: pieces recall from 5 to 14% to 38 to 46%; repeats and trills +20 to +40 points.
+- Weak onsets dropped near strong ones: chord precision 76 to 96% (room), time error 9 to 1.2 ms.
+- Rival test above the attack noise, other expected notes left out across the rival's bins: synthetic chords 83% to 100%.
+- `neighbour` 1.2: the highest chord recall that keeps false accepts at the baseline (0.9 gave 15%).
+- Recent windows (`tail` 0.1): chord F1 +3 in every mode, room repeats wrongs 12.7 to 0.7.
+
+Open:
+- Pieces: soft accompaniment notes under a melody remain the largest miss (noOnset 30 to 60%).
+- Close-mic repeats still show 7 to 15% wrong verdicts in fast.
+- The app's own sound is measured through a simulated speaker only (`MAPS_APP=1`); a recording from a real phone would replace the simulation.

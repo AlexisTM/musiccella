@@ -7,6 +7,76 @@ import '../dsp/onset.dart';
 import '../dsp/salience.dart';
 import '../own_sound.dart';
 
+/// How soon the mic must answer a strike, traded against what it hears:
+/// [fast] answers within [maxLatency] of 100 ms, [slow] waits for the long
+/// window wholly past the strike, which bass notes in chords need.
+/// Measured in docs/mic_dataset.md.
+enum MicResponse {
+  fast(Duration(milliseconds: 100), SalienceSettings.recent),
+  medium(Duration(milliseconds: 140), SalienceSettings.recent),
+  slow(Duration(milliseconds: 200), SalienceSettings.recent);
+
+  const MicResponse(this.maxLatency, this.analysis);
+  final Duration maxLatency;
+  final SalienceSettings analysis;
+
+  /// Fast judges chords before low notes settle, so a chord that only partly
+  /// verifies yet gets no verdict rather than a wrong-note guess.
+  NoteDetectorTuning get tuning =>
+      NoteDetectorTuning(maxLatency: maxLatency, partialEvidence: this == MicResponse.fast ? 0.3 : 0);
+}
+
+/// What the polyphonic detector analyses. Measured in docs/mic_dataset.md.
+class SalienceSettings {
+  const SalienceSettings({
+    this.hop = 512,
+    this.resolutions = 3,
+    this.harmonics = 20,
+    this.maxHz = 5000,
+    this.cycles = 66.7,
+    this.tail = 0.5,
+  });
+
+  /// Samples between analysis frames at 48 kHz; scaled to the actual rate.
+  final int hop;
+
+  /// FFT sizes, doubling from 2048 (4096 above 50 kHz), 1 to 3.
+  final int resolutions;
+
+  /// Partials per comb.
+  final int harmonics;
+
+  /// Highest partial read.
+  final double maxHz;
+
+  /// Periods of a partial the window it is read from must hold: fewer reads
+  /// bass partials from shorter windows, which a tight latency budget needs.
+  final double cycles;
+
+  /// Share of each analysis window spent falling: 0.5 is Hann; less weighs
+  /// the newest samples most, so a strike counts fully within the latency budget.
+  final double tail;
+
+  static const standard = SalienceSettings();
+
+  /// Windows weighted to their newest tenth, so a strike counts fully within
+  /// any of the [MicResponse] budgets: better chords in all three.
+  static const recent = SalienceSettings(tail: 0.1);
+
+  @override
+  bool operator ==(Object other) =>
+      other is SalienceSettings &&
+      other.hop == hop &&
+      other.resolutions == resolutions &&
+      other.harmonics == harmonics &&
+      other.maxHz == maxHz &&
+      other.cycles == cycles &&
+      other.tail == tail;
+
+  @override
+  int get hashCode => Object.hash(hop, resolutions, harmonics, maxHz, cycles, tail);
+}
+
 /// A note (or unpitched strike) found in the mic signal.
 class DetectedNote {
   const DetectedNote({
@@ -52,7 +122,9 @@ class NoteDetectorTuning {
     this.weakFreshness = 0.8,
     this.strongFreshness = 0,
     this.minRepeat = const Duration(milliseconds: 80),
-    this.lookAgain = true,
+    this.maxLatency = const Duration(milliseconds: 100),
+    this.inputBlock = const Duration(milliseconds: 10),
+    this.partialEvidence = 0,
   });
 
   /// A pitch's comb rise must reach this fraction of the strongest rise.
@@ -115,9 +187,17 @@ class NoteDetectorTuning {
   /// inside its attack; no key repeats faster.
   final Duration minRepeat;
 
-  /// Re-judge expected pitches a strong onset left open once the long window
-  /// lies wholly past the strike, before calling the strike wrong.
-  final bool lookAgain;
+  /// Longest delay from a strike to its verdict. Every look is placed so its
+  /// frame completes within it, a hop of slack included.
+  final Duration maxLatency;
+
+  /// How much audio the caller hands over at a time ([MicStream] polls every 10 ms).
+  final Duration inputBlock;
+
+  /// When a chord is expected, none of it verifies but one of its pitches
+  /// rose by this fraction of the strongest real rise, the strike gets no
+  /// verdict instead of a wrong-note guess; 0 always guesses.
+  final double partialEvidence;
 }
 
 /// Polyphonic mic detector of 7.3: onset, then harmonic comb verification of
@@ -129,6 +209,7 @@ class NoteDetector {
     PitchRange range = const PitchRange(21, 108),
     double stretchCentsPerOctave = 0,
     this.tuning = const NoteDetectorTuning(),
+    this.analysis = SalienceSettings.recent,
     OwnSoundModel? own,
     int Function(int sample)? toTimeline,
   }) : _instrument = range,
@@ -142,6 +223,7 @@ class NoteDetector {
 
   final int sampleRate;
   final NoteDetectorTuning tuning;
+  final SalienceSettings analysis;
 
   /// What the app plays, on the timeline [toTimeline] maps samples to.
   final OwnSoundModel own;
@@ -153,6 +235,7 @@ class NoteDetector {
   double _stretch;
   Set<int> _expected = const {};
   late SalienceDetector _salience;
+  late int _mainWindow;
   late OnsetDetector _onsets;
   late OnsetDetector _weakOnsets;
 
@@ -205,7 +288,19 @@ class NoteDetector {
   }
 
   void _build() {
-    _salience = SalienceDetector(sampleRate: sampleRate, range: _instrument, stretchCentsPerOctave: _stretch);
+    _salience = SalienceDetector(
+      sampleRate: sampleRate,
+      range: _instrument,
+      stretchCentsPerOctave: _stretch,
+      hop: math.max(64, (analysis.hop * sampleRate / 48000).round()),
+      resolutions: analysis.resolutions,
+      harmonics: analysis.harmonics,
+      maxHz: analysis.maxHz,
+      cycles: analysis.cycles,
+      tail: analysis.tail,
+    );
+    // The verification frame is placed for the 170 ms window; a longer one only serves the late look.
+    _mainWindow = _salience.windowOf(math.min(2, _salience.resolutions - 1));
     _onsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.strongOnsetDb);
     _weakOnsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.weakOnsetDb);
     _pending.clear();
@@ -271,10 +366,33 @@ class NoteDetector {
   /// A weak onset this close before or after a strong one is the same strike:
   /// key noise ahead of the hammer, or its tail. Judged, its frames would take
   /// the strike's notes at the wrong time.
-  static const _weakBefore = 0.12, _weakAfter = 0.06;
+  /// Samples past a strike its verification frame may end, within the budget:
+  /// [frames] more frames are still needed after it (the watcher waits two).
+  int _reach({int frames = 0}) {
+    final budget = (tuning.maxLatency.inMicroseconds * sampleRate / 1e6).round() - (frames + 1) * _salience.hop;
+    // The caller's input blocks, and an onset found a few ms after the strike.
+    final slack = ((tuning.inputBlock.inMicroseconds / 1e6 + 0.008) * sampleRate).round();
+    return math.min((tuning.afterWindowFraction * _mainWindow).round(), budget - slack);
+  }
+
+  /// Reach of the late look, when the budget leaves it at least 30 ms more
+  /// than the first one; null otherwise.
+  int? _lateReach() {
+    final budget = (tuning.maxLatency.inMicroseconds * sampleRate / 1e6).round() - _salience.hop;
+    final slack = ((tuning.inputBlock.inMicroseconds / 1e6 + 0.008) * sampleRate).round();
+    final reach = math.min(_salience.window, budget - slack);
+    return reach >= _reach() + (0.03 * sampleRate).round() ? reach : null;
+  }
+
+  /// A weak onset this close before a strong one (as far as the budget lets
+  /// it be known) or after one is the same strike: key noise ahead of the
+  /// hammer, or its tail. Judged, its frames would take the strike's notes at
+  /// the wrong time.
+  static const _weakAfter = 0.06;
 
   bool _nearStrong(int sample) {
-    final before = (_weakBefore * sampleRate).round(), after = (_weakAfter * sampleRate).round();
+    final before = math.min((0.12 * sampleRate).round(), _reach() - (0.012 * sampleRate).round());
+    final after = (_weakAfter * sampleRate).round();
     _strongAt.removeWhere((s) => s < sample - 4 * after);
     return _strongAt.any((s) => s - sample <= before && sample - s <= after);
   }
@@ -291,26 +409,14 @@ class NoteDetector {
         continue;
       }
       final before = (local ~/ _salience.hop) - 1;
-      final reach = switch (p.kind) {
-        _Kind.late => _salience.window,
-        // Late enough that a strong onset up to _weakBefore after it is known.
-        _Kind.weak => math.max(
-          (tuning.afterWindowFraction * _salience.window).round(),
-          ((_weakBefore + 0.02) * sampleRate).round(),
-        ),
-        _Kind.strong => (tuning.afterWindowFraction * _salience.window).round(),
-      };
-      final after = _salience.frameEndingAfter(local + reach);
+      final after = _salience.frameEndingAfter(local + (p.kind == _Kind.late ? _lateReach()! : _reach()));
       if (after >= frames) {
         // Later entries of another kind may already be due.
         i++;
         continue;
       }
       _pending.removeAt(i);
-      if (before < 0 || !_salience.hasFrame(before) || !_salience.hasFrame(after)) {
-        out.addAll(p.guesses);
-        continue;
-      }
+      if (before < 0 || !_salience.hasFrame(before) || !_salience.hasFrame(after)) continue;
       if (p.kind == _Kind.weak && _nearStrong(o.sample)) continue;
       final ra = _salience.rise(after: after, before: before);
       final notes = _evaluate(o, ra, _salience.ownRise(after: after, before: before));
@@ -328,11 +434,10 @@ class NoteDetector {
             for (final n in notes)
               if (n.certainty == InputCertainty.guessed || n.pitch == null) n,
           ];
-          final kept = judged.where((n) => fresh(n, tuning.strongFreshness) && _fresh(n, tuning.minRepeat)).toList();
-          out.addAll(kept);
+          out.addAll(judged.where((n) => fresh(n, tuning.strongFreshness) && _fresh(n, tuning.minRepeat)));
           final open = _expectedSince(o.sample).difference({for (final n in judged) n.pitch!});
-          if (tuning.lookAgain && open.any((e) => e >= _instrument.low && e <= _instrument.high)) {
-            // Low notes need the long window wholly past the strike: look again before calling it wrong.
+          if (_lateReach() != null && open.any((e) => e >= _instrument.low && e <= _instrument.high)) {
+            // Low notes resolve on the long window wholly past the strike: look again before calling it wrong.
             _queue(_Pending(o, _Kind.late, open: open, guesses: guesses));
           } else {
             out.addAll(guesses);
@@ -360,8 +465,14 @@ class NoteDetector {
     final lo = _instrument.low, hi = _instrument.high;
     double r(int p) => (p >= lo && p <= hi) ? ra.riseOf(p) : 0;
     var maxRise = 0.0;
+    // Strongest rise of a pitch with odd partials of its own: the comb an octave
+    // under a loud note collects all its partials and would dwarf the chord.
+    var realMax = 0.0;
     for (var p = lo; p <= hi; p++) {
-      maxRise = math.max(maxRise, r(p));
+      final v = r(p);
+      maxRise = math.max(maxRise, v);
+      final o = ra.oddOf(p), e = ra.evenOf(p);
+      if (o < 0 || e < 0 || o >= t.oddRatio * e) realMax = math.max(realMax, v);
     }
     final velocity = (20 + (onset.levelDb + 60) / 60 * 107).round().clamp(1, 127);
     if (maxRise <= t.absoluteFloor) {
@@ -414,7 +525,7 @@ class NoteDetector {
 
     bool verified(int p) {
       final rp = r(p);
-      if (rp < t.relativeRise * maxRise || rp < t.absoluteFloor) return false;
+      if (rp < t.relativeRise * realMax || rp < t.absoluteFloor) return false;
       for (final nb in [p - 1, p + 1]) {
         if (nb >= lo && nb <= hi && !expected.contains(nb) && rp < t.neighbour * r(nb)) return false;
       }
@@ -447,6 +558,10 @@ class NoteDetector {
       }
     }
     if (found.isNotEmpty) return found;
+    // An expected pitch rose strongly but failed a later check: too early to tell, not a wrong note.
+    if (t.partialEvidence > 0 && expected.any((p) => p >= lo && p <= hi && r(p) >= t.partialEvidence * realMax)) {
+      return const [];
+    }
 
     final excess = Float64List(hi - lo + 1);
     var best = lo;
@@ -457,7 +572,8 @@ class NoteDetector {
     }
     final appStruck = ownNotes.isNotEmpty || ownMax > t.relativeRise * maxRise;
     final ownHeard = appStruck || own.clickNear(at, window);
-    if (appStruck && excess[best - lo] <= 0.5 * t.relativeRise * maxRise) return const [];
+    // A guess on the app's own strike could call the player wrong for the app's note.
+    if (appStruck) return const [];
 
     if (_salience.estimate(maxVoices: 1).tonality < t.tonality) {
       if (ownHeard) return const [];
@@ -479,6 +595,8 @@ class NoteDetector {
       }
       break;
     }
+    // Hearing the expected note itself is no grounds to call the player wrong.
+    if (expected.contains(q)) return const [];
     return [DetectedNote(sample: onset.sample, pitch: q, certainty: InputCertainty.guessed, velocity: velocity)];
   }
 
@@ -492,8 +610,7 @@ class NoteDetector {
 enum _Kind { strong, weak, late }
 
 /// An onset waiting for its frames. A late look re-judges a strong onset's
-/// [open] expected pitches with the long window wholly past the strike, and
-/// emits its [guesses] only if none of them verifies.
+/// [open] expected pitches and emits its [guesses] only if none verifies.
 class _Pending {
   _Pending(this.onset, this.kind, {this.open = const {}, this.guesses = const []});
   final Onset onset;

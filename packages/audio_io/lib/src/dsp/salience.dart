@@ -62,11 +62,28 @@ class SalienceDetector implements Finalizable {
     this.hop = 512,
     double minHz = 40,
     double maxHz = 5000,
+    this.resolutions = 3,
+    int harmonics = 20,
+    double cycles = 66.7,
+    double tail = 0.5,
     int rivalReach = 19,
   }) : range = range,
        lowPitch = (range.low - rivalReach).clamp(0, 127),
        pitchCount = range.high - (range.low - rivalReach).clamp(0, 127) + 1 {
-    _handle = aiSalCreate(sampleRate, hop, lowPitch, range.high, stretchCentsPerOctave, inharmonicity, minHz, maxHz);
+    _handle = aiSalCreate(
+      sampleRate,
+      hop,
+      lowPitch,
+      range.high,
+      stretchCentsPerOctave,
+      inharmonicity,
+      minHz,
+      maxHz,
+      resolutions,
+      harmonics,
+      cycles,
+      tail,
+    );
     if (_handle == nullptr) throw StateError('salience detector allocation failed');
     _finalizer.attach(this, _handle, detach: this);
   }
@@ -80,6 +97,9 @@ class SalienceDetector implements Finalizable {
 
   /// Samples between frames.
   final int hop;
+
+  /// FFT sizes analysed, each double the last; the longest is [window].
+  final int resolutions;
   final int lowPitch;
   final int pitchCount;
 
@@ -128,6 +148,12 @@ class SalienceDetector implements Finalizable {
   int get window {
     _check();
     return aiSalWindow(_handle);
+  }
+
+  /// Window of resolution [r] (0 is the shortest) in samples.
+  int windowOf(int r) {
+    _check();
+    return aiSalResWindow(_handle, r);
   }
 
   /// Sample index just past the last sample of [frame]; windows end there.

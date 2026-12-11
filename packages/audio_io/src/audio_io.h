@@ -100,8 +100,13 @@ AI_API void ai_font_free(void* font);
 AI_API int32_t ai_font_preset_count(void* font);
 AI_API int32_t ai_font_preset(void* font, int32_t index, int32_t* bank, int32_t* program, char* name, int32_t name_cap);
 
+// resolutions: FFT sizes from 2048 (4096 above 50 kHz) doubling, 1 to 3; harmonics per comb, 1 to 48;
+// cycles: periods of a partial the window it is read from must hold (66.7 by default);
+// tail: share of each window spent falling, 0.5 for Hann, less to weigh the newest samples most.
 AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, int32_t high_pitch,
-                           float stretch_cents, float inharmonicity, float fmin, float fmax);
+                           float stretch_cents, float inharmonicity, float fmin, float fmax, int32_t resolutions,
+                           int32_t harmonics, float cycles, float tail);
+AI_API int32_t ai_sal_res_window(void* h, int32_t r);
 AI_API void ai_sal_destroy(void* h);
 AI_API int32_t ai_sal_push(void* h, const float* x, int32_t n);
 // Like ai_sal_push with what the app played over the same samples; its learned

@@ -17,6 +17,7 @@ import '../data/repositories.dart';
 import '../platform/device_info.dart';
 import 'guitar.dart';
 import 'metronome.dart';
+import 'mic_response.dart';
 import 'providers.dart';
 import 'sounds.dart';
 
@@ -393,6 +394,8 @@ class MicService {
       return null;
     }
     if (levels != null) stream.setOwnLevels(levels);
+    final response = await _ref.read(micResponseProvider.future);
+    if (!stream.isClosed) stream.setResponse(response);
     return _stream = stream;
   }
 
@@ -408,6 +411,12 @@ class MicService {
       debugPrint('Ignoring bad micOwnLevels: $e');
       return null;
     }
+  }
+
+  /// Applies a changed response choice to the open stream.
+  void setResponse(MicResponse response) {
+    final s = _stream;
+    if (s != null && !s.isClosed) s.setResponse(response);
   }
 
   /// Keeps what loopback calibration measured for every later mic session.
@@ -444,6 +453,10 @@ class MicService {
 final micServiceProvider = Provider<MicService>((ref) {
   final s = MicService(ref);
   ref.onDispose(s.dispose);
+  ref.listen(micResponseProvider, (_, next) {
+    final r = next.value;
+    if (r != null) s.setResponse(r);
+  });
   return s;
 });
 

@@ -49,6 +49,18 @@ void main() {
     expect(whole.cents, closeTo(last.cents, 0.5));
   });
 
+  test('a mic stream switches response and keeps working', () async {
+    final e = AudioEngine.offline();
+    addTearDown(e.dispose);
+    final mic = await e.openMic();
+    addTearDown(mic.close);
+    mic.setResponse(MicResponse.fast);
+    expect(mic.response, MicResponse.fast);
+    mic.setExpected({60});
+    mic.setResponse(MicResponse.slow);
+    expect(mic.response, MicResponse.slow);
+  });
+
   test('calibration throws CalibrationException when output stalls', () async {
     final e = AudioEngine.offline();
     addTearDown(e.dispose);
