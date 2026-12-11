@@ -30,7 +30,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-a-tragedy.mxl"
     bpm: 168.0
-    complexity: 5.6
+    complexity: 5.5
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -134,7 +134,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-an-old-cradle-song.mxl"
     bpm: 72.0
-    complexity: 5.5
+    complexity: 5.2
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -264,7 +264,7 @@ pieces:
     composer: "Georges Bizet"
     file: "nursery/os-bizet-berceuse.mxl"
     bpm: 132.0
-    complexity: 6.3
+    complexity: 6.1
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -277,7 +277,7 @@ pieces:
     composer: "Louise Reichardt"
     file: "nursery/os-reichardt-betteley-der-vogel.mxl"
     bpm: 120.0
-    complexity: 7.5
+    complexity: 7.3
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -290,7 +290,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-bless-you.mxl"
     bpm: 72.0
-    complexity: 6.6
+    complexity: 6.4
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -407,7 +407,7 @@ pieces:
     composer: "Peter Cornelius"
     file: "nursery/os-cornelius-christkind.mxl"
     bpm: 109.5
-    complexity: 6.3
+    complexity: 6.0
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -446,7 +446,7 @@ pieces:
     composer: "Amy Elsie Horrocks"
     file: "nursery/os-horrocks-cottage-cradle-song.mxl"
     bpm: 91.5
-    complexity: 6.1
+    complexity: 5.7
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -459,7 +459,7 @@ pieces:
     composer: "Alfred Cellier"
     file: "nursery/os-cellier-cradle-song.mxl"
     bpm: 84.0
-    complexity: 5.7
+    complexity: 5.6
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -784,7 +784,7 @@ pieces:
     composer: "Amy Beach"
     file: "nursery/os-beach-fairy-lullaby.mxl"
     bpm: 109.5
-    complexity: 5.9
+    complexity: 5.8
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -875,7 +875,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "nursery/os-brahms-geistliches-wiegenlied.mxl"
     bpm: 94.5
-    complexity: 5.9
+    complexity: 5.6
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -914,7 +914,7 @@ pieces:
     composer: "Liza Lehmann"
     file: "nursery/os-lehmann-good-night-little-stars.mxl"
     bpm: 84.0
-    complexity: 4.7
+    complexity: 4.5
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1018,7 +1018,7 @@ pieces:
     composer: "Franz Schubert"
     file: "nursery/os-schubert-heidenroslein.mxl"
     bpm: 69.0
-    complexity: 5.2
+    complexity: 5.1
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1785,7 +1785,7 @@ pieces:
     composer: "Clara Faisst"
     file: "nursery/os-faisst-niederlandisches-wiegenlied.mxl"
     bpm: 75.0
-    complexity: 5.1
+    complexity: 5.0
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1811,7 +1811,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-o-my-little-sixpence.mxl"
     bpm: 92.0
-    complexity: 7.4
+    complexity: 7.2
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1863,7 +1863,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-old-woman.mxl"
     bpm: 88.0
-    complexity: 6.3
+    complexity: 5.7
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2123,7 +2123,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-the-apology.mxl"
     bpm: 192.0
-    complexity: 6.7
+    complexity: 6.4
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2136,7 +2136,7 @@ pieces:
     composer: "Amy Elsie Horrocks"
     file: "nursery/os-horrocks-the-cuckoo.mxl"
     bpm: 144.0
-    complexity: 8.0
+    complexity: 7.2
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2162,7 +2162,7 @@ pieces:
     composer: "Walford Davies"
     file: "nursery/os-davies-the-fly-and-the-humble-bee.mxl"
     bpm: 160.0
-    complexity: 8.3
+    complexity: 8.1
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2188,7 +2188,7 @@ pieces:
     composer: "Liza Lehmann"
     file: "nursery/os-lehmann-the-mother-seals-lullaby.mxl"
     bpm: 114.0
-    complexity: 5.6
+    complexity: 5.5
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2422,7 +2422,7 @@ pieces:
     composer: "Peter Cornelius"
     file: "nursery/os-cornelius-wiegenlied.mxl"
     bpm: 60.0
-    complexity: 5.7
+    complexity: 5.6
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2435,7 +2435,7 @@ pieces:
     composer: "Johanna Kinkel"
     file: "nursery/os-kinkel-wiegenlied-op10.mxl"
     bpm: 72.0
-    complexity: 6.8
+    complexity: 6.7
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2461,7 +2461,7 @@ pieces:
     composer: "Luise Adolpha Le Beau"
     file: "nursery/os-le-beau-wiegenlied.mxl"
     bpm: 118.0
-    complexity: 6.3
+    complexity: 6.2
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2487,7 +2487,7 @@ pieces:
     composer: "Liza Lehmann"
     file: "nursery/os-lehmann-you-mustnt-swim.mxl"
     bpm: 95.0
-    complexity: 7.2
+    complexity: 7.1
     style: "nursery"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2890,7 +2890,7 @@ pieces:
     composer: "John Philip Sousa"
     file: "complete/stars-and-stripes-forever-trio.mid"
     bpm: 240.0
-    complexity: 7.1
+    complexity: 7.0
     style: "pop"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -6010,7 +6010,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-a-clymene.mxl"
     bpm: 92.0
-    complexity: 5.5
+    complexity: 5.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6023,7 +6023,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-abenddammerung.mxl"
     bpm: 80.0
-    complexity: 7.2
+    complexity: 7.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6049,7 +6049,7 @@ pieces:
     composer: "Georges Bizet"
     file: "art-songs/bizet-adieux-de-lhotesse-arabe.mxl"
     bpm: 72.0
-    complexity: 6.2
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6062,7 +6062,7 @@ pieces:
     composer: "Amy Beach"
     file: "art-songs/beach-ah-love-but-a-day.mxl"
     bpm: 52.5
-    complexity: 6.3
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6088,7 +6088,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-altdeutsches-fruhlingslied.mxl"
     bpm: 112.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6101,7 +6101,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-am-feierabend.mxl"
     bpm: 125.0
-    complexity: 6.9
+    complexity: 6.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6114,7 +6114,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-am-leuchtenden-sommermorgen.mxl"
     bpm: 52.5
-    complexity: 4.8
+    complexity: 4.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6127,7 +6127,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-am-meer.mxl"
     bpm: 45.0
-    complexity: 5.0
+    complexity: 4.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6140,7 +6140,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-am-sonntag-morgen.mxl"
     bpm: 46.0
-    complexity: 6.3
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6166,7 +6166,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-an-die-nachtigall.mxl"
     bpm: 80.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6179,7 +6179,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-an-ein-veilchen.mxl"
     bpm: 66.0
-    complexity: 5.9
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6192,7 +6192,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-apres-un-reve.mxl"
     bpm: 52.0
-    complexity: 5.6
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6218,7 +6218,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-au-cimetiere.mxl"
     bpm: 66.0
-    complexity: 4.6
+    complexity: 4.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6244,7 +6244,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-aufenthalt.mxl"
     bpm: 95.0
-    complexity: 6.9
+    complexity: 6.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6257,7 +6257,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-aus-meinen-tranen-spriessen.mxl"
     bpm: 40.0
-    complexity: 4.6
+    complexity: 4.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6270,7 +6270,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-ave-maria.mxl"
     bpm: 44.0
-    complexity: 5.9
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6296,7 +6296,7 @@ pieces:
     composer: "Cécile Chaminade"
     file: "art-songs/chaminade-berceuse.mxl"
     bpm: 76.0
-    complexity: 6.1
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6322,7 +6322,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "art-songs/beethoven-bitten.mxl"
     bpm: 80.0
-    complexity: 4.0
+    complexity: 3.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6335,7 +6335,7 @@ pieces:
     composer: "Roger Quilter"
     file: "art-songs/quilter-blow-blow-thou-winter-wind.mxl"
     bpm: 76.0
-    complexity: 6.8
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6348,7 +6348,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-botschaft.mxl"
     bpm: 125.0
-    complexity: 6.6
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6361,7 +6361,7 @@ pieces:
     composer: "George Butterworth"
     file: "art-songs/butterworth-bredon-hill.mxl"
     bpm: 120.0
-    complexity: 5.9
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6374,7 +6374,7 @@ pieces:
     composer: "Georges Bizet"
     file: "art-songs/bizet-chanson-davril.mxl"
     bpm: 92.0
-    complexity: 7.7
+    complexity: 7.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6387,7 +6387,7 @@ pieces:
     composer: "Charles Gounod"
     file: "art-songs/gounod-chant-dautomne.mxl"
     bpm: 80.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6400,7 +6400,7 @@ pieces:
     composer: "Roger Quilter"
     file: "art-songs/quilter-cherry-ripe.mxl"
     bpm: 96.0
-    complexity: 7.5
+    complexity: 7.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6439,7 +6439,7 @@ pieces:
     composer: "Roger Quilter"
     file: "art-songs/quilter-come-away-death.mxl"
     bpm: 63.0
-    complexity: 5.3
+    complexity: 5.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6452,7 +6452,7 @@ pieces:
     composer: "Richard Strauss"
     file: "art-songs/strauss-cacilie.mxl"
     bpm: 100.0
-    complexity: 7.1
+    complexity: 7.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6465,7 +6465,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-cest-lextase-langoureuse.mxl"
     bpm: 32.0
-    complexity: 6.1
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6478,7 +6478,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-cest-lextase.mxl"
     bpm: 60.0
-    complexity: 6.5
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6491,7 +6491,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-das-fenster.mxl"
     bpm: 62.0
-    complexity: 5.7
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6517,7 +6517,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-das-ist-ein-floten-und-geigen.mxl"
     bpm: 80.0
-    complexity: 7.4
+    complexity: 7.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6530,7 +6530,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-das-rosenband.mxl"
     bpm: 92.0
-    complexity: 4.5
+    complexity: 4.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6543,7 +6543,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-das-standchen.mxl"
     bpm: 80.0
-    complexity: 5.8
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6556,7 +6556,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-das-wandern.mxl"
     bpm: 100.0
-    complexity: 7.3
+    complexity: 7.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6569,7 +6569,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-dein-blaues-auge.mxl"
     bpm: 66.0
-    complexity: 4.8
+    complexity: 4.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6582,7 +6582,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-der-atlas.mxl"
     bpm: 90.0
-    complexity: 6.6
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6595,7 +6595,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-der-doppelganger.mxl"
     bpm: 40.0
-    complexity: 4.1
+    complexity: 4.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6608,7 +6608,7 @@ pieces:
     composer: "Richard Wagner"
     file: "art-songs/wagner-der-engel.mxl"
     bpm: 80.0
-    complexity: 6.1
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6621,7 +6621,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-der-freund.mxl"
     bpm: 110.0
-    complexity: 8.1
+    complexity: 7.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6660,7 +6660,7 @@ pieces:
     composer: "Clara Schumann"
     file: "art-songs/clara-schumann-der-mond-kommt-still-gegangen.mxl"
     bpm: 75.0
-    complexity: 5.3
+    complexity: 5.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6673,7 +6673,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-der-mond.mxl"
     bpm: 92.0
-    complexity: 7.0
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6699,7 +6699,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-der-neugierige.mxl"
     bpm: 58.0
-    complexity: 5.9
+    complexity: 5.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6712,7 +6712,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-der-nussbaum.mxl"
     bpm: 116.0
-    complexity: 7.3
+    complexity: 7.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6725,7 +6725,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-der-schmied.mxl"
     bpm: 144.0
-    complexity: 6.3
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6738,7 +6738,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-der-soldat-i.mxl"
     bpm: 140.0
-    complexity: 6.9
+    complexity: 6.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6764,7 +6764,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-der-wegweiser.mxl"
     bpm: 88.0
-    complexity: 6.4
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6803,7 +6803,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-die-forelle.mxl"
     bpm: 81.5
-    complexity: 7.5
+    complexity: 7.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6816,7 +6816,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-die-kraehe.mxl"
     bpm: 66.0
-    complexity: 7.2
+    complexity: 7.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6829,7 +6829,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-die-liebe-farbe.mxl"
     bpm: 40.0
-    complexity: 4.5
+    complexity: 4.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6842,7 +6842,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-die-liebende-schreibt.mxl"
     bpm: 72.0
-    complexity: 6.4
+    complexity: 6.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6868,7 +6868,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-die-mainacht.mxl"
     bpm: 66.0
-    complexity: 5.7
+    complexity: 5.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6920,7 +6920,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-die-stadt.mxl"
     bpm: 60.0
-    complexity: 6.7
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6933,7 +6933,7 @@ pieces:
     composer: "Clara Schumann"
     file: "art-songs/clara-schumann-die-stille-lotosblume.mxl"
     bpm: 70.0
-    complexity: 6.6
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6946,7 +6946,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-die-taubenpost.mxl"
     bpm: 130.0
-    complexity: 7.1
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6959,7 +6959,7 @@ pieces:
     composer: "Gustav Mahler"
     file: "art-songs/mahler-die-zwei-blauen-augen-von-meinem.mxl"
     bpm: 100.0
-    complexity: 6.5
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6985,7 +6985,7 @@ pieces:
     composer: "Fanny Hensel"
     file: "art-songs/hensel-du-bist-die-ruh.mxl"
     bpm: 114.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -6998,7 +6998,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-du-bist-wie-eine-blume.mxl"
     bpm: 55.0
-    complexity: 6.8
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7024,7 +7024,7 @@ pieces:
     composer: "Peter Cornelius"
     file: "art-songs/cornelius-ein-ton.mxl"
     bpm: 114.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7037,7 +7037,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-en-sourdine.mxl"
     bpm: 63.0
-    complexity: 6.3
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7050,7 +7050,7 @@ pieces:
     composer: "Clara Schumann"
     file: "art-songs/clara-schumann-er-ist-gekommen-in-sturm.mxl"
     bpm: 120.0
-    complexity: 7.6
+    complexity: 7.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7063,7 +7063,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-er-der-herrlichste-von-allen.mxl"
     bpm: 74.0
-    complexity: 6.3
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7076,7 +7076,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-erstarrung.mxl"
     bpm: 140.0
-    complexity: 7.9
+    complexity: 7.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7102,7 +7102,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-fruhlingsnacht.mxl"
     bpm: 108.0
-    complexity: 8.9
+    complexity: 8.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7115,7 +7115,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-fruhlingssehnsucht.mxl"
     bpm: 138.0
-    complexity: 7.0
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7128,7 +7128,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-fruhlingstraum.mxl"
     bpm: 93.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7141,7 +7141,7 @@ pieces:
     composer: "Robert Franz"
     file: "art-songs/franz-fur-musik.mxl"
     bpm: 92.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7167,7 +7167,7 @@ pieces:
     composer: "Gustav Mahler"
     file: "art-songs/mahler-gieng-heut-morgen-ubers-feld.mxl"
     bpm: 92.0
-    complexity: 5.1
+    complexity: 4.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7206,7 +7206,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-green.mxl"
     bpm: 100.5
-    complexity: 6.4
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7219,7 +7219,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-green.mxl"
     bpm: 69.0
-    complexity: 6.7
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7232,7 +7232,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-gretchen-am-spinnrade.mxl"
     bpm: 108.0
-    complexity: 6.6
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7258,7 +7258,7 @@ pieces:
     composer: "Pauline Viardot"
     file: "art-songs/viardot-hai-luli.mxl"
     bpm: 68.0
-    complexity: 5.6
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7271,7 +7271,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-halt.mxl"
     bpm: 125.0
-    complexity: 7.2
+    complexity: 7.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7284,7 +7284,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-harmonie-du-soir.mxl"
     bpm: 60.0
-    complexity: 6.2
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7310,7 +7310,7 @@ pieces:
     composer: "Richard Strauss"
     file: "art-songs/strauss-heimliche-aufforderung.mscz"
     bpm: 100.0
-    complexity: 7.0
+    complexity: 6.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7336,7 +7336,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-herbstlied.mxl"
     bpm: 172.0
-    complexity: 6.4
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7362,7 +7362,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-hymne.mxl"
     bpm: 116.0
-    complexity: 7.2
+    complexity: 7.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7401,7 +7401,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-ich-hab-im-traum-geweinet.mxl"
     bpm: 80.0
-    complexity: 4.8
+    complexity: 4.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7440,7 +7440,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-ich-will-meine-seele-tauchen.mxl"
     bpm: 50.0
-    complexity: 7.1
+    complexity: 6.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7466,7 +7466,7 @@ pieces:
     composer: "Francesco Paolo Tosti"
     file: "art-songs/tosti-ideale.mxl"
     bpm: 58.0
-    complexity: 5.8
+    complexity: 5.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7492,7 +7492,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-il-pleure-dans-mon-coeur.mxl"
     bpm: 112.0
-    complexity: 7.5
+    complexity: 7.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7518,7 +7518,7 @@ pieces:
     composer: "Robert Franz"
     file: "art-songs/franz-im-wunderschonen-monat-mai.mxl"
     bpm: 60.0
-    complexity: 5.7
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7531,7 +7531,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-im-wunderschonen-monat-mai.mxl"
     bpm: 35.0
-    complexity: 4.3
+    complexity: 4.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7544,7 +7544,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-in-der-fremde.mxl"
     bpm: 72.0
-    complexity: 5.5
+    complexity: 5.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7557,7 +7557,7 @@ pieces:
     composer: "Giuseppe Verdi"
     file: "art-songs/verdi-in-solitaria-stanza.mxl"
     bpm: 70.0
-    complexity: 5.6
+    complexity: 5.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7570,7 +7570,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-intermezzo.mxl"
     bpm: 40.0
-    complexity: 5.5
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7583,7 +7583,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-irrlicht.mxl"
     bpm: 48.0
-    complexity: 5.9
+    complexity: 5.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7609,7 +7609,7 @@ pieces:
     composer: "Frederick Delius"
     file: "art-songs/delius-it-was-a-lover-and-his.mxl"
     bpm: 80.0
-    complexity: 6.0
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7622,7 +7622,7 @@ pieces:
     composer: "Fanny Hensel"
     file: "art-songs/hensel-italien.mxl"
     bpm: 116.0
-    complexity: 6.2
+    complexity: 6.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7635,7 +7635,7 @@ pieces:
     composer: "Erik Satie"
     file: "art-songs/satie-je-te-veux.mxl"
     bpm: 124.0
-    complexity: 4.1
+    complexity: 4.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7648,7 +7648,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-la-chevelure.mxl"
     bpm: 66.0
-    complexity: 6.7
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7661,7 +7661,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-la-flute-de-pan.mxl"
     bpm: 58.0
-    complexity: 6.7
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7674,7 +7674,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-la-rose.mxl"
     bpm: 66.0
-    complexity: 6.5
+    complexity: 6.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7700,7 +7700,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-larmes.mxl"
     bpm: 69.0
-    complexity: 7.2
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7713,7 +7713,7 @@ pieces:
     composer: "Ernest Chausson"
     file: "art-songs/chausson-le-charme.mxl"
     bpm: 68.0
-    complexity: 5.0
+    complexity: 4.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7739,7 +7739,7 @@ pieces:
     composer: "Charles Gounod"
     file: "art-songs/gounod-le-premier-jour-de-mai.mxl"
     bpm: 90.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7765,7 +7765,7 @@ pieces:
     composer: "Claude Debussy"
     file: "art-songs/debussy-les-cloches.mxl"
     bpm: 100.0
-    complexity: 5.6
+    complexity: 5.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7791,7 +7791,7 @@ pieces:
     composer: "Ernest Chausson"
     file: "art-songs/chausson-les-papillons.mxl"
     bpm: 110.0
-    complexity: 7.4
+    complexity: 7.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7804,7 +7804,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-liebesbotschaft.mxl"
     bpm: 60.0
-    complexity: 7.0
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7817,7 +7817,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-liebestreu.mxl"
     bpm: 64.0
-    complexity: 6.7
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7830,7 +7830,7 @@ pieces:
     composer: "Clara Schumann"
     file: "art-songs/clara-schumann-liebst-du-um-schonheit.mxl"
     bpm: 80.0
-    complexity: 5.4
+    complexity: 5.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7843,7 +7843,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-lied-der-mignon.mxl"
     bpm: 54.0
-    complexity: 5.1
+    complexity: 5.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7869,7 +7869,7 @@ pieces:
     composer: "George Butterworth"
     file: "art-songs/butterworth-loveliest-of-trees-the-cherry-now.mxl"
     bpm: 75.0
-    complexity: 4.6
+    complexity: 4.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7895,7 +7895,7 @@ pieces:
     composer: "Cécile Chaminade"
     file: "art-songs/chaminade-lete.mxl"
     bpm: 80.0
-    complexity: 6.8
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7908,7 +7908,7 @@ pieces:
     composer: "Cécile Chaminade"
     file: "art-songs/chaminade-madrigal.mxl"
     bpm: 72.0
-    complexity: 6.3
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7921,7 +7921,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-maiglockchen-und-die-blumelein.mxl"
     bpm: 96.0
-    complexity: 6.4
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7934,7 +7934,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "art-songs/beethoven-mailied.mxl"
     bpm: 124.0
-    complexity: 6.0
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7960,7 +7960,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "art-songs/beethoven-marmotte.mxl"
     bpm: 110.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7973,7 +7973,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-mein.mxl"
     bpm: 168.0
-    complexity: 7.5
+    complexity: 7.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -7986,7 +7986,7 @@ pieces:
     composer: "Josephine Lang"
     file: "art-songs/lang-mignons-klage.mxl"
     bpm: 108.0
-    complexity: 5.9
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8012,7 +8012,7 @@ pieces:
     composer: "Richard Strauss"
     file: "art-songs/strauss-morgen.mxl"
     bpm: 50.0
-    complexity: 4.1
+    complexity: 3.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8025,7 +8025,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-morgengruss.mxl"
     bpm: 75.0
-    complexity: 4.6
+    complexity: 4.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8038,7 +8038,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "art-songs/mendelssohn-morgenlied.mxl"
     bpm: 132.0
-    complexity: 6.0
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8051,7 +8051,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-muth.mxl"
     bpm: 108.0
-    complexity: 6.8
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8064,7 +8064,7 @@ pieces:
     composer: "Hubert Parry"
     file: "art-songs/parry-my-true-love-hath-my-heart.mxl"
     bpm: 112.0
-    complexity: 6.5
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8116,7 +8116,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-nachtzauber.mxl"
     bpm: 60.0
-    complexity: 6.8
+    complexity: 6.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8129,7 +8129,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-nimmersatte-liebe.mxl"
     bpm: 40.0
-    complexity: 5.8
+    complexity: 5.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8142,7 +8142,7 @@ pieces:
     composer: "Lili Boulanger"
     file: "art-songs/boulanger-nous-nous-aimerons-tant.mxl"
     bpm: 52.5
-    complexity: 6.5
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8168,7 +8168,7 @@ pieces:
     composer: "Joseph Haydn"
     file: "art-songs/haydn-o-tuneful-voice.mxl"
     bpm: 74.0
-    complexity: 6.1
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8181,7 +8181,7 @@ pieces:
     composer: "Samuel Coleridge-Taylor"
     file: "art-songs/coleridge-taylor-oh-what-comes-over-the.mxl"
     bpm: 130.0
-    complexity: 5.3
+    complexity: 5.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8194,7 +8194,7 @@ pieces:
     composer: "Franz Liszt"
     file: "art-songs/liszt-pace-non-trovo-s-270b-no.mxl"
     bpm: 187.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8220,7 +8220,7 @@ pieces:
     composer: "Lili Boulanger"
     file: "art-songs/boulanger-reflets.mscz"
     bpm: 112.0
-    complexity: 6.0
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8233,7 +8233,7 @@ pieces:
     composer: "Cécile Chaminade"
     file: "art-songs/chaminade-ritournelle.mxl"
     bpm: 70.0
-    complexity: 5.9
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8272,7 +8272,7 @@ pieces:
     composer: "Peter Warlock"
     file: "art-songs/warlock-rutterkin.mxl"
     bpm: 108.0
-    complexity: 7.0
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8285,7 +8285,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-ruckblick.mxl"
     bpm: 90.0
-    complexity: 7.4
+    complexity: 6.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8311,7 +8311,7 @@ pieces:
     composer: "Richard Wagner"
     file: "art-songs/wagner-schmerzen.mxl"
     bpm: 70.0
-    complexity: 6.1
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8324,7 +8324,7 @@ pieces:
     composer: "Fanny Hensel"
     file: "art-songs/hensel-schwanenlied.mxl"
     bpm: 80.0
-    complexity: 6.1
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8337,7 +8337,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-sehnsucht.mxl"
     bpm: 70.0
-    complexity: 7.2
+    complexity: 7.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8376,7 +8376,7 @@ pieces:
     composer: "Samuel Coleridge-Taylor"
     file: "art-songs/coleridge-taylor-she-sat-and-sang-alway.mxl"
     bpm: 100.0
-    complexity: 7.2
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8402,7 +8402,7 @@ pieces:
     composer: "Ivor Gurney"
     file: "art-songs/gurney-sleep.mxl"
     bpm: 24.0
-    complexity: 4.9
+    complexity: 4.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8415,7 +8415,7 @@ pieces:
     composer: "Francesco Paolo Tosti"
     file: "art-songs/tosti-sogno.mxl"
     bpm: 80.0
-    complexity: 6.0
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8441,7 +8441,7 @@ pieces:
     composer: "Gabriel Fauré"
     file: "art-songs/faure-spleen.mxl"
     bpm: 76.0
-    complexity: 5.7
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8454,7 +8454,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-standchen-d-889.mxl"
     bpm: 105.0
-    complexity: 6.7
+    complexity: 6.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8467,7 +8467,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-standchen.mxl"
     bpm: 62.0
-    complexity: 5.6
+    complexity: 5.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8493,7 +8493,7 @@ pieces:
     composer: "Charles Villiers Stanford"
     file: "art-songs/stanford-sweet-and-low.mxl"
     bpm: 78.0
-    complexity: 6.0
+    complexity: 5.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8506,7 +8506,7 @@ pieces:
     composer: "Peter Warlock"
     file: "art-songs/warlock-take-o-take-those-lips-away.mxl"
     bpm: 72.0
-    complexity: 6.1
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8519,7 +8519,7 @@ pieces:
     composer: "Georges Bizet"
     file: "art-songs/bizet-tarentelle.mxl"
     bpm: 240.0
-    complexity: 7.1
+    complexity: 7.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8532,7 +8532,7 @@ pieces:
     composer: "Joseph Haydn"
     file: "art-songs/haydn-the-mermaids-song.mxl"
     bpm: 100.0
-    complexity: 6.9
+    complexity: 6.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8558,7 +8558,7 @@ pieces:
     composer: "Charles Villiers Stanford"
     file: "art-songs/stanford-the-splendour-falls.mxl"
     bpm: 80.0
-    complexity: 6.5
+    complexity: 6.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8571,7 +8571,7 @@ pieces:
     composer: "Liza Lehmann"
     file: "art-songs/lehmann-the-woodpigeon.mxl"
     bpm: 116.0
-    complexity: 6.3
+    complexity: 6.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8584,7 +8584,7 @@ pieces:
     composer: "Liza Lehmann"
     file: "art-songs/lehmann-the-wren.mxl"
     bpm: 116.0
-    complexity: 5.4
+    complexity: 5.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8597,7 +8597,7 @@ pieces:
     composer: "Amy Beach"
     file: "art-songs/beach-the-years-at-the-spring.mxl"
     bpm: 144.0
-    complexity: 8.3
+    complexity: 8.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8610,7 +8610,7 @@ pieces:
     composer: "Frederick Delius"
     file: "art-songs/delius-to-daffodils.mxl"
     bpm: 80.0
-    complexity: 5.7
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8623,7 +8623,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-trockne-blumen.mxl"
     bpm: 36.0
-    complexity: 5.2
+    complexity: 4.9
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8649,7 +8649,7 @@ pieces:
     composer: "Ivor Gurney"
     file: "art-songs/gurney-under-the-greenwood-tree.mxl"
     bpm: 75.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8662,7 +8662,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-ungeduld.mxl"
     bpm: 110.0
-    complexity: 7.2
+    complexity: 7.1
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8675,7 +8675,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "art-songs/beethoven-urians-reise-um-die-welt.mxl"
     bpm: 118.0
-    complexity: 6.2
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8688,7 +8688,7 @@ pieces:
     composer: "Charles Gounod"
     file: "art-songs/gounod-venise.mxl"
     bpm: 111.0
-    complexity: 6.2
+    complexity: 6.0
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8701,7 +8701,7 @@ pieces:
     composer: "Hugo Wolf"
     file: "art-songs/wolf-verschwiegene-liebe.mxl"
     bpm: 80.0
-    complexity: 5.8
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8740,7 +8740,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-von-ewiger-liebe.mxl"
     bpm: 95.0
-    complexity: 6.1
+    complexity: 5.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8753,7 +8753,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-waldesgesprach.mxl"
     bpm: 136.0
-    complexity: 7.1
+    complexity: 6.7
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8766,7 +8766,7 @@ pieces:
     composer: "Fanny Hensel"
     file: "art-songs/hensel-wanderlied.mxl"
     bpm: 80.0
-    complexity: 7.6
+    complexity: 7.3
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8792,7 +8792,7 @@ pieces:
     composer: "Clara Schumann"
     file: "art-songs/clara-schumann-warum-willst-du-andre-fragen.mxl"
     bpm: 80.0
-    complexity: 5.6
+    complexity: 5.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8844,7 +8844,7 @@ pieces:
     composer: "Gustav Mahler"
     file: "art-songs/mahler-wenn-mein-schatz-hochzeit-macht.mxl"
     bpm: 96.0
-    complexity: 5.8
+    complexity: 5.6
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8883,7 +8883,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-widmung.mxl"
     bpm: 92.0
-    complexity: 6.2
+    complexity: 5.4
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8896,7 +8896,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-wie-bist-du-meine-konigin.mxl"
     bpm: 35.0
-    complexity: 4.9
+    complexity: 4.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8909,7 +8909,7 @@ pieces:
     composer: "Johannes Brahms"
     file: "art-songs/brahms-wiegenlied.mxl"
     bpm: 75.0
-    complexity: 4.3
+    complexity: 4.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8922,7 +8922,7 @@ pieces:
     composer: "Josephine Lang"
     file: "art-songs/lang-wiegenlied.mxl"
     bpm: 71.0
-    complexity: 4.6
+    complexity: 4.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8948,7 +8948,7 @@ pieces:
     composer: "Franz Schubert"
     file: "art-songs/schubert-wohin.mxl"
     bpm: 88.0
-    complexity: 6.7
+    complexity: 6.5
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8961,7 +8961,7 @@ pieces:
     composer: "Robert Schumann"
     file: "art-songs/schumann-zwielicht.mxl"
     bpm: 70.0
-    complexity: 4.9
+    complexity: 4.8
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -8987,7 +8987,7 @@ pieces:
     composer: "Jules Massenet"
     file: "art-songs/massenet-elegie.mxl"
     bpm: 54.0
-    complexity: 4.3
+    complexity: 4.2
     style: "artsongs"
     license: "CC0 1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -10976,7 +10976,7 @@ pieces:
     composer: "Domenico Scarlatti"
     file: "baroque-classical/scarlatti-sonata-k491.mid"
     bpm: 108.0
-    complexity: 6.3
+    complexity: 6.2
     style: "baroque"
     license: "CC BY-SA 4.0"
     license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -11119,7 +11119,7 @@ pieces:
     composer: "Wolfgang Amadeus Mozart"
     file: "baroque-classical/mozart-fantasia-k397.mid"
     bpm: 80.0
-    complexity: 5.7
+    complexity: 5.5
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11353,7 +11353,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "complete/pathetique-allegro.mid"
     bpm: 33.0
-    complexity: 8.0
+    complexity: 7.9
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11496,7 +11496,7 @@ pieces:
     composer: "Wolfgang Amadeus Mozart"
     file: "baroque-classical/mozart-k331-menuetto.mid"
     bpm: 134.0
-    complexity: 6.6
+    complexity: 6.5
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11613,7 +11613,7 @@ pieces:
     composer: "Joseph Haydn"
     file: "baroque-classical/haydn-sonata-hob16-28-2.mid"
     bpm: 112.0
-    complexity: 5.4
+    complexity: 5.3
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11652,7 +11652,7 @@ pieces:
     composer: "Joseph Haydn"
     file: "baroque-classical/haydn-sonata-hob16-27-2.mid"
     bpm: 92.0
-    complexity: 5.3
+    complexity: 5.1
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11717,7 +11717,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "baroque-classical/beethoven-sonata-op2-1-3.mid"
     bpm: 168.0
-    complexity: 6.5
+    complexity: 6.0
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11782,7 +11782,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "baroque-classical/beethoven-sonata-op49-1-2.mid"
     bpm: 124.0
-    complexity: 6.6
+    complexity: 6.3
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11873,7 +11873,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "baroque-classical/beethoven-sonata-op79-2.mid"
     bpm: 72.0
-    complexity: 5.6
+    complexity: 5.5
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11886,7 +11886,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "baroque-classical/beethoven-sonata-op79-3.mid"
     bpm: 138.0
-    complexity: 7.7
+    complexity: 7.6
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -11912,7 +11912,7 @@ pieces:
     composer: "Ludwig van Beethoven"
     file: "baroque-classical/beethoven-sonata-op90-2.mid"
     bpm: 72.0
-    complexity: 6.7
+    complexity: 6.6
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12276,7 +12276,7 @@ pieces:
     composer: "Wolfgang Amadeus Mozart"
     file: "complete/turkish-march.mid"
     bpm: 120.0
-    complexity: 7.8
+    complexity: 7.4
     style: "classical"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12497,7 +12497,7 @@ pieces:
     composer: "Frédéric Chopin"
     file: "complete/fantaisie-impromptu.mid"
     bpm: 168.0
-    complexity: 8.1
+    complexity: 8.0
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12510,7 +12510,7 @@ pieces:
     composer: "Friedrich Burgmüller"
     file: "romantic-modern/burgmuller-pardon-de-ploermel.mid"
     bpm: 100.0
-    complexity: 6.0
+    complexity: 5.6
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12575,7 +12575,7 @@ pieces:
     composer: "Louis Streabbog"
     file: "romantic-modern/streabbog-golden-stars-waltz.mid"
     bpm: 150.0
-    complexity: 4.9
+    complexity: 4.8
     style: "romantic"
     license: "CC BY-SA 4.0"
     license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -12640,7 +12640,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d899-no4.mid"
     bpm: 60.0
-    complexity: 7.6
+    complexity: 7.4
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12653,7 +12653,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d935-no2.mid"
     bpm: 100.0
-    complexity: 5.8
+    complexity: 5.6
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12666,7 +12666,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d935-no3.mid"
     bpm: 80.0
-    complexity: 7.1
+    complexity: 7.0
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12679,7 +12679,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d899-no1.mid"
     bpm: 88.0
-    complexity: 6.5
+    complexity: 6.3
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12692,7 +12692,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d899-no2.mid"
     bpm: 160.0
-    complexity: 7.4
+    complexity: 7.2
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12705,7 +12705,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d935-no1.mid"
     bpm: 110.0
-    complexity: 7.7
+    complexity: 7.4
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12718,7 +12718,7 @@ pieces:
     composer: "Franz Schubert"
     file: "romantic-modern/schubert-impromptu-d935-no4.mid"
     bpm: 95.0
-    complexity: 7.0
+    complexity: 6.9
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12783,7 +12783,7 @@ pieces:
     composer: "Pyotr Ilyich Tchaikovsky"
     file: "romantic-modern/tchaikovsky-january.mid"
     bpm: 72.0
-    complexity: 6.2
+    complexity: 6.0
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12848,7 +12848,7 @@ pieces:
     composer: "Edvard Grieg"
     file: "romantic-modern/grieg-march-of-the-trolls.mid"
     bpm: 120.0
-    complexity: 7.2
+    complexity: 7.1
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -12978,7 +12978,7 @@ pieces:
     composer: "Frédéric Chopin"
     file: "romantic-modern/chopin-nocturne-op9-no3.mid"
     bpm: 99.0
-    complexity: 7.2
+    complexity: 6.9
     style: "romantic"
     license: "CC BY-SA 4.0"
     license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -13368,7 +13368,7 @@ pieces:
     composer: "Frédéric Chopin"
     file: "romantic-modern/chopin-prelude-op28-no15.mid"
     bpm: 80.0
-    complexity: 5.7
+    complexity: 5.4
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -13667,7 +13667,7 @@ pieces:
     composer: "Robert Schumann"
     file: "romantic-modern/schumann-slumber-song-op124-no16.mid"
     bpm: 76.0
-    complexity: 5.6
+    complexity: 5.5
     style: "romantic"
     license: "CC BY-SA 2.5"
     license_url: "https://creativecommons.org/licenses/by-sa/2.5/"
@@ -13693,7 +13693,7 @@ pieces:
     composer: "Felix Mendelssohn"
     file: "romantic-modern/mendelssohn-song-without-words-op19-no5.mid"
     bpm: 220.0
-    complexity: 7.8
+    complexity: 7.6
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -13758,7 +13758,7 @@ pieces:
     composer: "Louis Moreau Gottschalk"
     file: "romantic-modern/gottschalk-the-dying-swan.mid"
     bpm: 66.0
-    complexity: 6.1
+    complexity: 5.7
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -13927,7 +13927,7 @@ pieces:
     composer: "Edvard Grieg"
     file: "romantic-modern/grieg-wedding-day-at-troldhaugen.mid"
     bpm: 120.0
-    complexity: 7.3
+    complexity: 7.2
     style: "romantic"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14031,7 +14031,7 @@ pieces:
     composer: "Claude Debussy"
     file: "romantic-modern/debussy-arabesque-1.mid"
     bpm: 144.0
-    complexity: 6.9
+    complexity: 6.8
     style: "modern"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14057,7 +14057,7 @@ pieces:
     composer: "Claude Debussy"
     file: "complete/clair-de-lune.mid"
     bpm: 66.0
-    complexity: 5.6
+    complexity: 5.5
     style: "modern"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14408,7 +14408,7 @@ pieces:
     composer: "Alexander Scriabin"
     file: "romantic-modern/scriabin-etude-op2-no1.mid"
     bpm: 72.0
-    complexity: 6.7
+    complexity: 6.5
     style: "modern"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14421,7 +14421,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-a-breeze-from-alabama.mid"
     bpm: 82.0
-    complexity: 7.1
+    complexity: 7.0
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14434,7 +14434,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-bethena.mid"
     bpm: 150.0
-    complexity: 6.8
+    complexity: 6.6
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14551,7 +14551,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-solace.mid"
     bpm: 72.0
-    complexity: 6.4
+    complexity: 6.3
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14564,7 +14564,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-something-doing.mid"
     bpm: 80.0
-    complexity: 6.4
+    complexity: 6.3
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14603,7 +14603,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-the-easy-winners.mid"
     bpm: 80.0
-    complexity: 6.8
+    complexity: 6.7
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14655,7 +14655,7 @@ pieces:
     composer: "Scott Joplin"
     file: "romantic-modern/joplin-the-strenuous-life.mid"
     bpm: 80.0
-    complexity: 6.6
+    complexity: 6.5
     style: "ragtime"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -14694,7 +14694,7 @@ pieces:
     composer: "Friedrich Burgmüller"
     file: "romantic-modern/burgmuller-ballade.mid"
     bpm: 104.0
-    complexity: 6.0
+    complexity: 5.9
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15006,7 +15006,7 @@ pieces:
     composer: "Friedrich Burgmüller"
     file: "romantic-modern/burgmuller-la-styrienne.mid"
     bpm: 176.0
-    complexity: 6.2
+    complexity: 6.1
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15019,7 +15019,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no1.mid"
     bpm: 140.0
-    complexity: 7.0
+    complexity: 6.6
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15032,7 +15032,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no10.mid"
     bpm: 121.0
-    complexity: 6.9
+    complexity: 6.6
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15058,7 +15058,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no3.mid"
     bpm: 78.0
-    complexity: 6.1
+    complexity: 5.7
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15071,7 +15071,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no4.mid"
     bpm: 168.0
-    complexity: 6.3
+    complexity: 5.8
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15084,7 +15084,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no5.mid"
     bpm: 85.0
-    complexity: 6.8
+    complexity: 6.7
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15097,7 +15097,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no6.mid"
     bpm: 135.0
-    complexity: 7.4
+    complexity: 7.1
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15110,7 +15110,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no7.mid"
     bpm: 140.0
-    complexity: 6.6
+    complexity: 6.5
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15123,7 +15123,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no8.mid"
     bpm: 121.0
-    complexity: 7.2
+    complexity: 7.3
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
@@ -15136,7 +15136,7 @@ pieces:
     composer: "Carl Czerny"
     file: "romantic-modern/czerny-op840-no9.mid"
     bpm: 121.0
-    complexity: 7.1
+    complexity: 7.0
     style: "studies"
     license: "public domain"
     license_url: "https://creativecommons.org/publicdomain/mark/1.0/"
