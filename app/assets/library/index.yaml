@@ -5330,7 +5330,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2006 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "puer-nobis-nascitur"
-    title: "Puer Nobis Nascitur"
+    title: "On Jordan's Bank the Baptist's Cry (Puer Nobis Nascitur)"
     composer: "Michael Praetorius"
     file: "hymns/puer-nobis-nascitur.abc"
     bpm: 100.0
