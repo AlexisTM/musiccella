@@ -85,7 +85,11 @@ class _DemoPageState extends State<DemoPage> {
   Future<bool> _micAllowed() async {
     // permission_handler has no Linux backend; desktop needs no runtime grant.
     if (!Platform.isAndroid) return true;
-    return (await Permission.microphone.request()).isGranted;
+    try {
+      return (await Permission.microphone.request()).isGranted;
+    } on Exception {
+      return false;
+    }
   }
 
   void _play() {
