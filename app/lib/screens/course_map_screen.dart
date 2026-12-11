@@ -175,12 +175,12 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
         ),
       ),
       for (final (lane, row) in _rows.indexed)
-        for (final (from, to, gate, above) in _lateStarts(c, row, p, m))
+        for (final (from, to, gate) in _lateStarts(c, row, p, m))
           Positioned(
             left: from,
             width: to - from,
             top: m.y(lane) - m.laneH / 2,
-            height: above ? m.laneH / 2 - m.node * 0.1 : m.laneH,
+            height: m.laneH,
             child: Center(
               child: Text(
                 'Opens after ${_title(gate)}',
@@ -228,7 +228,7 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
           Positioned(
             left: m.x(n.column) - m.colW,
             width: m.colW * 2,
-            bottom: m.size.height - m.y(n.lane!) + m.node / 2 + 5,
+            bottom: m.height - m.y(n.lane!) + m.node / 2 + 5,
             child: IgnorePointer(
               child: Center(
                 child: _Bubble(text: p[next].stepsDone == 0 ? 'Start' : 'Continue', fontSize: m.bubbleFont),
@@ -237,44 +237,49 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
           ),
     ];
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          width: m.labelW,
-          decoration: BoxDecoration(
-            color: cs.surface,
-            border: Border(right: BorderSide(color: cs.outlineVariant)),
-          ),
-          padding: EdgeInsets.only(top: m.padTop, bottom: m.padBottom),
-          child: Column(
-            children: [
-              for (final (i, lane) in c.lanes.indexed)
-                _LaneLabel(
-                  key: ValueKey('course-lane-${lane.id}'),
-                  lane: lane,
-                  colour: colours[i],
-                  height: m.laneH,
-                  background: i.isOdd ? stripe : null,
-                  done: _laneDone(c, p, i),
-                ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            controller: _scroll,
-            scrollDirection: Axis.horizontal,
-            child: RepaintBoundary(
-              child: SizedBox(
-                width: m.width,
-                height: m.size.height,
-                child: Stack(clipBehavior: Clip.none, children: children),
+    return SingleChildScrollView(
+      child: SizedBox(
+        height: m.height,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              width: m.labelW,
+              decoration: BoxDecoration(
+                color: cs.surface,
+                border: Border(right: BorderSide(color: cs.outlineVariant)),
+              ),
+              padding: EdgeInsets.only(top: m.padTop, bottom: m.padBottom),
+              child: Column(
+                children: [
+                  for (final (i, lane) in c.lanes.indexed)
+                    _LaneLabel(
+                      key: ValueKey('course-lane-${lane.id}'),
+                      lane: lane,
+                      colour: colours[i],
+                      height: m.laneH,
+                      background: i.isOdd ? stripe : null,
+                      done: _laneDone(c, p, i),
+                    ),
+                ],
               ),
             ),
-          ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                child: RepaintBoundary(
+                  child: SizedBox(
+                    width: m.width,
+                    height: m.height,
+                    child: Stack(clipBehavior: Clip.none, children: children),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -285,24 +290,14 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
     return complete.length / nodes.length;
   }
 
-  /// Locked stretches that open after a check-up: before a late lane start, or above a mid-lane gap.
-  Iterable<(double, double, String, bool)> _lateStarts(
-    Course c,
-    List<PathNode> row,
-    CourseProgress p,
-    _Metrics m,
-  ) sync* {
-    if (row.length >= 2 && row.first.isCheckup && p[row[1].id].locked) {
-      final gate = row.first;
-      final before = c.checkupIds.map(c.node).where((n) => n!.column < gate.column).lastOrNull;
-      final from = before == null ? m.padX : m.x(before.column) + m.node / 2 + 8;
-      yield (from, m.x(gate.column) - m.node / 2 - 8, gate.id, false);
-    }
-    for (var k = 2; k < row.length; k++) {
-      final gate = row[k - 1], n = row[k];
-      if (!gate.isCheckup || n.isCheckup || p[n.id].gate == null) continue;
-      yield (m.x(gate.column) + m.node / 2 + 4, m.x(n.column) - m.box / 2 - 4, gate.id, true);
-    }
+  /// The locked stretch before a late lane start, labelled with the check-up that opens it.
+  Iterable<(double, double, String)> _lateStarts(Course c, List<PathNode> row, CourseProgress p, _Metrics m) sync* {
+    if (row.length < 2 || !row.first.isCheckup || !p[row[1].id].locked) return;
+    final gate = p[row[1].id].gate;
+    if (gate == null) return;
+    final before = c.checkupIds.map(c.node).where((n) => n!.column < row.first.column).lastOrNull;
+    final from = before == null ? m.padX : m.x(before.column) + m.node / 2 + 8;
+    yield (from, m.x(row.first.column) - m.node / 2 - 8, gate);
   }
 
   String _describe(String id) {
@@ -475,7 +470,8 @@ class _Metrics {
     final font = compact ? 10.0 : 13.0;
     final padTop = font * 1.3 + 14;
     const padBottom = 8.0;
-    final laneH = (size.height - padTop - padBottom) / c.lanes.length;
+    // Below this lanes overlap, so the map scrolls vertically instead.
+    final laneH = math.max((size.height - padTop - padBottom) / c.lanes.length, 48.0);
     final node = (laneH * 0.55).clamp(28.0, 64.0);
     final colW = node + (node * 0.9).clamp(40.0, 60.0);
     const padX = 20.0;
@@ -490,6 +486,7 @@ class _Metrics {
       padX: padX,
       labelW: (size.width * 0.14).clamp(124.0, 190.0),
       width: 2 * padX + c.columns * colW,
+      height: padTop + padBottom + c.lanes.length * laneH,
     );
   }
 
@@ -504,6 +501,7 @@ class _Metrics {
     required this.padX,
     required this.labelW,
     required this.width,
+    required this.height,
   });
 
   final Size size;
@@ -516,6 +514,7 @@ class _Metrics {
   final double padX;
   final double labelW;
   final double width;
+  final double height;
 
   double get box => node + 12;
   double x(int column) => padX + column * colW + colW / 2;

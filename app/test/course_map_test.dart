@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:musiccella/curriculum/course.dart';
 import 'package:musiccella/screens/course_map_screen.dart';
@@ -21,14 +22,14 @@ Map<String, int> _stars() {
   };
 }
 
-Future<void> _pump(WidgetTester tester, Size size, {bool tv = false}) async {
+Future<void> _pump(WidgetTester tester, Size size, {bool tv = false, List<Override> overrides = const []}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final stars = _stars();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [lessonStarsProvider.overrideWith((ref) => Stream.value(stars))],
+      overrides: [lessonStarsProvider.overrideWith((ref) => Stream.value(stars)), ...overrides],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light, tv: tv),
@@ -69,6 +70,28 @@ void main() {
     await tester.tap(find.text('Take the check-up'));
     await tester.pumpAndSettle();
     expect(_lessonOnTop(tester), 'checkup-c-position');
+  });
+
+  testWidgets('a late lane start is labelled with the check-up that gates it', (tester) async {
+    await _pump(tester, const Size(1280, 800));
+    expect(find.text('Opens after C position check-up'), findsWidgets);
+  });
+
+  testWidgets('a course without lessons says so', (tester) async {
+    await _pump(
+      tester,
+      const Size(915, 412),
+      overrides: [courseByIdProvider.overrideWith((ref, id) async => Course('empty', 'Empty', const [], const []))],
+    );
+    expect(find.text('This course has no lessons yet.'), findsOneWidget);
+  });
+
+  testWidgets('a short viewport scrolls the lanes instead of overlapping them', (tester) async {
+    await _pump(tester, const Size(915, 260));
+    final a = tester.getRect(find.byKey(const ValueKey('course-lane-notes')));
+    final b = tester.getRect(find.byKey(const ValueKey('course-lane-rh')));
+    expect(b.top, greaterThanOrEqualTo(a.bottom));
+    expect(a.height, greaterThanOrEqualTo(48));
   });
 
   testWidgets('the remote moves along a lane, across lanes and opens the focused lesson', (tester) async {

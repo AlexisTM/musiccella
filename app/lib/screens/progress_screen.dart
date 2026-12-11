@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart';
 
+import '../curriculum/course.dart';
 import '../curriculum/names.dart';
 import '../data/db.dart';
 import '../state/providers.dart';
@@ -15,7 +16,10 @@ class ProgressScreen extends ConsumerWidget {
     final sessions = ref.watch(recentSessionsProvider).value ?? const [];
     final mastery = ref.watch(masteryProvider).value ?? const {};
     final stars = ref.watch(lessonStarsProvider).value ?? const {};
-    final lessons = ref.watch(allLessonsProvider).value ?? const {};
+    final lessons = {
+      for (final c in ref.watch(coursesProvider).value ?? const <Course>[])
+        ...?ref.watch(courseLessonsForProvider(c.id)).value,
+    };
     final pieces = <String, String>{for (final p in ref.watch(piecesProvider).value ?? const <Piece>[]) p.id: p.title};
     final now = DateTime.now();
     final skills = mastery.entries.toList()
