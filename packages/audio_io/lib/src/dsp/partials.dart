@@ -201,7 +201,7 @@ class PartialAnalyzer {
     for (var n = 1; n <= math.min(8, _count(f0, b)); n++) {
       final centre = n * f0 * math.sqrt(1 + b * n * n);
       // Until two partials pin the stiffness down, allow for a prior several times off.
-      final spread = _fixedB != null ? 0.2 * b : (first.length < 2 ? 4 * b : 4 * fit!.sigmaB);
+      final spread = _fixedB != null ? 0.2 * b : (first.length < 2 ? 4 * b : 4 * (fit?.sigmaB ?? b));
       final cents = _widestCents + 1731 * n * n * spread;
       final p = _peak(n, centre, centre * (math.pow(2, cents / 1200) - 1), f0);
       if (p == null) continue;
@@ -296,7 +296,7 @@ class PartialAnalyzer {
             for (var i = 0; i < use.length; i++)
               if (z[i].abs() <= _outlierZ * spread) use[i],
           ];
-          if (keep.length < use.length && keep.isNotEmpty) {
+          if (round < 2 && keep.length < use.length && keep.isNotEmpty) {
             use = keep;
             continue;
           }
@@ -344,7 +344,7 @@ class PartialAnalyzer {
           for (var i = 0; i < use.length; i++)
             if (z[i].abs() <= _outlierZ * spread) use[i],
         ];
-        if (keep.length < use.length && keep.length >= 2) {
+        if (round < 2 && keep.length < use.length && keep.length >= 2) {
           use = keep;
           continue;
         }
