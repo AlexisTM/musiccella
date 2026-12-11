@@ -33,7 +33,7 @@ Lyric? lyricForPass(Chord chord, int pass) {
 List<LyricEvent> lyricEvents(Score score, PartId part) {
   final notes = [...score.part(part).notes]..sort((a, b) => a.start - b.start);
   final seen = <(Chord, int)>{};
-  final found = <(Tick, Tick, Lyric)>[];
+  final chains = <(int, int), List<(Tick, Tick, Lyric)>>{};
   for (final n in notes) {
     final head = n.head;
     if (head == null || n.ornament) continue;
@@ -41,15 +41,25 @@ List<LyricEvent> lyricEvents(Score score, PartId part) {
     if (chord == null || chord.lyrics.isEmpty || !seen.add((chord, n.pass))) continue;
     final lyric = lyricForPass(chord, n.pass);
     if (lyric == null) continue;
-    found.add((n.start, n.start + n.duration, lyric));
+    (chains[(n.staff, n.voice)] ??= []).add((n.start, n.start + n.duration, lyric));
   }
-  return [
-    for (var i = 0; i < found.length; i++)
-      LyricEvent(
-        found[i].$1,
-        i + 1 < found.length ? found[i + 1].$1 : found[i].$2,
-        found[i].$3.text,
-        found[i].$3.syllabic,
-      ),
-  ];
+  final keys = chains.keys.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+  final out = <LyricEvent>[];
+  final taken = <Tick>{};
+  // Voices are chained separately; on a shared tick the top voice sings.
+  for (final key in keys) {
+    final found = chains[key]!;
+    for (var i = 0; i < found.length; i++) {
+      if (!taken.add(found[i].$1)) continue;
+      out.add(
+        LyricEvent(
+          found[i].$1,
+          i + 1 < found.length ? found[i + 1].$1 : found[i].$2,
+          found[i].$3.text,
+          found[i].$3.syllabic,
+        ),
+      );
+    }
+  }
+  return out..sort((a, b) => a.start - b.start);
 }

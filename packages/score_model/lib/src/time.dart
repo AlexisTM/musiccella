@@ -103,7 +103,11 @@ class TempoChange {
   }
 
   Map<String, Object?> toJson() => {'at': at, 'mpq': microsPerQuarter};
-  factory TempoChange.fromJson(Map<String, Object?> j) => TempoChange(j['at'] as int, j['mpq'] as int);
+  factory TempoChange.fromJson(Map<String, Object?> j) {
+    final mpq = j['mpq'] as int;
+    if (mpq <= 0) throw FormatException('Tempo mpq must be positive', mpq);
+    return TempoChange(j['at'] as int, mpq);
+  }
 
   @override
   bool operator ==(Object other) =>

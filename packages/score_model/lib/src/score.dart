@@ -138,15 +138,20 @@ class Score {
     TempoMap? tempoMap,
     RepeatStructure? repeats,
     PlaybackOrder? playbackOrder,
-  }) => Score(
-    meta: meta ?? this.meta,
-    ticksPerQuarter: ticksPerQuarter,
-    measures: measures ?? this.measures,
-    parts: parts ?? this.parts,
-    tempoMap: tempoMap ?? this.tempoMap,
-    repeats: repeats ?? this.repeats,
-    playbackOrder: playbackOrder ?? (measures == null ? this.playbackOrder : null),
-  );
+  }) {
+    if (measures != null && playbackOrder == null && this.playbackOrder.segments.length > 1) {
+      throw ArgumentError('Pass playbackOrder with measures when the score repeats');
+    }
+    return Score(
+      meta: meta ?? this.meta,
+      ticksPerQuarter: ticksPerQuarter,
+      measures: measures ?? this.measures,
+      parts: parts ?? this.parts,
+      tempoMap: tempoMap ?? this.tempoMap,
+      repeats: repeats ?? this.repeats,
+      playbackOrder: playbackOrder ?? (measures == null ? this.playbackOrder : null),
+    );
+  }
 
   Score mapParts(Part Function(Part) f) => copyWith(parts: [for (final p in parts) f(p)]);
 
@@ -162,7 +167,7 @@ class Score {
     return out;
   }();
 
-  Tick get performanceEnd {
+  late final Tick performanceEnd = () {
     var end = unrolledMeasures.isEmpty ? 0 : unrolledMeasures.last.performanceEnd;
     for (final p in parts) {
       for (final n in p.notes) {
@@ -170,25 +175,23 @@ class Score {
       }
     }
     return end;
-  }
+  }();
 
   double get durationSeconds => tempoMap.secondsAt(performanceEnd);
 
-  TimeSignature timeAt(int measureIndex) {
-    for (var i = measureIndex; i >= 0; i--) {
-      final t = measures[i].time;
-      if (t != null) return t;
-    }
-    return TimeSignature.common;
-  }
+  late final List<TimeSignature> _times = () {
+    var t = TimeSignature.common;
+    return [for (final m in measures) t = m.time ?? t];
+  }();
 
-  KeySignature keyAt(int measureIndex) {
-    for (var i = measureIndex; i >= 0; i--) {
-      final k = measures[i].key;
-      if (k != null) return k;
-    }
-    return KeySignature.cMajor;
-  }
+  late final List<KeySignature> _keys = () {
+    var k = KeySignature.cMajor;
+    return [for (final m in measures) k = m.key ?? k];
+  }();
+
+  TimeSignature timeAt(int measureIndex) => measureIndex < 0 ? TimeSignature.common : _times[measureIndex];
+
+  KeySignature keyAt(int measureIndex) => measureIndex < 0 ? KeySignature.cMajor : _keys[measureIndex];
 
   /// Unrolled measure covering a performance tick, or null past the end.
   UnrolledMeasure? unrolledAt(num tick) {
@@ -214,9 +217,8 @@ class Score {
       final ts = timeAt(u.measure);
       final counted = ts.beatTicks(ticksPerQuarter);
       final beat = counted > 0 ? counted : 1;
-      final info = measures[u.measure];
-      // A pickup counts back from the barline and has no downbeat.
-      final pickup = u.length < ts.measureTicks(ticksPerQuarter) && (u.measure == 0 || info.implicit);
+      // A pickup counts back from the barline and has no downbeat; later short bars count forward.
+      final pickup = u.length < ts.measureTicks(ticksPerQuarter) && u.measure == 0;
       for (var t = pickup ? u.length % beat : 0; t < u.length; t += beat) {
         yield (at: u.performanceStart + t, downbeat: !pickup && t == 0);
       }

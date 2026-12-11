@@ -68,6 +68,8 @@ class ScoreBuilder {
     if (fingers != null && fingers.length != pitches.length) {
       throw ArgumentError.value(fingers, 'fingers', 'needs one entry per pitch');
     }
+    final ticks = grace ? 0 : (quarters * ticksPerQuarter).round();
+    if (!grace && ticks <= 0) throw ArgumentError.value(quarters, 'quarters', 'must be at least one tick long');
     final pairs = [
       for (var i = 0; i < pitches.length; i++)
         (
@@ -78,7 +80,7 @@ class ScoreBuilder {
     _voice(part, staff, voice).add(
       _Item(
         [for (final p in pairs) p.$1],
-        grace ? 0 : (quarters * ticksPerQuarter).round(),
+        ticks,
         [for (final p in pairs) p.$2],
         velocity,
         ornament || grace,
@@ -147,6 +149,8 @@ class ScoreBuilder {
       final voiceKeys = draft.voices.keys.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
       for (final (staff, voiceNo) in voiceKeys) {
         final perMeasure = [for (final _ in measures) <Element>[]];
+        // Real content end per measure, slack included, so padding starts where the events end.
+        final ends = List<int>.filled(measures.length, 0);
         var cursor = 0;
         for (final item in draft.voices[(staff, voiceNo)]!) {
           var remaining = item.ticks;
@@ -167,6 +171,7 @@ class ScoreBuilder {
                 grace: true,
               ),
             );
+            ends[mi] = at - measures[mi].start;
             for (final h in heads) {
               events.add(
                 NoteEvent(
@@ -230,6 +235,7 @@ class ScoreBuilder {
               first = false;
               at += pieceTicks;
               remaining -= pieceTicks;
+              ends[mi] = at - measures[mi].start;
             }
           }
           for (var h = 0; h < item.heads.length; h++) {
@@ -251,12 +257,11 @@ class ScoreBuilder {
         }
         for (var m = 0; m < measures.length; m++) {
           final els = perMeasure[m];
-          final filled = els.fold<int>(0, (a, e) => a + e.ticks(ticksPerQuarter));
           if (els.isEmpty && voiceNo == 1) {
             els.add(Rest(offset: 0, duration: _wholeRest(measures[m].length), wholeMeasure: true));
-          } else if (filled < measures[m].length && els.isNotEmpty) {
-            var off = els.last.offset + els.last.ticks(ticksPerQuarter);
-            for (final d in splitTicks(measures[m].length - filled, ticksPerQuarter)) {
+          } else if (ends[m] < measures[m].length && els.isNotEmpty) {
+            var off = ends[m];
+            for (final d in splitTicks(measures[m].length - ends[m], ticksPerQuarter)) {
               els.add(Rest(offset: off, duration: d, hidden: voiceNo != 1));
               off += d.ticks(ticksPerQuarter);
             }
@@ -307,10 +312,16 @@ class ScoreBuilder {
   }
 
   static int _measureAt(List<MeasureInfo> measures, Tick t) {
-    for (var i = measures.length - 1; i >= 0; i--) {
-      if (measures[i].start <= t) return i;
+    var lo = 0, hi = measures.length - 1;
+    while (lo < hi) {
+      final mid = (lo + hi + 1) >> 1;
+      if (measures[mid].start <= t) {
+        lo = mid;
+      } else {
+        hi = mid - 1;
+      }
     }
-    return 0;
+    return lo;
   }
 }
 
