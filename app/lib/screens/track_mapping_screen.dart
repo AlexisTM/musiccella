@@ -21,6 +21,8 @@ class TrackMappingScreen extends ConsumerStatefulWidget {
 class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
   Score? _score;
   List<PartMapping>? _parts;
+  Object? _error;
+  bool _saving = false;
   final _profile = Profiles.piano();
 
   @override
@@ -31,13 +33,17 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
 
   Future<void> _load() async {
     final repo = ref.read(libraryRepoProvider);
-    final score = await repo.load(widget.pieceId);
-    final parts = await repo.mapping(widget.pieceId);
-    if (!mounted) return;
-    setState(() {
-      _score = score;
-      _parts = parts;
-    });
+    try {
+      final score = await repo.load(widget.pieceId);
+      final parts = await repo.mapping(widget.pieceId);
+      if (!mounted) return;
+      setState(() {
+        _score = score;
+        _parts = parts;
+      });
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
   }
 
   void _setMode(int i, PartMode mode) {
@@ -62,17 +68,26 @@ class _TrackMappingScreenState extends ConsumerState<TrackMappingScreen> {
         title: Text(widget.firstTime ? 'Parts found' : 'Tracks'),
         actions: [
           TextButton(
-            onPressed: parts == null
+            onPressed: parts == null || _saving || !parts.any((m) => m.mode == PartMode.play)
                 ? null
                 : () async {
-                    await ref.read(libraryRepoProvider).saveMapping(widget.pieceId, parts);
-                    if (context.mounted) Navigator.of(context).pop();
+                    setState(() => _saving = true);
+                    try {
+                      await ref.read(libraryRepoProvider).saveMapping(widget.pieceId, parts);
+                      if (context.mounted) Navigator.of(context).pop();
+                    } finally {
+                      if (mounted) setState(() => _saving = false);
+                    }
                   },
             child: const Text('Save'),
           ),
         ],
       ),
-      body: score == null || parts == null
+      body: _error != null
+          ? Center(
+              child: Padding(padding: const EdgeInsets.all(24), child: Text('Could not open this score: $_error')),
+            )
+          : score == null || parts == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(12),

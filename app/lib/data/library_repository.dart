@@ -30,6 +30,9 @@ class PartMapping {
 
 const _assetPrefix = 'asset:';
 
+/// Bump when seeding code changes what it writes for an unchanged index.
+const _seedVersion = 1;
+
 SourceFormat _formatOf(String file) => switch (file.split('.').last.toLowerCase()) {
   'mid' || 'midi' => SourceFormat.midi,
   'musicxml' || 'xml' || 'mxl' => SourceFormat.musicXml,
@@ -66,11 +69,20 @@ class LibraryRepository {
   /// and drops built-ins it no longer lists.
   Future<void> seedBuiltIns() async {
     final text = await _bundle.loadString(libraryIndexAsset);
-    final stamp = '${text.length}:${text.hashCode}';
+    // FNV-1a, since String.hashCode is not promised to be stable across runs.
+    var hash = 0xcbf29ce484222325;
+    for (final c in text.codeUnits) {
+      hash = (hash ^ c) * 0x100000001b3;
+    }
+    final stamp = '$_seedVersion:${Complexity.bands.join(',')}:${text.length}:${hash.toRadixString(16)}';
     if (await db.setting('libraryIndex') == stamp) return;
     final entries = parseLibraryIndex(text);
     final ids = {for (final e in entries) 'lib:${e.id}'};
     await db.transaction(() async {
+      final gone = (db.selectOnly(db.pieces)
+        ..addColumns([db.pieces.id])
+        ..where(db.pieces.builtIn.equals(true) & db.pieces.id.isNotIn(ids)));
+      await (db.delete(db.sessionConfigs)..where((t) => t.pieceId.isInQuery(gone))).go();
       await db.batch((b) {
         b.insertAllOnConflictUpdate(db.pieces, [
           for (final e in entries)
@@ -116,29 +128,39 @@ class LibraryRepository {
   /// Imports [bytes] named [name]; throws [ImportException] on unreadable files.
   Future<String> import(Uint8List bytes, String name) async {
     final score = _importers.read(bytes, name);
+    final complexity = Complexity.of(score).score;
     final id = 'imp:${DateTime.now().microsecondsSinceEpoch}';
     final dir = Directory(p.join(storageDir.path, 'pieces', id.replaceAll(':', '_')))..createSync(recursive: true);
-    final original = File(p.join(dir.path, p.basename(name)));
-    await original.writeAsBytes(bytes);
-    final cache = File(p.join(dir.path, 'score.json'));
-    await cache.writeAsString(ScoreCodec.encodeString(score));
-    final title = score.meta.title.isNotEmpty ? score.meta.title : p.basenameWithoutExtension(name);
-    await db
-        .into(db.pieces)
-        .insert(
-          PiecesCompanion.insert(
-            id: id,
-            title: title,
-            composer: Value(score.meta.composer),
-            sourceFormat: score.meta.source.name,
-            originalPath: original.path,
-            cachePath: Value(cache.path),
-            cacheSchema: const Value(Score.schemaVersion),
-            importedAt: DateTime.now(),
-          ),
-        );
-    await _writeDefaultMapping(id, score);
-    await _saveStats(id, score);
+    try {
+      final original = File(p.join(dir.path, p.basename(name)));
+      await original.writeAsBytes(bytes);
+      final cache = File(p.join(dir.path, 'score.json'));
+      await cache.writeAsString(ScoreCodec.encodeString(score));
+      final title = score.meta.title.isNotEmpty ? score.meta.title : p.basenameWithoutExtension(name);
+      await db.transaction(() async {
+        await db
+            .into(db.pieces)
+            .insert(
+              PiecesCompanion.insert(
+                id: id,
+                title: title,
+                composer: Value(score.meta.composer),
+                sourceFormat: score.meta.source.name,
+                originalPath: original.path,
+                cachePath: Value(cache.path),
+                cacheSchema: const Value(Score.schemaVersion),
+                importedAt: DateTime.now(),
+                bpm: Value(score.tempoMap.changes.first.bpm),
+                complexity: Value(complexity),
+                level: Value(levelOf(complexity)),
+              ),
+            );
+        await _writeDefaultMapping(id, score);
+      });
+    } on Object {
+      if (dir.existsSync()) dir.deleteSync(recursive: true);
+      rethrow;
+    }
     _memory[id] = score;
     return id;
   }
@@ -184,7 +206,14 @@ class LibraryRepository {
           : await File(row.originalPath).readAsBytes();
       score = _importers.read(bytes, p.basename(row.originalPath));
       final existing = await (db.select(db.pieceParts)..where((t) => t.pieceId.equals(pieceId))).get();
-      if (existing.isEmpty) await _writeDefaultMapping(pieceId, score);
+      final partIds = {for (final pt in score.parts) pt.id};
+      if (existing.length != partIds.length || !existing.every((r) => partIds.contains(r.partId))) {
+        final s = score;
+        await db.transaction(() async {
+          await (db.delete(db.pieceParts)..where((t) => t.pieceId.equals(pieceId))).go();
+          await _writeDefaultMapping(pieceId, s);
+        });
+      }
       _memory[pieceId] = score;
       if (row.builtIn) return score;
       final dir = Directory(p.join(storageDir.path, 'pieces', pieceId.replaceAll(':', '_')))
@@ -200,10 +229,12 @@ class LibraryRepository {
   }
 
   Future<List<PartMapping>> mapping(String pieceId) async {
-    final rows = await (db.select(db.pieceParts)..where((t) => t.pieceId.equals(pieceId))).get();
+    final query = db.select(db.pieceParts)..where((t) => t.pieceId.equals(pieceId));
+    var rows = await query.get();
     if (rows.isEmpty) {
-      await load(pieceId);
-      return mapping(pieceId);
+      // load() may answer from memory without writing a mapping, and a score with no parts writes none.
+      await _writeDefaultMapping(pieceId, await load(pieceId));
+      rows = await query.get();
     }
     return [
       for (final r in rows)
