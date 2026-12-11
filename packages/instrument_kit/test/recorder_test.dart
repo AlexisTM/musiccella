@@ -40,7 +40,7 @@ void main() {
       expect(line.first.end, lessThanOrEqualTo(line.last.start), reason: 'one note at a time');
     });
 
-    test('a melody below the range moves up an octave as a block, heads with it', () {
+    test('a melody below the range moves up an octave as a block, written an octave below it', () {
       final b = ScoreBuilder()..addPart('P');
       for (final p in [60, 62, 64, 65, 67]) {
         b.note(p, 1);
@@ -56,8 +56,26 @@ void main() {
                   for (final h in e.heads) h.id: h.spelling.pitch,
       };
       for (final n in p.notes) {
-        expect(heads[n.head], n.pitch);
+        expect(heads[n.head], n.pitch - 12, reason: 'soprano recorder parts are written an octave down');
       }
+    });
+
+    test('a sounding C5 is written as C4 and still sounds C5', () {
+      final b = ScoreBuilder()..addPart('P');
+      b.note(72, 1);
+      final p = _arrange(b.build());
+      final head = p.staves.first.measures.first.voices.first.elements.whereType<Chord>().first.heads.single;
+      expect(p.notes.single.pitch, 72);
+      expect(head.spelling.pitch, 60);
+    });
+
+    test('a unison double of the line sounds once', () {
+      final b = ScoreBuilder()..addPart('P');
+      b.note(76, 1);
+      b.note(76, 1, voice: 2);
+      b.note(72, 1, voice: 3);
+      final p = _arrange(b.build());
+      expect([for (final n in p.notes) (n.pitch, n.role == 'acc')], unorderedEquals([(76, false), (72, true)]));
     });
 
     test('a note still outside after the block move folds on its own', () {

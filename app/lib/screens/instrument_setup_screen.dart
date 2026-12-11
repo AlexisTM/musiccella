@@ -643,6 +643,8 @@ class _SoundSources extends ConsumerWidget {
 
   Future<void> _use(BuildContext context, WidgetRef ref, String sound, String name) async {
     final audio = ref.read(audioServiceProvider);
+    // Read before the await: a slow font load can outlive the screen.
+    final choice = ref.read(soundChoiceProvider.notifier);
     try {
       await audio.use(sound);
     } on Object catch (e) {
@@ -651,7 +653,7 @@ class _SoundSources extends ConsumerWidget {
       }
       return;
     }
-    await ref.read(soundChoiceProvider.notifier).select(instrument, sound);
+    await choice.select(instrument, sound);
     unawaited(audio.preview(instrument));
   }
 

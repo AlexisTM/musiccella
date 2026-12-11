@@ -1,4 +1,6 @@
-import 'package:audio_io/audio_io.dart' show SynthVoice;
+import 'dart:io';
+
+import 'package:audio_io/audio_io.dart' show AudioEngine, AudioTestBackend, SynthVoice;
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,9 +8,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:musiccella/data/db.dart';
 import 'package:musiccella/state/guitar.dart';
 import 'package:musiccella/state/providers.dart';
+import 'package:musiccella/state/services.dart';
 import 'package:musiccella/state/sounds.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('a sound change made while the engine starts reaches the engine', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final storage = Directory.systemTemp.createTempSync('audio_start');
+    addTearDown(() => storage.deleteSync(recursive: true));
+    await db.putSetting('instrument', 'piano');
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        storageDirProvider.overrideWithValue(storage),
+        audioEngineStarterProvider.overrideWithValue(() => AudioEngine.start(testBackend: const AudioTestBackend())),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(currentSoundProvider.future);
+    final audio = container.read(audioServiceProvider);
+    audio.beforeReady = () async {
+      await container.read(instrumentIdProvider.notifier).set('guitar');
+      await container.read(currentSoundProvider.future);
+    };
+    await audio.ensure();
+    await audio.settled;
+    expect(audio.sound, SynthVoice.guitarSteel.name);
+  });
+
   testWidgets('courses are offered only to the instruments they are written for', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -51,7 +81,7 @@ void main() {
     expect((await container.read(currentSoundProvider.future)).sound, SynthVoice.recorderWood.name);
   });
 
-  test('the SoundFont a piano user had selected stays their piano sound', () async {
+  test('the SoundFont a user had selected stays their piano and recorder sound', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await db
@@ -70,6 +100,7 @@ void main() {
     addTearDown(container.dispose);
     final sounds = await container.read(soundChoiceProvider.future);
     expect(sounds['piano'], 'font:grand');
+    expect(sounds['recorder'], 'font:grand', reason: 'that font played the recorder too');
     expect(sounds['guitar'], SynthVoice.guitarSteel.name);
   });
 }

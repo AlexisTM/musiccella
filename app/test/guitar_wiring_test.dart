@@ -155,6 +155,38 @@ void main() {
     expect(dropD.range.low, 38, reason: 'the tuner and mic hear the low D');
   });
 
+  test('a range saved for another instrument on the same input is ignored', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        midiServiceProvider.overrideWith((ref) {
+          final clock = ref.watch(monotonicClockProvider);
+          return MidiService(
+            clock: clock,
+            backend: FakeMidiBackend(clock: clock),
+          );
+        }),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(activeInstrumentProvider, (_, _) {});
+    final repo = container.read(instrumentRepoProvider);
+    await repo.save('none', Profiles.piano(const PitchRange(48, 72)));
+
+    await container.read(instrumentIdProvider.notifier).set('recorder');
+    expect((await container.read(activeInstrumentProvider.future)).id, 'recorder');
+
+    await container.read(instrumentIdProvider.notifier).set('piano');
+    final piano = await container.read(activeInstrumentProvider.future);
+    expect(piano.range, const PitchRange(48, 72), reason: 'the piano keeps its own saved range');
+
+    await repo.save('none', Profiles.recorder());
+    container.invalidate(activeInstrumentProvider);
+    expect((await container.read(activeInstrumentProvider.future)).id, 'piano');
+  });
+
   test('the tuner aims at the nearest open string, even far off', () {
     const t = GuitarTuning.standard;
     double hz(num midi) => 440 * math.pow(2, (midi - 69) / 12).toDouble();

@@ -26,8 +26,16 @@ class GuitarArranger {
     final folded = _fold(p);
     final kept = _merge(folded.notes);
     final placed = {for (final n in _place(kept)) n.id: n};
-    // Notes the neck can't take stay, without a position, so their heads still have a sound.
-    return folded.copyWith(notes: [for (final n in folded.notes) placed[n.id] ?? n.copyWith(clearPosition: true)]);
+    final keptIds = {for (final n in kept) n.id};
+    final sounding = {for (final n in kept) (n.start, n.pitch)};
+    // A unison double sounds once; other notes the neck can't take stay unplaced so their heads still sound.
+    return folded.copyWith(
+      notes: [
+        for (final n in folded.notes)
+          if (keptIds.contains(n.id) || !sounding.contains((n.start, n.pitch)))
+            placed[n.id] ?? n.copyWith(clearPosition: true),
+      ],
+    );
   });
 
   /// Octave moves go through [shiftOctaves] so the staff shows the pitch the tab and judge use.

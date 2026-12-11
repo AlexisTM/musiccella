@@ -11,8 +11,14 @@ class RecorderArranger {
       for (final n in p.notes)
         if (n.role != accompaniment) n,
     ]);
+    final onLine = {for (final n in line.values) (n.start, n.pitch)};
+    // A unison double of a line note sounds once, from the player.
     final notes = [
-      for (final n in p.notes) line[n.id] ?? (n.role == accompaniment ? n : n.copyWith(role: accompaniment)),
+      for (final n in p.notes)
+        if (line[n.id] case final on?)
+          on
+        else if (!onLine.contains((n.start, n.pitch)))
+          n.role == accompaniment ? n : n.copyWith(role: accompaniment),
     ];
     final kept = line.values.toList();
     final block = _blockShift(kept, range);
@@ -27,7 +33,12 @@ class RecorderArranger {
       }
       if (q != n.pitch) shifts[n.id] = q - n.pitch;
     }
-    return shiftOctaves(p.copyWith(notes: notes), shifts);
+    final placed = shiftOctaves(p.copyWith(notes: notes), shifts);
+    // Soprano recorder parts are written an octave below where they sound.
+    return shiftHeads(placed, {
+      for (final n in kept)
+        if (n.head != null) n.head!: -12,
+    });
   });
 
   /// The highest note at each moment, each cut where the next one starts.

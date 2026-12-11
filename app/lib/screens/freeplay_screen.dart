@@ -11,6 +11,7 @@ import 'package:score_model/score_model.dart';
 
 import '../state/guitar.dart';
 import '../state/note_system.dart';
+import '../state/providers.dart';
 import '../state/services.dart';
 import '../theme.dart';
 import '../views/fretboard_view.dart';
@@ -33,8 +34,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   final _highlights = ValueNotifier(const KeyHighlights());
   final _touch = <int>{};
 
-  // Plucked strings let ring: how many strings ring each pitch, until the ring timer runs out.
-  final _plucked = <int, ({int strings, Timer timer})>{};
+  // How many neck strings ring each pitch, until the neck moves those strings; only the highlight times out.
+  final _plucked = <int, int>{};
+  final _ringShown = <int, Timer>{};
   final _midi = <int>{};
   final _midiEchoed = <int>{};
   final _subs = <StreamSubscription<Object?>>[];
@@ -54,7 +56,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
 
   /// The recorder note whose holes are shown: the last one heard or tapped.
   final _shown = ValueNotifier<int?>(null);
-  MicStream? _mic;
+  MicService? _micService;
+  StreamSubscription<Object?>? _micSub;
   var _micAsked = false;
 
   @override
@@ -68,10 +71,11 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     }, fireImmediately: true);
   }
 
-  /// The recorder follows the note the microphone hears.
+  /// The recorder follows the note the microphone hears, when the mic is the chosen input.
   Future<void> _listenToMic(InstrumentProfile profile) async {
     _micAsked = true;
     final service = ref.read(micServiceProvider);
+    if (await ref.read(databaseProvider).setting('inputDevice') != 'mic' || !mounted) return;
     final MicStream? mic;
     try {
       mic = await service.available() ? await service.open() : null;
@@ -84,14 +88,12 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       unawaited(service.close());
       return;
     }
-    _mic = mic;
+    _micService = service;
     mic.setInstrument(profile.range, polyphonic: false);
-    _subs.add(
-      mic.notes.listen((n) {
-        final p = n.pitch;
-        if (p != null && n.on) _shown.value = p;
-      }),
-    );
+    _micSub = mic.notes.listen((n) {
+      final p = n.pitch;
+      if (p != null && n.on) _shown.value = p;
+    });
   }
 
   Future<void> _startSound() async {
@@ -145,35 +147,36 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     if (clock != null && sink != null) sink.scheduleCc(cc, value, clock.now());
   }
 
-  Set<int> get _held => {..._touch, ..._midi, ..._plucked.keys};
+  Set<int> get _held => {..._touch, ..._midi, ..._ringShown.keys};
 
-  static const _ringShown = Duration(milliseconds: 2500);
+  static const _ringFor = Duration(milliseconds: 2500);
 
   /// A neck pluck: a new note on a string stops that string's old one; otherwise the synth lets it fade.
   void _pluck(int pitch, bool down) {
     if (!mounted) return;
     final clock = _clock, sink = _sink;
-    final had = _plucked.remove(pitch);
-    had?.timer.cancel();
+    final strings = _plucked[pitch] ?? 0;
     if (down) {
       if (clock != null && sink != null) {
-        if (_sounding(pitch) || had != null) sink.scheduleNoteOff(pitch, clock.now());
+        if (_sounding(pitch)) sink.scheduleNoteOff(pitch, clock.now());
         sink.scheduleNoteOn(pitch, 90, clock.now());
       }
-      _plucked[pitch] = (strings: (had?.strings ?? 0) + 1, timer: _ringTimer(pitch));
+      _plucked[pitch] = strings + 1;
+      _ringShown.remove(pitch)?.cancel();
+      _ringShown[pitch] = Timer(_ringFor, () {
+        _ringShown.remove(pitch);
+        if (mounted) _highlights.value = KeyHighlights(pressed: _held);
+      });
       _follow(pitch);
-    } else if (had != null && had.strings > 1) {
-      _plucked[pitch] = (strings: had.strings - 1, timer: _ringTimer(pitch));
-    } else if (clock != null && sink != null && !_sounding(pitch)) {
-      sink.scheduleNoteOff(pitch, clock.now());
+    } else if (strings > 1) {
+      _plucked[pitch] = strings - 1;
+    } else {
+      _plucked.remove(pitch);
+      _ringShown.remove(pitch)?.cancel();
+      if (clock != null && sink != null && !_sounding(pitch)) sink.scheduleNoteOff(pitch, clock.now());
     }
     _highlights.value = KeyHighlights(pressed: _held);
   }
-
-  Timer _ringTimer(int pitch) => Timer(_ringShown, () {
-    _plucked.remove(pitch);
-    if (mounted) _highlights.value = KeyHighlights(pressed: _held);
-  });
 
   bool _sounding(int pitch) => _touch.contains(pitch) || _midiEchoed.contains(pitch) || _plucked.containsKey(pitch);
 
@@ -234,8 +237,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
 
   @override
   void dispose() {
-    for (final p in _plucked.values) {
-      p.timer.cancel();
+    for (final t in _ringShown.values) {
+      t.cancel();
     }
     for (final s in _subs) {
       unawaited(s.cancel());
@@ -245,7 +248,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       sink.scheduleCc(_sustain, 0, clock.now());
       sink.allNotesOff();
     }
-    if (_mic != null) unawaited(ref.read(micServiceProvider).close());
+    unawaited(_micSub?.cancel());
+    // Kept from opening: ref is not usable once the screen is unmounting.
+    if (_micService case final mic?) unawaited(mic.close());
     _highlights.dispose();
     _shown.dispose();
     super.dispose();

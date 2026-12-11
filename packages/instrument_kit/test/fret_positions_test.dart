@@ -58,7 +58,16 @@ void main() {
       expect(notes.length, lessThanOrEqualTo(6));
       expect({for (final n in notes) n.stringNumber}.length, notes.length);
       expect(notes.map((n) => n.pitch), containsAll([79, 48]), reason: 'top and bottom kept, 36 folded to 48');
-      expect(all, hasLength(9), reason: 'the rest stay, unplaced, so their heads still sound');
+      expect(all, hasLength(8), reason: 'the folded 36 doubles 48 and sounds once; the rest stay unplaced');
+    });
+
+    test('a unison double across staves sounds once', () {
+      final b = ScoreBuilder()..addPart('P', staves: [Clef.treble, Clef.bass]);
+      b.note(64, 1);
+      b.note(64, 1, staff: 1);
+      final notes = _arrange(b.build());
+      expect(notes, hasLength(1), reason: 'the app must not play the note the student plays');
+      expect(notes.single.fret, isNotNull);
     });
 
     test('positions a score gives are kept', () {
@@ -129,9 +138,9 @@ void main() {
           if (n.fret != null) (n.start, n.pitch),
       };
       expect(
-        notes.where((n) => n.fret == null).every((n) => placed.contains((n.start, n.pitch))),
-        isTrue,
-        reason: 'only unison doubles of a placed note stay off the neck',
+        notes.where((n) => n.fret == null).any((n) => placed.contains((n.start, n.pitch))),
+        isFalse,
+        reason: 'a unison double of a placed note is dropped, never left for the app to play',
       );
       expect(watch.elapsedMilliseconds, lessThan(200));
     });

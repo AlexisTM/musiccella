@@ -70,12 +70,12 @@ abstract final class Complexity {
 
     final speed = partOnsets.values.map((o) => o.length).reduce(math.max) / seconds;
     final perSecond = notes.length / seconds;
-    // Hands imported as separate one-staff keyboard parts count as one instrument.
+    // One-staff parts of the same GM keyed instrument (programs 0-7, 16-23) are one player split in two.
     Object instrumentOf(int part) {
       final p = score.parts[part];
       final program = p.midiProgram;
-      final keyboard = program != null && (program < 8 || (program >= 16 && program < 24));
-      return p.staves.length <= 1 && keyboard ? ('keyboard', program) : part;
+      final keyed = program != null && (program < 8 || (program >= 16 && program < 24));
+      return p.staves.length <= 1 && keyed ? ('keyed', program) : part;
     }
 
     final stavesPerInstrument = <Object, int>{};

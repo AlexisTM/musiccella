@@ -21,6 +21,8 @@ typedef struct wd_voice {
   int style;
   int released;
   int age;
+  int since_release;
+  int slur_from;
   double phase;
   double freq;
   double target;
@@ -133,6 +135,14 @@ static void filters(ai_wind* w, wd_voice* v) {
   bandpass(&v->chiff_bp, w->sample_rate, v->target * 3.0, 2.0);
 }
 
+static void slur(ai_wind* w, wd_voice* v, int pitch, int velocity) {
+  v->pitch = pitch;
+  v->target = hz(pitch, velocity);
+  v->level_target = level_of(velocity);
+  v->chiff += 0.08f;
+  filters(w, v);
+}
+
 void ai_wind_note_on(ai_wind* w, int channel, int pitch, int velocity, int style) {
   if (w == NULL) return;
   if (velocity <= 0) {
@@ -141,22 +151,25 @@ void ai_wind_note_on(ai_wind* w, int channel, int pitch, int velocity, int style
   }
   if (pitch < 12 || pitch > 120) return;
   if (style < 0 || style > 1) style = 0;
-  // One held note on the channel, sounding a while: the fingers move and the air keeps going.
-  wd_voice* held = NULL;
-  int count = 0;
+  // A slur: the line's previous note ends where this one starts, so the fingers move and the air keeps going.
+  const int sounded = w->sample_rate * 3 / 100;
+  int held = -1, count = 0, ended = -1;
   for (int i = 0; i < WD_VOICES; i++) {
-    wd_voice* v = &w->voices[i];
-    if (v->active && !v->released && v->channel == channel) {
-      held = v;
+    wd_voice* o = &w->voices[i];
+    if (!o->active || o->channel != channel || o->style != style) continue;
+    if (!o->released) {
+      held = i;
       count++;
+    } else if (o->since_release <= w->sample_rate / 200 && o->age > sounded &&
+               (ended < 0 || o->since_release < w->voices[ended].since_release)) {
+      ended = i;
     }
   }
-  if (count == 1 && held->style == style && held->age > w->sample_rate * 3 / 100) {
-    held->pitch = pitch;
-    held->target = hz(pitch, velocity);
-    held->level_target = level_of(velocity);
-    held->chiff += 0.08f;
-    filters(w, held);
+  if (count == 0 && ended >= 0) {
+    wd_voice* o = &w->voices[ended];
+    o->released = 0;
+    o->rel_mul = 1.0f;
+    slur(w, o, pitch, velocity);
     return;
   }
   wd_voice* v = NULL;
@@ -188,6 +201,8 @@ void ai_wind_note_on(ai_wind* w, int channel, int pitch, int velocity, int style
   v->chiff = chiff_level[style];
   v->rel = 1.0f;
   v->rel_mul = 1.0f;
+  // Becomes a slur if the held note ends at this same frame, before this voice renders.
+  v->slur_from = (count == 1 && w->voices[held].age > sounded) ? held : -1;
   filters(w, v);
 }
 
@@ -196,7 +211,19 @@ void ai_wind_note_off(ai_wind* w, int channel, int pitch) {
   for (int i = 0; i < WD_VOICES; i++) {
     wd_voice* v = &w->voices[i];
     if (!v->active || v->released || v->channel != channel || v->pitch != pitch) continue;
+    for (int k = 0; k < WD_VOICES; k++) {
+      wd_voice* next = &w->voices[k];
+      if (k == i || !next->active || next->slur_from != i || next->age != 0) continue;
+      next->active = 0;
+      v->level_target = next->level_target;
+      v->pitch = next->pitch;
+      v->target = next->target;
+      v->chiff += 0.08f;
+      filters(w, v);
+      return;
+    }
     v->released = 1;
+    v->since_release = 0;
     v->rel_mul = w->k_rel;
   }
 }
@@ -208,6 +235,7 @@ void ai_wind_channel_off(ai_wind* w, int channel) {
     if (v->active && v->channel == channel && !v->released) {
       v->released = 1;
       v->rel_mul = w->k_rel;
+      v->since_release = 1 << 28;
     }
   }
 }
@@ -219,6 +247,7 @@ void ai_wind_all_off(ai_wind* w) {
     if (!v->active) continue;
     v->released = 1;
     v->rel_mul = w->k_kill;
+    v->since_release = 1 << 28;
     v->chiff = 0;
   }
 }
@@ -251,6 +280,7 @@ static void render_voice(ai_wind* w, wd_voice* v, float* out, uint32_t n) {
     v->level += (v->level_target - v->level) * w->k_level;
     double cents = v->scoop + 1.2f * v->wander * w->wander_scale;
     v->scoop *= w->k_scoop;
+    if (fabsf((float)v->scoop) < 1e-9f) v->scoop = 0;
     double f = v->freq * (1.0 + cents * 0.000577623);
     v->phase += f / rate;
     if (v->phase >= 1.0) v->phase -= 1.0;
@@ -258,6 +288,7 @@ static void render_voice(ai_wind* w, wd_voice* v, float* out, uint32_t n) {
     v->fund_env += (1.0f - v->fund_env) * kf;
     v->upper_env += (1.0f - v->upper_env) * w->k_upper;
     v->overshoot *= w->k_over;
+    if (v->overshoot < 1e-9f) v->overshoot = 0;
     float upper = v->upper_env * (1.0f + v->overshoot) * v->bright;
     float tone = h[0] * sine(w, v->phase) * v->fund_env;
     for (int k = 1; k < top; k++) tone += h[k] * upper * sine(w, v->phase * (k + 1));
@@ -265,8 +296,10 @@ static void render_voice(ai_wind* w, wd_voice* v, float* out, uint32_t n) {
     float core = run(&v->core, white) * core_level[v->style] * 6.0f;
     float burst = run(&v->chiff_bp, white) * v->chiff * 2.0f;
     v->chiff *= w->k_chiff;
+    if (v->chiff < 1e-9f) v->chiff = 0;
 
     v->rel *= v->rel_mul;
+    if (!v->released && v->rel < 1.0f) v->rel += (1.0f - v->rel) * w->k_level;
     float amp = v->level * v->rel * (1.0f + 0.015f * v->flutter * w->flutter_scale);
     float s = amp * (tone + core * v->fund_env) + v->level * v->rel * burst;
     out[2 * i] += s;
@@ -275,6 +308,7 @@ static void render_voice(ai_wind* w, wd_voice* v, float* out, uint32_t n) {
     v->env = mag > v->env ? mag : v->env * 0.9995f;
   }
   v->age += (int)n;
+  if (v->released) v->since_release += (int)n;
   if (v->released && v->rel < 1e-4f) v->active = 0;
 }
 

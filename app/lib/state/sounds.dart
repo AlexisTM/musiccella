@@ -44,11 +44,11 @@ class SoundChoiceController extends AsyncNotifier<Map<String, String>> {
       fontOf(sound) != null || voiceOf(sound)?.instrument == instrument;
 
   Future<String> _fallback(String instrument) async {
-    if (instrument != 'piano') return defaultSound(instrument);
-    // Before sounds were per instrument, the one marked selected played the piano.
+    if (instrument == 'guitar') return defaultSound(instrument);
+    // Before sounds were per instrument, the one marked selected played the piano and the recorder.
     final db = ref.read(databaseProvider);
     final legacy = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
-    return legacy == null ? bundledFont : 'font:${legacy.id}';
+    return legacy == null ? defaultSound(instrument) : 'font:${legacy.id}';
   }
 
   Future<void> select(String instrument, String sound) async {

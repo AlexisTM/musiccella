@@ -43,6 +43,19 @@ double _brightness(Float64List x, int from, int len) {
   return math.sqrt(d / len) / _rms(x, from, len);
 }
 
+/// Goertzel power at the fundamental of [midi].
+double _power(Float64List x, int from, int len, int midi) {
+  final w = 2 * math.pi * 440 * math.pow(2, (midi - 69) / 12) / _rate;
+  final c = 2 * math.cos(w);
+  var s1 = 0.0, s2 = 0.0;
+  for (var i = from; i < from + len; i++) {
+    final s0 = x[i] + c * s1 - s2;
+    s2 = s1;
+    s1 = s0;
+  }
+  return s1 * s1 + s2 * s2 - c * s1 * s2;
+}
+
 double _maxStep(Float64List x, int from, int to) {
   var m = 0.0;
   for (var i = math.max(1, from); i < to; i++) {
@@ -182,6 +195,32 @@ void main() {
     tongued.synth.frames.scheduleNoteOn(76, 100, 0);
     final t = _left(tongued, 4800);
     expect(_brightness(x, 24000, 960), lessThan(_brightness(t, 0, 960) * 0.8), reason: 'no chiff on the slur');
+  });
+
+  test('overlapping recorder notes on one channel both keep sounding', () {
+    final e = _engine(SynthVoice.recorderWood);
+    e.synth.frames
+      ..scheduleNoteOn(72, 100, 0)
+      ..scheduleNoteOn(79, 100, 24000);
+    final x = _left(e, 48000);
+    final low = _power(x, 36000, 4800, 72), high = _power(x, 36000, 4800, 79);
+    expect(low, greaterThan(high * 0.1), reason: 'the held note is not taken over');
+    expect(high, greaterThan(low * 0.1));
+  });
+
+  test('a slur also glides when the old note ends just before the new one', () {
+    final e = _engine(SynthVoice.recorderWood);
+    e.synth.frames
+      ..scheduleNoteOn(72, 100, 0)
+      ..scheduleNoteOff(72, 24000)
+      ..scheduleNoteOn(76, 100, 24000);
+    final x = _left(e, 72000);
+    expect(_cents(x, 76, start: 36000).abs(), lessThan(3));
+    final tongued = _engine(SynthVoice.recorderWood);
+    tongued.synth.frames.scheduleNoteOn(76, 100, 0);
+    final t = _left(tongued, 4800);
+    expect(_brightness(x, 24000, 960), lessThan(_brightness(t, 0, 960) * 0.8), reason: 'no chiff on the slur');
+    expect(_rms(x, 26400, 2400), greaterThan(_rms(x, 21600, 2400) * 0.5), reason: 'the air keeps going');
   });
 
   test('all notes off silences the recorder within a few ms', () {

@@ -12,18 +12,22 @@ Part shiftOctaves(Part p, Map<NoteEventId, int> shifts, {int? allHeads}) {
     notes.add(d == 0 ? n : n.copyWith(pitch: n.pitch + d));
   }
   notes.sort((a, b) => a.start != b.start ? a.start - b.start : a.pitch - b.pitch);
-  final staves = [
-    for (final st in p.staves)
-      Staff(
-        index: st.index,
-        clef: st.clef,
-        directions: st.directions,
-        lines: st.lines,
-        measures: _shiftStaff(st, headShift, allHeads),
-      ),
-  ];
-  return p.copyWith(notes: notes, staves: staves);
+  return p.copyWith(notes: notes, staves: _staves(p, headShift, allHeads));
 }
+
+/// [p] with only the engraved [heads] moved by semitones, as when a part is written away from where it sounds.
+Part shiftHeads(Part p, Map<NoteHeadId, int> heads) => p.copyWith(staves: _staves(p, heads, null));
+
+List<Staff> _staves(Part p, Map<NoteHeadId, int> headShift, int? all) => [
+  for (final st in p.staves)
+    Staff(
+      index: st.index,
+      clef: st.clef,
+      directions: st.directions,
+      lines: st.lines,
+      measures: _shiftStaff(st, headShift, all),
+    ),
+];
 
 /// Shifts heads by octaves; tie continuations follow the head they continue.
 List<StaffMeasure> _shiftStaff(Staff st, Map<NoteHeadId, int> headShift, int? all) {

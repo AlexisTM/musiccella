@@ -67,7 +67,7 @@ void main() {
     expect(sink.events, ['on 48', 'off 48', 'on 50']);
   });
 
-  testWidgets('a plucked string stops counting as held, and a MIDI note-off at its pitch still sounds', (tester) async {
+  testWidgets('a plucked string stops showing as held, and a MIDI note at its pitch pairs with it', (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -115,7 +115,52 @@ void main() {
     await tester.pump();
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
-    expect(sink.events.last, 'off 64', reason: 'the MIDI release reaches the synth');
+    expect(sink.events, [
+      'on 64',
+      'off 64',
+      'on 64',
+    ], reason: 'the open string still rings, so the MIDI release keeps it');
+    await tester.tapAt(
+      box.topLeft + Offset(neck.left + layout.cell(3).centre * neck.width, neck.top + layout.stringY(1) * neck.height),
+    );
+    await tester.pump();
+    expect(sink.events.sublist(3), ['off 64', 'on 67'], reason: 'moving the string ends its note');
+  });
+
+  testWidgets('a string still ringing after its highlight fades keeps pairing with the same pitch', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final sink = _Sink();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          storageDirProvider.overrideWithValue(Directory.systemTemp),
+          audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, ManualClock(const Timestamp(1000000)), sink)),
+          activeInstrumentProvider.overrideWith((ref) async => Profiles.guitar()),
+        ],
+        child: const MaterialApp(home: FreeplayScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final box = tester.getRect(find.byType(FretboardView));
+    final neck = FretboardPainter.neckRect(box.size);
+    final layout = FretboardLayout(lastFret: 12);
+    Offset at(int s, int f) =>
+        box.topLeft +
+        Offset(neck.left + layout.cell(f).centre * neck.width, neck.top + layout.stringY(s) * neck.height);
+    await tester.tapAt(at(1, 0));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.tapAt(at(2, 5));
+    await tester.pump();
+    expect(sink.events, ['on 64', 'off 64', 'on 64'], reason: 'the second E4 re-strikes the ringing one');
+    sink.events.clear();
+    await tester.tapAt(at(1, 3));
+    await tester.pump();
+    expect(sink.events, ['on 67'], reason: 'string 2 still rings E4');
   });
 
   testWidgets('a string moving off a pitch does not cut another string ringing it', (tester) async {

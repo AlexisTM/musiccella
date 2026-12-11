@@ -51,8 +51,22 @@ class AudioService {
   bool _disposed = false;
   String? _fontId;
   Future<void> _queue = Future.value();
+  String? _sound;
+  String? _pending;
+
+  /// Runs just before a starting engine becomes ready.
+  @visibleForTesting
+  Future<void> Function()? beforeReady;
 
   AudioEngine? get engine => _engine;
+
+  /// The sound last applied to the engine.
+  @visibleForTesting
+  String? get sound => _sound;
+
+  /// Completes once queued sound changes are applied.
+  @visibleForTesting
+  Future<void> get settled => _queue;
 
   Future<AudioEngine> ensure() {
     if (_disposed) return Future.error(StateError('AudioService is disposed'));
@@ -63,7 +77,7 @@ class AudioService {
   }
 
   Future<AudioEngine> _start() async {
-    final engine = await AudioEngine.start();
+    final engine = await _ref.read(audioEngineStarterProvider)();
     if (_disposed) {
       await engine.dispose();
       throw StateError('AudioService is disposed');
@@ -78,7 +92,12 @@ class AudioService {
       await engine.dispose();
       rethrow;
     }
+    await beforeReady?.call();
     _engine = engine;
+    // A sound change made while we were starting found no engine to apply to.
+    final pending = _pending;
+    _pending = null;
+    if (pending != null && pending != _sound) _follow(pending);
     // A metronome change made while we were starting only reached a null engine.
     final metronome = _ref.read(metronomeProvider).value;
     if (metronome != null) engine.synth.setClickVolume(metronome.level);
@@ -128,7 +147,10 @@ class AudioService {
 
   void _follow(String sound) {
     final engine = _engine;
-    if (engine == null) return;
+    if (engine == null) {
+      _pending = sound;
+      return;
+    }
     _queue = _queue.then((_) => _apply(engine, sound, strict: false)).catchError((Object e) {
       debugPrint('Sound $sound did not apply: $e');
     });
@@ -139,6 +161,7 @@ class AudioService {
     if (font != null) {
       await _loadFont(engine, font, strict: strict);
       engine.synth.setVoice(SynthVoice.soundFont);
+      _sound = sound;
       return;
     }
     // Drums and a later switch back to a font still need one loaded.
@@ -147,6 +170,7 @@ class AudioService {
       await _loadFont(engine, fontOf(piano ?? bundledFont) ?? 'bundled-piano', strict: false);
     }
     engine.synth.setVoice(voiceOf(sound) ?? SynthVoice.soundFont);
+    _sound = sound;
   }
 
   Future<void> _loadFont(AudioEngine engine, String id, {required bool strict}) async {
@@ -208,6 +232,9 @@ final audioWarmupProvider = FutureProvider<void>((ref) async {
     // A session retries and reports the error if it needs the speaker.
   }
 });
+
+/// Starts the native engine; tests swap in a null audio backend.
+final audioEngineStarterProvider = Provider<Future<AudioEngine> Function()>((ref) => AudioEngine.start);
 
 final audioServiceProvider = Provider<AudioService>((ref) {
   final s = AudioService(ref);
@@ -430,7 +457,10 @@ final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
   // A keyboard's saved range says nothing about a guitar.
   if (instrument == 'guitar') return Profiles.guitar(await ref.watch(guitarProvider.selectAsync((g) => g.tuning)));
   final key = midiDevice ?? (await db.setting('inputDevice') ?? 'none');
-  return await repo.forDevice(key) ?? (instrument == 'recorder' ? Profiles.recorder() : Profiles.piano());
+  final chosen = instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
+  final saved = await repo.forDevice(key);
+  // A range saved for another instrument on this input does not apply.
+  return saved != null && saved.id == chosen.id ? saved : chosen;
 });
 
 /// Lets a session adapt practice_engine light cues to the MIDI driver.
