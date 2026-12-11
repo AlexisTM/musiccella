@@ -141,13 +141,17 @@ class NpnoLibrary {
       final blocks = d.getUint16(r + 0x0a);
       final offset = d.getUint32(r);
       if (offset + blocks * blockBytes > body.length) throw NpnoFormatException('stroke $i audio out of bounds');
+      final frames = d.getUint32(r + 0x06);
+      if (frames > blocks * (8 * (blockBytes - 2) ~/ channels - _overlap)) {
+        throw NpnoFormatException('stroke $i claims more frames than its blocks hold');
+      }
       strokes.add(
         NpnoStroke(
           root: roots[i],
           bank: d.getUint8(r + 0x04),
           layer: d.getUint8(r + 0x05),
           threshold: d.getUint8(r + 0x74),
-          frames: d.getUint32(r + 0x06),
+          frames: frames,
           blocks: blocks,
           audioOffset: offset,
           seeds: [
