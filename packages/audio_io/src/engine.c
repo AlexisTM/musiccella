@@ -19,6 +19,7 @@ int ai_tsf_preset_info(tsf* f, int index, int* bank, int* program, char* name, i
 #define AI_GAP_NS 30000000.0
 #define AI_GAP_CALLBACKS 3
 #define AI_TIMESTAMP_PERIOD_NS 50000000LL
+#define AI_TIMESTAMP_STALE_NS 250000000LL
 
 typedef struct ai_event {
   int64_t frame;
@@ -60,6 +61,7 @@ typedef struct ai_stamp {
   int64_t ts_query_ns;
   int64_t ts_frame;
   int64_t ts_time;
+  int64_t ts_count;
   int ts_valid;
 } ai_stamp;
 
@@ -118,10 +120,14 @@ struct ai_engine {
   _Atomic uint64_t cap_read;
   _Atomic int64_t cap_dropped;
   _Atomic uint64_t cap_offset_bits;
+  _Atomic uint64_t cap_skip_to;
   _Atomic int64_t cap_in_latency_ns;
   _Atomic int cap_latency_source;
   _Atomic int mic_open;
   ai_stamp in_stamp;
+  int in_source;
+  double in_lat_ns;
+  int cap_gap;
   double capture_period_ns;
 
   _Atomic int loop_delay;
@@ -383,7 +389,10 @@ static void swap_font(ai_engine* e) {
 
 static void loopback_push(ai_engine* e, const float* out, uint32_t n) {
   int delay = atomic_load_explicit(&e->loop_delay, memory_order_relaxed);
-  if (delay <= 0 || e->loop_line == NULL) return;
+  if (delay <= 0 || e->loop_line == NULL) {
+    e->loop_started = 0;
+    return;
+  }
   if (!atomic_load_explicit(&e->mic_open, memory_order_acquire)) {
     e->loop_started = 0;
     return;
@@ -402,6 +411,7 @@ static void loopback_push(ai_engine* e, const float* out, uint32_t n) {
   float gain = u2f(atomic_load_explicit(&e->loop_gain_bits, memory_order_relaxed));
   uint64_t w = atomic_load_explicit(&e->cap_write, memory_order_relaxed);
   uint64_t r = atomic_load_explicit(&e->cap_read, memory_order_acquire);
+  int64_t dropped = 0;
   for (uint32_t i = 0; i < n; i++) {
     int read_pos = e->loop_pos - delay;
     if (read_pos < 0) read_pos += e->loop_len;
@@ -412,14 +422,19 @@ static void loopback_push(ai_engine* e, const float* out, uint32_t n) {
       e->cap_ring[w & (AI_CAPTURE_CAP - 1)] = delayed;
       w++;
     } else {
-      atomic_fetch_add_explicit(&e->cap_dropped, 1, memory_order_relaxed);
+      dropped++;
     }
+  }
+  if (dropped > 0) {
+    atomic_fetch_add_explicit(&e->cap_dropped, dropped, memory_order_relaxed);
+    double offset = u2d(atomic_load_explicit(&e->cap_offset_bits, memory_order_relaxed)) + (double)dropped;
+    atomic_store_explicit(&e->cap_skip_to, w, memory_order_release);
+    atomic_store_explicit(&e->cap_offset_bits, d2u(offset), memory_order_release);
   }
   atomic_store_explicit(&e->cap_write, w, memory_order_release);
 }
 
-static void engine_render(ai_engine* e, float* out, uint32_t n) {
-  swap_font(e);
+static void drain_queue(ai_engine* e) {
   ai_event ev;
   while (e->heap_n < AI_HEAP_CAP && queue_pop(e, &ev)) {
     if (ev.type == AI_EV_ALL_OFF) {
@@ -429,6 +444,29 @@ static void engine_render(ai_engine* e, float* out, uint32_t n) {
     } else {
       heap_push(e, &ev);
     }
+  }
+}
+
+static void engine_render(ai_engine* e, float* out, uint32_t n) {
+  swap_font(e);
+  drain_queue(e);
+  if (e->heap_n >= AI_HEAP_CAP) {
+    // Control events must not wait behind a full heap; a cancel applied early still only hits older events.
+    uint32_t t = atomic_load_explicit(&e->q_tail, memory_order_relaxed);
+    uint32_t h = atomic_load_explicit(&e->q_head, memory_order_acquire);
+    uint32_t cut = t;
+    int all_off = 0;
+    for (uint32_t i = t; i != h; i++) {
+      const ai_event* q = &e->queue[i & (AI_QUEUE_CAP - 1)];
+      if (q->type == AI_EV_ALL_OFF) {
+        cut = i;
+        all_off = 1;
+      } else if (q->type == AI_EV_CANCEL_AFTER) {
+        heap_drop_after(e, q->frame);
+      }
+    }
+    if (all_off) atomic_store_explicit(&e->q_tail, cut, memory_order_release);
+    drain_queue(e);
   }
   int64_t start = e->frame;
   if (e->skipped) {
@@ -528,6 +566,13 @@ static void playback_callback(ma_device* device, void* output, const void* input
   if (e->context.backend == ma_backend_aaudio) {
     void* stream = aaudio_stream(device, 1);
     ai_stamp* st = &e->out_stamp;
+    int64_t written = ai_aaudio_frames_written(stream);
+    if (written >= 0 && written < st->ts_count) {
+      // The counter went backwards: the stream was reopened, so the old stamp is meaningless.
+      st->ts_valid = 0;
+      st->ts_query_ns = 0;
+    }
+    if (written >= 0) st->ts_count = written;
     if (now - st->ts_query_ns > AI_TIMESTAMP_PERIOD_NS) {
       st->ts_query_ns = now;
       int64_t f, t;
@@ -535,9 +580,10 @@ static void playback_callback(ma_device* device, void* output, const void* input
         st->ts_frame = f;
         st->ts_time = t;
         st->ts_valid = 1;
+      } else if (now - st->ts_time > AI_TIMESTAMP_STALE_NS) {
+        st->ts_valid = 0;
       }
     }
-    int64_t written = ai_aaudio_frames_written(stream);
     if (st->ts_valid && written >= 0) {
       double dev_rate = (double)device->playback.internalSampleRate;
       double present = (double)st->ts_time + (double)(written - st->ts_frame) * 1e9 / dev_rate;
@@ -559,6 +605,17 @@ static void playback_callback(ma_device* device, void* output, const void* input
 
   if (source != e->out_source || lat != e->out_lat_ns) {
     // A new latency estimate is not a stall: re-anchor instead of skipping.
+    // A stall already under way is judged by the old estimate, or the re-anchor would swallow it.
+    if (e->late_callbacks > 0 && e->out_source != AI_LAT_AAUDIO) {
+      double stall = (double)now + e->out_lat_ns - (double)e->frame * 1e9 / sr - e->out_stamp.smoothed;
+      if (stall > AI_GAP_NS) {
+        int64_t skip = (int64_t)(stall * sr / 1e9);
+        e->frame += skip;
+        measured -= (double)skip * 1e9 / sr;
+        e->gap_count++;
+        e->skipped = 1;
+      }
+    }
     e->out_stamp.init = 0;
     e->late_callbacks = 0;
     e->out_source = source;
@@ -596,12 +653,19 @@ static void capture_callback(ma_device* device, void* output, const void* input,
   uint64_t w = atomic_load_explicit(&e->cap_write, memory_order_relaxed);
   double t_first;
   double in_latency;
+  double lat = e->capture_period_ns;
   int source = AI_LAT_BUFFER;
   int exact = 0;
 
   if (e->context.backend == ma_backend_aaudio) {
     void* stream = aaudio_stream(device, 0);
     ai_stamp* st = &e->in_stamp;
+    int64_t read = ai_aaudio_frames_read(stream);
+    if (read >= 0 && read < st->ts_count) {
+      st->ts_valid = 0;
+      st->ts_query_ns = 0;
+    }
+    if (read >= 0) st->ts_count = read;
     if (now - st->ts_query_ns > AI_TIMESTAMP_PERIOD_NS) {
       st->ts_query_ns = now;
       int64_t f, t;
@@ -609,39 +673,52 @@ static void capture_callback(ma_device* device, void* output, const void* input,
         st->ts_frame = f;
         st->ts_time = t;
         st->ts_valid = 1;
+      } else if (now - st->ts_time > AI_TIMESTAMP_STALE_NS) {
+        st->ts_valid = 0;
       }
     }
-    int64_t read = ai_aaudio_frames_read(stream);
     if (st->ts_valid && read >= 0) {
       double dev_rate = (double)device->capture.internalSampleRate;
       // AAudio reads the block before calling back, so the counter already includes it.
       double block = (double)n * dev_rate / sr;
       t_first = (double)st->ts_time + ((double)(read - st->ts_frame) - block) * 1e9 / dev_rate;
+      lat = 0;
       source = AI_LAT_AAUDIO;
       exact = 1;
     } else {
       t_first = (double)now - e->capture_period_ns - (double)n * 1e9 / sr;
     }
   } else if (atomic_load_explicit(&e->plat_valid, memory_order_acquire)) {
-    t_first = (double)now - (double)atomic_load_explicit(&e->plat_in_ns, memory_order_relaxed) -
-              (double)n * 1e9 / sr;
+    lat = (double)atomic_load_explicit(&e->plat_in_ns, memory_order_relaxed);
+    t_first = (double)now - lat - (double)n * 1e9 / sr;
     source = AI_LAT_APPLE;
   } else {
     t_first = (double)now - e->capture_period_ns - (double)n * 1e9 / sr;
   }
   in_latency = (double)now - (t_first + (double)n * 1e9 / sr);
 
-  ai_clock clock;
-  read_clock(e, &clock);
-  if (clock.callbacks > 0) {
-    double timeline = clock.anchor_frame + (t_first - (double)clock.anchor_ns) * sr / 1e9;
-    double measured = timeline - (double)w;
-    // Capture stamps err late, so track the minimum like the output side.
-    double offset = stamp_update(&e->in_stamp, measured * 1e9 / sr, exact) * sr / 1e9;
-    atomic_store_explicit(&e->cap_offset_bits, d2u(offset), memory_order_release);
-  }
   atomic_store_explicit(&e->cap_in_latency_ns, (int64_t)in_latency, memory_order_relaxed);
   atomic_store_explicit(&e->cap_latency_source, source, memory_order_relaxed);
+
+  ai_clock clock;
+  read_clock(e, &clock);
+  // No timeline to place samples on until the output has called back.
+  if (clock.callbacks == 0) return;
+  if (source != e->in_source || lat != e->in_lat_ns) {
+    e->in_stamp.init = 0;
+    e->in_source = source;
+    e->in_lat_ns = lat;
+  }
+  double timeline = clock.anchor_frame + (t_first - (double)clock.anchor_ns) * sr / 1e9;
+  double measured = timeline - (double)w;
+  // Capture stamps err late, so track the minimum like the output side.
+  double offset = stamp_update(&e->in_stamp, measured * 1e9 / sr, exact) * sr / 1e9;
+  if (e->cap_gap) {
+    // The new anchor is wrong for samples before the drop, so the reader skips them.
+    atomic_store_explicit(&e->cap_skip_to, w, memory_order_release);
+    e->cap_gap = 0;
+  }
+  atomic_store_explicit(&e->cap_offset_bits, d2u(offset), memory_order_release);
 
   const float* x = (const float*)input;
   uint64_t r = atomic_load_explicit(&e->cap_read, memory_order_acquire);
@@ -650,6 +727,7 @@ static void capture_callback(ma_device* device, void* output, const void* input,
       atomic_fetch_add_explicit(&e->cap_dropped, (int64_t)(n - i), memory_order_relaxed);
       // Dropped samples break index continuity, so re-anchor the offset next callback.
       e->in_stamp.init = 0;
+      e->cap_gap = 1;
       break;
     }
     e->cap_ring[w & (AI_CAPTURE_CAP - 1)] = x[i];
@@ -714,15 +792,19 @@ AI_API int32_t ai_engine_start(ai_engine* e) {
     e->clock.latency_source = AI_LAT_EXACT;
     return 0;
   }
+  if (e->playback_ok) return (int32_t)ma_device_start(&e->playback);
   if (!(e->flags & AI_FLAG_NULL_BACKEND)) ai_platform_session(0, e->sample_rate);
 
   ma_context_config ctx_config = ma_context_config_init();
   ctx_config.coreaudio.sessionCategory = ma_ios_session_category_none;
   ma_backend null_backend[1] = {ma_backend_null};
-  ma_result result = ma_context_init((e->flags & AI_FLAG_NULL_BACKEND) ? null_backend : NULL,
-                                     (e->flags & AI_FLAG_NULL_BACKEND) ? 1 : 0, &ctx_config, &e->context);
-  if (result != MA_SUCCESS) return (int32_t)result;
-  e->context_ok = 1;
+  ma_result result = MA_SUCCESS;
+  if (!e->context_ok) {
+    result = ma_context_init((e->flags & AI_FLAG_NULL_BACKEND) ? null_backend : NULL,
+                             (e->flags & AI_FLAG_NULL_BACKEND) ? 1 : 0, &ctx_config, &e->context);
+    if (result != MA_SUCCESS) return (int32_t)result;
+    e->context_ok = 1;
+  }
 
   ma_device_config config = ma_device_config_init(ma_device_type_playback);
   config.playback.format = ma_format_f32;
@@ -876,7 +958,8 @@ AI_API void ai_engine_set_click_volume(ai_engine* e, float volume) {
 }
 
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain) {
-  if (e == NULL) return;
+  // The capture ring has one writer: the real mic or the loopback, never both.
+  if (e == NULL || e->capture_ok) return;
   atomic_store_explicit(&e->loop_gain_bits, f2u(gain), memory_order_relaxed);
   atomic_store_explicit(&e->loop_delay, delay_frames, memory_order_release);
 }
@@ -888,6 +971,7 @@ AI_API int32_t ai_engine_mic_open(ai_engine* e) {
   atomic_store(&e->cap_read, w);
   e->in_stamp.init = 0;
   e->in_stamp.ts_valid = 0;
+  e->in_stamp.ts_count = 0;
   if (atomic_load(&e->loop_delay) > 0 || (e->flags & AI_FLAG_OFFLINE)) {
     atomic_store_explicit(&e->mic_open, 1, memory_order_release);
     return 0;
@@ -947,10 +1031,15 @@ AI_API int32_t ai_engine_mic_read(ai_engine* e, float* dst, int32_t max, int64_t
   if (e == NULL || dst == NULL || max <= 0) return 0;
   uint64_t r = atomic_load_explicit(&e->cap_read, memory_order_relaxed);
   uint64_t w = atomic_load_explicit(&e->cap_write, memory_order_acquire);
+  double offset = u2d(atomic_load_explicit(&e->cap_offset_bits, memory_order_acquire));
+  uint64_t skip_to = atomic_load_explicit(&e->cap_skip_to, memory_order_acquire);
+  if ((int64_t)(skip_to - r) > 0 && (int64_t)(w - skip_to) >= 0) {
+    atomic_fetch_add_explicit(&e->cap_dropped, (int64_t)(skip_to - r), memory_order_relaxed);
+    r = skip_to;
+  }
   uint64_t avail = w - r;
   if (avail > (uint64_t)max) avail = (uint64_t)max;
   for (uint64_t i = 0; i < avail; i++) dst[i] = e->cap_ring[(r + i) & (AI_CAPTURE_CAP - 1)];
-  double offset = u2d(atomic_load_explicit(&e->cap_offset_bits, memory_order_acquire));
   if (first_index) *first_index = (int64_t)r;
   if (first_timeline_frame) *first_timeline_frame = (double)r + offset;
   atomic_store_explicit(&e->cap_read, r + avail, memory_order_release);
