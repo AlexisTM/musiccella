@@ -101,6 +101,12 @@ class KeyboardLayout implements LaneLayout {
   }
 
   @override
+  bool operator ==(Object other) => other is KeyboardLayout && other.low == low && other.high == high;
+
+  @override
+  int get hashCode => Object.hash(low, high);
+
+  @override
   int get laneCount => high - low + 1;
 
   @override

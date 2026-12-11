@@ -9,6 +9,7 @@ class BMeasurement {
   /// From a fit's coefficient and its one standard deviation.
   factory BMeasurement.fromFit(double b, double sigmaB, DateTime at) {
     if (!(b > 0 && b.isFinite)) throw ArgumentError.value(b, 'b', 'must be positive');
+    if (!(sigmaB >= 0 && sigmaB.isFinite)) throw ArgumentError.value(sigmaB, 'sigmaB', 'must be finite');
     return BMeasurement(b, math.max(sigmaB / (b * math.ln10), 0.005), at);
   }
 
@@ -35,7 +36,9 @@ class BMeasurement {
   factory BMeasurement.fromJson(Map<String, Object?> j) {
     final b = (j['b'] as num).toDouble();
     if (!(b > 0 && b.isFinite)) throw FormatException('b must be positive', b);
-    return BMeasurement(b, (j['sigma'] as num).toDouble(), DateTime.parse(j['at'] as String));
+    final sigma = (j['sigma'] as num).toDouble();
+    if (!(sigma > 0 && sigma.isFinite)) throw FormatException('sigma must be positive', sigma);
+    return BMeasurement(b, sigma, DateTime.parse(j['at'] as String));
   }
 }
 
@@ -105,16 +108,21 @@ class InharmonicityModel {
 
   Map<String, Object?> measuredToJson() => {for (final e in measured.entries) '${e.key}': e.value.toJson()};
 
-  InharmonicityModel withMeasuredJson(Map<String, Object?> j) => InharmonicityModel(
-    typical: typical,
-    measured: {
-      for (final e in j.entries)
-        if ((e.value as Map?)?['b'] case final num b when b > 0 && b.isFinite)
-          int.parse(e.key): BMeasurement.fromJson((e.value! as Map).cast<String, Object?>()),
-    },
-    typicalSigma: typicalSigma,
-    reachSemitones: reachSemitones,
-  );
+  /// Skips malformed entries so one bad note doesn't lose the rest.
+  InharmonicityModel withMeasuredJson(Map<String, Object?> j) {
+    final measured = <int, BMeasurement>{};
+    for (final e in j.entries) {
+      try {
+        measured[int.parse(e.key)] = BMeasurement.fromJson((e.value! as Map).cast<String, Object?>());
+      } catch (_) {}
+    }
+    return InharmonicityModel(
+      typical: typical,
+      measured: measured,
+      typicalSigma: typicalSigma,
+      reachSemitones: reachSemitones,
+    );
+  }
 }
 
 /// Where each note should be tuned on an instrument with stiff strings.
