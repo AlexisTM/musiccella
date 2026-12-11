@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'screens/home_screen.dart';
+import 'screens/instrument_choice_screen.dart';
+import 'state/guitar.dart';
 import 'state/providers.dart';
 import 'theme.dart';
 
@@ -29,8 +31,20 @@ class PianoApp extends ConsumerWidget {
         theme: buildTheme(Brightness.light, tv: device.tv),
         darkTheme: buildTheme(Brightness.dark, tv: device.tv),
         themeMode: device.tv ? ThemeMode.dark : ThemeMode.system,
-        home: const HomeScreen(),
+        home: const _Start(),
       ),
     );
   }
+}
+
+/// The instrument choice on first launch, home after that.
+class _Start extends ConsumerWidget {
+  const _Start();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(instrumentIdProvider)) {
+    AsyncData(value: null) => const InstrumentChoiceScreen(),
+    AsyncData() || AsyncError() => const HomeScreen(),
+    _ => const Scaffold(),
+  };
 }

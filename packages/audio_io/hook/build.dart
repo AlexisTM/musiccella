@@ -12,6 +12,7 @@ void main(List<String> args) async {
       assetName: 'src/native/bindings.dart',
       sources: [
         'src/engine.c',
+        'src/pluck.c',
         'src/dsp.c',
         'src/spectrum.c',
         'src/tsf_impl.c',

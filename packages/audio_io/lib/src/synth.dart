@@ -23,6 +23,10 @@ abstract interface class Synth {
   void allNotesOff();
 }
 
+/// What sounds the notes: the loaded SoundFont, or the built-in plucked-string guitar.
+/// Channel 9 and the metronome always stay on the SoundFont.
+enum SynthVoice { soundFont, guitar }
+
 class SoundFontPreset {
   const SoundFontPreset(this.index, this.bank, this.program, this.name);
   final int index;
@@ -167,6 +171,11 @@ class NativeSynth implements RenderHorizon {
   /// Room reverb wet level; 0 turns it off.
   void setReverb(double wet) {
     if (!_disposed) aiEngineSetReverb(_engine, wet);
+  }
+
+  /// Notes already sounding finish on the voice that started them.
+  void setVoice(SynthVoice voice) {
+    if (!_disposed) aiEngineSetVoice(_engine, voice.index);
   }
 
   /// Metronome click level, 1 by default; 0 silences it.

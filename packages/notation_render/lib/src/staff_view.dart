@@ -29,6 +29,7 @@ class StaffView extends StatefulWidget {
     this.minZoom = 0.3,
     this.maxZoom = 4,
     this.onZoomChanged,
+    this.tab,
   });
 
   final Score score;
@@ -55,6 +56,9 @@ class StaffView extends StatefulWidget {
   final double minZoom;
   final double maxZoom;
   final ValueChanged<double>? onZoomChanged;
+
+  /// Tablature under the staves, from each note's string and fret; null for none.
+  final TabStaff? tab;
 
   @override
   State<StaffView> createState() => _StaffViewState();
@@ -91,7 +95,8 @@ class _StaffViewState extends State<StaffView> {
     if (!identical(old.score, widget.score) ||
         old.part != widget.part ||
         old.noteNames != widget.noteNames ||
-        old.fingering != widget.fingering) {
+        old.fingering != widget.fingering ||
+        old.tab != widget.tab) {
       _compute();
     }
     if (old.zoom != widget.zoom) {
@@ -107,6 +112,7 @@ class _StaffViewState extends State<StaffView> {
       part: widget.part,
       noteNames: widget.noteNames,
       fingering: widget.fingering,
+      tab: widget.tab,
     );
     _scaled = null;
   }

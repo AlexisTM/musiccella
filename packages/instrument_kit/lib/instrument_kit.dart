@@ -3,6 +3,8 @@
 library;
 
 export 'src/calibration.dart';
+export 'src/fret_positions.dart';
+export 'src/fretboard.dart';
 export 'src/inharmonicity.dart';
 export 'src/lanes.dart';
 export 'src/profile.dart';

@@ -76,6 +76,16 @@ void main() {
     expect(back.parts.single.notes, s.parts.single.notes);
   });
 
+  test('codec round trip keeps fretted positions', () {
+    final b = ScoreBuilder()..addPart('Guitar');
+    b.note(64, 1);
+    final s = b.build().mapParts(
+      (p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(stringNumber: 2, fret: 5)]),
+    );
+    final back = ScoreCodec.decodeString(ScoreCodec.encodeString(s)).parts.single.notes.single;
+    expect((back.stringNumber, back.fret), (2, 5));
+  });
+
   test('stale schema is rejected', () {
     final j = ScoreCodec.encode((ScoreBuilder()..addPart('x')).build())..['schema'] = 0;
     expect(() => ScoreCodec.decode(j), throwsA(isA<SchemaMismatch>()));

@@ -6,6 +6,8 @@ import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
 import 'falling_notes.dart';
+import 'fretboard_view.dart';
+import 'guitar_highway.dart';
 import 'keyboard.dart';
 import 'lyrics_strip.dart';
 import 'pitch_meter.dart';
@@ -33,6 +35,8 @@ class PlayerViewStack extends StatefulWidget {
     this.heard,
     this.rangeBar = _plain,
     this.system = NoteNames.letters,
+    this.fretboard,
+    this.highway3d = true,
   });
 
   final ResolvedConfig config;
@@ -55,6 +59,10 @@ class PlayerViewStack extends StatefulWidget {
   final ValueNotifier<Set<int>>? expected;
   final ValueNotifier<int?>? heard;
 
+  /// The neck for a fretted instrument; with [visualizer] fretboard it replaces the keys.
+  final FretboardLayout? fretboard;
+  final bool highway3d;
+
   /// Wraps the strip above the keys, where panning and zooming happen.
   final Widget Function(Widget child) rangeBar;
 
@@ -67,10 +75,13 @@ class PlayerViewStack extends StatefulWidget {
 class _PlayerViewStackState extends State<PlayerViewStack> {
   FallingNotesModel? _model;
   LyricsStrip? _lyrics;
+  HighwayBeats? _beats;
   final _noExpected = ValueNotifier<Set<int>>(const {});
 
   FallingNotesModel get model =>
       _model ??= FallingNotesModel(widget.score, part: widget.part, played: widget.played, shown: widget.shownRoles);
+
+  HighwayBeats get beats => _beats ??= HighwayBeats(widget.score);
 
   LyricsStrip get lyrics => _lyrics ??= LyricsStrip(score: widget.score, part: widget.part, position: widget.position);
 
@@ -82,6 +93,7 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
       _model = null;
     }
     if (!sameScore || old.position != widget.position) _lyrics = null;
+    if (!sameScore) _beats = null;
   }
 
   @override
@@ -111,6 +123,7 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
       :system,
     ) = widget;
     final cfg = config;
+    final neck = visualizer == VisualizerKind.fretboard ? widget.fretboard : null;
     final views = <Widget>[];
     if (cfg.staff) {
       views.add(
@@ -128,12 +141,34 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
               hideNotes: hideNotes,
               appPlays: appPlays,
               roleColour: roleColour,
+              tab: neck == null
+                  ? null
+                  : nr.TabStaff(labels: [for (var s = 1; s <= neck.strings; s++) neck.tuning.label(s)]),
             ),
           ),
         ),
       );
     }
-    if (cfg.fallingNotes) {
+    if (cfg.fallingNotes && neck != null) {
+      views.add(
+        Expanded(
+          flex: 4,
+          child: ValueListenableBuilder(
+            valueListenable: noteColours,
+            builder: (context, colours, _) => GuitarHighwayView(
+              model: model,
+              layout: neck,
+              position: position,
+              beats: beats,
+              threeD: widget.highway3d,
+              noteColours: colours,
+              appPlays: appPlays,
+              hidden: hideNotes,
+            ),
+          ),
+        ),
+      );
+    } else if (cfg.fallingNotes) {
       views.add(
         Expanded(
           flex: 4,
@@ -163,7 +198,25 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
         views.add(lyrics);
       }
     }
-    if (visualizer == VisualizerKind.pitchMeter && cfg.visualizer && expected != null && heard != null) {
+    if (neck != null) {
+      if (cfg.visualizer) {
+        views.add(
+          Expanded(
+            flex: views.isEmpty ? 1 : 3,
+            child: FretboardView(
+              layout: neck,
+              model: model,
+              position: position,
+              highlights: highlights,
+              hidden: hideNotes,
+              onNote: cfg.touch && !cfg.touchDisplayOnly ? onKey : null,
+            ),
+          ),
+        );
+      } else if (cfg.keyRuler) {
+        views.add(FretRuler(layout: neck));
+      }
+    } else if (visualizer == VisualizerKind.pitchMeter && cfg.visualizer && expected != null && heard != null) {
       views.add(
         Expanded(
           flex: 2,

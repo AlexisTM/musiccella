@@ -98,6 +98,9 @@ external void aiEngineSetGain(Pointer<AiEngine> e, double gain);
 @Native<Void Function(Pointer<AiEngine>, Float)>(symbol: 'ai_engine_set_reverb', isLeaf: true)
 external void aiEngineSetReverb(Pointer<AiEngine> e, double wet);
 
+@Native<Void Function(Pointer<AiEngine>, Int32)>(symbol: 'ai_engine_set_voice', isLeaf: true)
+external void aiEngineSetVoice(Pointer<AiEngine> e, int voice);
+
 @Native<Void Function(Pointer<AiEngine>, Float)>(symbol: 'ai_engine_set_click_volume', isLeaf: true)
 external void aiEngineSetClickVolume(Pointer<AiEngine> e, double volume);
 
@@ -285,7 +288,14 @@ external int aiSpecPower(Pointer<Void> p, Pointer<Double> x, int n, Pointer<Doub
   symbol: 'ai_dtft_power',
   isLeaf: true,
 )
-external void aiDtftPower(Pointer<Double> x, int n, Pointer<Double> hz, int k, double sampleRate, Pointer<Double> power);
+external void aiDtftPower(
+  Pointer<Double> x,
+  int n,
+  Pointer<Double> hz,
+  int k,
+  double sampleRate,
+  Pointer<Double> power,
+);
 
 @Native<Int32 Function(Pointer<Double>, Int32, Int32, Pointer<Double>)>(symbol: 'ai_decimate', isLeaf: true)
 external int aiDecimate(Pointer<Double> x, int n, int factor, Pointer<Double> out);

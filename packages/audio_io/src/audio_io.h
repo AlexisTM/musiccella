@@ -21,6 +21,11 @@ enum {
 };
 
 enum {
+  AI_VOICE_SOUNDFONT = 0,
+  AI_VOICE_GUITAR = 1
+};
+
+enum {
   AI_FLAG_OFFLINE = 1,
   AI_FLAG_NULL_BACKEND = 2
 };
@@ -74,6 +79,8 @@ AI_API void ai_engine_set_gain(ai_engine* e, float gain);
 AI_API void ai_engine_set_reverb(ai_engine* e, float wet);
 // Metronome click level, 1 by default; 0 silences it.
 AI_API void ai_engine_set_click_volume(ai_engine* e, float volume);
+// AI_VOICE_GUITAR sends every channel but 9 to the plucked-string model.
+AI_API void ai_engine_set_voice(ai_engine* e, int32_t voice);
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain);
 AI_API int32_t ai_engine_mic_open(ai_engine* e);
 AI_API void ai_engine_mic_close(ai_engine* e);

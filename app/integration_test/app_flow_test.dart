@@ -92,6 +92,10 @@ void main() {
         ),
       ),
     );
+    await _waitFor(tester, find.text('What do you play?'));
+    await _settle(tester);
+    await _screenshot(tester, 'instrument');
+    await tester.tap(find.byKey(const ValueKey('choose-piano')));
     await _waitFor(tester, find.text('Start learning'));
     await _settle(tester);
     expect(find.text('Continue'), findsNothing, reason: 'nothing to continue on a fresh install');

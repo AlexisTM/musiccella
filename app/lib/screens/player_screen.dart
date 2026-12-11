@@ -12,10 +12,12 @@ import '../curriculum/names.dart';
 import '../curriculum/course.dart';
 import '../session/play_request.dart';
 import '../session/session_controller.dart';
+import '../state/guitar.dart';
 import '../state/metronome.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../views/fit_box.dart';
+import '../views/fretboard_view.dart' show placeOf;
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
 import 'metronome_controls.dart';
@@ -41,6 +43,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   bool _inSettings = false;
   int _buildGen = 0;
   (PracticeSession?, PitchRange)? _fitted;
+  (PracticeSession?, GuitarTuning, FretboardLayout)? _neck;
 
   /// The keys the user panned or zoomed to; null follows the piece.
   final _panned = ValueNotifier<PitchRange?>(null);
@@ -98,8 +101,13 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   void _measure(Size size) {
     _lastSize = size;
     c.layoutClass = size.height < 480 ? LayoutClass.compact : LayoutClass.regular;
-    final kb = KeyboardLayout(_visibleRange());
     final device = ref.read(deviceInfoProvider);
+    if (c.profile.fretted) {
+      // The narrowest fret column is what a finger has to hit.
+      c.keyWidthMm = device.mmFromLogical(size.width * _fretLayout().cells.last.width);
+      return;
+    }
+    final kb = KeyboardLayout(_visibleRange());
     c.keyWidthMm = device.mmFromLogical(size.width * kb.whiteKeyWidth);
   }
 
@@ -150,6 +158,24 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     final r = _fitRange();
     _fitted = (c.session, r);
     return r;
+  }
+
+  /// The frets the played part uses, refitted for each session and tuning.
+  FretboardLayout _fretLayout() {
+    final tuning = ref.read(guitarProvider).value?.tuning ?? GuitarTuning.standard;
+    if (_neck case (final s, final t, final l) when s == c.session && t == tuning) return l;
+    final score = c.session?.presentedScore ?? c.piece.score;
+    final roles = c.played.isEmpty ? {...c.piece.roles} : c.played;
+    final notes = [
+      for (final p in score.parts)
+        if (p.id == c.piece.partId)
+          for (final n in p.notes)
+            if (roles.contains(n.role))
+              if (placeOf(n, tuning) case final at?) n.copyWith(stringNumber: at.stringNumber, fret: at.fret),
+    ];
+    final l = FretboardLayout.fitting(notes, tuning: tuning);
+    _neck = (c.session, tuning, l);
+    return l;
   }
 
   PitchRange _fitRange() {
@@ -271,6 +297,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   Widget _views(BuildContext context) {
     final s = c.session!;
     final system = ref.watchNoteSystem();
+    final guitar = c.profile.fretted ? ref.watch(guitarProvider).value ?? const GuitarSettings() : null;
     // Only the views follow a pan or pinch, not the toolbar.
     return ValueListenableBuilder(
       valueListenable: _panned,
@@ -293,6 +320,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
         heard: c.heardNotifier,
         rangeBar: _rangeBar,
         system: system,
+        fretboard: guitar == null ? null : _fretLayout(),
+        highway3d: guitar?.highway3d ?? true,
       ),
     );
   }

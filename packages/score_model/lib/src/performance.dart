@@ -22,6 +22,8 @@ class NoteEvent {
     this.ornament = false,
     this.staff = 0,
     this.voice = 1,
+    this.stringNumber,
+    this.fret,
   });
 
   final NoteEventId id;
@@ -40,6 +42,10 @@ class NoteEvent {
   final int staff;
   final int voice;
 
+  /// Fretted position when known: string 1 is the highest-pitched string, fret 0 is open.
+  final int? stringNumber;
+  final int? fret;
+
   Tick get end => start + duration;
 
   NoteEvent copyWith({
@@ -55,6 +61,9 @@ class NoteEvent {
     bool? ornament,
     int? staff,
     int? voice,
+    int? stringNumber,
+    int? fret,
+    bool clearPosition = false,
   }) => NoteEvent(
     id: id ?? this.id,
     pitch: pitch ?? this.pitch,
@@ -67,6 +76,8 @@ class NoteEvent {
     ornament: ornament ?? this.ornament,
     staff: staff ?? this.staff,
     voice: voice ?? this.voice,
+    stringNumber: clearPosition ? null : (stringNumber ?? this.stringNumber),
+    fret: clearPosition ? null : (fret ?? this.fret),
   );
 
   Map<String, Object?> toJson() => {
@@ -81,6 +92,8 @@ class NoteEvent {
     if (ornament) 'orn': true,
     if (staff != 0) 'st': staff,
     if (voice != 1) 'vo': voice,
+    if (stringNumber != null) 'str': stringNumber,
+    if (fret != null) 'fr': fret,
   };
 
   factory NoteEvent.fromJson(Map<String, Object?> j) => NoteEvent(
@@ -95,6 +108,8 @@ class NoteEvent {
     ornament: j['orn'] as bool? ?? false,
     staff: j['st'] as int? ?? 0,
     voice: j['vo'] as int? ?? 1,
+    stringNumber: j['str'] as int?,
+    fret: j['fr'] as int?,
   );
 
   @override
@@ -110,10 +125,13 @@ class NoteEvent {
       other.pass == pass &&
       other.ornament == ornament &&
       other.staff == staff &&
-      other.voice == voice;
+      other.voice == voice &&
+      other.stringNumber == stringNumber &&
+      other.fret == fret;
 
   @override
-  int get hashCode => Object.hash(id, pitch, start, duration, velocity, role, head, pass, ornament, staff, voice);
+  int get hashCode =>
+      Object.hash(id, pitch, start, duration, velocity, role, head, pass, ornament, staff, voice, stringNumber, fret);
 
   @override
   String toString() => 'NoteEvent(#$id p$pitch @$start+$duration $role)';

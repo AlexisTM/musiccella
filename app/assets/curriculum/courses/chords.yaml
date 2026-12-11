@@ -1,6 +1,7 @@
 id: chords
 title: "Chords"
 summary: "Accompany a tune with block, broken and waltz chords."
+instruments: [piano, recorder]
 lanes:
   - id: lh
     title: "Left hand"

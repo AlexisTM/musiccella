@@ -100,7 +100,7 @@ class Score {
     this.repeats = RepeatStructure.none,
   }) : playbackOrder = playbackOrder ?? identityOrder(measures);
 
-  static const schemaVersion = 2;
+  static const schemaVersion = 3;
 
   final ScoreMeta meta;
   final int ticksPerQuarter;

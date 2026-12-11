@@ -15,6 +15,7 @@ import 'package:score_model/score_model.dart';
 
 import '../data/repositories.dart';
 import '../platform/device_info.dart';
+import 'guitar.dart';
 import 'metronome.dart';
 import 'providers.dart';
 
@@ -83,6 +84,7 @@ class AudioService {
         await engine.synth.loadInstrument(await _bundled());
       }
       engine.synth.setReverb(0.3);
+      engine.synth.setVoice(voiceFor(await _ref.read(instrumentIdProvider.future)));
       engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
       await _applyCorrection(engine);
       if (_disposed) throw StateError('AudioService is disposed');
@@ -153,8 +155,14 @@ final audioWarmupProvider = FutureProvider<void>((ref) async {
   }
 });
 
+/// The guitar plays on the plucked-string model; everything else on the SoundFont.
+SynthVoice voiceFor(String? instrument) => instrument == 'guitar' ? SynthVoice.guitar : SynthVoice.soundFont;
+
 final audioServiceProvider = Provider<AudioService>((ref) {
   final s = AudioService(ref);
+  ref.listen(instrumentIdProvider, (_, next) {
+    if (next case AsyncData(:final value)) s.engine?.synth.setVoice(voiceFor(value));
+  });
   ref.onDispose(s.dispose);
   return s;
 });
@@ -367,9 +375,11 @@ final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
   final midiDevice = ref.watch(midiProvider.select((m) => m.connection?.device.name));
   final repo = ref.watch(instrumentRepoProvider);
   final db = ref.watch(databaseProvider);
+  final instrument = await ref.watch(instrumentIdProvider.future);
+  // A keyboard's saved range says nothing about a guitar.
+  if (instrument == 'guitar') return Profiles.guitar();
   final key = midiDevice ?? (await db.setting('inputDevice') ?? 'none');
-  return await repo.forDevice(key) ??
-      (await db.setting('instrument') == 'recorder' ? Profiles.recorder() : Profiles.piano());
+  return await repo.forDevice(key) ?? (instrument == 'recorder' ? Profiles.recorder() : Profiles.piano());
 });
 
 /// Lets a session adapt practice_engine light cues to the MIDI driver.

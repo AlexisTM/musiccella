@@ -8,9 +8,11 @@ import 'package:midi_io/midi_io.dart' show MidiConnection;
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart';
 
+import '../state/guitar.dart';
 import '../state/note_system.dart';
 import '../state/services.dart';
 import '../theme.dart';
+import '../views/fretboard_view.dart';
 import '../views/keyboard.dart';
 
 const _sustain = 64;
@@ -42,6 +44,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   KeyboardLayout? _layout;
   (int, int)? _layoutRange;
   var _ownSound = false;
+  int? _lastFret;
+  FretboardLayout? _neck;
 
   @override
   void initState() {
@@ -174,17 +178,76 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     super.dispose();
   }
 
+  Widget _heldAndStatus(ThemeData theme, NoteNames system, String status, {required bool pedal}) {
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: ValueListenableBuilder(
+                    valueListenable: _highlights,
+                    builder: (context, h, _) {
+                      final held = (h.pressed.toList()..sort()).map((p) => noteLabel(p, system, octave: true));
+                      return Text(
+                        held.isEmpty ? ' ' : held.join('  '),
+                        key: const Key('heldNotes'),
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: FeedbackColours.pressed,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  status,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          if (pedal) ...[
+            const SizedBox(width: 16),
+            FilterChip(
+              key: const Key('pedal'),
+              avatar: const Icon(Icons.keyboard_double_arrow_down),
+              label: const Text('Pedal'),
+              tooltip: 'Hold notes like the sustain pedal',
+              selected: _pedal,
+              showCheckmark: false,
+              onSelected: _sink == null ? null : _setPedal,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final midi = ref.watch(midiProvider);
     final system = ref.watchNoteSystem();
     final device = midi.connection?.device.name;
+    final guitar = ref.watch(activeInstrumentProvider).value?.fretted ?? false;
+    final tuning = ref.watch(guitarProvider).value?.tuning ?? GuitarTuning.standard;
     final status = _soundError != null
-        ? 'The piano sound could not start: $_soundError'
+        ? 'The sound could not start: $_soundError'
         : device != null
         ? 'Playing from $device'
+        : guitar
+        ? 'Touch a string at a fret, or connect a MIDI instrument in Instrument setup'
         : 'Touch the keys, or connect a keyboard in Instrument setup';
 
     return Scaffold(
@@ -197,44 +260,84 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         ),
         title: const Text('Free play'),
         actions: [
-          IconButton(
-            key: const Key('octaveDown'),
-            tooltip: 'Octave down',
-            icon: const Icon(Icons.chevron_left),
-            onPressed: _low == null || _low! <= 24 ? null : () => _shift(-1),
-          ),
-          IconButton(
-            key: const Key('octaveUp'),
-            tooltip: 'Octave up',
-            icon: const Icon(Icons.chevron_right),
-            onPressed: _low == null || _low! + _octaves! * 12 >= _highest ? null : () => _shift(1),
-          ),
-          IconButton(
-            key: const Key('fewerKeys'),
-            tooltip: 'Fewer, bigger keys',
-            icon: const Icon(Icons.zoom_in),
-            onPressed: _octaves == null || _octaves! <= 1 ? null : () => _zoom(-1),
-          ),
-          IconButton(
-            key: const Key('moreKeys'),
-            tooltip: 'More keys',
-            icon: const Icon(Icons.zoom_out),
-            onPressed: _octaves == null || _octaves! >= 7 ? null : () => _zoom(1),
-          ),
-          IconButton(
-            key: const Key('noteNames'),
-            tooltip: _allNames ? 'Name only the Cs' : 'Name every key',
-            isSelected: _allNames,
-            icon: const Icon(Icons.abc),
-            onPressed: () => setState(() => _allNames = !_allNames),
-          ),
-          const SizedBox(width: 8),
+          if (guitar) ...[
+            IconButton(
+              key: const Key('fewerFrets'),
+              tooltip: 'Fewer, wider frets',
+              icon: const Icon(Icons.zoom_in),
+              onPressed: _lastFret == null || _lastFret! <= 5 ? null : () => setState(() => _lastFret = _lastFret! - 2),
+            ),
+            IconButton(
+              key: const Key('moreFrets'),
+              tooltip: 'More frets',
+              icon: const Icon(Icons.zoom_out),
+              onPressed: _lastFret == null || _lastFret! >= 15
+                  ? null
+                  : () => setState(() => _lastFret = _lastFret! + 2),
+            ),
+            const SizedBox(width: 8),
+          ] else ...[
+            IconButton(
+              key: const Key('octaveDown'),
+              tooltip: 'Octave down',
+              icon: const Icon(Icons.chevron_left),
+              onPressed: _low == null || _low! <= 24 ? null : () => _shift(-1),
+            ),
+            IconButton(
+              key: const Key('octaveUp'),
+              tooltip: 'Octave up',
+              icon: const Icon(Icons.chevron_right),
+              onPressed: _low == null || _low! + _octaves! * 12 >= _highest ? null : () => _shift(1),
+            ),
+            IconButton(
+              key: const Key('fewerKeys'),
+              tooltip: 'Fewer, bigger keys',
+              icon: const Icon(Icons.zoom_in),
+              onPressed: _octaves == null || _octaves! <= 1 ? null : () => _zoom(-1),
+            ),
+            IconButton(
+              key: const Key('moreKeys'),
+              tooltip: 'More keys',
+              icon: const Icon(Icons.zoom_out),
+              onPressed: _octaves == null || _octaves! >= 7 ? null : () => _zoom(1),
+            ),
+            IconButton(
+              key: const Key('noteNames'),
+              tooltip: _allNames ? 'Name only the Cs' : 'Name every key',
+              isSelected: _allNames,
+              icon: const Icon(Icons.abc),
+              onPressed: () => setState(() => _allNames = !_allNames),
+            ),
+            const SizedBox(width: 8),
+          ],
         ],
       ),
       body: SafeArea(
         top: false,
         child: LayoutBuilder(
           builder: (context, box) {
+            if (guitar) {
+              _lastFret ??= box.maxWidth >= 700 ? 12 : 7;
+              if (_neck?.lastFret != _lastFret || _neck?.tuning != tuning) {
+                _neck = FretboardLayout(tuning: tuning, lastFret: _lastFret!);
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 2, child: _heldAndStatus(theme, system, status, pedal: false)),
+                  Expanded(
+                    flex: 3,
+                    child: FretboardView(
+                      key: const Key('freeplayNeck'),
+                      layout: _neck!,
+                      highlights: _highlights,
+                      letRing: true,
+                      onNote: (p, down) => _play(p, down, 90, midi: false),
+                    ),
+                  ),
+                ],
+              );
+            }
             // Keys about a phone's thumb wide at first; the zoom buttons change it after.
             _octaves ??= (box.maxWidth / 7 / 56).floor().clamp(2, 4);
             _low ??= _clampLow(60 - 12 * (_octaves! ~/ 2), _octaves!);
@@ -247,61 +350,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  flex: 2,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: ValueListenableBuilder(
-                                  valueListenable: _highlights,
-                                  builder: (context, h, _) {
-                                    final held = (h.pressed.toList()..sort()).map(
-                                      (p) => noteLabel(p, system, octave: true),
-                                    );
-                                    return Text(
-                                      held.isEmpty ? ' ' : held.join('  '),
-                                      key: const Key('heldNotes'),
-                                      style: theme.textTheme.displaySmall?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: FeedbackColours.pressed,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                status,
-                                style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        FilterChip(
-                          key: const Key('pedal'),
-                          avatar: const Icon(Icons.keyboard_double_arrow_down),
-                          label: const Text('Pedal'),
-                          tooltip: 'Hold notes like the sustain pedal',
-                          selected: _pedal,
-                          showCheckmark: false,
-                          onSelected: _sink == null ? null : _setPedal,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                Expanded(flex: 2, child: _heldAndStatus(theme, system, status, pedal: true)),
                 Expanded(
                   flex: 3,
                   child: KeyboardView(

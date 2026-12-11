@@ -163,6 +163,43 @@ class BeamLine {
   double y1;
 }
 
+/// The tab staff of an engraving, in staff spaces from the layout top.
+class TabEngraving {
+  TabEngraving({required this.top, required this.gap, required this.labels, required this.frets, required this.clefX})
+    : ticks = Float64List.fromList([for (final f in frets) f.tick.toDouble()]);
+
+  /// Top line.
+  final double top;
+
+  /// Between two lines; tab lines sit wider apart than staff lines.
+  final double gap;
+  final List<String> labels;
+
+  /// Centre of the clef column, where TAB is written.
+  final double clefX;
+
+  /// In tick order.
+  final List<PlacedFret> frets;
+  final Float64List ticks;
+
+  double get bottom => top + gap * (labels.length - 1);
+
+  double lineY(int stringNumber) => top + gap * (stringNumber - 1);
+
+  int firstAtOrAfter(double tick) {
+    var lo = 0, hi = ticks.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (ticks[mid] < tick) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo;
+  }
+}
+
 class Engraving {
   Engraving({
     required this.ticksPerQuarter,
@@ -181,6 +218,7 @@ class Engraving {
     required this.endTick,
     required this.endDx,
     this.breakpoints = const [],
+    this.tab,
   }) : maxEnd = _runningMax(items),
        maxDx = _maxDx(items);
 
@@ -210,6 +248,8 @@ class Engraving {
 
   /// Breakpoints of the layout's [TickMap], extra width in staff spaces.
   final List<(double, double)> breakpoints;
+
+  final TabEngraving? tab;
 
   /// Running maximum of [Item.t1], for finding the first visible item.
   final Float64List maxEnd;

@@ -3,6 +3,7 @@ import 'package:notation_render/notation_render.dart';
 import 'package:score_model/score_model.dart';
 
 import 'support/score_kit.dart';
+import 'support/tab_kit.dart';
 
 void main() {
   test('head centres sit at xOfTick with constant pixels per quarter', () {
@@ -190,5 +191,59 @@ void main() {
     expect(grace.tick, main.tick);
     expect(l.headX(grace), lessThan(l.headX(main)));
     expect(l.heads.where((h) => h.voice == 2).length, 2);
+  });
+
+  group('tab staff', () {
+    test('puts one fret number per note on its string, a tied note in parentheses', () {
+      final l = StaffLayout.compute(guitarScore(), part: 'P1', tab: guitarLabels);
+      final tab = l.engraving.tab!;
+      expect(tab.labels, guitarLabels.labels);
+      expect(
+        [for (final f in tab.frets) (f.tick, f.stringNumber, f.text)],
+        [
+          (0, 4, '2'),
+          (480, 4, '3'),
+          (960, 3, '0'),
+          (1440, 3, '2'),
+          (1920, 1, '0'),
+          (1920, 2, '1'),
+          (1920, 3, '0'),
+          (1920, 4, '2'),
+          (1920, 5, '3'),
+          (2880, 3, '0'),
+          (3360, 3, '2'),
+          (3840, 3, '(2)'),
+          (4800, 2, '0'),
+          (5280, 2, '1'),
+        ],
+      );
+      final chord = tab.frets.where((f) => f.tick == 1920).map((f) => f.dx).toSet();
+      expect(chord, hasLength(1), reason: 'a chord reads down one column');
+      for (final f in tab.frets) {
+        expect(l.engraving.heads[f.head].tick, f.tick);
+      }
+    });
+
+    test('sits below the staff and adds its height; without it nothing changes', () {
+      final plain = StaffLayout.compute(guitarScore(), part: 'P1');
+      final withTab = StaffLayout.compute(guitarScore(), part: 'P1', tab: guitarLabels);
+      expect(plain.engraving.tab, isNull);
+      final tab = withTab.engraving.tab!;
+      expect(tab.top, greaterThan(withTab.engraving.staffTops.last + 4));
+      expect(withTab.engraving.height, greaterThan(tab.bottom));
+      expect(withTab.engraving.height, greaterThan(plain.engraving.height));
+      expect(withTab.engraving.staffTops, plain.engraving.staffTops);
+      expect(withTab.heads.length, plain.heads.length);
+    });
+
+    test('notes with no string or fret leave the tab empty', () {
+      final s = kitScore([
+        const KitMeasure([
+          ['C4/4 D4/4 E4/2'],
+        ]),
+      ]);
+      final l = StaffLayout.compute(s, part: 'P1', tab: guitarLabels);
+      expect(l.engraving.tab!.frets, isEmpty);
+    });
   });
 }

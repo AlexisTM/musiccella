@@ -173,3 +173,53 @@ class TickMap {
     return span > 0 ? t0 + (x - _xs[lo]) * (t1 - t0) / span : t0;
   }
 }
+
+/// A tablature staff under the part's staves: one line per string, labels
+/// from string 1 (the highest-pitched) down, as tab draws them top to bottom.
+class TabStaff {
+  const TabStaff({required this.labels});
+
+  final List<String> labels;
+
+  int get strings => labels.length;
+
+  @override
+  bool operator ==(Object other) {
+    if (other is! TabStaff || other.labels.length != labels.length) return false;
+    for (var i = 0; i < labels.length; i++) {
+      if (other.labels[i] != labels[i]) return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode => Object.hashAll(labels);
+}
+
+/// One fret number on the tab staff, under its note head.
+class PlacedFret {
+  const PlacedFret({
+    required this.tick,
+    required this.dx,
+    required this.stringNumber,
+    required this.text,
+    required this.head,
+    required this.grace,
+  });
+
+  /// Performance tick of the chord.
+  final Tick tick;
+
+  /// Centre in staff spaces right of `xOfTick(tick)`, the same column as the head.
+  final double dx;
+
+  /// 1 is the top line.
+  final int stringNumber;
+
+  /// The fret, in parentheses for a tied continuation.
+  final String text;
+
+  /// Index into the engraving's heads, for colour.
+  final int head;
+  final bool grace;
+}

@@ -11,6 +11,7 @@ import '../data/db.dart';
 import '../data/library_repository.dart';
 import '../data/repositories.dart';
 import '../platform/device_info.dart';
+import 'guitar.dart';
 
 final deviceInfoProvider = Provider<DeviceInfo>((ref) => DeviceInfo.desktop);
 final databaseProvider = Provider<AppDatabase>((ref) => throw StateError('database not provided'));
@@ -25,7 +26,14 @@ final instrumentRepoProvider = Provider((ref) => InstrumentRepository(ref.watch(
 final latencyRepoProvider = Provider((ref) => LatencyRepository(ref.watch(databaseProvider)));
 final progressRepoProvider = Provider((ref) => ProgressRepository(ref.watch(databaseProvider)));
 
-final coursesProvider = FutureProvider<List<Course>>((ref) => CurriculumLoader().courses());
+/// Courses written for the chosen instrument; none until it has its own.
+final coursesProvider = FutureProvider<List<Course>>((ref) async {
+  final instrument = await ref.watch(instrumentIdProvider.future) ?? 'piano';
+  return [
+    for (final c in await CurriculumLoader().courses())
+      if (c.instruments.contains(instrument)) c,
+  ];
+});
 
 /// A course by id; the first listed course when [id] is null or unknown.
 final courseByIdProvider = FutureProvider.family<Course, String?>((ref, id) async {

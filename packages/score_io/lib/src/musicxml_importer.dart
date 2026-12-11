@@ -199,6 +199,9 @@ class _PartReader {
   /// Octave lines: staff, start, end (exclusive, null to the end), semitones.
   final _ottavas = <(int, (int, Frac), (int, Frac)?, int)>[];
 
+  /// Staves written as tablature.
+  final _tabStaves = <int>{};
+
   /// Measure-repeat length per staff index, null for every staff.
   final _measureRepeat = <int?, int>{};
   int? _repeatOn(int staff) => _measureRepeat[staff] ?? _measureRepeat[null];
@@ -236,6 +239,7 @@ class _PartReader {
         }
       }
     }
+    _foldTabStaves();
     if (!global) return;
     for (var i = 0; i < _bareCodas.length; i++) {
       final last = i == _bareCodas.length - 1;
@@ -565,12 +569,16 @@ class _PartReader {
     for (final n in note.kids('notations')) {
       if (n.kids('tied').any((t) => t.attr('type') == 'start')) tie = true;
     }
-    int? finger;
+    int? finger, string, fret;
     for (final n in note.kids('notations')) {
-      final f = n.child('technical')?.child('fingering');
+      final t = n.child('technical');
+      final f = t?.child('fingering');
       if (f != null) finger ??= parseIntLoose(RegExp(r'\d').firstMatch(f.innerText)?.group(0));
+      string ??= t?.intOf('string');
+      fret ??= t?.intOf('fret');
     }
-    return DraftHead(s, tieStart: tie, finger: finger)
+    final placed = string != null && fret != null && string >= 1 && string <= 12 && fret >= 0 && fret <= 36;
+    return DraftHead(s, tieStart: tie, finger: finger, stringNumber: placed ? string : null, fret: placed ? fret : null)
       ..soundingPitch = sounding
       ..silent = silent;
   }
@@ -690,8 +698,15 @@ class _PartReader {
         'F' => Clef(ClefSign.f, c.intOf('line') ?? 4, oct),
         'C' => Clef(ClefSign.c, c.intOf('line') ?? 3, oct),
         'PERCUSSION' => Clef(ClefSign.percussion, c.intOf('line') ?? 3),
+        // Tablature shows as the guitar's usual treble clef an octave down.
+        'TAB' => const Clef(ClefSign.g, 2, -1),
         _ => Clef(ClefSign.g, c.intOf('line') ?? 2, oct),
       };
+      if (sign == 'TAB') {
+        _tabStaves.add(n);
+      } else {
+        _tabStaves.remove(n);
+      }
       part.staff(n).clefs.add(DraftClef(mi, cursor, clef));
     }
     for (final sd in a.kids('staff-details')) {
@@ -703,6 +718,40 @@ class _PartReader {
     if (tr != null && !transposeSet) {
       part.transpose = (tr.intOf('chromatic') ?? 0) + 12 * (tr.intOf('octave-change') ?? 0);
       transposeSet = true;
+    }
+  }
+
+  /// A tab staff that repeats the notation staff's notes (Guitar Pro, linked MuseScore staves) would
+  /// double every note: its positions move onto the matching notes and the staff goes.
+  void _foldTabStaves() {
+    final tabs = _tabStaves.where((i) => i < part.staves.length).toList()..sort();
+    if (tabs.isEmpty || tabs.length == part.staves.length) return;
+    final heads = <(int, Frac, int), List<DraftHead>>{};
+    for (var si = 0; si < part.staves.length; si++) {
+      if (tabs.contains(si)) continue;
+      for (final e in part.staves[si].elements) {
+        if (e.grace) continue;
+        for (final h in e.heads) {
+          heads.putIfAbsent((e.measure, e.offset, h.spelling.pitch + h.shift), () => []).add(h);
+        }
+      }
+    }
+    for (final si in tabs) {
+      for (final e in part.staves[si].elements) {
+        if (e.grace) continue;
+        for (final h in e.heads) {
+          if (h.fret == null) continue;
+          final target = heads[(e.measure, e.offset, h.spelling.pitch + h.shift)]
+              ?.where((t) => t.fret == null)
+              .firstOrNull;
+          target
+            ?..stringNumber = h.stringNumber
+            ..fret = h.fret;
+        }
+      }
+    }
+    for (final si in tabs.reversed) {
+      part.staves.removeAt(si);
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:practice_engine/practice_engine.dart';
 
 import '../session/session_controller.dart';
+import '../state/guitar.dart';
 import '../state/providers.dart';
 import 'metronome_controls.dart';
 
@@ -91,6 +92,8 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
       Sounding.autoplay: 'Autoplay',
     };
     final lightsNeedOptIn = c.issues.any((i) => i.kind == IssueKind.blockUntilOptIn);
+    final guitar = c.profile.fretted;
+    final threeD = ref.watch(guitarProvider).value?.highway3d ?? true;
 
     return DraggableScrollableSheet(
       expand: false,
@@ -103,20 +106,39 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
             trailing: IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).pop()),
           ),
           header('Display'),
-          _switch('Staff', ConfigSwitch.staff, r.staff, (v) => _set(r.copyWith(staff: v))),
-          _switch('Falling notes', ConfigSwitch.fallingNotes, r.fallingNotes, (v) => _set(r.copyWith(fallingNotes: v))),
-          _switch('Keys', ConfigSwitch.visualizer, r.visualizer, (v) => _set(r.copyWith(visualizer: v))),
+          _switch(guitar ? 'Staff and tab' : 'Staff', ConfigSwitch.staff, r.staff, (v) => _set(r.copyWith(staff: v))),
+          _switch(
+            guitar ? 'Highway' : 'Falling notes',
+            ConfigSwitch.fallingNotes,
+            r.fallingNotes,
+            (v) => _set(r.copyWith(fallingNotes: v)),
+          ),
+          if (guitar)
+            SwitchListTile(
+              key: const Key('highway3d'),
+              title: const Text('3D'),
+              subtitle: const Text('The highway leans away like a neck seen from above'),
+              value: threeD,
+              onChanged: r.fallingNotes ? (v) => ref.read(guitarProvider.notifier).setHighway3d(v) : null,
+            ),
+          _switch(
+            guitar ? 'Neck' : 'Keys',
+            ConfigSwitch.visualizer,
+            r.visualizer,
+            (v) => _set(r.copyWith(visualizer: v)),
+          ),
           _choice('Highlight on screen', ConfigSwitch.highlightVirtual, r.highlightVirtual, const [
             (HighlightVirtual.off, 'Off'),
             (HighlightVirtual.expected, 'Next notes'),
             (HighlightVirtual.pressed, 'What I press'),
             (HighlightVirtual.both, 'Both'),
           ], (v) => _set(r.copyWith(highlightVirtual: v))),
-          _choice('Light keys on my piano', ConfigSwitch.highlightPhysical, r.highlightPhysical, const [
-            (HighlightPhysical.off, 'Off'),
-            (HighlightPhysical.expected, 'Next notes'),
-          ], (v) => _set(r.copyWith(highlightPhysical: v))),
-          if (lightsNeedOptIn || r.lightsAudibleOptIn)
+          if (!guitar)
+            _choice('Light keys on my piano', ConfigSwitch.highlightPhysical, r.highlightPhysical, const [
+              (HighlightPhysical.off, 'Off'),
+              (HighlightPhysical.expected, 'Next notes'),
+            ], (v) => _set(r.copyWith(highlightPhysical: v))),
+          if (!guitar && (lightsNeedOptIn || r.lightsAudibleOptIn))
             CheckboxListTile(
               title: const Text('Lights will be heard'),
               subtitle: const Text('On this piano lighting a key also plays it. Allow it anyway.'),
@@ -130,10 +152,15 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
           ], (v) => _set(r.copyWith(noteNames: v))),
           _switch('Finger numbers', ConfigSwitch.fingering, r.fingering, (v) => _set(r.copyWith(fingering: v))),
           header('Input'),
-          _switch('MIDI keyboard', ConfigSwitch.midiIn, r.midiIn, (v) => _set(r.copyWith(midiIn: v))),
+          _switch(
+            guitar ? 'MIDI instrument' : 'MIDI keyboard',
+            ConfigSwitch.midiIn,
+            r.midiIn,
+            (v) => _set(r.copyWith(midiIn: v)),
+          ),
           _switch('Microphone', ConfigSwitch.mic, r.mic, (v) => _set(r.copyWith(mic: v))),
-          _choice('On-screen keys', ConfigSwitch.touch, r.touch, const [
-            (TouchMode.auto, 'Auto: on without a piano'),
+          _choice(guitar ? 'On-screen neck' : 'On-screen keys', ConfigSwitch.touch, r.touch, [
+            (TouchMode.auto, guitar ? 'Auto: on without a guitar' : 'Auto: on without a piano'),
             (TouchMode.on, 'On'),
             (TouchMode.off, 'Off'),
           ], (v) => _set(r.copyWith(touch: v))),

@@ -26,4 +26,4 @@ export 'src/sound_source.dart'
         SoundSourceImporter,
         SoundSourceKind,
         UnknownSoundFormatException;
-export 'src/synth.dart' show NativeSynth, SoundFontLoadException, SoundFontPreset, Synth;
+export 'src/synth.dart' show NativeSynth, SoundFontLoadException, SoundFontPreset, Synth, SynthVoice;

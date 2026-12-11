@@ -279,4 +279,21 @@ void main() {
     final s = MusicXmlImporter().read(Uint8List.fromList(utf8.encode(xml)));
     expect(s.tempoMap.changes.map((c) => c.bpm.round()), [198]);
   });
+
+  test('tablature positions are read and a TAB staff repeating the notes does not double them', () {
+    String tech(int string, int fret) =>
+        '<notations><technical><string>$string</string><fret>$fret</fret></technical></notations>';
+    final s = mx(
+      '<measure number="1">${attrs(1, extra: '<staves>2</staves><clef number="1"><sign>G</sign><line>2</line>'
+          '<clef-octave-change>-1</clef-octave-change></clef><clef number="2"><sign>TAB</sign><line>5</line></clef>'
+          '<staff-details number="2"><staff-lines>6</staff-lines></staff-details>')}'
+      '${note('E', 4, 2, 'half')}${note('A', 3, 2, 'half', extra: tech(3, 2))}'
+      '<backup><duration>4</duration></backup>'
+      '${note('E', 4, 2, 'half', staff: 2, extra: tech(2, 5))}${note('A', 3, 2, 'half', staff: 2, extra: tech(3, 2))}'
+      '</measure>',
+    );
+    final part = s.parts.single;
+    expect(part.staves, hasLength(1), reason: 'the TAB staff folds into the notation staff');
+    expect([for (final n in part.notes) (n.pitch, n.stringNumber, n.fret)], [(64, 2, 5), (57, 3, 2)]);
+  });
 }

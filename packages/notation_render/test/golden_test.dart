@@ -7,6 +7,7 @@ import 'package:notation_render/notation_render.dart';
 import 'package:score_model/score_model.dart';
 
 import 'support/score_kit.dart';
+import 'support/tab_kit.dart';
 
 Future<void> _golden(
   WidgetTester tester,
@@ -243,6 +244,20 @@ void main() {
           if (n.staff == 1) n.id,
       },
       roleColour: (r) => r == 'rh' ? const Color(0xFF7FB2FF) : const Color(0xFFFFB86B),
+    );
+  });
+
+  testWidgets('guitar part with tab', (tester) async {
+    final s = guitarScore();
+    final l = StaffLayout.compute(s, part: 'P1', tab: guitarLabels);
+    final chordNote = s.part('P1').notes.firstWhere((n) => n.pitch == 60);
+    await _golden(
+      tester,
+      'guitar_tab',
+      l,
+      0,
+      playheadFraction: 0.12,
+      noteColours: {chordNote.id: const Color(0xFF2BAE66)},
     );
   });
 }

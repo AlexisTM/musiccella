@@ -297,6 +297,7 @@ class StaffPainter extends CustomPainter {
     final endX = originX + map.tickToX(e.endTick) + e.endDx * sp;
 
     _staffLines(canvas, 0, endX.clamp(0.0, size.width));
+    _tabLines(canvas, 0, endX.clamp(0.0, size.width));
 
     if (map.pixelsPerTick > 0) {
       final margin = (e.maxDx + 2) * sp;
@@ -311,6 +312,7 @@ class StaffPainter extends CustomPainter {
     }
 
     if (map.pixelsPerTick > 0 && e.lyrics.isNotEmpty) _lyrics(canvas, size, originX, map, sp);
+    if (map.pixelsPerTick > 0 && e.tab != null) _frets(canvas, size, originX, map, sp);
 
     final headerIndex = layout.headerIndexAt(position.value);
     final hw = e.headers[headerIndex].width * sp;
@@ -321,9 +323,11 @@ class StaffPainter extends CustomPainter {
     canvas.drawRect(Rect.fromLTWH(hw, -top, sp * 1.5, size.height), _fill);
     _fill.shader = null;
     _staffLines(canvas, 0, hw);
+    _tabLines(canvas, 0, hw);
     for (final it in e.headerItems[headerIndex]) {
       _item(canvas, it, 0, null, sp);
     }
+    if (e.tab != null) _tabClef(canvas, e.tab!, sp);
 
     _stroke
       ..color = palette.playhead
@@ -370,6 +374,66 @@ class StaffPainter extends CustomPainter {
           ..strokeWidth = (sp * 0.12).clamp(1.0, 2.0);
         canvas.drawLine(Offset(right + 2, y), Offset(nextLeft - fontSize * 0.4, y), _stroke);
       }
+    }
+  }
+
+  void _tabLines(Canvas canvas, double x0, double x1) {
+    final tab = layout.engraving.tab;
+    if (tab == null || x1 <= x0) return;
+    final sp = layout.staffSpace;
+    _stroke
+      ..color = palette.lines
+      ..strokeWidth = Smufl.staffLineThickness * sp;
+    for (var s = 1; s <= tab.labels.length; s++) {
+      final y = tab.lineY(s) * sp;
+      canvas.drawLine(Offset(x0, y), Offset(x1, y), _stroke);
+    }
+  }
+
+  double _fretSize(double sp) => (sp * 1.3).clamp(9.0, 28.0);
+
+  /// A tall TAB in the clef column, the open-string letters just after it.
+  void _tabClef(Canvas canvas, TabEngraving tab, double sp) {
+    final span = tab.bottom - tab.top;
+    final letterSize = (span / 3 * 0.92 * sp).clamp(7.0, 40.0);
+    final cx = tab.clefX * sp;
+    for (var i = 0; i < 3; i++) {
+      final p = _Words.of('TAB'[i], letterSize, palette.ink, bold: true, font: palette.font);
+      final cy = (tab.top + span * (i + 0.5) / 3) * sp;
+      canvas.drawParagraph(p, Offset(cx - p.maxIntrinsicWidth / 2, cy - p.height / 2));
+    }
+    final labelSize = (_fretSize(sp) * 0.85).clamp(8.0, 22.0);
+    final lx = cx + 1.7 * sp;
+    for (var s = 1; s <= tab.labels.length; s++) {
+      final p = _Words.of(tab.labels[s - 1], labelSize, palette.faint, bold: false, font: palette.font);
+      final cy = tab.lineY(s) * sp;
+      final w = p.maxIntrinsicWidth;
+      _fill.color = palette.background;
+      canvas.drawRect(Rect.fromCenter(center: Offset(lx, cy), width: w + sp * 0.3, height: labelSize * 0.95), _fill);
+      canvas.drawParagraph(p, Offset(lx - w / 2, cy - p.height / 2));
+    }
+  }
+
+  /// Fret numbers on their string lines, each knocking the line out behind it.
+  void _frets(Canvas canvas, Size size, double originX, TickMap map, double sp) {
+    final tab = layout.engraving.tab!;
+    final margin = 4 * sp;
+    final tLo = map.xToTick(-originX - margin);
+    final tHi = map.xToTick(size.width - originX + margin);
+    final full = _fretSize(sp);
+    for (var i = tab.firstAtOrAfter(tLo); i < tab.frets.length; i++) {
+      final f = tab.frets[i];
+      if (f.tick > tHi) break;
+      final colour = _headColour(f.head);
+      if (colour == null) continue;
+      final fontSize = f.grace ? full * 0.72 : full;
+      final p = _Words.of(f.text, fontSize, colour, bold: true, font: palette.font);
+      final cx = originX + map.tickToX(f.tick) + f.dx * sp;
+      final cy = tab.lineY(f.stringNumber) * sp;
+      final w = p.maxIntrinsicWidth;
+      _fill.color = palette.background;
+      canvas.drawRect(Rect.fromCenter(center: Offset(cx, cy), width: w + sp * 0.3, height: fontSize * 0.95), _fill);
+      canvas.drawParagraph(p, Offset(cx - w / 2, cy - p.height / 2));
     }
   }
 

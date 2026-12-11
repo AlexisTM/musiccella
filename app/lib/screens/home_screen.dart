@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../curriculum/progress.dart';
+import '../state/guitar.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import 'about_screen.dart';
@@ -75,6 +76,7 @@ class HomeScreen extends ConsumerWidget {
     final courses = ref.watch(coursesProvider);
     final lesson = ref.watch(homeLessonProvider).value;
     ref.watch(audioWarmupProvider);
+    final instrument = ref.watch(instrumentIdProvider).value ?? 'piano';
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => w));
 
     return Scaffold(
@@ -83,28 +85,36 @@ class HomeScreen extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text('Could not load the course: $e')),
           data: (courses) {
+            // Courses, the workout and progress all build on lessons, so an instrument without courses has none.
+            final learning = courses.isNotEmpty;
             final tiles = [
+              if (learning)
+                _Tile(
+                  icon: Icons.map_outlined,
+                  accent: _Brand.blue,
+                  title: 'Courses',
+                  subtitle: '${courses.length} courses',
+                  onTap: () => push(const CoursesScreen()),
+                ),
               _Tile(
-                icon: Icons.map_outlined,
-                accent: _Brand.blue,
-                title: 'Courses',
-                subtitle: '${courses.length} courses',
-                onTap: () => push(const CoursesScreen()),
-              ),
-              _Tile(
-                icon: Icons.piano,
+                icon: instrument == 'piano' ? Icons.piano : Icons.music_note,
                 accent: _Brand.orange,
                 title: 'Free play',
-                subtitle: 'Just the keys and the sound',
+                subtitle: switch (instrument) {
+                  'guitar' => 'Just the strings and the sound',
+                  'recorder' => 'Play and hear each note',
+                  _ => 'Just the keys and the sound',
+                },
                 onTap: () => push(const FreeplayScreen()),
               ),
-              _Tile(
-                icon: Icons.bolt,
-                accent: const Color(0xFFE0B020),
-                title: '5 minute workout',
-                subtitle: 'Weak spots, then a song',
-                onTap: () => push(const WorkoutScreen()),
-              ),
+              if (learning)
+                _Tile(
+                  icon: Icons.bolt,
+                  accent: const Color(0xFFE0B020),
+                  title: '5 minute workout',
+                  subtitle: 'Weak spots, then a song',
+                  onTap: () => push(const WorkoutScreen()),
+                ),
               _Tile(
                 icon: Icons.library_music_outlined,
                 accent: const Color(0xFF1FA39A),
@@ -112,13 +122,14 @@ class HomeScreen extends ConsumerWidget {
                 subtitle: 'Pieces and imports',
                 onTap: () => push(const LibraryScreen()),
               ),
-              _Tile(
-                icon: Icons.insights,
-                accent: const Color(0xFF2BAE66),
-                title: 'Progress',
-                subtitle: 'Stars and skills',
-                onTap: () => push(const ProgressScreen()),
-              ),
+              if (learning)
+                _Tile(
+                  icon: Icons.insights,
+                  accent: const Color(0xFF2BAE66),
+                  title: 'Progress',
+                  subtitle: 'Stars and skills',
+                  onTap: () => push(const ProgressScreen()),
+                ),
               _Tile(
                 icon: Icons.tune,
                 accent: const Color(0xFF7C5CFF),
@@ -129,8 +140,16 @@ class HomeScreen extends ConsumerWidget {
             ];
             final hero = _Hero(
               lesson: lesson,
+              instrument: instrument,
+              learning: learning,
               // Never disabled: a disabled InkWell drops its autofocus for good.
-              onTap: () => push(lesson == null ? const CoursesScreen() : LessonScreen(lessonId: lesson.id)),
+              onTap: () => push(
+                !learning
+                    ? const LibraryScreen()
+                    : lesson == null
+                    ? const CoursesScreen()
+                    : LessonScreen(lessonId: lesson.id),
+              ),
             );
             return Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -208,9 +227,13 @@ class _Header extends StatelessWidget {
 }
 
 class _Hero extends StatefulWidget {
-  const _Hero({required this.lesson, required this.onTap});
+  const _Hero({required this.lesson, required this.onTap, this.instrument = 'piano', this.learning = true});
   final HomeLesson? lesson;
   final VoidCallback onTap;
+  final String instrument;
+
+  /// False when the instrument has no courses: the hero then opens the library.
+  final bool learning;
 
   @override
   State<_Hero> createState() => _HeroState();
@@ -241,7 +264,8 @@ class _HeroState extends State<_Hero> {
     final ring = _focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
     final theme = Theme.of(context);
     final l = lesson;
-    final started = l?.started ?? false;
+    final started = widget.learning && (l?.started ?? false);
+    final guitar = widget.instrument == 'guitar';
     const on = Colors.white;
     return Card(
       elevation: 0,
@@ -276,7 +300,7 @@ class _HeroState extends State<_Hero> {
                     right: 0,
                     bottom: 0,
                     height: keysHeight,
-                    child: const CustomPaint(painter: _KeysPainter()),
+                    child: CustomPaint(painter: guitar ? const _StringsPainter() : const _KeysPainter()),
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(24, 24, 24, keysHeight + 16),
@@ -285,7 +309,11 @@ class _HeroState extends State<_Hero> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            started ? 'Up next in ${l?.course ?? ''}'.toUpperCase() : 'WELCOME',
+                            started
+                                ? 'Up next in ${l?.course ?? ''}'.toUpperCase()
+                                : widget.learning
+                                ? 'WELCOME'
+                                : 'SONGS',
                             style: theme.textTheme.labelLarge?.copyWith(
                               color: on.withValues(alpha: 0.8),
                               letterSpacing: 1.2,
@@ -293,7 +321,11 @@ class _HeroState extends State<_Hero> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            started ? (l?.title ?? '') : 'Learn the piano, one small step at a time',
+                            started
+                                ? (l?.title ?? '')
+                                : widget.learning
+                                ? 'Learn the ${widget.instrument}, one small step at a time'
+                                : 'Pick a song and play it on the neck, with the highway and tab',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: on,
                               fontWeight: FontWeight.w700,
@@ -336,7 +368,11 @@ class _HeroState extends State<_Hero> {
                                   const SizedBox(width: 8),
                                   Flexible(
                                     child: Text(
-                                      started ? 'Continue' : 'Start learning',
+                                      started
+                                          ? 'Continue'
+                                          : widget.learning
+                                          ? 'Start learning'
+                                          : 'Open the library',
                                       style: theme.textTheme.labelLarge?.copyWith(
                                         color: on,
                                         fontWeight: FontWeight.w700,
@@ -359,6 +395,42 @@ class _HeroState extends State<_Hero> {
       ),
     );
   }
+}
+
+/// Six strings across the bottom of the hero over a few frets, a chord shape lit in the logo's orange.
+class _StringsPainter extends CustomPainter {
+  const _StringsPainter();
+
+  // C major, string 1 first: fret per string, null for a muted string.
+  static const _shape = [0, 1, 0, 2, 3, null];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const frets = 5;
+    final fw = size.width / frets;
+    final gap = size.height / 7;
+    final wood = Paint()..color = Colors.white.withValues(alpha: 0.10);
+    canvas.drawRect(Offset.zero & size, wood);
+    final wire = Paint()
+      ..color = Colors.white.withValues(alpha: 0.35)
+      ..strokeWidth = 2;
+    for (var f = 1; f < frets; f++) {
+      canvas.drawLine(Offset(f * fw, 0), Offset(f * fw, size.height), wire);
+    }
+    for (var s = 0; s < 6; s++) {
+      final y = gap * (s + 1);
+      final string = Paint()
+        ..color = Colors.white.withValues(alpha: 0.55)
+        ..strokeWidth = 1 + s * 0.45;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), string);
+      final fret = _shape[s];
+      if (fret == null || fret == 0) continue;
+      canvas.drawCircle(Offset((fret - 0.5) * fw, y), gap * 0.42, Paint()..color = _Brand.orange);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StringsPainter old) => false;
 }
 
 /// Two octaves of soft keys along the bottom of the hero, a chord lit in the logo's orange.

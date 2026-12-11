@@ -1,13 +1,16 @@
 import 'dart:async';
 import 'dart:isolate';
 import 'dart:typed_data';
+import 'dart:math' as math;
 
 import 'package:audio_io/audio_io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:instrument_kit/instrument_kit.dart' show GuitarTuning;
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart' show PitchRange;
 
+import '../state/guitar.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
@@ -177,7 +180,11 @@ class TunerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final transposition = ref.watch(activeInstrumentProvider).value?.transposition ?? 0;
+    final profile = ref.watch(activeInstrumentProvider).value;
+    final transposition = profile?.transposition ?? 0;
+    final strings = profile?.fretted ?? false
+        ? (ref.watch(guitarProvider).value?.tuning ?? GuitarTuning.standard)
+        : null;
     final tuning = ref.watch(instrumentTuningProvider).value;
     final stiff = tuning?.profile.stiffStrings ?? false;
     return Scaffold(
@@ -214,6 +221,7 @@ class TunerScreen extends ConsumerWidget {
                 data: (r) => _Readout(
                   reading: r,
                   transposition: transposition,
+                  strings: strings,
                   learned: stiff ? tuning!.notesLearned : null,
                   instrument: tuning?.profile.name.toLowerCase() ?? '',
                   system: ref.watchNoteSystem(),
@@ -236,6 +244,7 @@ class _Readout extends StatelessWidget {
   const _Readout({
     required this.reading,
     required this.transposition,
+    this.strings,
     this.learned,
     this.instrument = '',
     this.system = NoteNames.letters,
@@ -243,6 +252,9 @@ class _Readout extends StatelessWidget {
   final TunerReading? reading;
   final NoteNames system;
   final int transposition;
+
+  /// A fretted instrument's tuning: the reading aims at the nearest open string.
+  final GuitarTuning? strings;
 
   /// Notes learned on an instrument whose targets stretch; null otherwise.
   final int? learned;
@@ -253,8 +265,12 @@ class _Readout extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final r = reading;
-    final inTune = r != null && isInTune(r.cents);
-    final written = r == null ? null : r.pitch - transposition;
+    final target = r == null ? null : nearestString(strings, r.hz);
+    final cents = target?.cents ?? r?.cents ?? 0;
+    final inTune = r != null && isInTune(cents);
+    final written = r == null
+        ? null
+        : (target == null ? r.pitch : strings!.openPitch(target.stringNumber)) - transposition;
     final noteColour = r == null ? scheme.outline : (inTune ? FeedbackColours.good : scheme.onSurface);
     final big = theme.textTheme.displayLarge!;
     final String status;
@@ -264,7 +280,7 @@ class _Readout extends StatelessWidget {
     } else if (inTune) {
       status = 'In tune';
     } else {
-      final c = r.cents.round();
+      final c = cents.round();
       status = c > 0 ? 'Too high, tune down' : 'Too low, tune up';
       detail = '${c > 0 ? '+' : ''}$c cents';
     }
@@ -307,7 +323,7 @@ class _Readout extends StatelessWidget {
             Text(
               status,
               style: theme.textTheme.headlineSmall?.copyWith(
-                color: r == null ? scheme.onSurfaceVariant : tuneColour(r.cents),
+                color: r == null ? scheme.onSurfaceVariant : tuneColour(cents.clamp(-50, 50)),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -317,9 +333,13 @@ class _Readout extends StatelessWidget {
               flex: 3,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720, maxHeight: 140),
-                child: TunerMeter(cents: r?.cents),
+                child: TunerMeter(cents: r == null ? null : cents.clamp(-50, 50).toDouble()),
               ),
             ),
+            if (strings != null) ...[
+              const SizedBox(height: 12),
+              _StringRow(tuning: strings!, current: target?.stringNumber, inTune: inTune),
+            ],
             const SizedBox(height: 8),
             Text(
               [
@@ -332,6 +352,68 @@ class _Readout extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The open string nearest to [hz] within a tritone, and how far off it is.
+({int stringNumber, double cents})? nearestString(GuitarTuning? tuning, double hz) {
+  if (tuning == null || hz <= 0) return null;
+  ({int stringNumber, double cents})? best;
+  for (var s = 1; s <= tuning.strings; s++) {
+    final target = 440 * math.pow(2, (tuning.openPitch(s) - 69) / 12);
+    final c = 1200 * math.log(hz / target) / math.ln2;
+    if (c.abs() <= 600 && (best == null || c.abs() < best.cents.abs())) best = (stringNumber: s, cents: c);
+  }
+  return best;
+}
+
+class _StringRow extends StatelessWidget {
+  const _StringRow({required this.tuning, required this.current, required this.inTune});
+  final GuitarTuning tuning;
+  final int? current;
+  final bool inTune;
+
+  static const _colours = [
+    Color(0xFFE5484D),
+    Color(0xFFF0B429),
+    Color(0xFF3D7DF5),
+    Color(0xFFF08A24),
+    Color(0xFF2BAE66),
+    Color(0xFF1FA39A),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: [
+        for (var s = tuning.strings; s >= 1; s--)
+          AnimatedContainer(
+            key: ValueKey('string-$s'),
+            duration: const Duration(milliseconds: 150),
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: s == current
+                  ? (inTune ? FeedbackColours.good : _colours[(s - 1) % _colours.length])
+                  : scheme.surfaceContainerHighest,
+            ),
+            child: Text(
+              tuning.label(s),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: s == current ? Colors.white : scheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

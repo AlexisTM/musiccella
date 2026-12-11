@@ -37,7 +37,7 @@ int? dynamicLevel(String text) => _levels[text.trim().toLowerCase()];
 /// How a head sounds when that is not its written pitch plus the part
 /// transposition.
 class HeadSound {
-  const HeadSound({this.shift = 0, this.pitch, this.silent = false});
+  const HeadSound({this.shift = 0, this.pitch, this.silent = false, this.stringNumber, this.fret});
 
   /// Semitones added to the written pitch (ottava lines).
   final int shift;
@@ -47,6 +47,10 @@ class HeadSound {
 
   /// Written but never played.
   final bool silent;
+
+  /// Fretted position from tablature.
+  final int? stringNumber;
+  final int? fret;
 }
 
 class _Raw {
@@ -394,6 +398,8 @@ class PerformanceDeriver {
             ornament: e.ornament,
             staff: e.staff,
             voice: e.voice,
+            stringNumber: e.head == null ? null : sound[e.head]?.stringNumber,
+            fret: e.head == null ? null : sound[e.head]?.fret,
           ),
       ];
       parts.add(part.copyWith(notes: notes, controls: controls));

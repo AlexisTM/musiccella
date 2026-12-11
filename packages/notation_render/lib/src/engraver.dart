@@ -311,7 +311,7 @@ class _HeaderDraft {
 /// Turns one part of a [Score] into positioned items along the unrolled
 /// performance timeline.
 class Engraver {
-  Engraver(this.score, PartId partId, this.noteNames, this.fingering)
+  Engraver(this.score, PartId partId, this.noteNames, this.fingering, [this.tab])
     : part = score.part(partId),
       tpq = score.ticksPerQuarter;
 
@@ -319,6 +319,10 @@ class Engraver {
   final Part part;
   final NoteNames noteNames;
   final bool fingering;
+  final TabStaff? tab;
+
+  /// Space between tab lines, wider than staff lines so numbers fit.
+  static const tabGap = 1.5;
   final int tpq;
 
   int get _staves => part.staves.length;
@@ -1530,6 +1534,8 @@ class Engraver {
       }
       height = tops.last + 4 + (_maxY.last - 3.5).clamp(3.0, 12.0);
     }
+    final tabTop = tab != null && tab!.strings > 0 && _staves > 0 ? tops.last + math.max(_maxY.last, 4.0) + 2.5 : null;
+    if (tabTop != null) height = tabTop + tabGap * (tab!.strings - 1) + 2.5;
     for (final it in _items) {
       if (it.staff >= 0) {
         it.y0 += tops[it.staff];
@@ -1560,6 +1566,7 @@ class Engraver {
         _items.add(Item.line(-1, endTick, thinDx, yTop, endTick, thinDx, yBottom, Smufl.thinBarlineThickness));
         _items.add(Item.line(-1, endTick, thickDx, yTop, endTick, thickDx, yBottom, thick));
       }
+      if (tabTop != null) _tabBarlines(tabTop, endTick, unrolled.isNotEmpty);
     }
 
     final headers = <HeaderState>[];
@@ -1629,7 +1636,72 @@ class Engraver {
       endTick: endTick,
       endDx: -0.5,
       breakpoints: _breakpoints(),
+      tab: tabTop == null
+          ? null
+          : TabEngraving(top: tabTop, gap: tabGap, labels: tab!.labels, frets: _frets(), clefX: _clefCentre(tops)),
     );
+  }
+
+  /// Same column as the clefs in [_header].
+  double _clefCentre(List<double> tops) {
+    var x = 0.6;
+    if (_staves >= 2) {
+      final scale = (tops.last + 4 - tops.first) / Smufl.brace.top;
+      x = 0.3 + Smufl.brace.width * scale + 0.25 + 0.6;
+    }
+    return x + clefGlyph(Clef.treble).width / 2;
+  }
+
+  void _tabBarlines(double top, Tick endTick, bool closing) {
+    final bottom = top + tabGap * (tab!.strings - 1);
+    for (final (t, dx) in _barlines) {
+      _items.add(Item.line(-1, t, dx, top, t, dx, bottom, Smufl.thinBarlineThickness));
+    }
+    if (!closing) return;
+    const thick = Smufl.thickBarlineThickness;
+    const thickDx = -0.5 - thick / 2;
+    const thinDx = thickDx - thick / 2 - Smufl.thinThickBarlineSeparation - Smufl.thinBarlineThickness / 2;
+    _items.add(Item.line(-1, endTick, thinDx, top, endTick, thinDx, bottom, Smufl.thinBarlineThickness));
+    _items.add(Item.line(-1, endTick, thickDx, top, endTick, thickDx, bottom, thick));
+  }
+
+  /// Fret numbers under their heads. Every chord shares one column, the one most of
+  /// its heads use, so a head pushed aside by a second does not drag its number along.
+  List<PlacedFret> _frets() {
+    final strings = tab!.strings;
+    final byId = {for (final n in part.notes) n.id: n};
+    final columns = <Tick, Map<int, int>>{};
+    for (final h in _heads) {
+      final key = (h.dx * 100).round();
+      final c = columns.putIfAbsent(h.tick, () => {});
+      c[key] = (c[key] ?? 0) + 1;
+    }
+    final dxAt = <Tick, double>{
+      for (final MapEntry(key: t, value: c) in columns.entries)
+        t: c.entries.reduce((a, b) => b.value > a.value || (b.value == a.value && b.key < a.key) ? b : a).key / 100,
+    };
+    final seen = <(Tick, int, bool)>{};
+    final out = <PlacedFret>[];
+    for (var hi = 0; hi < _heads.length; hi++) {
+      final h = _heads[hi];
+      final ev = h.event == null ? null : byId[h.event];
+      final s = ev?.stringNumber, f = ev?.fret;
+      if (s == null || f == null || s < 1 || s > strings || f < 0) continue;
+      if (!seen.add((h.tick, s, h.grace))) continue;
+      final tied = h.head.tiedBackward;
+      out.add(
+        PlacedFret(
+          tick: h.tick,
+          dx: h.grace ? h.dx : dxAt[h.tick]!,
+          stringNumber: s,
+          text: tied ? '($f)' : '$f',
+          head: hi,
+          grace: h.grace,
+        ),
+      );
+    }
+    out.sort((a, b) => a.tick != b.tick ? a.tick.compareTo(b.tick) : a.stringNumber.compareTo(b.stringNumber));
+    return out;
   }
 
   (List<Item>, double) _header(_HeaderDraft d, List<double> tops) {

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:audio_io/audio_io.dart' show MicStream;
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,7 @@ import '../curriculum/course.dart';
 import '../data/library_repository.dart';
 import '../data/repositories.dart';
 import '../platform/device_info.dart';
+import '../state/guitar.dart';
 import '../state/metronome.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
@@ -60,6 +62,20 @@ class PreparedPiece {
 
   /// Tempo the piece is meant to be played at: 100%, or a lesson step's own.
   final double targetTempo;
+
+  PreparedPiece withScore(Score s) => PreparedPiece(
+    score: s,
+    partId: partId,
+    roles: roles,
+    defaultPlayed: defaultPlayed,
+    defaultAccompanied: defaultAccompanied,
+    mode: mode,
+    step: step,
+    requested: requested,
+    skills: skills,
+    tempoScale: tempoScale,
+    targetTempo: targetTempo,
+  );
 }
 
 class SessionController extends ChangeNotifier {
@@ -122,6 +138,7 @@ class SessionController extends ChangeNotifier {
     try {
       profile = await _ref.read(activeInstrumentProvider.future);
       piece = await _prepare();
+      if (profile.fretted) piece = piece.withScore(await _onTheNeck(piece.score, piece.partId));
       mode = requestedMode = piece.mode;
       played = {...piece.defaultPlayed};
       tempoScale = piece.tempoScale;
@@ -132,6 +149,27 @@ class SessionController extends ChangeNotifier {
     }
     if (_disposed) return;
     notifyListeners();
+  }
+
+  /// Places the played part on the neck. Accompaniment merged into it keeps its notes, so it never takes a string
+  /// from what the player plays.
+  Future<Score> _onTheNeck(Score score, PartId playId) async {
+    final tuning = (await _ref.read(guitarProvider.future)).tuning;
+    final part = score.part(playId);
+    final own = [
+      for (final n in part.notes)
+        if (n.role != accompanimentRole) n,
+    ];
+    final backing = [
+      for (final n in part.notes)
+        if (n.role == accompanimentRole) n,
+    ];
+    final alone = score.copyWith(parts: [part.copyWith(notes: own)]);
+    final arranger = GuitarArranger(tuning: tuning);
+    // Long pieces take a noticeable moment to place, so they leave the UI isolate.
+    final placed = own.length > 1500 ? await Isolate.run(() => arranger.arrange(alone)) : arranger.arrange(alone);
+    final notes = [...placed.parts.single.notes, ...backing]..sort((a, b) => a.start.compareTo(b.start));
+    return score.mapParts((p) => p.id == playId ? p.copyWith(notes: notes) : p);
   }
 
   Future<PreparedPiece> _prepare() async {
@@ -653,7 +691,9 @@ class SessionController extends ChangeNotifier {
 
   Future<void> restart() async {
     earPhase = 1;
-    if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) requestedMode = Mode.listen;
+    if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) {
+      requestedMode = Mode.listen;
+    }
     if (await build()) start();
   }
 

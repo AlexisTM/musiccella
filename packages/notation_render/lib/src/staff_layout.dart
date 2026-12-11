@@ -20,8 +20,9 @@ class StaffLayout {
     NoteNames noteNames = NoteNames.off,
     bool fingering = false,
     double staffSpace = defaultStaffSpace,
+    TabStaff? tab,
   }) {
-    final e = Engraver(score, part, noteNames, fingering).build();
+    final e = Engraver(score, part, noteNames, fingering, tab).build();
     return StaffLayout._(e, pixelsPerQuarter ?? e.spacesPerQuarter * staffSpace, staffSpace);
   }
 

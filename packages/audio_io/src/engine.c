@@ -2,6 +2,7 @@
 #include "ma_config.h"
 #include "miniaudio.h"
 #include "platform.h"
+#include "pluck.h"
 #include "tsf.h"
 
 #include <math.h>
@@ -97,6 +98,8 @@ struct ai_engine {
   _Atomic uint32_t reverb_bits;
   _Atomic uint32_t click_bits;
   ai_reverb* reverb;
+  ai_pluck* pluck;
+  _Atomic int voice;
 
   int64_t frame;
 
@@ -327,6 +330,7 @@ static void synth_render(ai_engine* e, float* out, uint32_t n) {
   } else {
     memset(out, 0, sizeof(float) * 2 * n);
   }
+  ai_pluck_render(e->pluck, out, n);
   float wet = u2f(atomic_load_explicit(&e->reverb_bits, memory_order_relaxed));
   if (wet > 0 && e->reverb != NULL) reverb_process(e->reverb, out, n, wet);
   mix_clicks(e, out, n);
@@ -340,6 +344,7 @@ static void apply_presets(ai_engine* e) {
 
 static void all_off_now(ai_engine* e) {
   e->heap_n = 0;
+  ai_pluck_all_off(e->pluck);
   if (e->font == NULL) return;
   for (int ch = 0; ch < AI_CHANNELS; ch++) {
     tsf_channel_set_sustain(e->font, ch, 0);
@@ -349,15 +354,24 @@ static void all_off_now(ai_engine* e) {
 
 static void apply_event(ai_engine* e, const ai_event* ev) {
   int ch = ev->channel & (AI_CHANNELS - 1);
+  int plucked = e->pluck != NULL && ch != 9 && atomic_load_explicit(&e->voice, memory_order_relaxed) == AI_VOICE_GUITAR;
   switch (ev->type) {
     case AI_EV_NOTE_ON:
-      if (e->font) tsf_channel_note_on(e->font, ch, ev->a & 127, (float)(ev->b & 127) / 127.0f);
+      if (plucked) {
+        ai_pluck_note_on(e->pluck, ch, ev->a & 127, ev->b & 127);
+      } else if (e->font) {
+        tsf_channel_note_on(e->font, ch, ev->a & 127, (float)(ev->b & 127) / 127.0f);
+      }
       break;
     case AI_EV_NOTE_OFF:
+      // Both engines hear note-offs, so a voice change never strands a note.
       if (e->font) tsf_channel_note_off(e->font, ch, ev->a & 127);
+      ai_pluck_note_off(e->pluck, ch, ev->a & 127);
       break;
     case AI_EV_CC:
       if (e->font) tsf_channel_midi_control(e->font, ch, ev->a & 127, ev->b & 127);
+      if ((ev->a & 127) == 64) ai_pluck_sustain(e->pluck, ch, (ev->b & 127) >= 64);
+      if ((ev->a & 127) == 120 || (ev->a & 127) == 123) ai_pluck_channel_off(e->pluck, ch);
       break;
     case AI_EV_CLICK:
       start_click(e, ev->a);
@@ -751,6 +765,7 @@ AI_API ai_engine* ai_engine_create(int32_t sample_rate, int32_t period_frames, i
   e->cap_ring = (float*)calloc(AI_CAPTURE_CAP, sizeof(float));
   e->reverb = (ai_reverb*)calloc(1, sizeof(ai_reverb));
   if (e->reverb) reverb_init(e->reverb, e->sample_rate);
+  e->pluck = ai_pluck_create(e->sample_rate);
   e->loop_len = e->sample_rate;
   e->loop_line = (float*)calloc((size_t)e->loop_len, sizeof(float));
   if (e->cap_ring == NULL || e->loop_line == NULL) {
@@ -853,6 +868,7 @@ AI_API void ai_engine_destroy(ai_engine* e) {
   free(e->cap_ring);
   free(e->loop_line);
   free(e->reverb);
+  ai_pluck_destroy(e->pluck);
   free(e);
 }
 
@@ -951,6 +967,10 @@ AI_API void ai_engine_set_gain(ai_engine* e, float gain) {
 
 AI_API void ai_engine_set_reverb(ai_engine* e, float wet) {
   if (e) atomic_store_explicit(&e->reverb_bits, f2u(wet < 0 ? 0 : wet), memory_order_relaxed);
+}
+
+AI_API void ai_engine_set_voice(ai_engine* e, int32_t voice) {
+  if (e) atomic_store_explicit(&e->voice, voice, memory_order_relaxed);
 }
 
 AI_API void ai_engine_set_click_volume(ai_engine* e, float volume) {

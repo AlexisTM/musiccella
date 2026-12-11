@@ -1,6 +1,7 @@
 id: songs
 title: "Songs"
 summary: "Well-known tunes to play from start to finish."
+instruments: [piano, recorder]
 lanes:
   - id: songs
     title: "Songs"

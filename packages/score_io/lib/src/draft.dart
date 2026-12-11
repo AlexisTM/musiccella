@@ -6,10 +6,14 @@ import 'repeat_unroller.dart';
 import 'roadmap.dart';
 
 class DraftHead {
-  DraftHead(this.spelling, {this.tieStart = false, this.finger});
+  DraftHead(this.spelling, {this.tieStart = false, this.finger, this.stringNumber, this.fret});
   Spelling spelling;
   bool tieStart;
   int? finger;
+
+  /// Fretted position from tablature, string 1 the highest.
+  int? stringNumber;
+  int? fret;
 
   /// Semitones the sound differs from the written note (ottava lines).
   int shift = 0;
@@ -480,8 +484,14 @@ class DraftScore {
                 for (final h in hs) {
                   final id = nextHead++;
                   headIds[h] = id;
-                  if (h.shift != 0 || h.soundingPitch != null || h.silent) {
-                    headSound[id] = HeadSound(shift: h.shift, pitch: h.soundingPitch, silent: h.silent);
+                  if (h.shift != 0 || h.soundingPitch != null || h.silent || h.fret != null) {
+                    headSound[id] = HeadSound(
+                      shift: h.shift,
+                      pitch: h.soundingPitch,
+                      silent: h.silent,
+                      stringNumber: h.stringNumber,
+                      fret: h.fret,
+                    );
                   }
                   final start = h.tieStart && !e.grace;
                   final stop = tieStop.contains(h);
@@ -779,7 +789,7 @@ void repeatMeasureContent(DraftStaff st, int source, int target) {
         notated: e.notated,
         heads: [
           for (final h in e.heads)
-            DraftHead(h.spelling, tieStart: h.tieStart, finger: h.finger)
+            DraftHead(h.spelling, tieStart: h.tieStart, finger: h.finger, stringNumber: h.stringNumber, fret: h.fret)
               ..shift = h.shift
               ..soundingPitch = h.soundingPitch
               ..silent = h.silent,

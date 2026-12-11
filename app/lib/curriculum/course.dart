@@ -5,10 +5,13 @@ import 'package:yaml/yaml.dart';
 enum StepKind { intro, discover, drill, song, rhythm, ear }
 
 class Course {
-  Course(this.id, this.title, this.lanes, this.stages, {this.summary = ''});
+  Course(this.id, this.title, this.lanes, this.stages, {this.summary = '', this.instruments = const {'piano'}});
   final String id;
   final String title;
   final String summary;
+
+  /// Instrument ids the course is written for; it is offered only to them.
+  final Set<String> instruments;
   final List<Lane> lanes;
   final List<Stage> stages;
 
@@ -164,7 +167,15 @@ class CurriculumLoader {
       }
       stages.add(Stage(lessons, checkup: s['checkup'] as String?));
     }
-    return Course(y['id'] as String, y['title'] as String, lanes, stages, summary: y['summary'] as String? ?? '');
+    final instruments = y['instruments'] as YamlList?;
+    return Course(
+      y['id'] as String,
+      y['title'] as String,
+      lanes,
+      stages,
+      summary: y['summary'] as String? ?? '',
+      instruments: instruments == null ? const {'piano'} : {for (final i in instruments) i as String},
+    );
   }
 
   Future<Lesson> lesson(String id) async => parseLesson(await _bundle.loadString('assets/curriculum/lessons/$id.yaml'));

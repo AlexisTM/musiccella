@@ -1,5 +1,6 @@
 import 'package:score_model/score_model.dart';
 
+import 'fretboard.dart';
 import 'inharmonicity.dart' show TuningCurve;
 import 'lanes.dart';
 
@@ -22,7 +23,7 @@ class Role {
   int get hashCode => Object.hash(id, label, colour);
 }
 
-enum VisualizerKind { keyboard, pitchMeter }
+enum VisualizerKind { keyboard, pitchMeter, fretboard }
 
 class InstrumentProfile {
   const InstrumentProfile({
@@ -67,7 +68,10 @@ class InstrumentProfile {
   LaneLayout? lanes() => switch (visualizer) {
     VisualizerKind.keyboard => KeyboardLayout(range),
     VisualizerKind.pitchMeter => null,
+    VisualizerKind.fretboard => FretboardLayout(),
   };
+
+  bool get fretted => visualizer == VisualizerKind.fretboard;
 
   InstrumentProfile copyWith({String? name, PitchRange? range}) => InstrumentProfile(
     id: id,
@@ -117,6 +121,11 @@ abstract final class PianoRoles {
   static const left = Role('lh', 'Left hand', 0xFFF08A24);
 }
 
+abstract final class GuitarRoles {
+  static const melody = Role('melody', 'Melody', 0xFF3D7DF5);
+  static const bass = Role('bass', 'Bass', 0xFFF08A24);
+}
+
 abstract final class Profiles {
   static const fullRange = PitchRange(21, 108);
 
@@ -147,8 +156,23 @@ abstract final class Profiles {
     maxSpan: 0,
   );
 
+  /// Six-string guitar, E2 to E6 at the 24th fret; written as it sounds here, since
+  /// the library's scores are not guitar parts.
+  static InstrumentProfile guitar() => const InstrumentProfile(
+    id: 'guitar',
+    name: 'Guitar',
+    range: PitchRange(40, 88),
+    polyphonic: true,
+    clefs: [Clef.treble],
+    roles: [GuitarRoles.melody, GuitarRoles.bass],
+    visualizer: VisualizerKind.fretboard,
+    // Open low E under a high melody note.
+    maxSpan: 36,
+  );
+
   static InstrumentProfile byId(String id, [PitchRange? range]) => switch (id) {
     'recorder' => recorder(),
+    'guitar' => guitar(),
     _ => piano(range ?? fullRange),
   };
 }

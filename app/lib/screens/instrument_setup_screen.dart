@@ -17,12 +17,38 @@ import 'package:score_model/score_model.dart';
 
 import '../data/db.dart';
 import '../data/repositories.dart';
+import '../state/guitar.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import 'key_light_editor_screen.dart';
 import 'sync_screen.dart';
 import 'tuner_screen.dart';
+
+class _GuitarTuningPicker extends ConsumerWidget {
+  const _GuitarTuningPicker();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tuning = ref.watch(guitarProvider).value?.tuning ?? GuitarTuning.standard;
+    String strings(GuitarTuning t) => [for (var s = t.strings; s >= 1; s--) t.label(s)].join(' ');
+    return RadioGroup<String>(
+      groupValue: tuning.id,
+      onChanged: (id) => ref.read(guitarProvider.notifier).setTuning(GuitarTuning.byId(id)),
+      child: Column(
+        children: [
+          for (final t in GuitarTuning.all)
+            RadioListTile(
+              key: ValueKey('tuning-${t.id}'),
+              value: t.id,
+              title: Text(t.name),
+              subtitle: Text(strings(t)),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class InstrumentSetupScreen extends ConsumerStatefulWidget {
   const InstrumentSetupScreen({super.key});
@@ -50,7 +76,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
 
   Future<void> _loadChoices() async {
     final db = ref.read(databaseProvider);
-    _instrument = await db.setting('instrument') ?? 'piano';
+    _instrument = await ref.read(instrumentIdProvider.future) ?? 'piano';
     _input = await db.setting('inputDevice') ?? 'none';
     if (mounted) setState(() {});
   }
@@ -105,14 +131,18 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           RadioGroup<String>(
             groupValue: _instrument,
             onChanged: (v) async {
-              final container = ProviderScope.containerOf(context, listen: false);
-              await ref.read(databaseProvider).putSetting('instrument', v!);
-              container.invalidate(activeInstrumentProvider);
+              await ref.read(instrumentIdProvider.notifier).set(v!);
               if (mounted) setState(() => _instrument = v);
             },
             child: const Column(
               children: [
                 RadioListTile(value: 'piano', title: Text('Piano or keyboard')),
+                RadioListTile(
+                  key: Key('instrument-guitar'),
+                  value: 'guitar',
+                  title: Text('Guitar'),
+                  subtitle: Text('Microphone or MIDI guitar, with a fretboard and tab'),
+                ),
                 RadioListTile(
                   value: 'recorder',
                   title: Text('Recorder'),
@@ -121,6 +151,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               ],
             ),
           ),
+          if (_instrument == 'guitar') ...[header('Guitar tuning'), const _GuitarTuningPicker()],
           header('How you play'),
           ListTile(
             leading: const Icon(Icons.cable),
@@ -189,24 +220,26 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               onSelectionChanged: (s) => ref.read(noteSystemProvider.notifier).set(s.single),
             ),
           ),
-          header('Range'),
-          ListTile(
-            title: Text(
-              profile == null
-                  ? '...'
-                  : '${profile.range.span} keys, ${ref.pitchText(profile.range.low)} to ${ref.pitchText(profile.range.high)}',
+          if (_instrument != 'guitar') ...[
+            header('Range'),
+            ListTile(
+              title: Text(
+                profile == null
+                    ? '...'
+                    : '${profile.range.span} keys, ${ref.pitchText(profile.range.low)} to ${ref.pitchText(profile.range.high)}',
+              ),
+              subtitle: const Text('Notes outside your range are still shown; the app plays them for you.'),
             ),
-            subtitle: const Text('Notes outside your range are still shown; the app plays them for you.'),
-          ),
-          if (midi.connection != null)
-            _MidiCalibration(
-              key: ValueKey(midi.connection!.device.id),
-              connection: midi.connection!,
-              onDone: _saveRange,
-            ),
-          if (midi.connection == null && _input == 'mic') _MicCalibration(onDone: _saveRange),
-          if (midi.connection == null && _input != 'mic')
-            _SizePicker(onDone: (n) => _saveRange(KeyboardSizes.rangeFor(n))),
+            if (midi.connection != null)
+              _MidiCalibration(
+                key: ValueKey(midi.connection!.device.id),
+                connection: midi.connection!,
+                onDone: _saveRange,
+              ),
+            if (midi.connection == null && _input == 'mic') _MicCalibration(onDone: _saveRange),
+            if (midi.connection == null && _input != 'mic')
+              _SizePicker(onDone: (n) => _saveRange(KeyboardSizes.rangeFor(n))),
+          ],
           header('Tuning'),
           ListTile(
             leading: const Icon(Icons.tune),
