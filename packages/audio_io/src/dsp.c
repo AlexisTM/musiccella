@@ -170,6 +170,7 @@ static float median(float* v, int n) {
 
 /* ------------------------------------------------------------------------- */
 /* Salience: multi-resolution spectrum and harmonic comb per pitch.          */
+/* Measure changes with the benchmark in docs/mic_dataset.md.                */
 
 #define SAL_RES 3
 #define SAL_HIST 64
@@ -181,6 +182,35 @@ typedef struct sal_harm {
   int lo, hi;
   float w;
 } sal_harm;
+
+/* The app's own output, analysed alongside the mic so its share of every
+   mic frame can be taken out before the comb. */
+#define SAL_BANDS 64
+typedef struct sal_ref {
+  float* buf;
+  float* own[SAL_RES];
+  float* env[SAL_RES];
+  float* mag;
+  float gain[SAL_RES][SAL_BANDS];
+  float mic_held[SAL_RES][SAL_BANDS];
+  float ref_held[SAL_RES][SAL_BANDS];
+  int quiet[SAL_RES][SAL_BANDS];
+  int16_t* band[SAL_RES];
+  float decay;
+  int used;
+} sal_ref;
+
+static void sal_ref_free(sal_ref* f) {
+  if (f == NULL) return;
+  free(f->buf);
+  free(f->mag);
+  for (int r = 0; r < SAL_RES; r++) {
+    free(f->own[r]);
+    free(f->env[r]);
+    free(f->band[r]);
+  }
+  free(f);
+}
 
 typedef struct ai_sal {
   int sr, hop, low, np;
@@ -203,6 +233,7 @@ typedef struct ai_sal {
   float* resid_comb;
   sal_harm* harms;
   int* hoff;
+  sal_ref* ref;
 } ai_sal;
 
 static double pitch_hz(double pitch, double stretch) {
@@ -250,6 +281,7 @@ AI_API void ai_sal_destroy(void* h) {
   free(s->tmp);
   free(s->harms);
   free(s->hoff);
+  sal_ref_free(s->ref);
   free(s);
 }
 
@@ -351,6 +383,71 @@ static void sal_comb(const ai_sal* s, float* const* spectra, float* out) {
   }
 }
 
+/* Speaker-to-mic gain per band and resolution, as a minimum follower of
+   mic over reference: the player only ever adds to the mic, so the lowest
+   ratios are the frames where the app's sound is all there is. */
+static void sal_ref_frame(ai_sal* s, int r, int slot, float* mag) {
+  sal_ref* f = s->ref;
+  int bins = s->bins[r];
+  float* own = f->own[r] + (size_t)slot * (size_t)bins;
+  if (!f->used) {
+    memset(own, 0, sizeof(float) * (size_t)bins);
+    return;
+  }
+  int n = s->len[r];
+  const float* src = f->buf + s->buflen - n;
+  for (int i = 0; i < n; i++) s->tmp[i] = src[i] * s->win[r][i];
+  rfft_mag(s->plan[r], s->tmp, f->mag);
+  float* env = f->env[r];
+  double m2[SAL_BANDS] = {0}, r2[SAL_BANDS] = {0};
+  int cnt[SAL_BANDS] = {0};
+  for (int k = 0; k < bins; k++) {
+    float v = f->mag[k] * s->scale[r];
+    float d = env[k] * f->decay;
+    env[k] = v > d ? v : d;
+    int b = f->band[r][k];
+    if (b < 0) continue;
+    m2[b] += (double)mag[k] * mag[k];
+    r2[b] += (double)v * v;
+    cnt[b]++;
+  }
+  double lsum = 0;
+  int known = 0;
+  float hold = f->decay * f->decay;
+  for (int b = 0; b < SAL_BANDS; b++) {
+    if (cnt[b] == 0) continue;
+    // Both held the same way, so flight time and short transients cancel in the ratio.
+    float* mh = &f->mic_held[r][b];
+    float* rh = &f->ref_held[r][b];
+    *mh = m2[b] > *mh * hold ? (float)m2[b] : *mh * hold;
+    if (r2[b] > 2.0 * *rh * hold) f->quiet[r][b] = 0;
+    else if (f->quiet[r][b] < 1000) f->quiet[r][b]++;
+    *rh = r2[b] > *rh * hold ? (float)r2[b] : *rh * hold;
+    // The frames right after an attack are left out for the sound to reach the mic.
+    if (*rh < 1e-10f * cnt[b] || f->quiet[r][b] < 3) continue;
+    float ratio = sqrtf(*mh / *rh);
+    float* g = &f->gain[r][b];
+    if (*g < 0) *g = ratio;
+    else if (ratio < *g) *g *= ratio < 0.8f * *g ? 0.8f : ratio / *g;
+    else *g *= ratio > 1.003f * *g ? 1.003f : ratio / *g;
+  }
+  for (int b = 0; b < SAL_BANDS; b++) {
+    if (f->gain[r][b] > 0) {
+      lsum += log(f->gain[r][b]);
+      known++;
+    }
+  }
+  float fallback = known > 0 ? (float)exp(lsum / known) : -1;
+  for (int k = 0; k < bins; k++) {
+    int b = f->band[r][k];
+    float g = b < 0 ? -1 : f->gain[r][b];
+    if (b >= 0 && g < 0) g = fallback;
+    float o = g > 0 ? 1.3f * g * env[k] : 0;
+    own[k] = o < mag[k] ? o : mag[k];
+    mag[k] -= own[k];
+  }
+}
+
 static void sal_frame(ai_sal* s) {
   int slot = (int)(s->frames % SAL_HIST);
   float* spectra[SAL_RES];
@@ -361,21 +458,61 @@ static void sal_frame(ai_sal* s) {
     float* mag = s->mags[r] + (size_t)slot * (size_t)s->bins[r];
     rfft_mag(s->plan[r], s->tmp, mag);
     for (int k = 0; k < s->bins[r]; k++) mag[k] *= s->scale[r];
+    if (s->ref) sal_ref_frame(s, r, slot, mag);
     spectra[r] = mag;
   }
   sal_comb(s, spectra, s->comb + (size_t)slot * (size_t)s->np);
   s->frames++;
 }
 
-AI_API int32_t ai_sal_push(void* h, const float* x, int32_t n) {
-  ai_sal* s = (ai_sal*)h;
-  if (s == NULL || x == NULL) return 0;
+static sal_ref* sal_ref_new(ai_sal* s) {
+  sal_ref* f = (sal_ref*)calloc(1, sizeof(sal_ref));
+  if (f == NULL) return NULL;
+  f->buf = (float*)calloc((size_t)s->buflen, sizeof(float));
+  f->mag = (float*)calloc((size_t)s->bins[SAL_RES - 1], sizeof(float));
+  int ok = f->buf && f->mag;
+  for (int r = 0; r < SAL_RES && ok; r++) {
+    f->own[r] = (float*)calloc((size_t)SAL_HIST * (size_t)s->bins[r], sizeof(float));
+    f->env[r] = (float*)calloc((size_t)s->bins[r], sizeof(float));
+    f->band[r] = (int16_t*)malloc(sizeof(int16_t) * (size_t)s->bins[r]);
+    ok = f->own[r] && f->env[r] && f->band[r];
+    if (!ok) break;
+    double bw = (double)s->sr / s->len[r];
+    for (int k = 0; k < s->bins[r]; k++) {
+      double hz = k * bw;
+      int b = hz < 30.0 ? -1 : (int)floor(6.0 * log2(hz / 30.0));
+      f->band[r][k] = (int16_t)(b >= SAL_BANDS ? SAL_BANDS - 1 : b);
+    }
+    for (int b = 0; b < SAL_BANDS; b++) f->gain[r][b] = -1;
+  }
+  if (!ok) {
+    sal_ref_free(f);
+    return NULL;
+  }
+  // Room tail the reference is held up by: 100 dB per second.
+  f->decay = (float)pow(10.0, -100.0 * s->hop / s->sr / 20.0);
+  return f;
+}
+
+static int32_t sal_push(ai_sal* s, const float* x, const float* ref, int32_t n) {
+  if (ref && s->ref == NULL) s->ref = sal_ref_new(s);
   int made = 0;
   while (n > 0) {
     int c = s->hop - s->pending;
     if (c > n) c = n;
     memmove(s->buf, s->buf + c, sizeof(float) * (size_t)(s->buflen - c));
     memcpy(s->buf + s->buflen - c, x, sizeof(float) * (size_t)c);
+    if (s->ref) {
+      sal_ref* f = s->ref;
+      memmove(f->buf, f->buf + c, sizeof(float) * (size_t)(s->buflen - c));
+      if (ref) {
+        memcpy(f->buf + s->buflen - c, ref, sizeof(float) * (size_t)c);
+        ref += c;
+        f->used = 1;
+      } else {
+        memset(f->buf + s->buflen - c, 0, sizeof(float) * (size_t)c);
+      }
+    }
     x += c;
     n -= c;
     s->pending += c;
@@ -386,6 +523,37 @@ AI_API int32_t ai_sal_push(void* h, const float* x, int32_t n) {
     }
   }
   return made;
+}
+
+AI_API int32_t ai_sal_push_ref(void* h, const float* x, const float* ref, int32_t n) {
+  ai_sal* s = (ai_sal*)h;
+  if (s == NULL || x == NULL) return 0;
+  return sal_push(s, x, ref, n);
+}
+
+AI_API int32_t ai_sal_own_rise(void* h, int64_t after, int64_t before, float* out) {
+  ai_sal* s = (ai_sal*)h;
+  if (s == NULL || s->ref == NULL || !s->ref->used) return 0;
+  if (!(after >= 0 && after < s->frames && after >= s->frames - SAL_HIST)) return 0;
+  if (!(before >= 0 && before < s->frames && before >= s->frames - SAL_HIST)) return 0;
+  float* spectra[SAL_RES];
+  for (int r = 0; r < SAL_RES; r++) {
+    const float* a = s->ref->own[r] + (size_t)(after % SAL_HIST) * (size_t)s->bins[r];
+    const float* b = s->ref->own[r] + (size_t)(before % SAL_HIST) * (size_t)s->bins[r];
+    for (int k = 0; k < s->bins[r]; k++) {
+      float d = a[k] - b[k];
+      s->tpl[r][k] = d > 0 ? d : 0;
+    }
+    spectra[r] = s->tpl[r];
+  }
+  sal_comb(s, spectra, out);
+  return 1;
+}
+
+AI_API int32_t ai_sal_push(void* h, const float* x, int32_t n) {
+  ai_sal* s = (ai_sal*)h;
+  if (s == NULL || x == NULL) return 0;
+  return sal_push(s, x, NULL, n);
 }
 
 AI_API int64_t ai_sal_frames(void* h) { return h ? ((ai_sal*)h)->frames : 0; }
@@ -445,17 +613,38 @@ AI_API int32_t ai_sal_rise(void* h, int64_t after, int64_t before, float* rise, 
   return 1;
 }
 
-static int partial_explained(const ai_sal* s, double f, const int32_t* exclude, int n_exclude) {
+/* Whether a partial of an excluded pitch leaks into the bins the comb reads
+   for [hm]: anywhere in its search range widened by the Hann main lobe. */
+static int partial_explained(const ai_sal* s, const sal_harm* hm, const int32_t* exclude, int n_exclude) {
+  double bw = (double)s->sr / s->len[hm->res];
+  double lo = (hm->lo - 2) * bw, hi = (hm->hi + 2) * bw;
   for (int e = 0; e < n_exclude; e++) {
     double f0 = pitch_hz(exclude[e], s->stretch);
     double b = s->inharm * inharmonicity_model(exclude[e]);
-    for (int n = 1; n <= SAL_MAXH; n++) {
+    for (int n = 1; n <= 4 * SAL_MAXH; n++) {
       double fn = partial_hz(f0, n, b);
-      if (fn > f * 1.03) break;
-      if (fabs(1200.0 * log2(fn / f)) < 30.0) return 1;
+      if (fn > hi) break;
+      if (fn >= lo) return 1;
     }
   }
   return 0;
+}
+
+/* Peak in [lo, hi] above the median of the bins on either side: a partial
+   standing out of the attack's broadband noise, not the noise itself. */
+static float peak_above_floor(const float* mag, int bins, int lo, int hi) {
+  float side[64];
+  int w = 2 * (hi - lo + 1);
+  if (w < 4) w = 4;
+  if (w > 32) w = 32;
+  int n = 0;
+  for (int k = lo - 2 - w; k < lo - 2; k++)
+    if (k >= 0) side[n++] = mag[k];
+  for (int k = hi + 3; k <= hi + 2 + w; k++)
+    if (k < bins) side[n++] = mag[k];
+  float floor = n > 0 ? median(side, n) : 0;
+  float p = peak_in(mag, lo, hi) - floor;
+  return p > 0 ? p : 0;
 }
 
 AI_API int32_t ai_sal_rival(void* h, int32_t rival, int32_t divisor, const int32_t* exclude, int32_t n_exclude,
@@ -466,16 +655,14 @@ AI_API int32_t ai_sal_rival(void* h, int32_t rival, int32_t divisor, const int32
   if (s == NULL || divisor < 2) return 0;
   int i = rival - s->low;
   if (i < 0 || i >= s->np) return 0;
-  double f0 = pitch_hz(rival, s->stretch);
-  double b = s->inharm * inharmonicity_model(rival);
   float sh[SAL_MAXH], bt[SAL_MAXH];
   int ns = 0, nb = 0;
   for (int hh = s->hoff[i]; hh < s->hoff[i + 1]; hh++) {
     const sal_harm* hm = &s->harms[hh];
-    float a = peak_in(s->work[hm->res], hm->lo, hm->hi);
+    float a = peak_above_floor(s->work[hm->res], s->bins[hm->res], hm->lo, hm->hi);
     if (hm->n % divisor == 0) {
       sh[ns++] = a;
-    } else if (!partial_explained(s, partial_hz(f0, hm->n, b), exclude, n_exclude)) {
+    } else if (!partial_explained(s, hm, exclude, n_exclude)) {
       bt[nb++] = a;
     }
   }
@@ -626,12 +813,14 @@ AI_API void ai_sal_template(void* h, int32_t pitch, float* out) {
 
 /* ------------------------------------------------------------------------- */
 /* Onsets: broadband energy rise over log-spaced bands.                      */
+/* Measure changes with the benchmark in docs/mic_dataset.md.                */
 
-#define ONS_BANDS 12
+#define ONS_BANDS 24
 #define ONS_HIST 8
 #define ONS_RAW 8192
 #define ONS_SUB 32
 #define ONS_QUEUE 64
+#define ONS_REF_HIST 32
 
 typedef struct ai_onset {
   int sr, hop, n;
@@ -655,6 +844,14 @@ typedef struct ai_onset {
   int64_t q_at[ONS_QUEUE];
   float q_strength[ONS_QUEUE], q_level[ONS_QUEUE];
   int qn;
+  /* The app's own output, as in the salience: its learned share of each band
+     is taken out, down to the band's noise floor. */
+  float* ref;
+  int ref_used;
+  float ref_env[ONS_BANDS], mic_env[ONS_BANDS], ref_gain[ONS_BANDS];
+  int ref_quiet[ONS_BANDS];
+  float ref_hist[ONS_REF_HIST][ONS_BANDS];
+  float ref_decay;
 } ai_onset;
 
 AI_API void ai_onset_destroy(void* h) {
@@ -665,6 +862,7 @@ AI_API void ai_onset_destroy(void* h) {
   free(o->frame);
   free(o->mag);
   free(o->raw);
+  free(o->ref);
   free(o);
 }
 
@@ -703,6 +901,8 @@ AI_API void* ai_onset_create(int32_t sample_rate, float threshold_db, float gate
     prev = edge;
   }
   for (int i = 0; i < 3; i++) o->start[i] = -1;
+  for (int b = 0; b < ONS_BANDS; b++) o->ref_gain[b] = -1;
+  o->ref_decay = (float)pow(10.0, -100.0 * o->hop / sample_rate / 10.0);
   return o;
 }
 
@@ -780,6 +980,7 @@ static int onset_frame(ai_onset* o, int64_t* at, float* strength, float* level_d
   rfft_mag(o->plan, o->frame, o->mag);
   int slot = (int)(o->nframes % ONS_HIST);
   double total = 0;
+  double energy[ONS_BANDS];
   for (int b = 0; b < o->nb; b++) {
     double e = 0;
     for (int k = o->blo[b]; k < o->bhi[b]; k++) {
@@ -787,10 +988,70 @@ static int onset_frame(ai_onset* o, int64_t* at, float* strength, float* level_d
       e += m * m;
     }
     total += e;
-    o->bands[slot][b] = (float)(10.0 * log10(e + 1e-9));
+    energy[b] = e;
   }
+  // Energy the app's own sound added to each band since before the flux baseline.
+  float own_add[ONS_BANDS] = {0};
+  if (o->ref_used) {
+    for (int i = 0; i < o->n; i++) {
+      int64_t at = frame_start + i;
+      o->frame[i] = (at >= 0 && at >= o->total - ONS_RAW) ? o->ref[at % ONS_RAW] * o->win[i] : 0.0f;
+    }
+    rfft_mag(o->plan, o->frame, o->mag);
+    for (int b = 0; b < o->nb; b++) {
+      double re = 0;
+      for (int k = o->blo[b]; k < o->bhi[b]; k++) {
+        double m = o->mag[k] * o->scale;
+        re += m * m;
+      }
+      float d = o->ref_env[b] * o->ref_decay;
+      o->ref_env[b] = re > d ? (float)re : d;
+      float md = o->mic_env[b] * o->ref_decay;
+      o->mic_env[b] = energy[b] > md ? (float)energy[b] : md;
+      if (re > 2.0 * d) o->ref_quiet[b] = 0;
+      else if (o->ref_quiet[b] < 1000) o->ref_quiet[b]++;
+      // Both held the same way, so short transients cancel in the ratio; the
+      // 32 ms after an attack are left out for the sound to reach the mic.
+      if (o->ref_env[b] > 1e-12f && o->ref_quiet[b] >= 12) {
+        float ratio = o->mic_env[b] / o->ref_env[b];
+        float* g = &o->ref_gain[b];
+        if (*g < 0) *g = ratio;
+        else if (ratio < *g) *g *= ratio < 0.9f * *g ? 0.9f : ratio / *g;
+        else *g *= ratio > 1.002f * *g ? 1.002f : ratio / *g;
+      }
+      o->ref_hist[o->nframes % ONS_REF_HIST][b] = (float)re;
+    }
+    double lsum = 0;
+    int known = 0;
+    for (int b = 0; b < o->nb; b++) {
+      if (o->ref_gain[b] > 0) {
+        lsum += log(o->ref_gain[b]);
+        known++;
+      }
+    }
+    float fallback = known > 0 ? (float)exp(lsum / known) : 1.0f;
+    if (o->nframes >= ONS_REF_HIST) {
+      for (int b = 0; b < o->nb; b++) {
+        float g = o->ref_gain[b] > 0 ? o->ref_gain[b] : fallback;
+        // App energy reaching the mic now (flight time and early reflections: up to 12 hops late)
+        // against before the flux baseline frames.
+        float now = 0, then = 0;
+        for (int k = 0; k <= 12; k++) {
+          float v = o->ref_hist[(o->nframes - k) % ONS_REF_HIST][b];
+          if (v > now) now = v;
+        }
+        for (int k = 16; k <= 20; k++) {
+          float v = o->ref_hist[(o->nframes - k) % ONS_REF_HIST][b];
+          if (v > then) then = v;
+        }
+        own_add[b] = now > then ? g * (now - then) : 0;
+      }
+    }
+  }
+  for (int b = 0; b < o->nb; b++) o->bands[slot][b] = (float)(10.0 * log10(energy[b] + 1e-9));
   float flux = 0;
   if (o->nframes >= 4) {
+    float rises[ONS_BANDS];
     for (int b = 0; b < o->nb; b++) {
       // Max, not mean: partials beating in a decay must not read as a rise.
       float ref = o->bands[(o->nframes - 4) % ONS_HIST][b];
@@ -799,9 +1060,17 @@ static int onset_frame(ai_onset* o, int64_t* at, float* strength, float* level_d
         if (v > ref) ref = v;
       }
       float d = o->bands[slot][b] - ref;
-      if (d > 0) flux += d;
+      if (own_add[b] > 0) {
+        double base = pow(10.0, ref / 10.0);
+        d -= (float)(10.0 * log10((base + 1.5 * own_add[b]) / base));
+      }
+      rises[b] = d > 0 ? d : 0;
     }
-    flux /= (float)o->nb;
+    // Strongest third: a note over a ringing sound lifts only the bands of its own partials.
+    sort_floats(rises, o->nb);
+    int top = o->nb / 3 > 0 ? o->nb / 3 : 1;
+    for (int b = o->nb - top; b < o->nb; b++) flux += rises[b];
+    flux /= (float)top;
   }
   o->nframes++;
   o->flux[0] = o->flux[1];
@@ -828,10 +1097,10 @@ static int onset_frame(ai_onset* o, int64_t* at, float* strength, float* level_d
   return 0;
 }
 
-AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, float* strength, float* level_db,
-                             int32_t max_out) {
-  ai_onset* o = (ai_onset*)h;
-  if (o == NULL || x == NULL) return 0;
+static int32_t onset_push(ai_onset* o, const float* x, const float* ref, int32_t n, int64_t* at, float* strength,
+                          float* level_db, int32_t max_out) {
+  if (ref && o->ref == NULL) o->ref = (float*)calloc(ONS_RAW, sizeof(float));
+  if (ref && o->ref) o->ref_used = 1;
   int found = 0;
   while (found < max_out && found < o->qn) {
     at[found] = o->q_at[found];
@@ -845,6 +1114,7 @@ AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, fl
   memmove(o->q_level, o->q_level + found, sizeof(float) * (size_t)o->qn);
   for (int i = 0; i < n; i++) {
     o->raw[o->total % ONS_RAW] = x[i];
+    if (o->ref) o->ref[o->total % ONS_RAW] = ref ? ref[i] : 0.0f;
     o->total++;
     o->since_hop++;
     if (o->since_hop >= o->hop && o->total >= o->n) {
@@ -869,6 +1139,20 @@ AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, fl
     }
   }
   return found;
+}
+
+AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, float* strength, float* level_db,
+                             int32_t max_out) {
+  ai_onset* o = (ai_onset*)h;
+  if (o == NULL || x == NULL) return 0;
+  return onset_push(o, x, NULL, n, at, strength, level_db, max_out);
+}
+
+AI_API int32_t ai_onset_push_ref(void* h, const float* x, const float* ref, int32_t n, int64_t* at, float* strength,
+                                 float* level_db, int32_t max_out) {
+  ai_onset* o = (ai_onset*)h;
+  if (o == NULL || x == NULL) return 0;
+  return onset_push(o, x, ref, n, at, strength, level_db, max_out);
 }
 
 /* ------------------------------------------------------------------------- */

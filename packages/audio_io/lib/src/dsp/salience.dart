@@ -85,6 +85,7 @@ class SalienceDetector implements Finalizable {
 
   late final Pointer<Void> _handle;
   final _in = NativeFloats();
+  final _ref = NativeFloats();
   final _out = List.generate(6, (_) => NativeFloats());
   final Pointer<Int32> _exclude = calloc<Int32>(128);
   final Pointer<Float> _pair = calloc<Float>(2);
@@ -96,11 +97,26 @@ class SalienceDetector implements Finalizable {
   /// Number of frames kept for [scores] and [rise].
   static const history = 64;
 
-  /// Feeds samples; returns how many new frames were completed.
-  int push(Float32List samples) {
+  /// Feeds samples; returns how many new frames were completed. With
+  /// [reference], what the app played over the same samples, the app's learned
+  /// share of every frame is removed first (see [ownRise]).
+  int push(Float32List samples, {Float32List? reference}) {
     _check();
     if (samples.isEmpty) return 0;
-    return aiSalPush(_handle, _in.copyIn(samples), samples.length);
+    if (reference == null) return aiSalPush(_handle, _in.copyIn(samples), samples.length);
+    if (reference.length != samples.length) {
+      throw ArgumentError('reference length ${reference.length} != ${samples.length}');
+    }
+    return aiSalPushRef(_handle, _in.copyIn(samples), _ref.copyIn(reference), samples.length);
+  }
+
+  /// Comb rise of the own-sound share removed between two frames, or null
+  /// when no reference was ever pushed.
+  Float32List? ownRise({required int after, required int before}) {
+    _check();
+    final p = _out[0].ensure(pitchCount);
+    if (aiSalOwnRise(_handle, after, before, p) == 0) return null;
+    return Float32List.fromList(p.asTypedList(pitchCount));
   }
 
   int get frameCount {
@@ -193,6 +209,7 @@ class SalienceDetector implements Finalizable {
     calloc.free(_saliences);
     calloc.free(_tonality);
     _in.free();
+    _ref.free();
     for (final b in _out) {
       b.free();
     }

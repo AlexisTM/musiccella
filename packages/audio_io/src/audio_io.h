@@ -90,6 +90,9 @@ AI_API int32_t ai_engine_mic_open(ai_engine* e);
 AI_API void ai_engine_mic_close(ai_engine* e);
 AI_API int32_t ai_engine_mic_read(ai_engine* e, float* dst, int32_t max, int64_t* first_index, double* first_timeline_frame);
 AI_API void ai_engine_mic_info(ai_engine* e, ai_mic_info* out);
+// Mono mix of what the engine rendered for frames [from, from + n); zeros where
+// not rendered yet or already overwritten. Returns the count of real samples.
+AI_API int32_t ai_engine_output_read(ai_engine* e, int64_t from, float* dst, int32_t n);
 
 AI_API void* ai_font_load_memory(const void* data, int32_t size, int32_t sample_rate);
 AI_API void* ai_font_load_file(const char* path, int32_t sample_rate);
@@ -101,6 +104,11 @@ AI_API void* ai_sal_create(int32_t sample_rate, int32_t hop, int32_t low_pitch, 
                            float stretch_cents, float inharmonicity, float fmin, float fmax);
 AI_API void ai_sal_destroy(void* h);
 AI_API int32_t ai_sal_push(void* h, const float* x, int32_t n);
+// Like ai_sal_push with what the app played over the same samples; its learned
+// share of each mic frame is removed before the comb.
+AI_API int32_t ai_sal_push_ref(void* h, const float* x, const float* ref, int32_t n);
+// Comb rise of the removed own-sound share between two frames; 0 without a reference.
+AI_API int32_t ai_sal_own_rise(void* h, int64_t after, int64_t before, float* out);
 AI_API int64_t ai_sal_frames(void* h);
 AI_API int32_t ai_sal_window(void* h);
 AI_API int32_t ai_sal_scores(void* h, int64_t frame, float* out);
@@ -116,6 +124,9 @@ AI_API void* ai_onset_create(int32_t sample_rate, float threshold_db, float gate
 AI_API void ai_onset_destroy(void* h);
 AI_API int32_t ai_onset_push(void* h, const float* x, int32_t n, int64_t* at, float* strength, float* level_db,
                              int32_t max_out);
+// Like ai_onset_push with what the app played over the same samples.
+AI_API int32_t ai_onset_push_ref(void* h, const float* x, const float* ref, int32_t n, int64_t* at, float* strength,
+                                 float* level_db, int32_t max_out);
 
 AI_API void* ai_spec_create(int32_t nfft);
 AI_API void ai_spec_destroy(void* p);

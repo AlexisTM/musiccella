@@ -29,6 +29,7 @@ class MicBlock {
 class MicStream {
   MicStream.internal(this._engine, this._native, this._onClose) {
     _buf = calloc<Float>(_chunk);
+    _refBuf = calloc<Float>(_chunk);
     _firstIndex = calloc<Int64>();
     _firstFrame = calloc<Double>();
     _info = calloc<AiMicInfo>();
@@ -48,6 +49,11 @@ class MicStream {
   final Pointer<AiEngine> _native;
   final void Function() _onClose;
   late final Pointer<Float> _buf;
+  late final Pointer<Float> _refBuf;
+  bool _refSeen = false;
+
+  /// Takes what the app plays out of the mic signal before detection.
+  bool subtractOwnSound = true;
   late final Pointer<Int64> _firstIndex;
   late final Pointer<Double> _firstFrame;
   late final Pointer<AiMicInfo> _info;
@@ -107,6 +113,7 @@ class MicStream {
     _detector = null;
     _mono = null;
     _haveBase = false;
+    _refSeen = false;
     if (polyphonic) {
       _detector = NoteDetector(
         sampleRate: _engine.sampleRate,
@@ -171,7 +178,9 @@ class MicStream {
       }
       if (_blocks.hasListener) _blocks.add(MicBlock(samples, first, _firstFrame.value));
       _meter(samples);
-      final found = _polyphonic ? _detector!.process(samples) : _mono!.process(samples);
+      final found = _polyphonic
+          ? _detector!.process(samples, reference: _reference(first, n))
+          : _mono!.process(samples);
       for (final d in found) {
         _notes.add(
           NoteInput(
@@ -186,6 +195,17 @@ class MicStream {
       }
       if (n < _chunk) break;
     }
+  }
+
+  /// What the app played over capture indices [first, first + n), on the
+  /// master timeline the mic samples are mapped to; null until it has played.
+  Float32List? _reference(int first, int n) {
+    final from = (first + _offset - _shiftFrames).round();
+    if (!subtractOwnSound) return null;
+    final valid = aiEngineOutputRead(_native, from, _refBuf, n);
+    if (valid == 0 && !_refSeen) return null;
+    _refSeen = true;
+    return Float32List.fromList(_refBuf.asTypedList(n));
   }
 
   void _meter(Float32List samples) {
@@ -212,6 +232,7 @@ class MicStream {
     _detector?.dispose();
     _mono?.dispose();
     calloc.free(_buf);
+    calloc.free(_refBuf);
     calloc.free(_firstIndex);
     calloc.free(_firstFrame);
     calloc.free(_info);

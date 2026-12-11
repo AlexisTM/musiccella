@@ -125,6 +125,9 @@ external int aiEngineMicRead(
   Pointer<Double> firstTimeline,
 );
 
+@Native<Int32 Function(Pointer<AiEngine>, Int64, Pointer<Float>, Int32)>(symbol: 'ai_engine_output_read', isLeaf: true)
+external int aiEngineOutputRead(Pointer<AiEngine> e, int from, Pointer<Float> dst, int n);
+
 @Native<Void Function(Pointer<AiEngine>, Pointer<AiMicInfo>)>(symbol: 'ai_engine_mic_info', isLeaf: true)
 external void aiEngineMicInfo(Pointer<AiEngine> e, Pointer<AiMicInfo> out);
 
@@ -170,6 +173,12 @@ external void aiSalDestroy(Pointer<Void> h);
 
 @Native<Int32 Function(Pointer<Void>, Pointer<Float>, Int32)>(symbol: 'ai_sal_push', isLeaf: true)
 external int aiSalPush(Pointer<Void> h, Pointer<Float> x, int n);
+
+@Native<Int32 Function(Pointer<Void>, Pointer<Float>, Pointer<Float>, Int32)>(symbol: 'ai_sal_push_ref', isLeaf: true)
+external int aiSalPushRef(Pointer<Void> h, Pointer<Float> x, Pointer<Float> ref, int n);
+
+@Native<Int32 Function(Pointer<Void>, Int64, Int64, Pointer<Float>)>(symbol: 'ai_sal_own_rise', isLeaf: true)
+external int aiSalOwnRise(Pointer<Void> h, int after, int before, Pointer<Float> out);
 
 @Native<Int64 Function(Pointer<Void>)>(symbol: 'ai_sal_frames', isLeaf: true)
 external int aiSalFrames(Pointer<Void> h);
@@ -249,6 +258,29 @@ external void aiOnsetDestroy(Pointer<Void> h);
 external int aiOnsetPush(
   Pointer<Void> h,
   Pointer<Float> x,
+  int n,
+  Pointer<Int64> at,
+  Pointer<Float> strength,
+  Pointer<Float> levelDb,
+  int maxOut,
+);
+
+@Native<
+  Int32 Function(
+    Pointer<Void>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Int32,
+    Pointer<Int64>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Int32,
+  )
+>(symbol: 'ai_onset_push_ref', isLeaf: true)
+external int aiOnsetPushRef(
+  Pointer<Void> h,
+  Pointer<Float> x,
+  Pointer<Float> ref,
   int n,
   Pointer<Int64> at,
   Pointer<Float> strength,

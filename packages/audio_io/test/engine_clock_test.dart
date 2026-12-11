@@ -94,7 +94,7 @@ void main() {
     final e = await AudioEngine.start(testBackend: const AudioTestBackend(loopbackDelay: delay));
     addTearDown(e.dispose);
     await e.synth.loadSoundFontFile('../../app/assets/sounds/piano.sf3');
-    final mic = await e.openMic(micLatency: delay);
+    final mic = await e.openMic(micLatency: delay)..subtractOwnSound = false;
     mic.setExpected({60});
     final notes = <NoteInput>[];
     final sub = mic.notes.listen(notes.add);

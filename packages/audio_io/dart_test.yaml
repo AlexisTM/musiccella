@@ -1,3 +1,5 @@
 tags:
   speed:
     skip: "Timing is meaningless next to other tests; run alone: flutter test --tags speed --run-skipped"
+  dataset:
+    skip: "Needs the MAPS piano recordings, see test/mic_dataset_test.dart; run: flutter test test/mic_dataset_test.dart --tags dataset --run-skipped"

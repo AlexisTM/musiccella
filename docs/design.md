@@ -243,15 +243,19 @@ Key lights
 No neural network in the live path. One detector does everything:
 
 - `SalienceDetector`: a multi-resolution spectrum per audio frame, then for every pitch in the instrument range a harmonic comb score (weighted sum over the fundamental and its harmonics, with stretched tuning for piano). Works when the fundamental is weak, which is the case for low notes on phone mics.
-- **Onset**: a broadband energy rise marks that something was struck.
-- **Verifying an expected pitch**: its comb score must rise at an onset, and it must beat the comb scores of its sub-harmonic rivals (an octave and a twelfth below). A lower note explains all of the higher note's harmonics plus extra ones in between, so those in-between partials decide.
-- **Wrong notes**: an onset where no expected pitch is verified is a `wrong` verdict. The top comb score is shown as a best guess of what was played, labelled as a guess.
+- **Onset**: an energy rise in the strongest third of 24 log bands marks that something was struck, so a note over ringing ones still shows in the bands of its own partials.
+- **Two tiers**: a strong onset (9 dB) is judged in full. A weak one (4 dB) only counts when an expected pitch verifies with certainty and its comb at least about doubles; it never yields a wrong note. This catches soft notes under a held chord, fast repeats and strikes masked by the app's own click.
+- **Verifying an expected pitch**: its comb score must rise at an onset, and it must beat the comb scores of its sub-harmonic rivals (an octave and a twelfth below). A lower note explains all of the higher note's harmonics plus extra ones in between, so those in-between partials decide. Rival partials count only above the local noise floor of the attack, and partials of other expected notes inside a rival's comb bins are left out.
+- **Expected history**: an onset is judged against every pitch expected from 60 ms before it until its verification, so a short note that stopped being expected while the detector waited for its frames still counts. The same pitch is not found twice within 80 ms.
+- **Wrong notes**: a strong onset where no expected pitch is verified is a `wrong` verdict. The top comb score is shown as a best guess of what was played, labelled as a guess.
 - **Limits, stated in the UI**: octave errors are caught when the sub-harmonic test fires and can slip through otherwise, so the "right note, wrong octave" message is only shown for MIDI and touch. Release is not detected, so holds are not judged on mic.
 - Monophonic instruments use a plain pitch tracker (YIN/MPM) instead.
 
 Hearing the app's own sound
-- The app knows exactly what it is playing and when. During latency calibration it also measures how loud its own output arrives at the mic, per pitch band.
-- For each frame the detector subtracts the predicted own contribution from the comb scores. A user note counts when the observed score exceeds the prediction by a margin, so playing the same pitch as the accompaniment is still detected.
+- The engine keeps the mono mix it rendered, indexed by output frame (`ai_engine_output_read`). `MicStream` reads the frames matching each mic block on the master timeline and passes them to the detector as a reference.
+- The salience analyses the reference with the same windows, learns a speaker-to-mic gain per sixth of an octave (minimum of held mic over held reference, frames right after an attack left out) and removes that share from every mic spectrum before the comb. The removed share is the own-sound prediction.
+- The onset detector learns the same gain per band and discounts the energy the app added since before its flux baseline, so the app's notes and metronome clicks are not strikes.
+- Without a reference (nothing played yet) the per-pitch template prediction from calibration is used.
 - When the prediction is too close to call (same pitch, same instant, speaker louder than the piano), the note is marked `notJudged` and left out of the score. In `wait` mode it advances on the onset alone. It is never held against the user and never blocks them.
 - Headphones remove the problem and the setup screen says so.
 
@@ -454,7 +458,8 @@ For people tuning their own instrument, not technicians: a big note name, a need
 - `practice_engine`: scripted `NoteInput` sequences against a fixed score, asserting each verdict part. Cases: repeated notes, tied notes, ornaments with `judgeOrnaments` on and off, chord rolled versus together, extra notes, other-hand notes, short holds, pedal holds. Autoplay must always score 100%.
 - `ConfigResolver`: one test per rule in 6.3, plus a property test that every resolved config has a view and a way to progress.
 - Loop guard: a returned copy is dropped, a real key press of the same pitch is kept.
-- Mic detection: recorded clips of a real piano with labelled notes, measured as precision/recall, including octave-below and same-pitch-as-accompaniment cases. Run on demand since they are slow.
+- Mic detection on real piano: MAPS Disklavier sets `ENSTDkAm` (room mics) and `ENSTDkCl` (close mics), CC BY-NC-SA, kept outside the repo. `audio_io/test/mic_dataset_test.dart` (tag `dataset`) scores recall, precision, onset versus verification misses, wrong notes shown to the player, and false accepts of near-miss wrong notes, per category (isolated, repeated, trills, staccato, random and usual chords by polyphony, pieces). `MAPS_APP=1` mixes the app's accompaniment and metronome in through a simulated phone speaker. `MIC_TUNE` overrides detector thresholds for sweeps. Setup, metrics and results: `docs/mic_dataset.md`.
+- Mic scenarios on the bundled piano (`mic_scenarios_test.dart`, always run): chords, fast repeats, melody over a held chord, legato, and the app's own accompaniment with and without the reference.
 - Views: golden images for the seven non-empty combinations of the three views, in both layout classes.
 
 ## 13. Build order

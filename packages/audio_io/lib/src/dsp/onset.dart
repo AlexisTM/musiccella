@@ -29,7 +29,7 @@ class Onset {
 class OnsetDetector implements Finalizable {
   OnsetDetector({
     this.sampleRate = 48000,
-    this.thresholdDb = 5,
+    this.thresholdDb = 9,
     this.gateDb = -60,
     Duration refractory = const Duration(milliseconds: 50),
   }) {
@@ -51,16 +51,34 @@ class OnsetDetector implements Finalizable {
   late final Pointer<Float> _strength;
   late final Pointer<Float> _level;
   final _in = NativeFloats();
+  final _ref = NativeFloats();
   bool _disposed = false;
 
   /// Feeds samples; onsets come out a few milliseconds after they happen.
-  List<Onset> push(Float32List samples) {
+  /// With [reference], what the app played over the same samples, the app's
+  /// own strikes are not onsets.
+  List<Onset> push(Float32List samples, {Float32List? reference}) {
     if (_disposed) throw StateError('OnsetDetector used after dispose');
+    if (reference != null && reference.length != samples.length) {
+      throw ArgumentError('reference length ${reference.length} != ${samples.length}');
+    }
     final out = <Onset>[];
     const chunk = 4096;
     for (var i = 0; i < samples.length; i += chunk) {
-      final part = Float32List.sublistView(samples, i, i + chunk > samples.length ? samples.length : i + chunk);
-      final n = aiOnsetPush(_handle, _in.copyIn(part), part.length, _at, _strength, _level, _maxOut);
+      final end = i + chunk > samples.length ? samples.length : i + chunk;
+      final part = Float32List.sublistView(samples, i, end);
+      final n = reference == null
+          ? aiOnsetPush(_handle, _in.copyIn(part), part.length, _at, _strength, _level, _maxOut)
+          : aiOnsetPushRef(
+              _handle,
+              _in.copyIn(part),
+              _ref.copyIn(Float32List.sublistView(reference, i, end)),
+              part.length,
+              _at,
+              _strength,
+              _level,
+              _maxOut,
+            );
       for (var k = 0; k < n; k++) {
         out.add(Onset(_at[k], _strength[k], _level[k]));
       }
@@ -77,5 +95,6 @@ class OnsetDetector implements Finalizable {
     calloc.free(_strength);
     calloc.free(_level);
     _in.free();
+    _ref.free();
   }
 }

@@ -30,7 +30,8 @@ class DetectedNote {
   String toString() => 'DetectedNote(${pitch ?? 'onset'} ${on ? 'on' : 'off'} @$sample ${certainty.name} v$velocity)';
 }
 
-/// Thresholds of the polyphonic detector, tuned on synthesized piano tones.
+/// Thresholds of the polyphonic detector, tuned on real piano recordings:
+/// measure any change with the benchmark in docs/mic_dataset.md.
 class NoteDetectorTuning {
   const NoteDetectorTuning({
     this.relativeRise = 0.3,
@@ -38,13 +39,20 @@ class NoteDetectorTuning {
     this.twelfthRivalRatio = 2.2,
     this.rivalRatioRelaxed = 1.25,
     this.oddRatio = 0.25,
-    this.neighbour = 0.9,
+    this.neighbour = 1.2,
     this.tonality = 0.4,
     this.ownMargin = 0.3,
     this.ownSignificant = 0.15,
     this.ownWindow = const Duration(milliseconds: 40),
     this.afterWindowFraction = 0.6,
     this.absoluteFloor = 1e-4,
+    this.expectedLead = const Duration(milliseconds: 60),
+    this.strongOnsetDb = 9,
+    this.weakOnsetDb = 4,
+    this.weakFreshness = 0.8,
+    this.strongFreshness = 0,
+    this.minRepeat = const Duration(milliseconds: 80),
+    this.lookAgain = true,
   });
 
   /// A pitch's comb rise must reach this fraction of the strongest rise.
@@ -82,6 +90,34 @@ class NoteDetectorTuning {
   final double afterWindowFraction;
 
   final double absoluteFloor;
+
+  /// An onset is judged against every pitch expected from this long before
+  /// it until its verification, so a short note that stopped being expected
+  /// while the detector waited for its frames still counts.
+  final Duration expectedLead;
+
+  /// Onsets at least this strong are judged in full: verified notes, guesses
+  /// of wrong notes, unpitched strikes.
+  final double strongOnsetDb;
+
+  /// Weaker onsets down to this only count when an expected pitch verifies:
+  /// a soft note under ringing ones, or a strike masked by the app's own click.
+  final double weakOnsetDb;
+
+  /// On a weak onset a pitch's comb rise must reach this fraction of its
+  /// level before, so a note still ringing is not struck again by beating.
+  final double weakFreshness;
+
+  /// The same on a strong onset, for notes found again while they ring.
+  final double strongFreshness;
+
+  /// A pitch found again this soon is the same strike seen by a second onset
+  /// inside its attack; no key repeats faster.
+  final Duration minRepeat;
+
+  /// Re-judge expected pitches a strong onset left open once the long window
+  /// lies wholly past the strike, before calling the strike wrong.
+  final bool lookAgain;
 }
 
 /// Polyphonic mic detector of 7.3: onset, then harmonic comb verification of
@@ -118,19 +154,51 @@ class NoteDetector {
   Set<int> _expected = const {};
   late SalienceDetector _salience;
   late OnsetDetector _onsets;
-  final List<Onset> _pending = [];
+  late OnsetDetector _weakOnsets;
+
+  /// Onsets waiting for their frames, by sample.
+  final List<_Pending> _pending = [];
+
+  /// Recent strong onset samples; a weak onset near one is the same strike's
+  /// key noise or tail and must not take its place.
+  final List<int> _strongAt = [];
   final Map<int, Float32List> _templates = {};
   int _fed = 0;
 
   PitchRange get range => _instrument;
   Set<int> get expected => _expected;
 
-  void setExpected(Set<int> pitches) => _expected = Set.unmodifiable(pitches);
+  /// (first sample, pitches) each expected set applied from; oldest first.
+  final List<(int, Set<int>)> _expectedLog = [];
+
+  void setExpected(Set<int> pitches) {
+    _expected = Set.unmodifiable(pitches);
+    if (_expectedLog.isNotEmpty && _expectedLog.last.$1 == _fed) _expectedLog.removeLast();
+    _expectedLog.add((_fed, _expected));
+  }
+
+  Set<int> _expectedSince(int sample) {
+    final from = sample - (tuning.expectedLead.inMicroseconds * sampleRate / 1e6).round();
+    final out = <int>{};
+    for (var i = 0; i < _expectedLog.length; i++) {
+      final until = i + 1 < _expectedLog.length ? _expectedLog[i + 1].$1 : _fed + 1;
+      if (until > from) out.addAll(_expectedLog[i].$2);
+    }
+    return out;
+  }
+
+  void _pruneExpected() {
+    final keep = _fed - 2 * sampleRate;
+    while (_expectedLog.length > 1 && _expectedLog[1].$1 <= keep) {
+      _expectedLog.removeAt(0);
+    }
+  }
 
   /// Rebuilds the analysis for another instrument; pending onsets are dropped.
   void setInstrument(PitchRange range, {double stretchCentsPerOctave = 0}) {
     _salience.dispose();
     _onsets.dispose();
+    _weakOnsets.dispose();
     _instrument = range;
     _stretch = stretchCentsPerOctave;
     _build();
@@ -138,8 +206,11 @@ class NoteDetector {
 
   void _build() {
     _salience = SalienceDetector(sampleRate: sampleRate, range: _instrument, stretchCentsPerOctave: _stretch);
-    _onsets = OnsetDetector(sampleRate: sampleRate);
+    _onsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.strongOnsetDb);
+    _weakOnsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.weakOnsetDb);
     _pending.clear();
+    _strongAt.clear();
+    _lastFound.clear();
     _templates.clear();
     _onsetBase = _fed;
     _salienceBase = _fed;
@@ -149,44 +220,143 @@ class NoteDetector {
   int _salienceBase = 0;
 
   /// Feeds samples; returns the notes whose verification completed.
-  List<DetectedNote> process(Float32List samples) {
+  /// [reference] is what the app played over the same samples, as the mic
+  /// should hear it in time; the app's own sound is then taken out of the
+  /// analysis instead of predicted from [own].
+  List<DetectedNote> process(Float32List samples, {Float32List? reference}) {
+    if (reference != null && reference.length != samples.length) {
+      throw ArgumentError('reference length ${reference.length} != ${samples.length}');
+    }
     final out = <DetectedNote>[];
     final hop = _salience.hop;
     for (var i = 0; i < samples.length; i += hop) {
       final end = math.min(samples.length, i + hop);
       final chunk = Float32List.sublistView(samples, i, end);
-      for (final o in _onsets.push(chunk)) {
-        _pending.add(Onset(o.sample + _onsetBase, o.strength, o.levelDb));
+      final ref = reference == null ? null : Float32List.sublistView(reference, i, end);
+      for (final o in _onsets.push(chunk, reference: ref)) {
+        _queue(_Pending(Onset(o.sample + _onsetBase, o.strength, o.levelDb), _Kind.strong));
+        _strongAt.add(o.sample + _onsetBase);
       }
-      _salience.push(chunk);
+      for (final o in _weakOnsets.push(chunk, reference: ref)) {
+        _queue(_Pending(Onset(o.sample + _onsetBase, o.strength, o.levelDb), _Kind.weak));
+      }
+      _salience.push(chunk, reference: ref);
       _fed += chunk.length;
       _drain(out);
     }
+    _pruneExpected();
     return out;
+  }
+
+  /// Sample of the last detection per pitch.
+  final Map<int, int> _lastFound = {};
+
+  bool _fresh(DetectedNote n, Duration minRepeat) {
+    final p = n.pitch;
+    if (p == null) return true;
+    final last = _lastFound[p];
+    if (last != null && (n.sample - last).abs() < minRepeat.inMicroseconds * sampleRate ~/ 1000000) return false;
+    _lastFound[p] = n.sample;
+    return true;
+  }
+
+  void _queue(_Pending p) {
+    var i = _pending.length;
+    while (i > 0 && _pending[i - 1].onset.sample > p.onset.sample) {
+      i--;
+    }
+    _pending.insert(i, p);
+  }
+
+  /// A weak onset this close before or after a strong one is the same strike:
+  /// key noise ahead of the hammer, or its tail. Judged, its frames would take
+  /// the strike's notes at the wrong time.
+  static const _weakBefore = 0.12, _weakAfter = 0.06;
+
+  bool _nearStrong(int sample) {
+    final before = (_weakBefore * sampleRate).round(), after = (_weakAfter * sampleRate).round();
+    _strongAt.removeWhere((s) => s < sample - 4 * after);
+    return _strongAt.any((s) => s - sample <= before && sample - s <= after);
   }
 
   void _drain(List<DetectedNote> out) {
     final frames = _salience.frameCount;
-    while (_pending.isNotEmpty) {
-      final o = _pending.first;
+    var i = 0;
+    while (i < _pending.length) {
+      final p = _pending[i];
+      final o = p.onset;
       final local = o.sample - _salienceBase;
       if (local < 0) {
-        _pending.removeAt(0);
+        _pending.removeAt(i);
         continue;
       }
       final before = (local ~/ _salience.hop) - 1;
-      final after = _salience.frameEndingAfter(local + (tuning.afterWindowFraction * _salience.window).round());
-      if (after >= frames) return;
-      _pending.removeAt(0);
-      if (before < 0 || !_salience.hasFrame(before) || !_salience.hasFrame(after)) continue;
-      out.addAll(_evaluate(o, _salience.rise(after: after, before: before)));
+      final reach = switch (p.kind) {
+        _Kind.late => _salience.window,
+        // Late enough that a strong onset up to _weakBefore after it is known.
+        _Kind.weak => math.max(
+          (tuning.afterWindowFraction * _salience.window).round(),
+          ((_weakBefore + 0.02) * sampleRate).round(),
+        ),
+        _Kind.strong => (tuning.afterWindowFraction * _salience.window).round(),
+      };
+      final after = _salience.frameEndingAfter(local + reach);
+      if (after >= frames) {
+        // Later entries of another kind may already be due.
+        i++;
+        continue;
+      }
+      _pending.removeAt(i);
+      if (before < 0 || !_salience.hasFrame(before) || !_salience.hasFrame(after)) {
+        out.addAll(p.guesses);
+        continue;
+      }
+      if (p.kind == _Kind.weak && _nearStrong(o.sample)) continue;
+      final ra = _salience.rise(after: after, before: before);
+      final notes = _evaluate(o, ra, _salience.ownRise(after: after, before: before));
+      final level = _salience.scores(before);
+      bool fresh(DetectedNote n, double k) =>
+          n.pitch == null || k <= 0 || ra.riseOf(n.pitch!) >= k * level[n.pitch! - _salience.lowPitch];
+      bool sure(DetectedNote n) => n.pitch != null && n.certainty == InputCertainty.certain;
+      switch (p.kind) {
+        case _Kind.strong:
+          final judged = [
+            for (final n in notes)
+              if (n.certainty != InputCertainty.guessed && n.pitch != null) n,
+          ];
+          final guesses = [
+            for (final n in notes)
+              if (n.certainty == InputCertainty.guessed || n.pitch == null) n,
+          ];
+          final kept = judged.where((n) => fresh(n, tuning.strongFreshness) && _fresh(n, tuning.minRepeat)).toList();
+          out.addAll(kept);
+          final open = _expectedSince(o.sample).difference({for (final n in judged) n.pitch!});
+          if (tuning.lookAgain && open.any((e) => e >= _instrument.low && e <= _instrument.high)) {
+            // Low notes need the long window wholly past the strike: look again before calling it wrong.
+            _queue(_Pending(o, _Kind.late, open: open, guesses: guesses));
+          } else {
+            out.addAll(guesses);
+          }
+        case _Kind.late:
+          final tonal = _salience.estimate(maxVoices: 1).tonality >= tuning.tonality;
+          final late = !tonal
+              ? const <DetectedNote>[]
+              : notes.where((n) => sure(n) && p.open.contains(n.pitch) && _fresh(n, tuning.minRepeat)).toList();
+          out.addAll(late);
+          if (late.isEmpty) out.addAll(p.guesses);
+        case _Kind.weak:
+          out.addAll(notes.where((n) => sure(n) && fresh(n, tuning.weakFreshness) && _fresh(n, _weakRepeat)));
+      }
     }
   }
 
+  static const _weakRepeat = Duration(milliseconds: 250);
+
   Float32List _template(int pitch) => _templates.putIfAbsent(pitch, () => _salience.template(pitch));
 
-  List<DetectedNote> _evaluate(Onset onset, RiseAnalysis ra) {
+  List<DetectedNote> _evaluate(Onset onset, RiseAnalysis ra, Float32List? ownRise) {
     final t = tuning;
+    final expected = _expectedSince(onset.sample);
     final lo = _instrument.low, hi = _instrument.high;
     double r(int p) => (p >= lo && p <= hi) ? ra.riseOf(p) : 0;
     var maxRise = 0.0;
@@ -195,6 +365,7 @@ class NoteDetector {
     }
     final velocity = (20 + (onset.levelDb + 60) / 60 * 107).round().clamp(1, 127);
     if (maxRise <= t.absoluteFloor) {
+      if (ownRise != null && ownRise.any((v) => v > t.absoluteFloor)) return const [];
       return [DetectedNote(sample: onset.sample, pitch: null, certainty: InputCertainty.certain, velocity: velocity)];
     }
 
@@ -203,7 +374,15 @@ class NoteDetector {
     final ownNotes = own.onsetsNear(at, window);
     final ownPitches = {for (final n in ownNotes) n.pitch};
     final pred = Float64List(hi - lo + 1);
-    for (final n in ownNotes) {
+    var ownMax = 0.0;
+    if (ownRise != null) {
+      for (var p = lo; p <= hi; p++) {
+        final v = ownRise[p - _salience.lowPitch].toDouble();
+        pred[p - lo] = v;
+        ownMax = math.max(ownMax, v);
+      }
+    }
+    for (final n in ownRise != null ? const <OwnNote>[] : ownNotes) {
       if (n.pitch < _salience.lowPitch || n.pitch > hi) continue;
       final tpl = _template(n.pitch);
       final self = tpl[n.pitch - _salience.lowPitch];
@@ -225,9 +404,9 @@ class NoteDetector {
 
     bool beats(int p, int rival, int divisor) {
       if (rival < lo || confirmed.contains(rival)) return true;
-      final m = _salience.rival(rival, divisor, _expected.where((e) => e != p && e != rival));
+      final m = _salience.rival(rival, divisor, expected.where((e) => e != p && e != rival));
       if (m.shared < 0 || m.between < 0) return true;
-      final k = (_expected.contains(rival) || ownPitches.contains(rival))
+      final k = (expected.contains(rival) || ownPitches.contains(rival))
           ? t.rivalRatioRelaxed
           : (divisor == 2 ? t.octaveRivalRatio : t.twelfthRivalRatio);
       return m.shared > k * m.between;
@@ -237,7 +416,7 @@ class NoteDetector {
       final rp = r(p);
       if (rp < t.relativeRise * maxRise || rp < t.absoluteFloor) return false;
       for (final nb in [p - 1, p + 1]) {
-        if (nb >= lo && nb <= hi && !_expected.contains(nb) && rp < t.neighbour * r(nb)) return false;
+        if (nb >= lo && nb <= hi && !expected.contains(nb) && rp < t.neighbour * r(nb)) return false;
       }
       if (!superOk(p)) return false;
       return beats(p, p - 12, 2) && beats(p, p - 19, 3);
@@ -245,7 +424,7 @@ class NoteDetector {
 
     final found = <DetectedNote>[];
     // Lowest first, so an expected rival already confirmed does not veto the note above it.
-    for (final p in _expected.toList()..sort()) {
+    for (final p in expected.toList()..sort()) {
       if (p < lo || p > hi || !verified(p)) continue;
       confirmed.add(p);
       final pr = pred[p - lo];
@@ -255,16 +434,30 @@ class NoteDetector {
           : InputCertainty.certain;
       found.add(DetectedNote(sample: onset.sample, pitch: p, certainty: certainty, velocity: velocity));
     }
+    if (ownRise != null) {
+      // The app's own sound took this pitch's evidence: too close to call, never wrong.
+      for (final p in expected) {
+        if (p < lo || p > hi || confirmed.contains(p)) continue;
+        final pr = pred[p - lo];
+        if (pr > t.relativeRise * ownMax && r(p) + pr >= t.relativeRise * (maxRise + ownMax)) {
+          found.add(
+            DetectedNote(sample: onset.sample, pitch: p, certainty: InputCertainty.ambiguous, velocity: velocity),
+          );
+        }
+      }
+    }
     if (found.isNotEmpty) return found;
 
     final excess = Float64List(hi - lo + 1);
     var best = lo;
     for (var p = lo; p <= hi; p++) {
-      excess[p - lo] = r(p) - (1 + t.ownMargin) * pred[p - lo];
+      // With a reference the own share is already out of r, so only the margin remains.
+      excess[p - lo] = r(p) - (ownRise != null ? t.ownMargin : 1 + t.ownMargin) * pred[p - lo];
       if (excess[p - lo] > excess[best - lo]) best = p;
     }
-    final ownHeard = ownNotes.isNotEmpty || own.clickNear(at, window);
-    if (ownNotes.isNotEmpty && excess[best - lo] <= 0.5 * t.relativeRise * maxRise) return const [];
+    final appStruck = ownNotes.isNotEmpty || ownMax > t.relativeRise * maxRise;
+    final ownHeard = appStruck || own.clickNear(at, window);
+    if (appStruck && excess[best - lo] <= 0.5 * t.relativeRise * maxRise) return const [];
 
     if (_salience.estimate(maxVoices: 1).tonality < t.tonality) {
       if (ownHeard) return const [];
@@ -292,5 +485,19 @@ class NoteDetector {
   void dispose() {
     _salience.dispose();
     _onsets.dispose();
+    _weakOnsets.dispose();
   }
+}
+
+enum _Kind { strong, weak, late }
+
+/// An onset waiting for its frames. A late look re-judges a strong onset's
+/// [open] expected pitches with the long window wholly past the strike, and
+/// emits its [guesses] only if none of them verifies.
+class _Pending {
+  _Pending(this.onset, this.kind, {this.open = const {}, this.guesses = const []});
+  final Onset onset;
+  final _Kind kind;
+  final Set<int> open;
+  final List<DetectedNote> guesses;
 }

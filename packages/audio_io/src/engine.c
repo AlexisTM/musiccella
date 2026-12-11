@@ -120,6 +120,9 @@ struct ai_engine {
   _Atomic int64_t plat_io_ns;
   _Atomic int plat_valid;
 
+  float* out_ring;
+  _Atomic int64_t out_write;
+
   float* cap_ring;
   _Atomic uint64_t cap_write;
   _Atomic uint64_t cap_read;
@@ -520,7 +523,9 @@ static void engine_render(ai_engine* e, float* out, uint32_t n) {
     float v = out[i] * gain;
     out[i] = v > 1.0f ? 1.0f : (v < -1.0f ? -1.0f : v);
   }
+  for (uint32_t i = 0; i < n; i++) e->out_ring[(uint64_t)(start + i) & (AI_CAPTURE_CAP - 1)] = 0.5f * (out[2 * i] + out[2 * i + 1]);
   e->frame += n;
+  atomic_store_explicit(&e->out_write, e->frame, memory_order_release);
   loopback_push(e, out, n);
 }
 
@@ -775,14 +780,16 @@ AI_API ai_engine* ai_engine_create(int32_t sample_rate, int32_t period_frames, i
   e->period_frames = period_frames;
   e->flags = flags;
   e->cap_ring = (float*)calloc(AI_CAPTURE_CAP, sizeof(float));
+  e->out_ring = (float*)calloc(AI_CAPTURE_CAP, sizeof(float));
   e->reverb = (ai_reverb*)calloc(1, sizeof(ai_reverb));
   if (e->reverb) reverb_init(e->reverb, e->sample_rate);
   e->pluck = ai_pluck_create(e->sample_rate);
   e->wind = ai_wind_create(e->sample_rate);
   e->loop_len = e->sample_rate;
   e->loop_line = (float*)calloc((size_t)e->loop_len, sizeof(float));
-  if (e->cap_ring == NULL || e->loop_line == NULL) {
+  if (e->cap_ring == NULL || e->out_ring == NULL || e->loop_line == NULL) {
     free(e->cap_ring);
+    free(e->out_ring);
     free(e->loop_line);
     free(e->reverb);
     ai_pluck_destroy(e->pluck);
@@ -882,11 +889,30 @@ AI_API void ai_engine_destroy(ai_engine* e) {
   tsf* r = atomic_exchange(&e->retired_font, NULL);
   if (r) tsf_close(r);
   free(e->cap_ring);
+  free(e->out_ring);
   free(e->loop_line);
   free(e->reverb);
   ai_pluck_destroy(e->pluck);
   ai_wind_destroy(e->wind);
   free(e);
+}
+
+AI_API int32_t ai_engine_output_read(ai_engine* e, int64_t from, float* dst, int32_t n) {
+  if (e == NULL || dst == NULL || n <= 0) return 0;
+  int64_t end = atomic_load_explicit(&e->out_write, memory_order_acquire);
+  // Keep a margin from the writer, which may be filling the oldest slots right now.
+  int64_t oldest = end - (int64_t)AI_CAPTURE_CAP + 8192;
+  int32_t valid = 0;
+  for (int32_t i = 0; i < n; i++) {
+    int64_t f = from + i;
+    if (f < 0 || f < oldest || f >= end) {
+      dst[i] = 0.0f;
+    } else {
+      dst[i] = e->out_ring[(uint64_t)f & (AI_CAPTURE_CAP - 1)];
+      valid++;
+    }
+  }
+  return valid;
 }
 
 AI_API int32_t ai_engine_backend(ai_engine* e, char* out, int32_t cap) {
