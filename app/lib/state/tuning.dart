@@ -34,13 +34,21 @@ class InstrumentTuningNotifier extends AsyncNotifier<InstrumentTuning> {
     final profile = await ref.watch(activeInstrumentProvider.future);
     final saved = await ref.read(databaseProvider).setting(_key(profile.id));
     var model = const InharmonicityModel();
-    if (saved != null) model = model.withMeasuredJson((jsonDecode(saved) as Map).cast<String, Object?>());
+    if (saved != null) {
+      try {
+        model = model.withMeasuredJson((jsonDecode(saved) as Map).cast<String, Object?>());
+      } catch (_) {
+        // A corrupt or old-format value would otherwise wedge the tuner; start fresh.
+      }
+    }
     return InstrumentTuning(profile, model);
   }
 
   /// One strike's stiffness, measured by the tuner.
   Future<void> record(int pitch, double b, double sigmaB) async {
-    final t = await future;
+    await future;
+    // Read state after the await so overlapping calls build on each other.
+    final t = state.requireValue;
     if (!t.profile.stiffStrings) return;
     final model = t.model.withMeasurement(pitch, BMeasurement.fromFit(b, sigmaB, DateTime.now()));
     state = AsyncData(InstrumentTuning(t.profile, model));
