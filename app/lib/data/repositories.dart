@@ -19,7 +19,7 @@ class PresetRepository {
     return row == null ? null : SessionConfig.fromJson(jsonDecode(row.configJson) as Map<String, Object?>);
   }
 
-  Future<void> saveLastUsed(String pieceId, SessionConfig c) async {
+  Future<void> saveLastUsed(String pieceId, SessionConfig c) => db.transaction(() async {
     await (db.delete(db.sessionConfigs)..where((t) => t.pieceId.equals(pieceId) & t.name.isNull())).go();
     await db
         .into(db.sessionConfigs)
@@ -30,7 +30,7 @@ class PresetRepository {
             updatedAt: DateTime.now(),
           ),
         );
-  }
+  });
 
   Stream<List<(String, SessionConfig)>> watchPresets() =>
       (db.select(db.sessionConfigs)..where((t) => t.name.isNotNull())).watch().map(
@@ -39,7 +39,7 @@ class PresetRepository {
         ],
       );
 
-  Future<void> savePreset(String name, SessionConfig c) async {
+  Future<void> savePreset(String name, SessionConfig c) => db.transaction(() async {
     await (db.delete(db.sessionConfigs)..where((t) => t.name.equals(name))).go();
     await db
         .into(db.sessionConfigs)
@@ -50,7 +50,7 @@ class PresetRepository {
             updatedAt: DateTime.now(),
           ),
         );
-  }
+  });
 
   Future<void> deletePreset(String name) => (db.delete(db.sessionConfigs)..where((t) => t.name.equals(name))).go();
 }
@@ -178,7 +178,7 @@ class ProgressRepository {
   Stream<Map<String, int>> watchLessonStars() {
     final q = db.customSelect(
       'SELECT lesson_id, step_index, MAX(stars) AS best FROM sessions '
-      'WHERE lesson_id IS NOT NULL GROUP BY lesson_id, step_index',
+      'WHERE lesson_id IS NOT NULL AND step_index IS NOT NULL GROUP BY lesson_id, step_index',
       readsFrom: {db.sessions},
     );
     return q.watch().map(
