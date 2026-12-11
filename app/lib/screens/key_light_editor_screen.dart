@@ -24,6 +24,7 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
   late KeyLightProfileDraft _draft = widget.existing != null && widget.existing!.id.startsWith('custom-')
       ? KeyLightProfileDraft.fromProfile(widget.existing!)
       : KeyLightProfileDraft.forDevice(widget.deviceName);
+  bool _saving = false;
 
   static const _issueText = {
     KeyLightDraftIssue.labelEmpty: 'Give the profile a name.',
@@ -48,18 +49,29 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
   }
 
   Future<void> _save() async {
-    final profile = _draft.build();
+    setState(() => _saving = true);
+    final draft = _draft;
     final db = ref.read(databaseProvider);
-    final rows = await db.select(db.keyLightProfileRows).get();
-    for (final r in rows) {
-      final p = KeyLightProfile.fromJson(jsonDecode(r.json) as Map<String, Object?>);
-      if (p.id == profile.id) await (db.delete(db.keyLightProfileRows)..where((t) => t.id.equals(r.id))).go();
+    final midi = ref.read(midiProvider.notifier);
+    try {
+      await db.transaction(() async {
+        final rows = await db.select(db.keyLightProfileRows).get();
+        final stored = [
+          for (final r in rows) (r.id, KeyLightProfile.fromJson(jsonDecode(r.json) as Map<String, Object?>).id),
+        ];
+        final profile = draft.build(taken: {for (final s in stored) s.$2}..remove(draft.id));
+        for (final (rowId, id) in stored) {
+          if (id == profile.id) await (db.delete(db.keyLightProfileRows)..where((t) => t.id.equals(rowId))).go();
+        }
+        await db
+            .into(db.keyLightProfileRows)
+            .insert(KeyLightProfileRowsCompanion.insert(json: jsonEncode(profile.toJson())));
+      });
+      await midi.reloadLights();
+      if (mounted) Navigator.of(context).pop();
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
-    await db
-        .into(db.keyLightProfileRows)
-        .insert(KeyLightProfileRowsCompanion.insert(json: jsonEncode(profile.toJson())));
-    await ref.read(midiProvider.notifier).reloadLights();
-    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -69,7 +81,7 @@ class _KeyLightEditorScreenState extends ConsumerState<KeyLightEditorScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Key light profile'),
-        actions: [TextButton(onPressed: _draft.isValid ? _save : null, child: const Text('Save'))],
+        actions: [TextButton(onPressed: _draft.isValid && !_saving ? _save : null, child: const Text('Save'))],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
