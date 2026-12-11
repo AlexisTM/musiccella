@@ -33,14 +33,16 @@ void main(List<String> arguments) {
 /// Sets each entry's bpm and complexity lines, right after its file line.
 void _writeStats(File index) {
   final out = <String>[];
+  ({double bpm, double complexity})? s;
   for (final line in index.readAsLinesSync()) {
-    if (RegExp(r'^\s+(bpm|complexity):').hasMatch(line)) continue;
+    // Entries this run did not check keep their numbers.
+    if (s != null && RegExp(r'^\s+(bpm|complexity):').hasMatch(line)) continue;
     out.add(line);
     final m = RegExp(r'^(\s+)file:\s*(\S+)').firstMatch(line);
-    final s = m == null ? null : _stats[m.group(2)!.replaceAll('"', '')];
-    if (s != null) {
+    if (m != null) s = _stats[m.group(2)!.replaceAll('"', '')];
+    if (m != null && s != null) {
       out
-        ..add('${m!.group(1)}bpm: ${(s.bpm * 10).round() / 10}')
+        ..add('${m.group(1)}bpm: ${(s.bpm * 10).round() / 10}')
         ..add('${m.group(1)}complexity: ${s.complexity}');
     }
   }
@@ -78,6 +80,9 @@ List<String> check(String path) {
     score = ImportRegistry().read(file.readAsBytesSync(), name.split('/').last);
   } on Object catch (e) {
     return [...problems, '$name: does not parse: $e'];
+  }
+  if (score.measures.isEmpty || score.measures.first.time == null) {
+    return [...problems, '$name: no bars or no time signature on bar 1'];
   }
   final tpq = score.ticksPerQuarter;
   for (final part in score.parts) {
