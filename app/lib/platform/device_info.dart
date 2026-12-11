@@ -71,7 +71,8 @@ class DeviceInfo {
     try {
       final m = await _channel.invokeMapMethod<String, Object?>('info') ?? const {};
       final xdpi = (m['xdpi'] as num?)?.toDouble() ?? 160;
-      final density = (m['density'] as num?)?.toDouble() ?? 1;
+      var density = (m['density'] as num?)?.toDouble() ?? 1;
+      if (!(density > 0)) density = 1;
       return DeviceInfo(
         tv: m['tv'] as bool? ?? false,
         touch: m['touch'] as bool? ?? true,
@@ -80,9 +81,8 @@ class DeviceInfo {
         headphones: m['headphones'] as bool? ?? false,
         bluetoothAudio: m['bluetoothAudio'] as bool? ?? false,
       );
-    } on PlatformException {
-      return desktop;
-    } on MissingPluginException {
+    } catch (_) {
+      // OEM builds can send odd types; a bad reading must not block startup.
       return desktop;
     }
   }
