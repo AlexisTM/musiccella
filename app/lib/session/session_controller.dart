@@ -107,6 +107,9 @@ class SessionController extends ChangeNotifier {
   MicStream? _mic;
   DateTime? _startedAt;
   Map<int, List<NoteEvent>> _byPitch = const {};
+  int _buildGen = 0;
+  bool _disposed = false;
+  bool _watchedRecorded = false;
 
   DeviceInfo get _device => _ref.read(deviceInfoProvider);
 
@@ -122,6 +125,7 @@ class SessionController extends ChangeNotifier {
     } on Object catch (e) {
       error = '$e';
     }
+    if (_disposed) return;
     notifyListeners();
   }
 
@@ -275,13 +279,18 @@ class SessionController extends ChangeNotifier {
   }
 
   Future<void> build() async {
+    final gen = ++_buildGen;
+    bool stale() => _disposed || gen != _buildGen;
     await _teardown();
+    if (stale()) return;
     await resolve();
+    if (stale()) return;
     final hub = _ref.read(clockHubProvider);
     final midi = _ref.read(midiProvider);
     switch (config.sound) {
       case SoundOutput.speakerSynth:
         final (clock, sink) = await _ref.read(audioServiceProvider).speaker();
+        if (stale()) return;
         hub.current = clock;
         _sound = sink;
       case SoundOutput.midiOut:
@@ -290,6 +299,7 @@ class SessionController extends ChangeNotifier {
         final latency = c == null
             ? null
             : await _ref.read(latencyRepoProvider).get(c.device.name, LatencyDirection.midiOut);
+        if (stale()) return;
         _sound = c != null
             ? MidiOutSink(c, latency: latency ?? MidiOutSink.defaultLatency, avoidChannels: c.transmitChannels)
             : const NullSink();
@@ -306,7 +316,14 @@ class SessionController extends ChangeNotifier {
       );
     }
     if (config.touch) sources[touchSource] = InputCapabilities.touch;
-    if (config.mic) sources['mic'] = InputCapabilities.mic;
+    if (config.mic) {
+      sources['mic'] = InputCapabilities.mic;
+      _mic = await _micService.open();
+    } else if (_mic != null) {
+      _mic = null;
+      await _micService.close();
+    }
+    if (stale()) return;
 
     final step =
         mode == Mode.wait && request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear
@@ -347,7 +364,6 @@ class SessionController extends ChangeNotifier {
       _subs.add(midi.connection!.controls.listen((c) => session?.control(c)));
     }
     if (config.mic) {
-      _mic = await _micService.open();
       if (_mic != null) {
         _mic!.setInstrument(
           profile.range,
@@ -361,6 +377,7 @@ class SessionController extends ChangeNotifier {
     if (trainer != null && loop != null) s.setSpeedTrainer(trainer);
     noteColours.value = const {};
     result = null;
+    _watchedRecorded = false;
     position.value = s.positionTicks;
     transport.value = s.state;
     notifyListeners();
@@ -379,7 +396,9 @@ class SessionController extends ChangeNotifier {
 
   RoleId _roleOfExpected(int pitch) {
     final list = _byPitch[pitch];
-    if (list == null || list.isEmpty) return played.isEmpty ? piece.roles.first : played.first;
+    if (list == null || list.isEmpty) {
+      return played.isNotEmpty ? played.first : piece.roles.firstOrNull ?? unassignedRole;
+    }
     final at = position.value;
     var best = list.first;
     for (final n in list) {
@@ -438,7 +457,13 @@ class SessionController extends ChangeNotifier {
       case GroupRevealed():
         break;
       case Finished(result: final r):
-        _finish(r);
+        unawaited(
+          _finish(r).catchError((Object e) {
+            if (_disposed) return;
+            error = '$e';
+            notifyListeners();
+          }),
+        );
     }
   }
 
@@ -447,9 +472,11 @@ class SessionController extends ChangeNotifier {
       earPhase = 2;
       mode = Mode.wait;
       await build();
+      if (_disposed) return;
       start();
       return;
     }
+    if (_disposed) return;
     result = r;
     _ticker?.stop();
     notifyListeners();
@@ -473,7 +500,8 @@ class SessionController extends ChangeNotifier {
   /// Lesson intro steps are watched, not graded, but still count as done.
   Future<void> markWatched() async {
     final req = request;
-    if (req is! LessonStepRequest) return;
+    if (req is! LessonStepRequest || _watchedRecorded) return;
+    _watchedRecorded = true;
     await _ref
         .read(progressRepoProvider)
         .record(
@@ -532,7 +560,7 @@ class SessionController extends ChangeNotifier {
 
   void start() {
     final s = session;
-    if (s == null) return;
+    if (s == null || _disposed) return;
     _startedAt = DateTime.now();
     s.start();
     if (!(_ticker?.isActive ?? true)) _ticker?.start();
@@ -618,6 +646,9 @@ class SessionController extends ChangeNotifier {
         ? null
         : s!.positionTicks.round();
     mode = m;
+    if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) {
+      earPhase = m == Mode.listen ? 1 : 2;
+    }
     if (request is PieceRequest) unawaited(_ref.read(databaseProvider).putSetting(_pieceModeKey, m.name));
     await build();
     if (at != null) seek(at);
@@ -635,13 +666,16 @@ class SessionController extends ChangeNotifier {
     if (s == null) return;
     final hub = _ref.read(clockHubProvider);
     final start = hub.now() + const Duration(milliseconds: 250);
-    final tempo = piece.score.tempoMap;
-    for (final p in piece.score.parts) {
+    final score = s.presentedScore;
+    final tempo = score.tempoMap;
+    final from = loop == null ? 0.0 : tempo.secondsAt(loop!.start);
+    for (final p in score.parts) {
       if (p.id != piece.partId) continue;
       for (final n in p.notes) {
         if (!played.contains(n.role)) continue;
-        final on = start + Duration(microseconds: (tempo.secondsAt(n.start) * 1e6 / tempoScale).round());
-        final off = start + Duration(microseconds: (tempo.secondsAt(n.end) * 1e6 / tempoScale).round());
+        if (loop != null && (n.start < loop!.start || n.start >= loop!.end)) continue;
+        final on = start + Duration(microseconds: ((tempo.secondsAt(n.start) - from) * 1e6 / tempoScale).round());
+        final off = start + Duration(microseconds: ((tempo.secondsAt(n.end) - from) * 1e6 / tempoScale).round());
         _sound.scheduleNoteOn(n.pitch, n.velocity, on);
         _sound.scheduleNoteOff(n.pitch, off);
       }
@@ -661,6 +695,7 @@ class SessionController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _ticker?.dispose();
     unawaited(_teardown());
     unawaited(_micService.close());
