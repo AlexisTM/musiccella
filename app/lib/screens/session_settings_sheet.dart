@@ -93,6 +93,8 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
     };
     final lightsNeedOptIn = c.issues.any((i) => i.kind == IssueKind.blockUntilOptIn);
     final guitar = c.profile.fretted;
+    final recorder = c.profile.id == 'recorder';
+    final keys = !guitar && !recorder;
     final threeD = ref.watch(guitarProvider).value?.highway3d ?? true;
 
     return DraggableScrollableSheet(
@@ -107,12 +109,13 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
           ),
           header('Display'),
           _switch(guitar ? 'Staff and tab' : 'Staff', ConfigSwitch.staff, r.staff, (v) => _set(r.copyWith(staff: v))),
-          _switch(
-            guitar ? 'Highway' : 'Falling notes',
-            ConfigSwitch.fallingNotes,
-            r.fallingNotes,
-            (v) => _set(r.copyWith(fallingNotes: v)),
-          ),
+          if (!recorder)
+            _switch(
+              guitar ? 'Highway' : 'Falling notes',
+              ConfigSwitch.fallingNotes,
+              r.fallingNotes,
+              (v) => _set(r.copyWith(fallingNotes: v)),
+            ),
           if (guitar)
             SwitchListTile(
               key: const Key('highway3d'),
@@ -122,23 +125,28 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
               onChanged: r.fallingNotes ? (v) => ref.read(guitarProvider.notifier).setHighway3d(v) : null,
             ),
           _switch(
-            guitar ? 'Neck' : 'Keys',
+            guitar
+                ? 'Neck'
+                : recorder
+                ? 'Fingering'
+                : 'Keys',
             ConfigSwitch.visualizer,
             r.visualizer,
             (v) => _set(r.copyWith(visualizer: v)),
           ),
-          _choice('Highlight on screen', ConfigSwitch.highlightVirtual, r.highlightVirtual, const [
-            (HighlightVirtual.off, 'Off'),
-            (HighlightVirtual.expected, 'Next notes'),
-            (HighlightVirtual.pressed, 'What I press'),
-            (HighlightVirtual.both, 'Both'),
-          ], (v) => _set(r.copyWith(highlightVirtual: v))),
-          if (!guitar)
+          if (!recorder)
+            _choice('Highlight on screen', ConfigSwitch.highlightVirtual, r.highlightVirtual, const [
+              (HighlightVirtual.off, 'Off'),
+              (HighlightVirtual.expected, 'Next notes'),
+              (HighlightVirtual.pressed, 'What I press'),
+              (HighlightVirtual.both, 'Both'),
+            ], (v) => _set(r.copyWith(highlightVirtual: v))),
+          if (keys)
             _choice('Light keys on my piano', ConfigSwitch.highlightPhysical, r.highlightPhysical, const [
               (HighlightPhysical.off, 'Off'),
               (HighlightPhysical.expected, 'Next notes'),
             ], (v) => _set(r.copyWith(highlightPhysical: v))),
-          if (!guitar && (lightsNeedOptIn || r.lightsAudibleOptIn))
+          if (keys && (lightsNeedOptIn || r.lightsAudibleOptIn))
             CheckboxListTile(
               title: const Text('Lights will be heard'),
               subtitle: const Text('On this piano lighting a key also plays it. Allow it anyway.'),
@@ -150,20 +158,22 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
             (NoteNames.letters, 'C D E'),
             (NoteNames.solfege, 'Do Re Mi'),
           ], (v) => _set(r.copyWith(noteNames: v))),
-          _switch('Finger numbers', ConfigSwitch.fingering, r.fingering, (v) => _set(r.copyWith(fingering: v))),
+          if (keys)
+            _switch('Finger numbers', ConfigSwitch.fingering, r.fingering, (v) => _set(r.copyWith(fingering: v))),
           header('Input'),
           _switch(
-            guitar ? 'MIDI instrument' : 'MIDI keyboard',
+            keys ? 'MIDI keyboard' : 'MIDI instrument',
             ConfigSwitch.midiIn,
             r.midiIn,
             (v) => _set(r.copyWith(midiIn: v)),
           ),
           _switch('Microphone', ConfigSwitch.mic, r.mic, (v) => _set(r.copyWith(mic: v))),
-          _choice(guitar ? 'On-screen neck' : 'On-screen keys', ConfigSwitch.touch, r.touch, [
-            (TouchMode.auto, guitar ? 'Auto: on without a guitar' : 'Auto: on without a piano'),
-            (TouchMode.on, 'On'),
-            (TouchMode.off, 'Off'),
-          ], (v) => _set(r.copyWith(touch: v))),
+          if (!recorder)
+            _choice(guitar ? 'On-screen neck' : 'On-screen keys', ConfigSwitch.touch, r.touch, [
+              (TouchMode.auto, guitar ? 'Auto: on without a guitar' : 'Auto: on without a piano'),
+              (TouchMode.on, 'On'),
+              (TouchMode.off, 'Off'),
+            ], (v) => _set(r.copyWith(touch: v))),
           _choice('Autoplay', ConfigSwitch.autoplay, r.autoplay, const [
             (AutoplayMode.off, 'Off'),
             (AutoplayMode.playedRoles, 'My part'),
@@ -176,23 +186,25 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
             r.judgeOrnaments,
             (v) => _set(r.copyWith(judgeOrnaments: v)),
           ),
-          ListTile(
-            title: const Text('Notes outside my keyboard'),
-            subtitle: const Text('The piece itself is never changed.'),
-            trailing: DropdownButton<OutOfRangePolicy>(
-              value: r.outOfRange,
-              onChanged: (v) => _set(r.copyWith(outOfRange: v)),
-              items: const [
-                DropdownMenuItem(value: OutOfRangePolicy.appPlays, child: Text('The app plays them')),
-                DropdownMenuItem(value: OutOfRangePolicy.transpose, child: Text('Move the piece by octaves')),
-                DropdownMenuItem(value: OutOfRangePolicy.fold, child: Text('Move just those notes')),
-              ],
+          // Guitar and recorder pieces are arranged to fit already.
+          if (keys)
+            ListTile(
+              title: const Text('Notes outside my keyboard'),
+              subtitle: const Text('The piece itself is never changed.'),
+              trailing: DropdownButton<OutOfRangePolicy>(
+                value: r.outOfRange,
+                onChanged: (v) => _set(r.copyWith(outOfRange: v)),
+                items: const [
+                  DropdownMenuItem(value: OutOfRangePolicy.appPlays, child: Text('The app plays them')),
+                  DropdownMenuItem(value: OutOfRangePolicy.transpose, child: Text('Move the piece by octaves')),
+                  DropdownMenuItem(value: OutOfRangePolicy.fold, child: Text('Move just those notes')),
+                ],
+              ),
             ),
-          ),
           header('Sound'),
-          _choice('Sound comes from', ConfigSwitch.sound, r.sound, const [
+          _choice('Sound comes from', ConfigSwitch.sound, r.sound, [
             (SoundOutput.speakerSynth, 'This device'),
-            (SoundOutput.midiOut, 'My piano (MIDI out)'),
+            (SoundOutput.midiOut, keys ? 'My piano (MIDI out)' : 'My instrument (MIDI out)'),
             (SoundOutput.none, 'Nowhere'),
           ], (v) => _set(r.copyWith(sound: v))),
           for (final s in Sounding.values.where((s) => s != Sounding.metronome))

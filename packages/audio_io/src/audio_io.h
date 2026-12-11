@@ -22,7 +22,11 @@ enum {
 
 enum {
   AI_VOICE_SOUNDFONT = 0,
-  AI_VOICE_GUITAR = 1
+  AI_VOICE_GUITAR_STEEL = 1,
+  AI_VOICE_GUITAR_NYLON = 2,
+  AI_VOICE_GUITAR_ELECTRIC = 3,
+  AI_VOICE_RECORDER_WOOD = 4,
+  AI_VOICE_RECORDER_PLASTIC = 5
 };
 
 enum {
@@ -79,7 +83,7 @@ AI_API void ai_engine_set_gain(ai_engine* e, float gain);
 AI_API void ai_engine_set_reverb(ai_engine* e, float wet);
 // Metronome click level, 1 by default; 0 silences it.
 AI_API void ai_engine_set_click_volume(ai_engine* e, float volume);
-// AI_VOICE_GUITAR sends every channel but 9 to the plucked-string model.
+// Any voice but AI_VOICE_SOUNDFONT plays every channel but 9 on the built-in model.
 AI_API void ai_engine_set_voice(ai_engine* e, int32_t voice);
 AI_API void ai_engine_set_loopback(ai_engine* e, int32_t delay_frames, float gain);
 AI_API int32_t ai_engine_mic_open(ai_engine* e);

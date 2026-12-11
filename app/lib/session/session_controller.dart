@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:isolate';
 
 import 'package:audio_io/audio_io.dart' show MicStream;
 import 'package:flutter/foundation.dart';
@@ -63,12 +62,12 @@ class PreparedPiece {
   /// Tempo the piece is meant to be played at: 100%, or a lesson step's own.
   final double targetTempo;
 
-  PreparedPiece withScore(Score s) => PreparedPiece(
+  PreparedPiece withScore(Score s, {Set<RoleId>? defaultAccompanied}) => PreparedPiece(
     score: s,
     partId: partId,
     roles: roles,
     defaultPlayed: defaultPlayed,
-    defaultAccompanied: defaultAccompanied,
+    defaultAccompanied: defaultAccompanied ?? this.defaultAccompanied,
     mode: mode,
     step: step,
     requested: requested,
@@ -77,6 +76,31 @@ class PreparedPiece {
     targetTempo: targetTempo,
   );
 }
+
+/// Places the played part on the neck. Accompaniment merged into it keeps its notes, so it never takes a string
+/// from what the player plays; notes the neck can't take become accompaniment.
+Future<Score> placeOnNeck(Score score, PartId playId, GuitarTuning tuning) async {
+  final part = score.part(playId);
+  final own = [
+    for (final n in part.notes)
+      if (n.role != accompanimentRole) n,
+  ];
+  final backing = [
+    for (final n in part.notes)
+      if (n.role == accompanimentRole) n,
+  ];
+  final alone = score.copyWith(parts: [part.copyWith(notes: own)]);
+  final job = (GuitarArranger(tuning: tuning), alone);
+  // Long pieces take a noticeable moment to place, so they leave the UI isolate.
+  final placed = own.length > 1500 ? await compute(_arrange, job) : _arrange(job);
+  final arranged = placed.parts.single;
+  final notes = [for (final n in arranged.notes) n.fret == null ? n.copyWith(role: accompanimentRole) : n, ...backing]
+    ..sort((a, b) => a.start != b.start ? a.start.compareTo(b.start) : a.pitch.compareTo(b.pitch));
+  // The arranged staves carry the heads moved with octave folds.
+  return score.mapParts((p) => p.id == playId ? p.copyWith(notes: notes, staves: arranged.staves) : p);
+}
+
+Score _arrange((GuitarArranger, Score) job) => job.$1.arrange(job.$2);
 
 class SessionController extends ChangeNotifier {
   SessionController(this._ref, this.request) : _micService = _ref.read(micServiceProvider);
@@ -129,8 +153,10 @@ class SessionController extends ChangeNotifier {
   Map<int, List<NoteEvent>> _byPitch = const {};
   var _colours = <NoteEventId, Color>{};
   int _buildGen = 0;
+  int _retuneGen = 0;
   bool _disposed = false;
   bool _watchedRecorded = false;
+  late Score _unplaced;
 
   DeviceInfo get _device => _ref.read(deviceInfoProvider);
 
@@ -138,7 +164,17 @@ class SessionController extends ChangeNotifier {
     try {
       profile = await _ref.read(activeInstrumentProvider.future);
       piece = await _prepare();
-      if (profile.fretted) piece = piece.withScore(await _onTheNeck(piece.score, piece.partId));
+      _unplaced = piece.score;
+      if (profile.fretted) piece = _placed(await placeOnNeck(piece.score, piece.partId, await _tuning()));
+      if (profile.id == 'recorder') {
+        final line = const RecorderArranger().arrange(
+          piece.score,
+          piece.partId,
+          profile.range,
+          accompaniment: accompanimentRole,
+        );
+        piece = _placed(line);
+      }
       mode = requestedMode = piece.mode;
       played = {...piece.defaultPlayed};
       tempoScale = piece.tempoScale;
@@ -151,25 +187,30 @@ class SessionController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Places the played part on the neck. Accompaniment merged into it keeps its notes, so it never takes a string
-  /// from what the player plays.
-  Future<Score> _onTheNeck(Score score, PartId playId) async {
-    final tuning = (await _ref.read(guitarProvider.future)).tuning;
-    final part = score.part(playId);
-    final own = [
-      for (final n in part.notes)
-        if (n.role != accompanimentRole) n,
-    ];
-    final backing = [
-      for (final n in part.notes)
-        if (n.role == accompanimentRole) n,
-    ];
-    final alone = score.copyWith(parts: [part.copyWith(notes: own)]);
-    final arranger = GuitarArranger(tuning: tuning);
-    // Long pieces take a noticeable moment to place, so they leave the UI isolate.
-    final placed = own.length > 1500 ? await Isolate.run(() => arranger.arrange(alone)) : arranger.arrange(alone);
-    final notes = [...placed.parts.single.notes, ...backing]..sort((a, b) => a.start.compareTo(b.start));
-    return score.mapParts((p) => p.id == playId ? p.copyWith(notes: notes) : p);
+  Future<GuitarTuning> _tuning() async => (await _ref.read(guitarProvider.future)).tuning;
+
+  PreparedPiece _placed(Score s) {
+    final leftOver = s.part(piece.partId).notes.any((n) => n.role == accompanimentRole);
+    return piece.withScore(s, defaultAccompanied: leftOver ? {...piece.defaultAccompanied, accompanimentRole} : null);
+  }
+
+  /// Places the piece again for a new tuning; true when the caller should rebuild the session.
+  Future<bool> retune() async {
+    if (!ready || !profile.fretted) return false;
+    final gen = ++_retuneGen;
+    try {
+      final p = await _ref.read(activeInstrumentProvider.future);
+      final placed = await placeOnNeck(_unplaced, piece.partId, await _tuning());
+      if (gen != _retuneGen || _disposed) return false;
+      profile = p;
+      piece = _placed(placed);
+      return true;
+    } on Object catch (e) {
+      if (gen != _retuneGen || _disposed) return false;
+      error = '$e';
+      notifyListeners();
+      return false;
+    }
   }
 
   Future<PreparedPiece> _prepare() async {

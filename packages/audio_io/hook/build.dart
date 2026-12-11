@@ -13,6 +13,7 @@ void main(List<String> args) async {
       sources: [
         'src/engine.c',
         'src/pluck.c',
+        'src/wind.c',
         'src/dsp.c',
         'src/spectrum.c',
         'src/tsf_impl.c',

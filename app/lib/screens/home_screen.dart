@@ -265,7 +265,11 @@ class _HeroState extends State<_Hero> {
     final theme = Theme.of(context);
     final l = lesson;
     final started = widget.learning && (l?.started ?? false);
-    final guitar = widget.instrument == 'guitar';
+    final painter = switch (widget.instrument) {
+      'guitar' => const _StringsPainter(),
+      'recorder' => const _HolesPainter(),
+      _ => const _KeysPainter(),
+    };
     const on = Colors.white;
     return Card(
       elevation: 0,
@@ -300,7 +304,7 @@ class _HeroState extends State<_Hero> {
                     right: 0,
                     bottom: 0,
                     height: keysHeight,
-                    child: CustomPaint(painter: guitar ? const _StringsPainter() : const _KeysPainter()),
+                    child: CustomPaint(painter: painter),
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(24, 24, 24, keysHeight + 16),
@@ -325,6 +329,8 @@ class _HeroState extends State<_Hero> {
                                 ? (l?.title ?? '')
                                 : widget.learning
                                 ? 'Learn the ${widget.instrument}, one small step at a time'
+                                : widget.instrument == 'recorder'
+                                ? 'Pick a song and play its melody, with the fingering for each note'
                                 : 'Pick a song and play it on the neck, with the highway and tab',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: on,
@@ -431,6 +437,44 @@ class _StringsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StringsPainter old) => false;
+}
+
+/// A soprano recorder's finger holes along the bottom of the hero, the ones closed for a G in the logo's orange.
+class _HolesPainter extends CustomPainter {
+  const _HolesPainter();
+
+  // Thumb, then the seven front holes; G closes the thumb and the top three.
+  static const _closed = [true, true, true, true, false, false, false, false];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final body = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.04, size.height * 0.3, size.width * 0.92, size.height * 0.4),
+      Radius.circular(size.height * 0.2),
+    );
+    canvas.drawRRect(body, Paint()..color = Colors.white.withValues(alpha: 0.14));
+    final r = size.height * 0.11;
+    final y = body.center.dy;
+    for (var i = 0; i < _closed.length; i++) {
+      final x = body.left + body.width * (0.14 + i * 0.105);
+      final c = Offset(x, y);
+      if (_closed[i]) {
+        canvas.drawCircle(c, r, Paint()..color = _Brand.orange);
+      } else {
+        canvas.drawCircle(
+          c,
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2
+            ..color = Colors.white.withValues(alpha: 0.6),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HolesPainter old) => false;
 }
 
 /// Two octaves of soft keys along the bottom of the hero, a chord lit in the logo's orange.

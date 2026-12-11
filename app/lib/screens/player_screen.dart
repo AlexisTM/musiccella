@@ -217,6 +217,17 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
         unawaited(_buildFor(_lastSize!, keep: keep));
       }
     });
+    ref.listen(guitarProvider.select((g) => g.value?.tuning), (was, now) {
+      if (was != null && now != null && was != now && _built && _lastSize != null && c.ready && c.profile.fretted) {
+        final keep = _where();
+        c.pause();
+        unawaited(
+          c.retune().then((rebuild) {
+            if (rebuild && mounted && _lastSize != null) unawaited(_buildFor(_lastSize!, keep: keep));
+          }),
+        );
+      }
+    });
     if (c.error != null) {
       return Scaffold(
         appBar: AppBar(),
@@ -322,6 +333,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
         system: system,
         fretboard: guitar == null ? null : _fretLayout(),
         highway3d: guitar?.highway3d ?? true,
+        fingering: c.profile.id == 'recorder',
       ),
     );
   }

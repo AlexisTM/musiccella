@@ -8,4 +8,6 @@ export 'src/fretboard.dart';
 export 'src/inharmonicity.dart';
 export 'src/lanes.dart';
 export 'src/profile.dart';
+export 'src/recorder_arranger.dart';
+export 'src/recorder_fingering.dart';
 export 'src/role_assigner.dart';

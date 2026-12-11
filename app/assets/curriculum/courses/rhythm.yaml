@@ -1,7 +1,7 @@
 id: rhythm
 title: "Rhythm"
 summary: "Feel the beat: rests, eighths, dotted notes and waltz time."
-instruments: [piano, recorder]
+instruments: [piano]
 lanes:
   - id: rhythm
     title: "Rhythm"

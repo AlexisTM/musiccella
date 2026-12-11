@@ -3,6 +3,7 @@
 #include "miniaudio.h"
 #include "platform.h"
 #include "pluck.h"
+#include "wind.h"
 #include "tsf.h"
 
 #include <math.h>
@@ -99,6 +100,7 @@ struct ai_engine {
   _Atomic uint32_t click_bits;
   ai_reverb* reverb;
   ai_pluck* pluck;
+  ai_wind* wind;
   _Atomic int voice;
 
   int64_t frame;
@@ -331,6 +333,7 @@ static void synth_render(ai_engine* e, float* out, uint32_t n) {
     memset(out, 0, sizeof(float) * 2 * n);
   }
   ai_pluck_render(e->pluck, out, n);
+  ai_wind_render(e->wind, out, n);
   float wet = u2f(atomic_load_explicit(&e->reverb_bits, memory_order_relaxed));
   if (wet > 0 && e->reverb != NULL) reverb_process(e->reverb, out, n, wet);
   mix_clicks(e, out, n);
@@ -345,6 +348,7 @@ static void apply_presets(ai_engine* e) {
 static void all_off_now(ai_engine* e) {
   e->heap_n = 0;
   ai_pluck_all_off(e->pluck);
+  ai_wind_all_off(e->wind);
   if (e->font == NULL) return;
   for (int ch = 0; ch < AI_CHANNELS; ch++) {
     tsf_channel_set_sustain(e->font, ch, 0);
@@ -354,11 +358,15 @@ static void all_off_now(ai_engine* e) {
 
 static void apply_event(ai_engine* e, const ai_event* ev) {
   int ch = ev->channel & (AI_CHANNELS - 1);
-  int plucked = e->pluck != NULL && ch != 9 && atomic_load_explicit(&e->voice, memory_order_relaxed) == AI_VOICE_GUITAR;
+  int voice = ch == 9 ? AI_VOICE_SOUNDFONT : atomic_load_explicit(&e->voice, memory_order_relaxed);
+  int plucked = e->pluck != NULL && voice >= AI_VOICE_GUITAR_STEEL && voice <= AI_VOICE_GUITAR_ELECTRIC;
+  int blown = e->wind != NULL && (voice == AI_VOICE_RECORDER_WOOD || voice == AI_VOICE_RECORDER_PLASTIC);
   switch (ev->type) {
     case AI_EV_NOTE_ON:
       if (plucked) {
-        ai_pluck_note_on(e->pluck, ch, ev->a & 127, ev->b & 127);
+        ai_pluck_note_on(e->pluck, ch, ev->a & 127, ev->b & 127, voice - AI_VOICE_GUITAR_STEEL);
+      } else if (blown) {
+        ai_wind_note_on(e->wind, ch, ev->a & 127, ev->b & 127, voice - AI_VOICE_RECORDER_WOOD);
       } else if (e->font) {
         tsf_channel_note_on(e->font, ch, ev->a & 127, (float)(ev->b & 127) / 127.0f);
       }
@@ -367,11 +375,15 @@ static void apply_event(ai_engine* e, const ai_event* ev) {
       // Both engines hear note-offs, so a voice change never strands a note.
       if (e->font) tsf_channel_note_off(e->font, ch, ev->a & 127);
       ai_pluck_note_off(e->pluck, ch, ev->a & 127);
+      ai_wind_note_off(e->wind, ch, ev->a & 127);
       break;
     case AI_EV_CC:
       if (e->font) tsf_channel_midi_control(e->font, ch, ev->a & 127, ev->b & 127);
       if ((ev->a & 127) == 64) ai_pluck_sustain(e->pluck, ch, (ev->b & 127) >= 64);
-      if ((ev->a & 127) == 120 || (ev->a & 127) == 123) ai_pluck_channel_off(e->pluck, ch);
+      if ((ev->a & 127) == 120 || (ev->a & 127) == 123) {
+        ai_pluck_channel_off(e->pluck, ch);
+        ai_wind_channel_off(e->wind, ch);
+      }
       break;
     case AI_EV_CLICK:
       start_click(e, ev->a);
@@ -766,11 +778,15 @@ AI_API ai_engine* ai_engine_create(int32_t sample_rate, int32_t period_frames, i
   e->reverb = (ai_reverb*)calloc(1, sizeof(ai_reverb));
   if (e->reverb) reverb_init(e->reverb, e->sample_rate);
   e->pluck = ai_pluck_create(e->sample_rate);
+  e->wind = ai_wind_create(e->sample_rate);
   e->loop_len = e->sample_rate;
   e->loop_line = (float*)calloc((size_t)e->loop_len, sizeof(float));
   if (e->cap_ring == NULL || e->loop_line == NULL) {
     free(e->cap_ring);
     free(e->loop_line);
+    free(e->reverb);
+    ai_pluck_destroy(e->pluck);
+    ai_wind_destroy(e->wind);
     free(e);
     return NULL;
   }
@@ -869,6 +885,7 @@ AI_API void ai_engine_destroy(ai_engine* e) {
   free(e->loop_line);
   free(e->reverb);
   ai_pluck_destroy(e->pluck);
+  ai_wind_destroy(e->wind);
   free(e);
 }
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:instrument_kit/instrument_kit.dart';
@@ -11,6 +13,7 @@ import 'guitar_highway.dart';
 import 'keyboard.dart';
 import 'lyrics_strip.dart';
 import 'pitch_meter.dart';
+import 'recorder_fingering.dart';
 
 /// The stacked practice views for one resolved config: staff, falling notes,
 /// and the keys, key ruler or pitch meter.
@@ -37,6 +40,7 @@ class PlayerViewStack extends StatefulWidget {
     this.system = NoteNames.letters,
     this.fretboard,
     this.highway3d = true,
+    this.fingering = false,
   });
 
   final ResolvedConfig config;
@@ -62,6 +66,9 @@ class PlayerViewStack extends StatefulWidget {
   /// The neck for a fretted instrument; with [visualizer] fretboard it replaces the keys.
   final FretboardLayout? fretboard;
   final bool highway3d;
+
+  /// Shows the recorder's holes beside the pitch meter.
+  final bool fingering;
 
   /// Wraps the strip above the keys, where panning and zooming happen.
   final Widget Function(Widget child) rangeBar;
@@ -217,16 +224,31 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
         views.add(FretRuler(layout: neck));
       }
     } else if (visualizer == VisualizerKind.pitchMeter && cfg.visualizer && expected != null && heard != null) {
+      // Ear steps hide the note to play, so the meter gets nothing to show or match.
+      final meter = PitchMeter(
+        expected: hideNotes ? _noExpected : expected,
+        heard: heard,
+        noteNames: cfg.noteNames,
+        system: system,
+      );
       views.add(
         Expanded(
-          flex: 2,
-          // Ear steps hide the note to play, so the meter gets nothing to show or match.
-          child: PitchMeter(
-            expected: hideNotes ? _noExpected : expected,
-            heard: heard,
-            noteNames: cfg.noteNames,
-            system: system,
-          ),
+          flex: widget.fingering ? 3 : 2,
+          child: !widget.fingering
+              ? meter
+              : LayoutBuilder(
+                  builder: (context, box) {
+                    final holes = _fingering(hideNotes ? _noExpected : expected, heard, cfg.noteNames);
+                    return box.maxWidth >= 640
+                        ? Row(
+                            children: [
+                              Expanded(flex: 3, child: holes),
+                              Expanded(flex: 2, child: meter),
+                            ],
+                          )
+                        : holes;
+                  },
+                ),
         ),
       );
     } else if (cfg.keyRuler) {
@@ -255,4 +277,24 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
     }
     return Column(children: views);
   }
+
+  /// The holes for the note to play now, the next note of the part ghosted.
+  Widget _fingering(ValueNotifier<Set<int>> expected, ValueNotifier<int?> heard, NoteNames names) => ListenableBuilder(
+    listenable: Listenable.merge([expected, heard, widget.position]),
+    builder: (context, _) {
+      final got = heard.value;
+      final want = expected.value.isEmpty ? null : expected.value.reduce(math.max);
+      int? next;
+      if (!widget.hideNotes) {
+        final now = model.tempo.secondsAt(widget.position.value);
+        for (final n in model.window(now, now + 4)) {
+          if (n.played && n.startSeconds > now + 0.05 && n.event.pitch != want) {
+            next = n.event.pitch;
+            break;
+          }
+        }
+      }
+      return RecorderFingeringView(pitch: want, next: next, matched: want != null && got == want, names: names);
+    },
+  );
 }

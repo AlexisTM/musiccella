@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
-import 'package:score_model/score_model.dart' show PitchRange;
+import 'package:score_model/score_model.dart';
 import 'package:midi_io/midi_io.dart';
 import 'package:midi_io/testing.dart';
-import 'package:audio_io/audio_io.dart' show SynthVoice;
 import 'package:musiccella/data/db.dart';
 import 'package:musiccella/screens/instrument_choice_screen.dart';
+import 'package:musiccella/session/session_controller.dart';
 import 'package:musiccella/screens/tuner_screen.dart';
 import 'package:musiccella/state/guitar.dart';
 import 'package:musiccella/state/providers.dart';
@@ -54,20 +54,78 @@ void main() {
     expect(await tester.runAsync(() => db.setting('instrument')), 'guitar');
   });
 
-  testWidgets('courses are offered only to the instruments they are written for', (tester) async {
-    final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
-    final container = ProviderContainer(overrides: [databaseProvider.overrideWithValue(db)]);
-    addTearDown(container.dispose);
-    Future<int> count(String id) async {
-      await tester.runAsync(() => db.putSetting('instrument', id));
-      container.invalidate(instrumentIdProvider);
-      return (await tester.runAsync(() => container.read(coursesProvider.future)))!.length;
+  test('only a fresh install is asked for the instrument; earlier users keep the piano', () async {
+    Future<String?> pick(Future<void> Function(AppDatabase db) seed) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await seed(db);
+      final container = ProviderContainer(overrides: [databaseProvider.overrideWithValue(db)]);
+      addTearDown(container.dispose);
+      final id = await container.read(instrumentIdProvider.future);
+      expect(await db.setting('instrument'), id);
+      return id;
     }
 
-    expect(await count('piano'), greaterThan(0));
-    expect(await count('recorder'), greaterThan(0));
-    expect(await count('guitar'), 0, reason: 'the piano courses are not guitar courses');
+    expect(await pick((db) => db.putSetting('libraryIndex', 'stamp')), isNull, reason: 'seeding alone is not history');
+    expect(await pick((db) => db.putSetting('metronomeOn', 'false')), 'piano');
+    expect(
+      await pick(
+        (db) => db
+            .into(db.instrumentProfiles)
+            .insert(
+              InstrumentProfilesCompanion.insert(deviceKey: 'Stage piano', json: '{}', updatedAt: DateTime(2026)),
+            ),
+      ),
+      'piano',
+    );
+  });
+
+  test('a long part is placed off the UI isolate, keeping its accompaniment and order', () async {
+    final b = ScoreBuilder()..addPart('P');
+    for (var i = 0; i < 1800; i++) {
+      b.note(52 + i % 12, 1);
+    }
+    final score = b.build();
+    final part = score.parts.single;
+    final withBacking = score.mapParts(
+      (p) => p.copyWith(notes: [for (final n in p.notes) n.copyWith(role: n.id.isEven ? accompanimentRole : 'melody')]),
+    );
+    final placed = await placeOnNeck(withBacking, part.id, GuitarTuning.standard);
+    final notes = placed.parts.single.notes;
+    expect(notes, hasLength(part.notes.length));
+    expect(notes.where((n) => n.role != accompanimentRole).every((n) => n.fret != null), isTrue);
+    expect(notes.where((n) => n.role == accompanimentRole).every((n) => n.fret == null), isTrue);
+    for (var i = 1; i < notes.length; i++) {
+      final a = notes[i - 1], c = notes[i];
+      expect(a.start < c.start || (a.start == c.start && a.pitch <= c.pitch), isTrue);
+    }
+  });
+
+  test('placing on the neck keeps the staff in step with folded notes', () async {
+    final b = ScoreBuilder()..addPart('P', staves: [Clef.bass]);
+    b.note(36, 1);
+    final score = b.build();
+    final placed = await placeOnNeck(score, score.parts.single.id, GuitarTuning.standard);
+    final part = placed.parts.single;
+    expect(part.notes.single.pitch, 48);
+    final heads = [
+      for (final m in part.staves.single.measures)
+        for (final v in m.voices)
+          for (final e in v.elements.whereType<Chord>()) ...e.heads,
+    ];
+    expect(heads.single.spelling.pitch, 48, reason: 'the staff shows the octave the tab and judge use');
+  });
+
+  test('a note the neck cannot take becomes accompaniment instead of vanishing', () async {
+    final b = ScoreBuilder()..addPart('P', staves: [Clef.bass]);
+    b.chord([28, 31], 2);
+    final score = b.build();
+    final placed = await placeOnNeck(score, score.parts.single.id, GuitarTuning.standard);
+    final notes = placed.parts.single.notes;
+    expect(notes, hasLength(2));
+    final left = notes.where((n) => n.fret == null).toList();
+    expect(left, hasLength(1));
+    expect(left.single.role, accompanimentRole);
   });
 
   test('guitar wins over a saved keyboard range', () async {
@@ -91,13 +149,10 @@ void main() {
     final profile = await container.read(activeInstrumentProvider.future);
     expect(profile.id, 'guitar');
     expect(profile.fretted, isTrue);
-  });
 
-  test('only the guitar plays on the plucked-string voice', () {
-    expect(voiceFor('guitar'), SynthVoice.guitar);
-    for (final id in ['piano', 'recorder', null]) {
-      expect(voiceFor(id), SynthVoice.soundFont);
-    }
+    await container.read(guitarProvider.notifier).setTuning(GuitarTuning.dropD);
+    final dropD = await container.read(activeInstrumentProvider.future);
+    expect(dropD.range.low, 38, reason: 'the tuner and mic hear the low D');
   });
 
   test('the tuner aims at the nearest open string, even far off', () {

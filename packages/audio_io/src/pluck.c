@@ -8,6 +8,7 @@
 #define PL_LINE 4096
 #define PL_MASK (PL_LINE - 1)
 #define PL_BODIES 3
+#define PL_STYLES 3
 #define PL_CHANNELS 16
 #define PL_TWO_PI 6.28318530717958647692
 
@@ -21,10 +22,31 @@ typedef struct pl_pol {
   float mix;
 } pl_pol;
 
+// What changes between a steel-string acoustic, a nylon classical and a clean electric.
+typedef struct pl_style {
+  float t60_low_mul, t60_high_mul;
+  float loss_fh;
+  float fc_base, fc_vel;
+  float beta_min, beta_span;
+  float pick_depth;
+  float detune_cents;
+  float gain;
+  int pickup;
+} pl_style;
+
+static const pl_style styles[PL_STYLES] = {
+    {1.0f, 1.0f, 5000.0f, 900.0f, 9000.0f, 0.11f, 0.06f, 0.85f, 0.9f, 1.0f, 0},
+    {0.85f, 0.9f, 5000.0f, 1100.0f, 8500.0f, 0.12f, 0.07f, 0.75f, 0.5f, 1.2f, 0},
+    {1.6f, 1.5f, 6000.0f, 1400.0f, 7000.0f, 0.09f, 0.03f, 0.9f, 0.6f, 1.8f, 1},
+};
+
 typedef struct pl_voice {
   int active;
   int channel;
   int pitch;
+  int style;
+  int pickup_d;
+  float res_b0, res_a1, res_a2, res_y1, res_y2;
   int released;
   int held;
   int w;
@@ -52,7 +74,7 @@ typedef struct pl_voice {
 
 struct ai_pluck {
   int sample_rate;
-  float* body[PL_BODIES];
+  float* body[PL_STYLES][PL_BODIES];
   int body_len;
   int next_body;
   uint32_t rng;
@@ -68,9 +90,8 @@ static float rnd(uint32_t* s) {
   return (float)((*s >> 8) & 0xFFFFFF) / 16777216.0f;
 }
 
-// A guitar body's tap response: the air mode, top plate modes and a bright knock, so the
-// string's input already carries the body (commuted synthesis).
-static void make_body(float* t, int n, int rate, uint32_t seed, float jitter) {
+// Body tap response fed into the string, so the body comes for free (commuted synthesis).
+static void make_body(float* t, int n, int rate, uint32_t seed, float jitter, int style) {
   static const float modes[][3] = {
       {101, 0.065f, 1.00f}, {204, 0.050f, 0.85f}, {238, 0.040f, 0.45f}, {387, 0.032f, 0.50f},
       {468, 0.028f, 0.32f}, {556, 0.024f, 0.36f}, {690, 0.020f, 0.26f}, {860, 0.017f, 0.24f},
@@ -79,27 +100,35 @@ static void make_body(float* t, int n, int rate, uint32_t seed, float jitter) {
   };
   const int count = (int)(sizeof(modes) / sizeof(modes[0]));
   uint32_t s = seed;
-  float freq[32], phase[32];
+  float freq[32], amp[32], tau[32];
+  // Nylon: a lighter, lower classical top whose upper modes are soft; electric: a solid body, no air.
+  const float fscale = style == 1 ? 0.93f : 1.0f;
   for (int i = 0; i < count; i++) {
-    freq[i] = modes[i][0] * (1.0f + jitter * (rnd(&s) - 0.5f));
-    phase[i] = 0.0f;
+    freq[i] = modes[i][0] * fscale * (1.0f + jitter * (rnd(&s) - 0.5f));
+    tau[i] = modes[i][1] * (style == 1 ? 1.15f : 1.0f);
+    amp[i] = modes[i][2] * (style == 1 && i > 5 ? 0.8f : 1.0f);
   }
+  const float noise = style == 2 ? 0.9f : (style == 1 ? 1.15f : 1.3f);
+  const float noise_tau = style == 1 ? 0.002f : 0.0015f;
   float peak = 0;
   for (int k = 0; k < n; k++) {
     double time = (double)k / rate;
     double v = 0;
-    for (int i = 0; i < count; i++) {
-      if (freq[i] > 0.45f * rate) continue;
-      v += modes[i][2] * exp(-time / modes[i][1]) * sin(PL_TWO_PI * freq[i] * time + phase[i]);
+    if (style != 2) {
+      for (int i = 0; i < count; i++) {
+        if (freq[i] > 0.45f * rate) continue;
+        v += amp[i] * exp(-time / tau[i]) * sin(PL_TWO_PI * freq[i] * time);
+      }
     }
-    v += 1.3 * (rnd(&s) * 2.0 - 1.0) * exp(-time / 0.0015);
+    v += noise * (rnd(&s) * 2.0 - 1.0) * exp(-time / noise_tau);
     t[k] = (float)v;
     if (fabs(v) > peak) peak = (float)fabs(v);
   }
   for (int k = 0; k < n; k++) t[k] *= 0.16f / peak;
-  t[0] += 0.45f;
-  t[1] += 0.3f;
-  t[2] += 0.12f;
+  const float click = style == 1 ? 0.9f : 1.0f;
+  t[0] += 0.45f * click;
+  t[1] += 0.3f * click;
+  t[2] += 0.12f * click;
   // No DC into the loop: the strings would hold it for seconds.
   double mean = 0;
   for (int k = 0; k < n; k++) mean += t[k];
@@ -113,13 +142,15 @@ ai_pluck* ai_pluck_create(int32_t sample_rate) {
   if (p == NULL) return NULL;
   p->sample_rate = sample_rate;
   p->body_len = (int)(0.14 * sample_rate);
-  for (int i = 0; i < PL_BODIES; i++) {
-    p->body[i] = (float*)calloc((size_t)p->body_len, sizeof(float));
-    if (p->body[i] == NULL) {
-      ai_pluck_destroy(p);
-      return NULL;
+  for (int st = 0; st < PL_STYLES; st++) {
+    for (int i = 0; i < PL_BODIES; i++) {
+      p->body[st][i] = (float*)calloc((size_t)p->body_len, sizeof(float));
+      if (p->body[st][i] == NULL) {
+        ai_pluck_destroy(p);
+        return NULL;
+      }
+      make_body(p->body[st][i], p->body_len, sample_rate, 0x9E3779B9u * (uint32_t)(i + 1 + st * 7), 0.05f, st);
     }
-    make_body(p->body[i], p->body_len, sample_rate, 0x9E3779B9u * (uint32_t)(i + 1), 0.05f);
   }
   p->rng = 0x12345678u;
   p->damp_k = (float)(1.0 - exp(-1.0 / (0.004 * sample_rate)));
@@ -129,7 +160,9 @@ ai_pluck* ai_pluck_create(int32_t sample_rate) {
 
 void ai_pluck_destroy(ai_pluck* p) {
   if (p == NULL) return;
-  for (int i = 0; i < PL_BODIES; i++) free(p->body[i]);
+  for (int st = 0; st < PL_STYLES; st++) {
+    for (int i = 0; i < PL_BODIES; i++) free(p->body[st][i]);
+  }
   free(p);
 }
 
@@ -162,7 +195,7 @@ static double level(double pitch) {
   return lerp_log(pitch, pts, 10);
 }
 
-static void tune_pol(pl_pol* pol, int rate, double f0, double t_low, double t_high) {
+static void tune_pol(pl_pol* pol, int rate, double f0, double t_low, double t_high, double fh) {
   double period = rate / f0;
   double d = period - 1.0;
   if (d < 2.0) d = 2.0;
@@ -173,12 +206,18 @@ static void tune_pol(pl_pol* pol, int rate, double f0, double t_low, double t_hi
   pol->a = (float)((1.0 - frac) / (1.0 + frac));
   double g0 = pow(10.0, -3.0 / (t_low * f0));
   double gh = pow(10.0, -3.0 / (t_high * f0));
-  double fh = 5000.0;
   if (fh < 3 * f0) fh = 3 * f0;
   if (fh > 0.45 * rate) fh = 0.45 * rate;
-  double c0 = cos(PL_TWO_PI * f0 / rate), ch = cos(PL_TWO_PI * fh / rate);
-  double b0 = (g0 - gh) / (2.0 * (c0 - ch));
-  double b1 = g0 - 2.0 * b0 * c0;
+  double c0 = cos(PL_TWO_PI * f0 / rate), ch, b0, b1;
+  // A corner too close to f0 overshoots at Nyquist and the loop would grow; move it up until it can't.
+  for (;;) {
+    ch = cos(PL_TWO_PI * fh / rate);
+    b0 = (g0 - gh) / (2.0 * (c0 - ch));
+    b1 = g0 - 2.0 * b0 * c0;
+    if (fabs(b1 - 2.0 * b0) < 0.98 || fh >= 0.45 * rate) break;
+    fh *= 1.15;
+    if (fh > 0.45 * rate) fh = 0.45 * rate;
+  }
   double dc = b1 + 2.0 * b0;
   if (dc > 0.99995) {
     b0 *= 0.99995 / dc;
@@ -192,30 +231,55 @@ static void excite(ai_pluck* p, pl_voice* v, int velocity) {
   int rate = p->sample_rate;
   double vel = velocity / 127.0;
   double f0 = 440.0 * pow(2.0, (v->pitch - 69) / 12.0);
-  v->exc = p->body[p->next_body];
+  const pl_style* st = &styles[v->style];
+  v->exc = p->body[v->style][p->next_body];
   p->next_body = (p->next_body + 1) % PL_BODIES;
   v->exc_len = p->body_len;
   v->exc_pos = 0;
-  double beta = 0.11 + 0.06 * rnd(&p->rng);
+  double beta = st->beta_min + st->beta_span * rnd(&p->rng);
   v->pick = (int)(beta * rate / f0 + 0.5);
   if (v->pick < 1) v->pick = 1;
-  v->pick_depth = 0.85f;
-  double fc = 900.0 + 9000.0 * vel * vel;
+  v->pick_depth = st->pick_depth;
+  double fc = st->fc_base + st->fc_vel * vel * vel;
   if (fc > 0.4 * rate) fc = 0.4 * rate;
   v->lp_a = (float)(1.0 - exp(-PL_TWO_PI * fc / rate));
-  v->exc_gain = (float)(0.44 * pow(vel, 1.5) * level(v->pitch));
+  double g = st->gain;
+  if (v->style == 1) {
+    // Nylon basses bloom and its trebles are thin; even them out across the neck.
+    static const double pts[][2] = {{40, 0.55}, {52, 0.55}, {64, 0.85}, {76, 1.8}, {88, 1.8}};
+    g *= lerp_log(v->pitch, pts, 5);
+  }
+  if (st->pickup) {
+    // A pickup hears less of the low strings than an acoustic body radiates.
+    static const double pts[][2] = {{40, 1.8}, {52, 1.0}, {64, 1.0}, {76, 0.95}, {88, 0.8}};
+    g *= lerp_log(v->pitch, pts, 5);
+  }
+  v->exc_gain = (float)(0.44 * g * pow(vel, 1.5) * level(v->pitch));
 }
 
-static void start_voice(ai_pluck* p, pl_voice* v, int channel, int pitch, int velocity) {
+static void start_voice(ai_pluck* p, pl_voice* v, int channel, int pitch, int velocity, int style) {
   int rate = p->sample_rate;
   double f0 = 440.0 * pow(2.0, (pitch - 69) / 12.0);
   memset(v, 0, sizeof(pl_voice));
   v->active = 1;
   v->channel = channel;
   v->pitch = pitch;
-  double lo = t60_low(pitch), hi = t60_high(pitch);
-  tune_pol(&v->pol[0], rate, f0, lo, hi);
-  tune_pol(&v->pol[1], rate, f0 * pow(2.0, 0.9 / 1200.0), lo * 1.7, hi * 1.3);
+  v->style = style;
+  const pl_style* st = &styles[style];
+  double lo = t60_low(pitch) * st->t60_low_mul, hi = t60_high(pitch) * st->t60_high_mul;
+  tune_pol(&v->pol[0], rate, f0, lo, hi, st->loss_fh);
+  tune_pol(&v->pol[1], rate, f0 * pow(2.0, st->detune_cents / 1200.0), lo * 1.7, hi * 1.3, st->loss_fh);
+  if (st->pickup) {
+    // Pickup under the string a fifth of the way along: a comb on the output, then a single-coil peak.
+    v->pickup_d = (int)(0.2 * rate / f0 + 0.5);
+    if (v->pickup_d < 1) v->pickup_d = 1;
+    double fr = 3200.0, q = 1.6;
+    if (fr > 0.4 * rate) fr = 0.4 * rate;
+    double w0 = PL_TWO_PI * fr / rate, alpha = sin(w0) / (2 * q), a0 = 1 + alpha;
+    v->res_a1 = (float)(-2 * cos(w0) / a0);
+    v->res_a2 = (float)((1 - alpha) / a0);
+    v->res_b0 = (float)((1 - cos(w0)) / a0);
+  }
   v->pol[0].mix = 0.62f;
   v->pol[1].mix = 0.38f;
   double pos = (pitch - 62) / 48.0;
@@ -233,16 +297,17 @@ static void start_voice(ai_pluck* p, pl_voice* v, int channel, int pitch, int ve
   excite(p, v, velocity);
 }
 
-void ai_pluck_note_on(ai_pluck* p, int channel, int pitch, int velocity) {
+void ai_pluck_note_on(ai_pluck* p, int channel, int pitch, int velocity, int style) {
   if (p == NULL) return;
   if (velocity <= 0) {
     ai_pluck_note_off(p, channel, pitch);
     return;
   }
   if (pitch < 12 || pitch > 120) return;
+  if (style < 0 || style >= PL_STYLES) style = 0;
   for (int i = 0; i < PL_VOICES; i++) {
     pl_voice* v = &p->voices[i];
-    if (v->active && v->channel == channel && v->pitch == pitch && v->damp_target > 0.9f) {
+    if (v->active && v->channel == channel && v->pitch == pitch && v->style == style && v->damp_target > 0.9f) {
       // The pick stops the string before plucking it again.
       int window = (int)(0.004 * p->sample_rate);
       if (window < v->period * 3 / 2) window = v->period * 3 / 2;
@@ -270,7 +335,7 @@ void ai_pluck_note_on(ai_pluck* p, int channel, int pitch, int velocity) {
       }
     }
   }
-  start_voice(p, pick, channel, pitch, velocity);
+  start_voice(p, pick, channel, pitch, velocity, style);
 }
 
 static void release(pl_voice* v) {
@@ -385,6 +450,19 @@ static void render_voice(ai_pluck* p, pl_voice* v, float* out, uint32_t n) {
 
     v->w = w + 1;
     float sa = ya * a->mix, sb = yb * b->mix;
+    if (v->pickup_d) {
+      int d = v->pickup_d;
+      sa -= 0.8f * a->buf[(w - d) & PL_MASK] * a->mix;
+      sb -= 0.8f * b->buf[(w - d) & PL_MASK] * b->mix;
+      float in = sa + sb;
+      float r = v->res_b0 * in - v->res_a1 * v->res_y1 - v->res_a2 * v->res_y2;
+      v->res_y2 = v->res_y1;
+      v->res_y1 = r;
+      // A little amp warmth: soft saturation, level-neutral for small signals.
+      float sat = r * 1.6f / (1.0f + 0.9f * fabsf(r * 1.6f));
+      sa = 0.5f * sat;
+      sb = sa;
+    }
     out[2 * i] += (sa * 1.2f + sb * 0.8f) * v->pan_l;
     out[2 * i + 1] += (sa * 0.8f + sb * 1.2f) * v->pan_r;
     float mag = fabsf(sa + sb);

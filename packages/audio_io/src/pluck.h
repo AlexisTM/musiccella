@@ -3,12 +3,12 @@
 
 #include <stdint.h>
 
-// Commuted-synthesis plucked strings: a steel-string guitar for the speaker.
+// Commuted-synthesis plucked strings. Styles: 0 steel-string acoustic, 1 nylon classical, 2 clean electric.
 typedef struct ai_pluck ai_pluck;
 
 ai_pluck* ai_pluck_create(int32_t sample_rate);
 void ai_pluck_destroy(ai_pluck* p);
-void ai_pluck_note_on(ai_pluck* p, int channel, int pitch, int velocity);
+void ai_pluck_note_on(ai_pluck* p, int channel, int pitch, int velocity, int style);
 void ai_pluck_note_off(ai_pluck* p, int channel, int pitch);
 void ai_pluck_sustain(ai_pluck* p, int channel, int down);
 void ai_pluck_channel_off(ai_pluck* p, int channel);

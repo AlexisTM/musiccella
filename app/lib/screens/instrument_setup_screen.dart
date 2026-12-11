@@ -1,10 +1,8 @@
 import 'dart:async';
 
 import 'package:audio_io/audio_io.dart';
-import 'package:drift/drift.dart' show Value;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:midi_io/midi_io.dart';
@@ -21,6 +19,7 @@ import '../state/guitar.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
+import '../state/sounds.dart';
 import 'key_light_editor_screen.dart';
 import 'sync_screen.dart';
 import 'tuner_screen.dart';
@@ -87,6 +86,27 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
     _midi.stopScan();
     super.dispose();
   }
+
+  ({String midi, String thing, String mic, String? screen}) get _words => switch (_instrument) {
+    'guitar' => (
+      midi: 'MIDI guitar',
+      thing: 'guitar',
+      mic: 'Any acoustic or amplified guitar. Headphones help when the app plays along.',
+      screen: 'on-screen neck',
+    ),
+    'recorder' => (
+      midi: 'MIDI wind controller',
+      thing: 'instrument',
+      mic: 'Your recorder, one note at a time. Headphones help when the app plays along.',
+      screen: null,
+    ),
+    _ => (
+      midi: 'MIDI keyboard',
+      thing: 'keyboard',
+      mic: 'Any piano. Headphones help when the app plays along.',
+      screen: 'on-screen keys',
+    ),
+  };
 
   String get _deviceKey => ref.read(midiProvider).connection?.device.name ?? _input;
 
@@ -156,7 +176,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           ListTile(
             leading: const Icon(Icons.cable),
             title: Text(
-              midi.connection == null ? 'MIDI keyboard: not connected' : 'MIDI: ${midi.connection!.device.name}',
+              midi.connection == null ? '${_words.midi}: not connected' : 'MIDI: ${midi.connection!.device.name}',
             ),
             subtitle: const Text('USB or Bluetooth. Best timing, every note exact.'),
           ),
@@ -187,7 +207,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           if (midi.connection != null)
             SwitchListTile(
               contentPadding: const EdgeInsets.only(left: 56, right: 16),
-              title: const Text('This keyboard has its own speakers'),
+              title: Text('This ${_words.thing} has its own speakers'),
               subtitle: const Text('Then the app does not play back what you press.'),
               value: midi.makesOwnSound,
               onChanged: (v) => ref.read(midiProvider.notifier).setMakesOwnSound(v),
@@ -196,13 +216,17 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
             ListTile(
               leading: const Icon(Icons.mic),
               title: const Text('Microphone'),
-              subtitle: const Text('Any piano. Headphones help when the app plays along.'),
+              subtitle: Text(_words.mic),
               trailing: _input == 'mic' ? const Icon(Icons.check) : null,
               onTap: () => _setInput('mic'),
             ),
           ListTile(
             leading: const Icon(Icons.touch_app),
-            title: Text(device.tv ? 'No instrument (watch and listen)' : 'No instrument (on-screen keys)'),
+            title: Text(
+              device.tv || _words.screen == null
+                  ? 'No instrument (watch and listen)'
+                  : 'No instrument (${_words.screen})',
+            ),
             trailing: _input == 'none' ? const Icon(Icons.check) : null,
             onTap: () => _setInput('none'),
           ),
@@ -220,7 +244,8 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               onSelectionChanged: (s) => ref.read(noteSystemProvider.notifier).set(s.single),
             ),
           ),
-          if (_instrument != 'guitar') ...[
+          // Only a keyboard's size varies; the guitar and recorder ranges come with the instrument.
+          if (_instrument == 'piano') ...[
             header('Range'),
             ListTile(
               title: Text(
@@ -274,7 +299,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
             ),
           ],
           header('Sound'),
-          const _SoundSources(),
+          _SoundSources(instrument: _instrument),
           const SizedBox(height: 32),
         ],
       ),
@@ -605,18 +630,40 @@ class _MidiOutLatencyState extends ConsumerState<_MidiOutLatency> {
 }
 
 class _SoundSources extends ConsumerWidget {
-  const _SoundSources();
+  const _SoundSources({required this.instrument});
+  final String instrument;
+
+  static const _details = {
+    'guitarSteel': 'Bright and ringing, a steel-string acoustic',
+    'guitarNylon': 'Warm and round, a classical guitar',
+    'guitarElectric': 'Clean amp, long sustain',
+    'recorderWood': 'Soft and warm, a wooden soprano',
+    'recorderPlastic': 'Clear and airy, a school recorder',
+  };
+
+  Future<void> _use(BuildContext context, WidgetRef ref, String sound, String name) async {
+    final audio = ref.read(audioServiceProvider);
+    try {
+      await audio.use(sound);
+    } on Object catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not use $name: $e')));
+      }
+      return;
+    }
+    await ref.read(soundChoiceProvider.notifier).select(instrument, sound);
+    unawaited(audio.preview(instrument));
+  }
 
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: const ['sf2', 'sf3', 'npno']);
     final file = picked.singleOrNull;
     if (file == null) return;
+    final SoundSource source;
     try {
       final dir = Directory(p.join(ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
-      final source = await SoundSourceImporter.import(await file.readAsBytes(), file.name, dir);
+      source = await SoundSourceImporter.import(await file.readAsBytes(), file.name, dir);
       final db = ref.read(databaseProvider);
-      await ref.read(audioServiceProvider).reloadSound(source);
-      await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
       await db
           .into(db.soundSources)
           .insertOnConflictUpdate(
@@ -625,7 +672,6 @@ class _SoundSources extends ConsumerWidget {
               name: source.name,
               kind: source.kind.name,
               path: source.path,
-              selected: const Value(true),
               importedAt: DateTime.now(),
             ),
           );
@@ -633,83 +679,67 @@ class _SoundSources extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not use ${file.name}: $e')));
       }
+      return;
     }
+    if (context.mounted) await _use(context, ref, 'font:${source.id}', source.name);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final db = ref.watch(databaseProvider);
+    final chosen = ref.watch(soundChoiceProvider).value?[instrument] ?? defaultSound(instrument);
+    final builtIn = <(String, String, String)>[
+      if (instrument == 'piano') (bundledFont, 'Built-in piano', 'Sampled grand piano'),
+      for (final v in voicesFor(instrument)) (v.name, v.label, _details[v.name] ?? ''),
+    ];
+    final icon = switch (instrument) {
+      'guitar' => Icons.music_note,
+      'recorder' => Icons.air,
+      _ => Icons.piano,
+    };
     return StreamBuilder<List<SoundSourceRow>>(
       stream: db.select(db.soundSources).watch(),
       builder: (context, snap) {
         final rows = snap.data ?? const [];
-        return Column(
-          children: [
-            ListTile(
-              title: const Text('Built-in piano'),
-              trailing: rows.any((r) => r.selected) ? null : const Icon(Icons.check),
-              onTap: () async {
-                try {
-                  final file = File(p.join(ref.read(storageDirProvider).path, 'sounds', 'piano.sf3'));
-                  if (!file.existsSync()) {
-                    final data = await rootBundle.load(bundledSoundAsset);
-                    await file.parent.create(recursive: true);
-                    await file.writeAsBytes(
-                      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-                      flush: true,
-                    );
-                  }
-                  await ref
-                      .read(audioServiceProvider)
-                      .reloadSound(
-                        SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path),
-                      );
-                } on Object catch (e) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(SnackBar(content: Text('Could not use Built-in piano: $e')));
-                  }
-                  return;
-                }
-                await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
-              },
-            ),
-            for (final r in rows)
+        final names = {for (final b in builtIn) b.$1: b.$2, for (final r in rows) 'font:${r.id}': r.name};
+        return RadioGroup<String>(
+          groupValue: chosen,
+          onChanged: (v) {
+            if (v != null && v != chosen) _use(context, ref, v, names[v] ?? v);
+          },
+          child: Column(
+            children: [
+              for (final (id, label, detail) in builtIn)
+                RadioListTile<String>(
+                  key: ValueKey('sound-$id'),
+                  value: id,
+                  secondary: Icon(icon),
+                  title: Text(label),
+                  subtitle: detail.isEmpty ? null : Text(detail),
+                ),
+              if (rows.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('Your SoundFonts', style: Theme.of(context).textTheme.labelLarge),
+                  ),
+                ),
+              for (final r in rows)
+                RadioListTile<String>(
+                  key: ValueKey('sound-font:${r.id}'),
+                  value: 'font:${r.id}',
+                  secondary: const Icon(Icons.library_music_outlined),
+                  title: Text(r.name),
+                  subtitle: Text(r.kind.toUpperCase()),
+                ),
               ListTile(
-                title: Text(r.name),
-                subtitle: Text(r.kind.toUpperCase()),
-                trailing: r.selected ? const Icon(Icons.check) : null,
-                onTap: () async {
-                  try {
-                    await ref
-                        .read(audioServiceProvider)
-                        .reloadSound(
-                          SoundSource(
-                            id: r.id,
-                            name: r.name,
-                            kind: SoundSourceKind.values.byName(r.kind),
-                            path: r.path,
-                          ),
-                        );
-                  } on Object catch (e) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(SnackBar(content: Text('Could not use ${r.name}: $e')));
-                    }
-                    return;
-                  }
-                  await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
-                  await (db.update(
-                    db.soundSources,
-                  )..where((t) => t.id.equals(r.id))).write(const SoundSourcesCompanion(selected: Value(true)));
-                },
+                leading: const Icon(Icons.add),
+                title: const Text('Import a sound (SoundFont SF2 / SF3)'),
+                onTap: () => _import(context, ref),
               ),
-            ListTile(
-              leading: const Icon(Icons.add),
-              title: const Text('Import a sound (SoundFont SF2 / SF3)'),
-              onTap: () => _import(context, ref),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

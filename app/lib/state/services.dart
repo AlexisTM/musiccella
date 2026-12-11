@@ -18,6 +18,7 @@ import '../platform/device_info.dart';
 import 'guitar.dart';
 import 'metronome.dart';
 import 'providers.dart';
+import 'sounds.dart';
 
 /// One [MasterClock] shared by MIDI, mic and the session. A session points
 /// it at the audio clock or at the monotonic clock (7.6).
@@ -48,6 +49,8 @@ class AudioService {
   AudioEngine? _engine;
   Future<AudioEngine>? _starting;
   bool _disposed = false;
+  String? _fontId;
+  Future<void> _queue = Future.value();
 
   AudioEngine? get engine => _engine;
 
@@ -66,25 +69,8 @@ class AudioService {
       throw StateError('AudioService is disposed');
     }
     try {
-      final db = _ref.read(databaseProvider);
-      final selected = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
-      final source = selected != null && File(selected.path).existsSync()
-          ? SoundSource(
-              id: selected.id,
-              name: selected.name,
-              kind: SoundSourceKind.values.byName(selected.kind),
-              path: selected.path,
-            )
-          : await _bundled();
-      try {
-        await engine.synth.loadInstrument(source);
-      } on Object catch (e) {
-        if (source.id == 'bundled-piano') rethrow;
-        debugPrint('Sound ${source.name} did not load, using the bundled piano: $e');
-        await engine.synth.loadInstrument(await _bundled());
-      }
+      await _apply(engine, (await _ref.read(currentSoundProvider.future)).sound, strict: false);
       engine.synth.setReverb(0.3);
-      engine.synth.setVoice(voiceFor(await _ref.read(instrumentIdProvider.future)));
       engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
       await _applyCorrection(engine);
       if (_disposed) throw StateError('AudioService is disposed');
@@ -115,7 +101,75 @@ class AudioService {
     return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path);
   }
 
-  Future<void> reloadSound(SoundSource s) async => (await ensure()).synth.loadInstrument(s);
+  /// Plays [sound] (a voice name or `font:<id>`) from now on; throws when its SoundFont does not load.
+  Future<void> use(String sound) async {
+    final engine = await ensure();
+    final run = _queue.then((_) => _apply(engine, sound, strict: true));
+    _queue = run.catchError((Object _) {});
+    await run;
+  }
+
+  /// A short phrase in [instrument]'s style, so a picked sound is heard at once.
+  Future<void> preview(String instrument) async {
+    final synth = (await ensure()).synth;
+    final start = synth.clock.renderHeadFrame + synth.sampleRate ~/ 20;
+    int at(double s) => start + (s * synth.sampleRate).round();
+    final (notes, spread, step, hold) = switch (instrument) {
+      'guitar' => (const [48, 52, 55, 60, 64], 0.03, 0.0, 1.8),
+      'recorder' => (const [72, 76, 79, 84], 0.0, 0.32, 0.3),
+      _ => (const [60, 64, 67, 72], 0.0, 0.0, 1.4),
+    };
+    for (final (i, n) in notes.indexed) {
+      final on = i * (spread + step);
+      synth.noteOnAtFrame(n, 90, at(on));
+      synth.noteOffAtFrame(n, at(on + hold));
+    }
+  }
+
+  void _follow(String sound) {
+    final engine = _engine;
+    if (engine == null) return;
+    _queue = _queue.then((_) => _apply(engine, sound, strict: false)).catchError((Object e) {
+      debugPrint('Sound $sound did not apply: $e');
+    });
+  }
+
+  Future<void> _apply(AudioEngine engine, String sound, {required bool strict}) async {
+    final font = fontOf(sound);
+    if (font != null) {
+      await _loadFont(engine, font, strict: strict);
+      engine.synth.setVoice(SynthVoice.soundFont);
+      return;
+    }
+    // Drums and a later switch back to a font still need one loaded.
+    if (_fontId == null) {
+      final piano = (await _ref.read(soundChoiceProvider.future))['piano'];
+      await _loadFont(engine, fontOf(piano ?? bundledFont) ?? 'bundled-piano', strict: false);
+    }
+    engine.synth.setVoice(voiceOf(sound) ?? SynthVoice.soundFont);
+  }
+
+  Future<void> _loadFont(AudioEngine engine, String id, {required bool strict}) async {
+    if (id == _fontId) return;
+    final source = await _fontSource(id);
+    try {
+      await engine.synth.loadInstrument(source);
+      _fontId = source.id;
+    } on Object catch (e) {
+      if (strict || source.id == 'bundled-piano') rethrow;
+      debugPrint('Sound ${source.name} did not load, using the bundled piano: $e');
+      await engine.synth.loadInstrument(await _bundled());
+      _fontId = 'bundled-piano';
+    }
+  }
+
+  Future<SoundSource> _fontSource(String id) async {
+    if (id == 'bundled-piano') return _bundled();
+    final db = _ref.read(databaseProvider);
+    final row = await (db.select(db.soundSources)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (row == null || !File(row.path).existsSync()) return _bundled();
+    return SoundSource(id: row.id, name: row.name, kind: SoundSourceKind.values.byName(row.kind), path: row.path);
+  }
 
   /// Clock and sink for sessions that sound on this device.
   Future<(MasterClock, SoundSink)> speaker() async {
@@ -155,13 +209,10 @@ final audioWarmupProvider = FutureProvider<void>((ref) async {
   }
 });
 
-/// The guitar plays on the plucked-string model; everything else on the SoundFont.
-SynthVoice voiceFor(String? instrument) => instrument == 'guitar' ? SynthVoice.guitar : SynthVoice.soundFont;
-
 final audioServiceProvider = Provider<AudioService>((ref) {
   final s = AudioService(ref);
-  ref.listen(instrumentIdProvider, (_, next) {
-    if (next case AsyncData(:final value)) s.engine?.synth.setVoice(voiceFor(value));
+  ref.listen(currentSoundProvider, (_, next) {
+    if (next case AsyncData(:final value)) s._follow(value.sound);
   });
   ref.onDispose(s.dispose);
   return s;
@@ -377,7 +428,7 @@ final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
   final db = ref.watch(databaseProvider);
   final instrument = await ref.watch(instrumentIdProvider.future);
   // A keyboard's saved range says nothing about a guitar.
-  if (instrument == 'guitar') return Profiles.guitar();
+  if (instrument == 'guitar') return Profiles.guitar(await ref.watch(guitarProvider.selectAsync((g) => g.tuning)));
   final key = midiDevice ?? (await db.setting('inputDevice') ?? 'none');
   return await repo.forDevice(key) ?? (instrument == 'recorder' ? Profiles.recorder() : Profiles.piano());
 });

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
+import 'package:audio_io/audio_io.dart' show MicStream;
 import 'package:midi_io/midi_io.dart' show MidiConnection;
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart';
@@ -14,6 +15,7 @@ import '../state/services.dart';
 import '../theme.dart';
 import '../views/fretboard_view.dart';
 import '../views/keyboard.dart';
+import '../views/recorder_fingering.dart';
 
 const _sustain = 64;
 const _lowest = 21, _highest = 108;
@@ -30,6 +32,9 @@ class FreeplayScreen extends ConsumerStatefulWidget {
 class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   final _highlights = ValueNotifier(const KeyHighlights());
   final _touch = <int>{};
+
+  // Plucked strings let ring: how many strings ring each pitch, until the ring timer runs out.
+  final _plucked = <int, ({int strings, Timer timer})>{};
   final _midi = <int>{};
   final _midiEchoed = <int>{};
   final _subs = <StreamSubscription<Object?>>[];
@@ -47,11 +52,46 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   int? _lastFret;
   FretboardLayout? _neck;
 
+  /// The recorder note whose holes are shown: the last one heard or tapped.
+  final _shown = ValueNotifier<int?>(null);
+  MicStream? _mic;
+  var _micAsked = false;
+
   @override
   void initState() {
     super.initState();
     unawaited(_startSound());
     ref.listenManual(midiProvider, (_, midi) => _listenTo(midi), fireImmediately: true);
+    ref.listenManual(activeInstrumentProvider, (_, p) {
+      final profile = p.value;
+      if (profile != null && profile.id == 'recorder' && !_micAsked) unawaited(_listenToMic(profile));
+    }, fireImmediately: true);
+  }
+
+  /// The recorder follows the note the microphone hears.
+  Future<void> _listenToMic(InstrumentProfile profile) async {
+    _micAsked = true;
+    final service = ref.read(micServiceProvider);
+    final MicStream? mic;
+    try {
+      mic = await service.available() ? await service.open() : null;
+    } on Object catch (e) {
+      debugPrint('Free play could not open the microphone: $e');
+      return;
+    }
+    if (mic == null) return;
+    if (!mounted) {
+      unawaited(service.close());
+      return;
+    }
+    _mic = mic;
+    mic.setInstrument(profile.range, polyphonic: false);
+    _subs.add(
+      mic.notes.listen((n) {
+        final p = n.pitch;
+        if (p != null && n.on) _shown.value = p;
+      }),
+    );
   }
 
   Future<void> _startSound() async {
@@ -105,9 +145,37 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     if (clock != null && sink != null) sink.scheduleCc(cc, value, clock.now());
   }
 
-  Set<int> get _held => {..._touch, ..._midi};
+  Set<int> get _held => {..._touch, ..._midi, ..._plucked.keys};
 
-  bool _sounding(int pitch) => _touch.contains(pitch) || _midiEchoed.contains(pitch);
+  static const _ringShown = Duration(milliseconds: 2500);
+
+  /// A neck pluck: a new note on a string stops that string's old one; otherwise the synth lets it fade.
+  void _pluck(int pitch, bool down) {
+    if (!mounted) return;
+    final clock = _clock, sink = _sink;
+    final had = _plucked.remove(pitch);
+    had?.timer.cancel();
+    if (down) {
+      if (clock != null && sink != null) {
+        if (_sounding(pitch) || had != null) sink.scheduleNoteOff(pitch, clock.now());
+        sink.scheduleNoteOn(pitch, 90, clock.now());
+      }
+      _plucked[pitch] = (strings: (had?.strings ?? 0) + 1, timer: _ringTimer(pitch));
+      _follow(pitch);
+    } else if (had != null && had.strings > 1) {
+      _plucked[pitch] = (strings: had.strings - 1, timer: _ringTimer(pitch));
+    } else if (clock != null && sink != null && !_sounding(pitch)) {
+      sink.scheduleNoteOff(pitch, clock.now());
+    }
+    _highlights.value = KeyHighlights(pressed: _held);
+  }
+
+  Timer _ringTimer(int pitch) => Timer(_ringShown, () {
+    _plucked.remove(pitch);
+    if (mounted) _highlights.value = KeyHighlights(pressed: _held);
+  });
+
+  bool _sounding(int pitch) => _touch.contains(pitch) || _midiEchoed.contains(pitch) || _plucked.containsKey(pitch);
 
   /// The sink note stays on while touch or an echoed MIDI key still holds it.
   void _play(int pitch, bool down, int velocity, {required bool midi}) {
@@ -166,6 +234,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
 
   @override
   void dispose() {
+    for (final p in _plucked.values) {
+      p.timer.cancel();
+    }
     for (final s in _subs) {
       unawaited(s.cancel());
     }
@@ -174,7 +245,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       sink.scheduleCc(_sustain, 0, clock.now());
       sink.allNotesOff();
     }
+    if (_mic != null) unawaited(ref.read(micServiceProvider).close());
     _highlights.dispose();
+    _shown.dispose();
     super.dispose();
   }
 
@@ -234,13 +307,71 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     );
   }
 
+  /// Every note the recorder plays, to tap and hear; sharps sit lower and darker as on a keyboard diagram.
+  Widget _noteStrip(ThemeData theme, NoteNames system, PitchRange range) {
+    final scheme = theme.colorScheme;
+    return SizedBox(
+      height: 76,
+      child: ListView(
+        key: const Key('recorderNotes'),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+        children: [
+          for (var p = range.low; p <= range.high; p++)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Listener(
+                onPointerDown: (_) {
+                  _shown.value = p;
+                  _play(p, true, 90, midi: false);
+                },
+                onPointerUp: (_) => _play(p, false, 0, midi: false),
+                onPointerCancel: (_) => _play(p, false, 0, midi: false),
+                child: ValueListenableBuilder(
+                  valueListenable: _shown,
+                  builder: (context, shown, _) {
+                    final sharp = KeyboardLayout.isBlack(p);
+                    final on = shown == p;
+                    return Container(
+                      key: ValueKey('recorderNote-$p'),
+                      width: 52,
+                      margin: EdgeInsets.only(top: sharp ? 8 : 0),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: on
+                            ? FeedbackColours.pressed
+                            : sharp
+                            ? scheme.surfaceContainerHighest
+                            : scheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: scheme.outlineVariant),
+                      ),
+                      child: Text(
+                        noteLabel(p, system, octave: true),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: on ? Colors.white : scheme.onSurface,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final midi = ref.watch(midiProvider);
     final system = ref.watchNoteSystem();
     final device = midi.connection?.device.name;
-    final guitar = ref.watch(activeInstrumentProvider).value?.fretted ?? false;
+    final profile = ref.watch(activeInstrumentProvider).value;
+    final guitar = profile?.fretted ?? false;
+    final recorder = profile?.id == 'recorder';
     final tuning = ref.watch(guitarProvider).value?.tuning ?? GuitarTuning.standard;
     final status = _soundError != null
         ? 'The sound could not start: $_soundError'
@@ -248,6 +379,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         ? 'Playing from $device'
         : guitar
         ? 'Touch a string at a fret, or connect a MIDI instrument in Instrument setup'
+        : recorder
+        ? 'Play into the microphone, or tap a note to see its fingering and hear it'
         : 'Touch the keys, or connect a keyboard in Instrument setup';
 
     return Scaffold(
@@ -276,7 +409,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
                   : () => setState(() => _lastFret = _lastFret! + 2),
             ),
             const SizedBox(width: 8),
-          ] else ...[
+          ] else if (!recorder) ...[
             IconButton(
               key: const Key('octaveDown'),
               tooltip: 'Octave down',
@@ -316,6 +449,22 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         top: false,
         child: LayoutBuilder(
           builder: (context, box) {
+            if (recorder) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 2, child: _heldAndStatus(theme, system, status, pedal: false)),
+                  Expanded(
+                    flex: 3,
+                    child: ValueListenableBuilder(
+                      valueListenable: _shown,
+                      builder: (context, p, _) => RecorderFingeringView(pitch: p, names: system),
+                    ),
+                  ),
+                  _noteStrip(theme, system, profile!.range),
+                ],
+              );
+            }
             if (guitar) {
               _lastFret ??= box.maxWidth >= 700 ? 12 : 7;
               if (_neck?.lastFret != _lastFret || _neck?.tuning != tuning) {
@@ -332,7 +481,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
                       layout: _neck!,
                       highlights: _highlights,
                       letRing: true,
-                      onNote: (p, down) => _play(p, down, 90, midi: false),
+                      onNote: _pluck,
                     ),
                   ),
                 ],

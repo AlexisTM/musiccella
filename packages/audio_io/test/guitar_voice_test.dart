@@ -64,7 +64,7 @@ double _cents(Float64List x, int midi) {
 AudioEngine _guitar() {
   final e = AudioEngine.offline(sampleRate: _rate);
   addTearDown(e.dispose);
-  e.synth.setVoice(SynthVoice.guitar);
+  e.synth.setVoice(SynthVoice.guitarSteel);
   e.synth.setReverb(0);
   return e;
 }

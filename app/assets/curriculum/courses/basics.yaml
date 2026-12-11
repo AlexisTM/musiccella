@@ -1,7 +1,7 @@
 id: basics
 title: "Basics"
 summary: "Notes, both hands, first rhythms and chords."
-instruments: [piano, recorder]
+instruments: [piano]
 lanes:
   - id: notes
     title: "Notes"

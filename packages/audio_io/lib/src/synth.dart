@@ -23,9 +23,22 @@ abstract interface class Synth {
   void allNotesOff();
 }
 
-/// What sounds the notes: the loaded SoundFont, or the built-in plucked-string guitar.
-/// Channel 9 and the metronome always stay on the SoundFont.
-enum SynthVoice { soundFont, guitar }
+/// What sounds the notes; channel 9 and the metronome stay on the SoundFont.
+/// The native engine numbers voices in this order.
+enum SynthVoice {
+  soundFont('SoundFont', null),
+  guitarSteel('Steel-string acoustic', 'guitar'),
+  guitarNylon('Nylon classical', 'guitar'),
+  guitarElectric('Electric clean', 'guitar'),
+  recorderWood('Wooden recorder', 'recorder'),
+  recorderPlastic('Plastic recorder', 'recorder');
+
+  const SynthVoice(this.label, this.instrument);
+  final String label;
+
+  /// Instrument id the voice belongs to; null for the SoundFont.
+  final String? instrument;
+}
 
 class SoundFontPreset {
   const SoundFontPreset(this.index, this.bank, this.program, this.name);
