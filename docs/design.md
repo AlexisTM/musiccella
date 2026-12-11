@@ -182,7 +182,7 @@ Form factors: phone, tablet and Android TV. TV is detected from the UI mode (or 
 
 `ConfigResolver.resolve(SessionConfig, Capabilities, LayoutClass, Mode) -> ResolvedConfig + List<ConfigIssue>`
 
-Each issue is either a `fix` (applied, shown as a hint) or a `block` (the switch is disabled in the settings sheet with the reason next to it).
+Each issue is a `fix` (applied, shown as a hint), a `block` (the switch is disabled in the settings sheet with the reason next to it), a `blockUntilOptIn` (blocked until the user opts in) or a `hint` (nothing changes, the reason is shown).
 
 | Rule | Kind |
 |---|---|
@@ -190,7 +190,7 @@ Each issue is either a `fix` (applied, shown as a hint) or a `block` (the switch
 | `wait` or `tempo` mode with no input and no autoplay: switch to `listen` | fix |
 | `fallingNotes` on an instrument whose visualizer has no lanes | block |
 | `highlightPhysical` without a key light driver for the connected device | block |
-| `highlightPhysical` with a driver whose lights are audible, while `sound` is not MIDI out: needs an explicit "lights will be heard" opt-in | block until opted in |
+| `highlightPhysical` with a driver whose lights are audible, while `sound` is not MIDI out: needs an explicit "lights will be heard" opt-in | blockUntilOptIn |
 | `user echo` with `sound: MIDI out`: off, the piano already sounds what is played on it | fix |
 | `user echo` with MIDI in from a device that makes its own sound: off | fix |
 | `mic` with speaker sound: allowed, hint to use headphones, see 7.3 | hint |
@@ -261,7 +261,7 @@ More `NoteInput` sources. Autoplay feeds the expected notes into the same stream
 
 ### 7.5 Sound
 
-- `Synth { loadInstrument(SoundSource); scheduleNoteOn(pitch, velocity, atFrame); scheduleNoteOff(pitch, atFrame); scheduleCc(cc, value, atFrame); int get presentedFrame; allNotesOff() }`
+- `Synth { loadInstrument(SoundSource); scheduleNoteOn(pitch, velocity, atFrame, {channel}); scheduleNoteOff(pitch, atFrame, {channel}); scheduleCc(cc, value, atFrame, {channel}); int get presentedFrame; allNotesOff() }`
 - Two hard requirements: events are stamped in audio frames and applied inside the audio callback, and the engine reports the position currently reaching the output. Without both, accompaniment and visuals cannot be aligned.
 - Package check (December 2026):
 
@@ -369,7 +369,7 @@ Verdict per note, three independent parts:
 Scoring
 - `wait`: share of groups satisfied on the first try.
 - `tempo`: `correct / (expected + extra)`, where correct needs `pitch ok` and an onset that is not `missed`. `hold: short` and early/late lower the star count, not the accuracy.
-- `SessionResult { accuracy, timing histogram, per-note verdicts, stars }`. Star thresholds are per step, set in the lesson data.
+- `SessionResult { accuracy, timing histogram, per-note verdicts, stars, extras, recording }`. Star thresholds are per step, set in the lesson data.
 - Feedback events drive all views: note head and bar colour, key flash, optional light on the real key.
 
 ### 9.3 Step kinds
@@ -391,7 +391,7 @@ Every lesson step is a mode plus overrides. No step has an engine of its own.
 - Lessons are data files in `app/assets/curriculum/lessons/`: metadata plus ABC snippets and a default `SessionConfig`. Adding a lesson needs no code.
 - Each step is tagged with skills (`note:C4`, `role:lh`, `rhythm:eighths`, `interval:third`, `chord:C`). Results update a per-skill mastery score with decay over time.
 - `ExerciseGenerator { Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) }` builds drills from weak skills. The 5 minute workout is three generated drills plus one known song.
-- First course outline: keyboard geography and middle C · right hand C position · left hand C position · hands alternating · hands together · eighth notes · G position · first chords · reading across both staves.
+- First course (`basics`): stage 1 runs Notes (keyboard geography, middle C), Right hand and Left hand (C position) side by side, then a check-up; stage 2 adds reading across both staves, G position and Both hands (alternating, then together); stage 3 opens Rhythm (eighth notes) and Chords (C, G, F). The lane and stage lists live in `app/assets/curriculum/courses/basics.yaml`.
 
 The course is a set of lanes, one per thing being trained (Notes, Right hand, Left hand, Both hands, Rhythm, Chords), drawn as a left to right path because the app runs in landscape. Each course file lists the lanes, then stages: each stage gives every lane its lessons in order and may end with a check-up, an ordinary lesson file that spans all lanes and mixes the skills of every lane up to that column. A lesson is done when every step has at least one star. Inside a lane a lesson opens when the one before it is done or tested out, so lanes advance in parallel and the first lesson of each lane at the start of the path is open from day one. A lane whose material depends on others (hands together, rhythm, chords) starts after a check-up and opens when that check-up is passed or every lesson before it is done. Check-ups are always open; one is passed when every step has `checkupPassStars` (2) stars or more, and passing it tests out every lesson and check-up before it in every lane. Lane progress alone is enough to move past a check-up; the check-up is the shortcut. Progress is derived from step stars in `sessions`, so nothing new is stored. Home's Continue goes to the leftmost open lesson on the path.
 
@@ -414,7 +414,7 @@ Notes outside the range are never removed or rewritten. The stored `Score` alway
 
 ### 10.2 Beyond piano
 
-`InstrumentProfile { id, name, PitchRange range, int transposition, bool polyphonic, List<Clef> clefs, List<Role> roles, VisualizerKind visualizer }`
+`InstrumentProfile { id, name, PitchRange range, int transposition, bool polyphonic, List<Clef> clefs, List<Role> roles, VisualizerKind visualizer, double stretchCentsPerOctave, bool stiffStrings }`
 
 What is generic today
 - Score model, importers, engine, staff view, MIDI and mic paths. They read the profile and roles, enforced by the lint rule in section 4.
@@ -422,7 +422,7 @@ What is generic today
 - Transposing instruments set `transposition`. The staff shows written pitch, the engine judges sounding pitch.
 
 What each instrument must bring
-- `InstrumentVisualizer { paint(...); LaneLayout? lanes }`.
+- A `VisualizerKind` the app maps to a view (`keyboard`, `pitchMeter`), and `InstrumentProfile.lanes()` returning its `LaneLayout?`.
 - `LaneLayout { LaneSlot? slotOf(NoteEvent) }` maps a note, not a pitch, to a lane. Piano maps pitch to key. A fretted instrument would map to a string, using a string/fret position stored on the note by a `PositionAssigner` at import. An instrument with no natural lanes returns no layout, and the resolver blocks the falling view for it.
 - Its roles, or a single default role.
 
