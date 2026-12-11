@@ -3913,7 +3913,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2009 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "come-thou-almighty-king"
-    title: "Come, Thou Almighty King (Italian Hymn)"
+    title: "God, Whose Almighty Word (Italian Hymn)"
     composer: "Felice de Giardini"
     file: "hymns/come-thou-almighty-king.abc"
     bpm: 100.0
@@ -3965,7 +3965,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2013 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "come-ye-thankful-people-come"
-    title: "Come, Ye Thankful People, Come (St. George's Windsor)"
+    title: "Songs of Thankfulness and Praise (St. George's Windsor)"
     composer: "George Job Elvey"
     file: "hymns/come-ye-thankful-people-come.abc"
     bpm: 100.0
@@ -4212,7 +4212,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2012 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "grant-peace-we-pray-in-mercy-lord"
-    title: "Grant Peace, We Pray, in Mercy, Lord (Verleih uns Frieden)"
+    title: "In These Our Days So Perilous (Verleih uns Frieden)"
     composer: "Martin Luther"
     file: "hymns/grant-peace-we-pray-in-mercy-lord.abc"
     bpm: 100.0
@@ -4394,7 +4394,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2026 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "how-brightly-beams-the-morning-star"
-    title: "How Brightly Beams the Morning Star (Wie schön leuchtet)"
+    title: "O Holy Spirit, Enter In (Wie schön leuchtet)"
     composer: "Philipp Nicolai"
     file: "hymns/how-brightly-beams-the-morning-star.abc"
     bpm: 100.0
@@ -4888,7 +4888,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2009 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "lord-jesus-christ-be-present-now"
-    title: "Lord Jesus Christ, Be Present Now (Herr Jesu Christ, dich zu uns wend)"
+    title: "The Gospel Shows the Father's Grace (Herr Jesu Christ, dich zu uns wend)"
     composer: "Cantionale Germanicum"
     file: "hymns/lord-jesus-christ-be-present-now.abc"
     bpm: 100.0
@@ -5174,7 +5174,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2007 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "o-that-i-had-a-thousand-voices"
-    title: "O That I Had a Thousand Voices (Dretzel)"
+    title: "Baptized into Thy Name Most Holy (O dass ich tausend Zungen hätte, Dretzel)"
     composer: "Kornelius Heinrich Dretzel"
     file: "hymns/o-that-i-had-a-thousand-voices.abc"
     bpm: 100.0
@@ -5187,7 +5187,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2011 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "o-that-i-had-a-thousand-voices-konig"
-    title: "O That I Had a Thousand Voices (König)"
+    title: "By Grace I'm Saved (O dass ich tausend Zungen hätte, König)"
     composer: "Johann Balthasar König"
     file: "hymns/o-that-i-had-a-thousand-voices-konig.abc"
     bpm: 100.0
@@ -5356,7 +5356,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2013 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "rejoice-the-lord-is-king"
-    title: "Rejoice, the Lord Is King (Darwall's 148th)"
+    title: "On What Has Now Been Sown (Darwall's 148th)"
     composer: "John Darwall"
     file: "hymns/rejoice-the-lord-is-king.abc"
     bpm: 100.0
@@ -5590,7 +5590,7 @@ pieces:
     attribution: "Open Hymnal Project, edited by Brian J. Dumont. Copyright line: \"public domain. This score is a part of the Open Hymnal Project, 2012 Revision.\""
     changes: "Voices folded onto two staves (soprano and alto on RH, tenor and bass on LH), tempo set for Musiccella; words of verse 1 kept, other verses removed."
   - id: "the-day-is-surely-drawing-near"
-    title: "The Day Is Surely Drawing Near (Es ist gewisslich)"
+    title: "Dear Christians, One and All, Rejoice (Es ist gewisslich)"
     composer: "Klug's Geistliche Lieder"
     file: "hymns/the-day-is-surely-drawing-near.abc"
     bpm: 100.0
