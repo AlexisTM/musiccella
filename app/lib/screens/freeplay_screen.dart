@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
+import 'package:midi_io/midi_io.dart' show MidiConnection;
 import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart';
 
@@ -26,8 +27,11 @@ class FreeplayScreen extends ConsumerStatefulWidget {
 
 class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   final _highlights = ValueNotifier(const KeyHighlights());
-  final _held = <int>{};
+  final _touch = <int>{};
+  final _midi = <int>{};
+  final _midiEchoed = <int>{};
   final _subs = <StreamSubscription<Object?>>[];
+  MidiConnection? _connection;
   MasterClock? _clock;
   SoundSink? _sink;
   Object? _soundError;
@@ -63,17 +67,26 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     }
     _subs.clear();
     final c = midi.connection;
+    if (!identical(c, _connection)) {
+      for (final p in _midi.toList()) {
+        _play(p, false, 0, midi: true);
+      }
+    }
+    _connection = c;
     if (c == null) return;
     _subs
       ..add(
         c.notes.listen((n) {
           final p = n.pitch;
-          if (p != null) _play(p, n.on, n.velocity, echo: !ref.read(midiProvider).makesOwnSound);
+          if (p != null) _play(p, n.on, n.velocity, midi: true);
         }),
       )
       ..add(
         c.controls.listen((cc) {
-          if (cc.controller == _sustain && !ref.read(midiProvider).makesOwnSound) _cc(_sustain, cc.value);
+          if (cc.controller == _sustain && !ref.read(midiProvider).makesOwnSound) {
+            if (mounted) setState(() => _pedal = cc.value >= 64);
+            _cc(_sustain, cc.value);
+          }
         }),
       );
   }
@@ -83,23 +96,32 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     if (clock != null && sink != null) sink.scheduleCc(cc, value, clock.now());
   }
 
-  void _play(int pitch, bool down, int velocity, {required bool echo}) {
+  Set<int> get _held => {..._touch, ..._midi};
+
+  bool _sounding(int pitch) => _touch.contains(pitch) || _midiEchoed.contains(pitch);
+
+  /// The sink note stays on while touch or an echoed MIDI key still holds it.
+  void _play(int pitch, bool down, int velocity, {required bool midi}) {
     // A finger still down when the screen closed lifts afterwards; dispose already silenced it.
     if (!mounted) return;
+    final was = _sounding(pitch);
+    final echo = !midi || !ref.read(midiProvider).makesOwnSound;
+    if (down) {
+      (midi ? _midi : _touch).add(pitch);
+      if (midi) echo ? _midiEchoed.add(pitch) : _midiEchoed.remove(pitch);
+    } else {
+      (midi ? _midi : _touch).remove(pitch);
+      if (midi) _midiEchoed.remove(pitch);
+    }
     final clock = _clock, sink = _sink;
-    if (echo && clock != null && sink != null) {
-      if (down) {
+    if (clock != null && sink != null) {
+      if (down && echo) {
         sink.scheduleNoteOn(pitch, velocity, clock.now());
-      } else {
+      } else if (!down && was && !_sounding(pitch)) {
         sink.scheduleNoteOff(pitch, clock.now());
       }
     }
-    if (down) {
-      _held.add(pitch);
-    } else {
-      _held.remove(pitch);
-    }
-    _highlights.value = KeyHighlights(pressed: {..._held});
+    _highlights.value = KeyHighlights(pressed: _held);
     if (down) _follow(pitch);
     if (mounted) setState(() {});
   }
@@ -271,7 +293,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
                     noteNames: _allNames ? system : NoteNames.off,
                     system: system,
                     pressedColour: FeedbackColours.pressed,
-                    onKey: (p, down) => _play(p, down, 90, echo: true),
+                    onKey: (p, down) => _play(p, down, 90, midi: false),
                   ),
                 ),
               ],
