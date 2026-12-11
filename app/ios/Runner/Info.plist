@@ -62,6 +62,8 @@
 	<string>The microphone listens to your piano so the app can tell which notes you played.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Bluetooth connects to MIDI keyboards.</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
