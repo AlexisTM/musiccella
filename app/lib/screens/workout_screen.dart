@@ -23,6 +23,7 @@ class WorkoutScreen extends ConsumerStatefulWidget {
 
 class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   List<PlayRequest>? _items;
+  Object? _error;
 
   @override
   void initState() {
@@ -31,6 +32,20 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 
   Future<void> _plan() async {
+    try {
+      final items = await _build();
+      if (mounted) setState(() => _items = items);
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _retry() {
+    setState(() => _error = null);
+    _plan();
+  }
+
+  Future<List<PlayRequest>> _build() async {
     final progress = ref.read(progressRepoProvider);
     final mastery = await progress.mastery();
     var known = await progress.songsPlayed();
@@ -41,24 +56,27 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
           if (p.builtIn && (p.level ?? 1) == 1) p.id,
       ];
     }
-    final seed = DateTime.now().millisecondsSinceEpoch ~/ 86400000;
-    final plan = Workout.plan(mastery, known, seed, DateTime.now());
+    final now = DateTime.now();
+    final seed = DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/ 86400000;
+    final plan = Workout.plan(mastery, known, seed, now);
+    const generator = ExerciseGenerator();
     final items = <PlayRequest>[];
     for (final (i, d) in plan.drills.indexed) {
       final role = _roles[d.role] ?? _roles['rh']!;
-      final score = ExerciseGenerator().generate(d.skills, role, d.bars, d.seed);
+      final score = generator.generate(d.skills, role, d.bars, d.seed);
+      final kept = generator.keptSkills(d.skills, role);
       items.add(
         DrillRequest(
           score: score,
-          title: d.skills.isEmpty ? 'Drill ${i + 1}' : 'Drill: ${skillName(d.skills.keys.first)}',
-          skills: [...d.skills.keys, 'role:${role.id}'],
+          title: kept.isEmpty ? 'Drill ${i + 1}' : 'Drill: ${skillName(d.skills.keys.firstWhere(kept.contains))}',
+          skills: [...d.skills.keys.where(kept.contains), 'role:${role.id}'],
           role: role.id,
         ),
       );
     }
     final song = plan.songId == null ? null : pieces.where((p) => p.id == plan.songId).firstOrNull;
     if (song != null) items.add(PieceRequest(pieceId: song.id, title: song.title));
-    if (mounted) setState(() => _items = items);
+    return items;
   }
 
   void _open(int i) {
@@ -83,7 +101,18 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final items = _items;
     return Scaffold(
       appBar: AppBar(title: const Text('5 minute workout')),
-      body: items == null
+      body: _error != null
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Could not build the workout.'),
+                  const SizedBox(height: 16),
+                  FilledButton(autofocus: true, onPressed: _retry, child: const Text('Retry')),
+                ],
+              ),
+            )
+          : items == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(16),
