@@ -57,10 +57,10 @@ class SpeedTrainer {
     if (accuracy >= cleanAccuracy) {
       final clean = s.clean + 1;
       if (clean < cleanLoopsPerStep) return TrainerState(s.scale, clean: clean);
-      return TrainerState(snap(math.min(target, s.scale + step)));
+      return TrainerState(snap(math.max(s.scale, math.min(target, s.scale + step))));
     }
     final poor = s.poor + 1;
     if (poor < poorLoopsPerStep) return TrainerState(s.scale, poor: poor);
-    return TrainerState(snap(math.max(start, s.scale - step)));
+    return TrainerState(snap(math.min(s.scale, math.max(start, s.scale - step))));
   }
 }
