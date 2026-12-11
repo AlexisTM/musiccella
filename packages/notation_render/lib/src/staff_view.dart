@@ -80,7 +80,11 @@ class _StaffViewState extends State<StaffView> {
         old.fingering != widget.fingering) {
       _compute();
     }
-    if (old.zoom != widget.zoom) _zoom = widget.zoom.clamp(widget.minZoom, widget.maxZoom);
+    if (old.zoom != widget.zoom) {
+      _zoom = widget.zoom.clamp(widget.minZoom, widget.maxZoom);
+    } else if (old.minZoom != widget.minZoom || old.maxZoom != widget.maxZoom) {
+      _zoom = _zoom.clamp(widget.minZoom, widget.maxZoom);
+    }
   }
 
   void _compute() {
