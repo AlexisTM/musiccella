@@ -16,12 +16,12 @@ void main() {
       expect(g.drop([0x91, 60, 100], Timestamp.zero), isFalse);
     });
 
-    test('only the head of the queue is matched', () {
+    test('a match clears the unechoed sends queued before it', () {
       final g = LoopGuard()..enabled = true;
       g.sent([0x91, 60, 100, 0x91, 62, 100], Timestamp.zero);
-      expect(g.drop([0x91, 62, 100], Timestamp.zero), isFalse);
-      expect(g.drop([0x91, 60, 100], Timestamp.zero), isTrue);
       expect(g.drop([0x91, 62, 100], Timestamp.zero), isTrue);
+      expect(g.pending, 0);
+      expect(g.drop([0x91, 60, 100], Timestamp.zero), isFalse);
     });
 
     test('nothing is dropped while disabled, and stale sends expire', () {
