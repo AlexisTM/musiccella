@@ -432,4 +432,80 @@ void main() {
     expect(h.session.cuedPitches, isEmpty);
     expect(h.session.expectedPitches, {60});
   });
+
+  test('a note keeps the window of its own tempo when the tempo changes right after it', () {
+    final s = buildScore((b) {
+      b.note(60, 0.125);
+      b.note(62, 1);
+    });
+    final ppq = s.ticksPerQuarter;
+    final h = Harness(s.copyWith(tempoMap: TempoMap(ppq, [TempoChange.bpm(0, 60), TempoChange.bpm(ppq ~/ 8, 160)])));
+    h.start();
+    h.play(60, 200, 300);
+    h.runTo(1500);
+    expect((h.verdictAt(0).pitch, h.verdictAt(0).onset), (PitchVerdict.ok, OnsetVerdict.late));
+  });
+
+  test('a key released while paused is a short hold', () {
+    final h = Harness(buildScore((b) => b.note(60, 2)));
+    h.start();
+    h.press(60, 0);
+    h.runTo(200);
+    h.session.pause();
+    h.release(60, 250);
+    h.runTo(300);
+    h.session.resume();
+    h.runTo(2000);
+    expect(h.verdictAt(0).hold, HoldVerdict.short);
+  });
+
+  test('probing the next loop pass does not drop the verdicts of the current one', () {
+    final h = Harness(
+      buildScore((b) {
+        b.note(60, 1);
+        b.note(48, 1, staff: 1);
+      }),
+      loop: const TickRange(0, 480),
+    );
+    h.start();
+    h.play(60, 0, 450);
+    h.press(48, 420);
+    h.runTo(430);
+    expect(h.session.verdicts[notesOf(h.score, 'upper').single.id]?.pitch, PitchVerdict.ok);
+    expect(h.session.result().extras, 0);
+  });
+
+  test('soft presses held back are judged in the order they were played', () {
+    final h = Harness(
+      buildScore((b) {
+        b.note(60, 0.125);
+        b.note(62, 0.125);
+        b.note(64, 1);
+      }),
+    );
+    h.start();
+    h.play(60, 3, 200, velocity: 10);
+    h.play(62, 5, 56, velocity: 10);
+    h.runTo(1000);
+    expect([h.verdictAt(0).pitch, h.verdictAt(1).pitch], [PitchVerdict.ok, PitchVerdict.ok]);
+    expect(h.session.result().extras, 0);
+  });
+
+  test('expected keys include a long note under faster ones, and follow a loop back to its start', () {
+    final h = Harness(
+      buildScore((b) {
+        for (final p in [60, 62, 64, 65]) {
+          b.note(p, 1);
+        }
+        b.note(48, 4, staff: 1);
+      }),
+      played: const {'upper', 'lower'},
+      loop: const TickRange(0, 1920),
+    );
+    h.start();
+    h.runTo(600);
+    expect(h.session.expectedPitches, {48, 62});
+    h.runTo(2100);
+    expect(h.session.expectedPitches, {48, 60});
+  });
 }

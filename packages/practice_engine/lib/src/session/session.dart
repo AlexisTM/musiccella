@@ -172,9 +172,6 @@ class PracticeSession {
     for (final n in _ignorable) {
       if (n.duration > _ignorableMaxLength) _ignorableMaxLength = n.duration;
     }
-    for (final g in groups) {
-      if (g.end - g.start > _groupMaxLength) _groupMaxLength = g.end - g.start;
-    }
 
     _transport = Transport(presentedScore.tempoMap, scale: tempoScale);
     _setLoopIndices(selection.loop);
@@ -218,7 +215,9 @@ class PracticeSession {
   late final Map<NoteEventId, int> _originalPitch;
   late final List<NoteEvent> _ignorable;
   int _ignorableMaxLength = 0;
-  int _groupMaxLength = 0;
+  final _sounding = <int>[];
+  int _soundingNext = 0;
+  double _soundingPos = double.negativeInfinity;
   late final Transport _transport;
   late final Map<SourceId, InputCapabilities> _sources;
   late final List<_Out> _outs;
@@ -328,15 +327,26 @@ class PracticeSession {
     }
     if (step.hideNotes || _phase == _Phase.stopped || _phase == _Phase.finished) return const {};
     final pos = positionTicks;
-    final out = <int>{};
-    for (var i = _firstGroupAfter(pos) - 1; i >= 0; i--) {
-      final g = groups[i];
-      if (g.start + _groupMaxLength < pos) break;
-      for (final n in g.notes) {
-        if (n.start <= pos && pos < n.end) out.add(n.pitch);
-      }
+    return {
+      for (final i in _soundingAt(pos))
+        for (final n in groups[i].notes)
+          if (n.start <= pos && pos < n.end) n.pitch,
+    };
+  }
+
+  /// Indices of the groups sounding at [pos]. Kept between calls, as the
+  /// getters run every frame; going back rescans from the start.
+  List<int> _soundingAt(double pos) {
+    if (pos < _soundingPos) {
+      _sounding.clear();
+      _soundingNext = 0;
     }
-    return out;
+    _soundingPos = pos;
+    while (_soundingNext < groups.length && groups[_soundingNext].start <= pos) {
+      _sounding.add(_soundingNext++);
+    }
+    _sounding.removeWhere((i) => groups[i].end <= pos);
+    return _sounding;
   }
 
   /// What to light on the keys: like [expectedPitches], but in tempo mode only
@@ -350,16 +360,12 @@ class PracticeSession {
     if (mode == Mode.listen) {
       // The keys show what is played: down for the whole note, up for an instant
       // before its end so a repeated note shows twice.
-      final out = <int>{};
       final lift = presentedScore.ticksPerQuarter / 16;
-      for (var i = _firstGroupAfter(pos) - 1; i >= 0; i--) {
-        final g = groups[i];
-        if (g.start + _groupMaxLength < pos) break;
-        for (final n in g.notes) {
-          if (n.start <= pos && pos < n.end - math.min(lift, (n.end - n.start) / 8)) out.add(n.pitch);
-        }
-      }
-      return out;
+      return {
+        for (final i in _soundingAt(pos))
+          for (final n in groups[i].notes)
+            if (n.start <= pos && pos < n.end - math.min(lift, (n.end - n.start) / 8)) n.pitch,
+      };
     }
     final cue = presentedScore.ticksPerQuarter / 2;
     final out = <int>{};
@@ -552,9 +558,15 @@ class PracticeSession {
     if (!e.on && p != null) {
       final i = _pendingBrush.indexWhere((b) => b.pitch == p && b.source == e.source);
       if (i >= 0) {
-        final b = _pendingBrush.removeAt(i);
-        if (e.at.difference(b.at) < _brushLength) return;
-        _process(b);
+        final b = _pendingBrush[i];
+        if (e.at.difference(b.at) < _brushLength) {
+          _pendingBrush.removeAt(i);
+          return;
+        }
+        // Older held-back presses go first: tempo mode only judges forward.
+        final due = _pendingBrush.sublist(0, i + 1);
+        _pendingBrush.removeRange(0, i + 1);
+        due.forEach(_process);
       }
     }
     _flushBrush(e.at);
@@ -682,14 +694,17 @@ class PracticeSession {
     return lf == null ? null : (pass + 1) * _n + lf;
   }
 
-  _Run _run(int occ) => _runs.putIfAbsent(occ, () {
-    final g = _groupOf(occ);
+  _Run _run(int occ) => _runs[occ] ?? _keep(_Run(occ, _groupOf(occ)));
+
+  /// Registers [run], clearing what the group's previous occurrence left.
+  _Run _keep(_Run run) => _runs.putIfAbsent(run.occ, () {
+    final g = run.group;
     _revealed.remove(g.index);
     for (final n in g.notes) {
       _verdictMap.remove(n.id);
       _latest.remove(n.id);
     }
-    return _Run(occ, g);
+    return run;
   });
 
   bool _visible(int occ) => !step.hideNotes || (_runs[occ]?.revealed ?? false);
@@ -849,11 +864,13 @@ class PracticeSession {
         _recentOnsets[p] = e.at;
       }
     }
-    if (_phase != _Phase.active || mode == Mode.listen) return;
+    if (mode == Mode.listen) return;
     if (!e.on) {
+      // Also while paused, or the hold would pass as ok after resume.
       if (p != null) _release(e);
       return;
     }
+    if (_phase != _Phase.active) return;
     if (mode == Mode.wait) {
       _waitOn(e, caps);
     } else {
@@ -945,12 +962,17 @@ class PracticeSession {
   void _catchUp(Timestamp at) {
     final h = _transport.holdU;
     if (h == null || _transport.uAt(at) >= h - 1e-9) return;
-    if (_schedU < h) {
-      sound.cancelScheduledAfter(at);
-      _endOutputs(at);
-      _sent.clear();
-      _schedU = h;
+    var cancelled = false;
+    for (var i = _sent.length - 1; i >= 0; i--) {
+      final e = _sent[i];
+      if (e.at <= at) continue;
+      if (!cancelled) sound.cancelScheduledAfter(at);
+      cancelled = true;
+      e.undo();
+      _sent.removeAt(i);
     }
+    _endOutputs(at);
+    _schedU = h;
     _transport.jumpToHold(at);
   }
 
@@ -1056,24 +1078,41 @@ class PracticeSession {
     return TimingWindows.forSource(_transport.quarterAt(math.max(0, tick)), caps);
   }
 
+  /// Windows of [occ] use the tempo at its start, as [_maxOuter] does, so an
+  /// input that could still pair never finds the occurrence finalized.
+  TimingWindows _windowsOf(int occ, InputCapabilities caps) =>
+      TimingWindows.forSource(_transport.quarterAt(_groupOf(occ).start), caps);
+
   Duration _maxOuter(int occ) {
-    final quarter = _transport.quarterAt(_groupOf(occ).start);
-    var out = TimingWindows.forSource(quarter, InputCapabilities.touch).outer;
+    var out = _windowsOf(occ, InputCapabilities.touch).outer;
     for (final caps in _sources.values) {
-      final o = TimingWindows.forSource(quarter, caps).outer;
+      final o = _windowsOf(occ, caps).outer;
       if (o > out) out = o;
     }
     return out;
   }
 
-  /// Nearest judge in a live occurrence within [outer] of [at] that passes [test].
-  (_Run, _Judge, Duration)? _nearest(Timestamp at, Duration outer, bool Function(_Run, _Judge) test) {
+  /// The widest outer window [caps] gets anywhere in the score.
+  Duration _reach(InputCapabilities caps) {
+    var slowest = Duration.zero;
+    for (final c in presentedScore.tempoMap.changes) {
+      final q = _transport.quarterAt(c.at);
+      if (q > slowest) slowest = q;
+    }
+    return TimingWindows.forSource(slowest, caps).outer;
+  }
+
+  /// Nearest judge in a live occurrence, within its outer window of [at], that
+  /// passes [test]. Runs not created yet are probed without creating them.
+  (_Run, _Judge, Duration)? _nearest(Timestamp at, InputCapabilities caps, bool Function(_Run, _Judge) test) {
     (_Run, _Judge, Duration)? best;
+    final reach = _reach(caps);
     var occ = _finalizeOcc;
     while (occ != null) {
-      if (_occTime(occ) - _chordSpread > at + outer) break;
+      if (_occTime(occ) - _chordSpread > at + reach) break;
       if (occ >= _pastBefore) {
-        final run = _run(occ);
+        final run = _runs[occ] ?? _Run(occ, _groupOf(occ));
+        final outer = _windowsOf(occ, caps).outer;
         for (final j in run.notes) {
           final d = at.difference(_noteTime(j.note, occ));
           if (d.abs() > outer || !test(run, j)) continue;
@@ -1092,30 +1131,29 @@ class PracticeSession {
       : OnsetVerdict.late;
 
   void _tempoOn(NoteInput e, InputCapabilities caps) {
-    final w = _windowsAt(e.at, caps);
     if (step.anyPitch) {
-      _anyPitchTempo(e, w);
+      _anyPitchTempo(e, caps);
       return;
     }
     final p = e.pitch;
     if (p == null) return;
     if (e.certainty != InputCertainty.guessed) {
-      final best = _nearest(e.at, w.outer, (_, j) => !j.matched && j.note.pitch == p);
+      final best = _nearest(e.at, caps, (_, j) => !j.matched && j.note.pitch == p);
       if (best != null) {
-        _pair(best.$1, best.$2, best.$3, e, caps, w);
+        _pair(_keep(best.$1), best.$2, best.$3, e, caps);
         return;
       }
     }
     if (e.certainty == InputCertainty.ambiguous) return;
-    if (_ignorableAt(p, e.at, w.outer)) return;
-    final target = _nearest(e.at, w.outer, (_, j) => !j.matched && j.wrong == null);
+    if (_ignorableAt(p, e.at, _windowsAt(e.at, caps).outer)) return;
+    final target = _nearest(e.at, caps, (_, j) => !j.matched && j.wrong == null);
     if (target == null) {
       if (_inCountIn(e.at)) return;
       _extra(_transport.passAt(e.at));
       _emit(WrongNote(p, e.certainty, e.at));
       return;
     }
-    final run = target.$1;
+    final run = _keep(target.$1);
     var pick = target.$2;
     for (final j in run.notes) {
       if (j.matched || j.wrong != null) continue;
@@ -1128,7 +1166,7 @@ class PracticeSession {
     _wrong(run, e);
   }
 
-  void _pair(_Run run, _Judge j, Duration offset, NoteInput e, InputCapabilities caps, TimingWindows w) {
+  void _pair(_Run run, _Judge j, Duration offset, NoteInput e, InputCapabilities caps) {
     final ambiguous = e.certainty == InputCertainty.ambiguous;
     if (j.wrong != null) {
       _extra(_passOf(run.occ));
@@ -1143,7 +1181,7 @@ class PracticeSession {
       NoteVerdict(
         note: n.id,
         pitch: ambiguous ? PitchVerdict.notJudged : PitchVerdict.ok,
-        onset: _onsetFor(offset, w),
+        onset: _onsetFor(offset, _windowsOf(run.occ, caps)),
         hold: HoldVerdict.notJudged,
         offset: offset,
         playedPitch: e.pitch,
@@ -1162,18 +1200,19 @@ class PracticeSession {
     _lightPlayed(run.occ, n, e.at);
   }
 
-  void _anyPitchTempo(NoteInput e, TimingWindows w) {
+  void _anyPitchTempo(NoteInput e, InputCapabilities caps) {
     if (_absorbedChordOnset(e)) return;
-    (_Run, Duration)? best;
+    (int, Duration)? best;
+    final reach = _reach(caps);
     var occ = _finalizeOcc;
     while (occ != null) {
       final t = _occTime(occ);
-      if (t > e.at + w.outer) break;
+      if (t > e.at + reach) break;
       if (occ >= _pastBefore) {
-        final run = _run(occ);
         final d = e.at.difference(t);
-        if (run.anyPitchAt == null && d.abs() <= w.outer && (best == null || d.abs() < best.$2.abs())) {
-          best = (run, d);
+        final free = _runs[occ]?.anyPitchAt == null;
+        if (free && d.abs() <= _windowsOf(occ, caps).outer && (best == null || d.abs() < best.$2.abs())) {
+          best = (occ, d);
         }
       }
       occ = _nextOcc(occ);
@@ -1184,7 +1223,9 @@ class PracticeSession {
       _emit(WrongNote(e.pitch, e.certainty, e.at));
       return;
     }
-    final (run, offset) = best;
+    final run = _run(best.$1);
+    final offset = best.$2;
+    final w = _windowsOf(run.occ, caps);
     run.anyPitchAt = e.at;
     if (run.occ > _pastBefore) _pastBefore = run.occ;
     for (final j in run.notes) {
@@ -1246,7 +1287,7 @@ class PracticeSession {
       } else {
         final played = wrong.input.pitch!;
         final offset = wrong.input.at.difference(_noteTime(j.note, occ));
-        final w = _windowsAt(wrong.input.at, _capsOf(wrong.input.source));
+        final w = _windowsOf(occ, _capsOf(wrong.input.source));
         v = NoteVerdict(
           note: j.note.id,
           pitch: wrong.octaveReliable && (played - j.note.pitch) % 12 == 0
@@ -1437,7 +1478,8 @@ class PracticeSession {
       final segLo = math.max(lo, span.start);
       final segHi = math.min(hi, span.end);
       if (segHi <= segLo) continue;
-      final shift = k == 0 ? 0.0 : _transport.uOf(0, k) - _transport.uOf(0, 0);
+      // Not uOf(0, 0): during the count-in it is lead-aware.
+      final shift = k == 0 ? 0.0 : _transport.uOf(0, k) - presentedScore.tempoMap.secondsAt(0);
       for (var i = _firstOutAtOrAfter(segLo - shift); i < _outs.length; i++) {
         final o = _outs[i];
         if (o.s + shift >= segHi - 1e-9) break;

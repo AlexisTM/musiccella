@@ -17,6 +17,11 @@ List<String> _notes(Harness h) => [
     if (e.kind == 'on' || e.kind == 'off') '${e.kind} ${e.pitch} @${(e.at.micros ~/ 1000) - h.t0}',
 ];
 
+List<String> _effectiveNotes(Harness h) => [
+  for (final e in h.sink.effective)
+    if (e.kind == 'on' || e.kind == 'off') '${e.kind} ${e.pitch} @${(e.at.micros ~/ 1000) - h.t0}',
+];
+
 List<String> _clicks(Harness h) => [
   for (final e in h.sink.events)
     if (e.kind == 'click' || e.kind == 'accent') '${e.kind} @${(e.at.micros ~/ 1000) - h.t0}',
@@ -139,6 +144,65 @@ void main() {
       h.start();
       h.runTo(2100);
       expect(_notes(h), ['on 48 @0', 'off 48 @1000', 'on 48 @1000', 'off 48 @2000', 'on 48 @2000']);
+    });
+
+    test('playing the next group early still ends accompaniment notes whose off was queued', () {
+      final h = Harness(
+        buildScore((b) {
+          b.note(60, 1);
+          b.note(62, 1);
+          b.note(48, 0.75, staff: 1);
+        }, bpm: 60),
+        mode: Mode.wait,
+        accompanied: const {'lower'},
+      );
+      h.start();
+      h.play(60, 0, 100);
+      h.play(62, 720, 900);
+      h.runTo(1500);
+      expect(_effectiveNotes(h).where((e) => e.contains(' 48 ')), ['on 48 @0', 'off 48 @720']);
+    });
+
+    test('playing the next group early takes back accompaniment queued up to the hold', () {
+      final h = Harness(
+        buildScore((b) {
+          b.note(60, 1);
+          b.note(62, 1);
+          b.rest(0.875, staff: 1);
+          b.note(48, 0.125, staff: 1);
+        }),
+        mode: Mode.wait,
+        accompanied: const {'lower'},
+      );
+      h.start();
+      h.play(60, 0, 100);
+      h.play(62, 400, 450);
+      h.runTo(1200);
+      expect(_effectiveNotes(h).where((e) => e.contains(' 48 ')), isEmpty);
+    });
+
+    test('loop passes after a count-in keep the accompaniment on the loop when the tempo changes before it', () {
+      final s = buildScore((b) {
+        b.note(60, 8);
+        b.note(48, 4, staff: 1);
+        b.note(50, 4, staff: 1);
+      });
+      final ppq = s.ticksPerQuarter;
+      final h = Harness(
+        s.copyWith(tempoMap: TempoMap(ppq, [TempoChange.bpm(0, 100), TempoChange.bpm(2 * ppq, 140)])),
+        accompanied: const {'lower'},
+        loop: TickRange(4 * ppq, 8 * ppq),
+        step: const StepOptions(countInBars: 1),
+      );
+      h.start();
+      h.runTo(5000);
+      final ons = [
+        for (final e in h.sink.events)
+          if (e.kind == 'on' && e.pitch == 50) e.at.micros / 1000 - h.t0,
+      ];
+      expect(ons, hasLength(greaterThanOrEqualTo(2)));
+      expect(ons[0], closeTo(4 * 60000 / 140, 1));
+      expect(ons[1] - ons[0], closeTo(4 * 60000 / 140, 1));
     });
 
     test('pause silences what the session started', () {
