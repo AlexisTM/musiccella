@@ -289,6 +289,7 @@ class KeyLightDriver {
   final KeyLightProfile profile;
   final _lit = <int>{};
   final _touched = <int>{};
+  Timestamp? _quietUntil;
 
   /// Light changes still ahead, with whether the key was lit before each.
   final _ahead = <({Timestamp at, int pitch, bool wasLit})>[];
@@ -299,6 +300,7 @@ class KeyLightDriver {
 
   void lightOn(int pitch, RoleId role, Timestamp at) {
     if (pitch < 0 || pitch > 127) return;
+    at = _afterQuiet(at);
     var when = at;
     if (_lit.contains(pitch)) {
       _remember(at, pitch, true);
@@ -313,8 +315,15 @@ class KeyLightDriver {
 
   void lightOff(int pitch, Timestamp at) {
     if (!_lit.remove(pitch)) return;
+    at = _afterQuiet(at);
     _remember(at, pitch, true);
     connection.send(profile.offMessage(pitch), at: at, tag: this);
+  }
+
+  /// Nothing may land before the delayed offs of [allOff].
+  Timestamp _afterQuiet(Timestamp at) {
+    final quiet = _quietUntil;
+    return quiet != null && at < quiet ? quiet : at;
   }
 
   void _remember(Timestamp at, int pitch, bool wasLit) {
@@ -343,13 +352,13 @@ class KeyLightDriver {
   void allOff() {
     connection.cancelPending(this);
     final ahead = connection.platformLookahead;
+    final quiet = connection.clock.now() + ahead;
     // Pending offs were cancelled too, so clear every key lit since the last allOff.
     for (final pitch in _touched) {
       connection.send(profile.offMessage(pitch), tag: this);
-      if (ahead > Duration.zero) {
-        connection.send(profile.offMessage(pitch), at: connection.clock.now() + ahead, tag: this);
-      }
+      if (ahead > Duration.zero) connection.send(profile.offMessage(pitch), at: quiet, tag: this);
     }
+    if (ahead > Duration.zero) _quietUntil = quiet;
     _lit.clear();
     _touched.clear();
     _ahead.clear();
