@@ -35,20 +35,31 @@ class ClockSource {
   final bool offline;
   final Pointer<AiClock> _snap;
   int _lastRefresh = 0;
+  bool _disposed = false;
 
   AiClock read() {
+    _check();
     aiEngineClock(_engine, _snap);
     return _snap.ref;
   }
 
   void refreshPlatformLatency() {
+    _check();
     final now = aiMonotonicNs();
     if (now - _lastRefresh < 1000000000) return;
     _lastRefresh = now;
     aiEngineRefreshLatency(_engine);
   }
 
-  void free() => calloc.free(_snap);
+  void free() {
+    if (_disposed) return;
+    _disposed = true;
+    calloc.free(_snap);
+  }
+
+  void _check() {
+    if (_disposed) throw StateError('ClockSource used after its engine was disposed');
+  }
 }
 
 /// The master clock of 7.6: the audio output position. Timestamp micros are
