@@ -119,6 +119,40 @@ void main() {
     await _golden(tester, 'beams_tuplets', l, 0, width: 2000, playheadFraction: 0.08);
   });
 
+  testWidgets('clef change at a barline', (tester) async {
+    final s = kitScore(
+      [
+        const KitMeasure([
+          ['C5/4 D5/4 E5/8[ F5/8] G5/16[ A5/16= B5/16= C6/16]'],
+          ['C3/2 E3/4 G3/8[ B3/8]'],
+        ]),
+        const KitMeasure(
+          [
+            ['D6/2 Bb5/2'],
+            ['D4/2 F4/2'],
+          ],
+          clefChanges: {
+            1: [ClefChange(0, Clef.treble)],
+          },
+        ),
+        const KitMeasure(
+          [
+            ['Eb5/2.'],
+            ['Eb3/2.'],
+          ],
+          time: TimeSignature(3, 4),
+          key: KeySignature(-3),
+          clefChanges: {
+            1: [ClefChange(0, Clef.bass)],
+          },
+        ),
+      ],
+      clefs: [Clef.treble, Clef.bass],
+    );
+    final l = StaffLayout.compute(s, part: 'P1');
+    await _golden(tester, 'clef_change_barline', l, 1920);
+  });
+
   testWidgets('key and time change', (tester) async {
     final s = kitScore(
       [

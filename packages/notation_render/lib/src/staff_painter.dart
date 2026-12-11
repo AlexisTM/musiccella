@@ -276,11 +276,14 @@ class StaffPainter extends CustomPainter {
             },
   };
 
+  /// Canvas x of layout x 0, so that [position] sits under the playhead.
+  double originX(double width) => width * playheadFraction - layout.xOfTick(position.value);
+
   @override
   void paint(Canvas canvas, Size size) {
     final e = layout.engraving;
     final sp = layout.staffSpace;
-    final pxPerTick = layout.pixelsPerTick;
+    final map = layout.tickMap;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     _fill.color = palette.background;
@@ -290,24 +293,24 @@ class StaffPainter extends CustomPainter {
     canvas.translate(0, top);
 
     final playX = size.width * playheadFraction;
-    final originX = playX - position.value * pxPerTick;
-    final endX = originX + e.endTick * pxPerTick + e.endDx * sp;
+    final originX = this.originX(size.width);
+    final endX = originX + map.tickToX(e.endTick) + e.endDx * sp;
 
     _staffLines(canvas, 0, endX.clamp(0.0, size.width));
 
-    if (pxPerTick > 0) {
-      final margin = (e.maxDx + 2) * sp / pxPerTick;
-      final tLo = -originX / pxPerTick - margin;
-      final tHi = (size.width - originX) / pxPerTick + margin;
+    if (map.pixelsPerTick > 0) {
+      final margin = (e.maxDx + 2) * sp;
+      final tLo = map.xToTick(-originX - margin);
+      final tHi = map.xToTick(size.width - originX + margin);
       for (var i = e.firstEndingAfter(tLo); i < e.items.length; i++) {
         final it = e.items[i];
         if (it.t0 > tHi) break;
         if (it.t1 < tLo && it.t0 < tLo) continue;
-        _item(canvas, it, originX, pxPerTick, sp);
+        _item(canvas, it, originX, map, sp);
       }
     }
 
-    if (pxPerTick > 0 && e.lyrics.isNotEmpty) _lyrics(canvas, size, originX, pxPerTick, sp);
+    if (map.pixelsPerTick > 0 && e.lyrics.isNotEmpty) _lyrics(canvas, size, originX, map, sp);
 
     final headerIndex = layout.headerIndexAt(position.value);
     final hw = e.headers[headerIndex].width * sp;
@@ -319,7 +322,7 @@ class StaffPainter extends CustomPainter {
     _fill.shader = null;
     _staffLines(canvas, 0, hw);
     for (final it in e.headerItems[headerIndex]) {
-      _item(canvas, it, 0, 0, sp);
+      _item(canvas, it, 0, null, sp);
     }
 
     _stroke
@@ -331,19 +334,19 @@ class StaffPainter extends CustomPainter {
 
   /// Syllables under their notes: sung ones in the playhead colour, hyphens and
   /// held lines up to the next syllable on the same staff.
-  void _lyrics(Canvas canvas, Size size, double originX, double pxPerTick, double sp) {
+  void _lyrics(Canvas canvas, Size size, double originX, TickMap map, double sp) {
     final lyrics = layout.engraving.lyrics;
     final now = position.value;
     final fontSize = (sp * 1.45).clamp(10.0, 26.0);
     final index = _LyricIndex.of(lyrics);
-    final tLo = (-sp * 8 - originX - index.maxDx * sp) / pxPerTick;
+    final tLo = map.xToTick(-sp * 8 - originX - index.maxDx * sp);
     for (var i = index.firstReaching(tLo); i < lyrics.length; i++) {
       final l = lyrics[i];
-      final x = originX + l.tick * pxPerTick + l.dx * sp;
+      final x = originX + map.tickToX(l.tick) + l.dx * sp;
       if (x > size.width + sp * 8) break;
       final n = index.next[i];
       final next = n < 0 ? null : lyrics[n];
-      final nextX = next == null ? null : originX + next.tick * pxPerTick + next.dx * sp;
+      final nextX = next == null ? null : originX + map.tickToX(next.tick) + next.dx * sp;
       if ((nextX ?? x) < -sp * 8) continue;
       final sungNow = l.tick <= now;
       final colour = sungNow ? palette.playhead : palette.ink;
@@ -387,10 +390,11 @@ class StaffPainter extends CustomPainter {
     }
   }
 
-  void _item(Canvas canvas, Item it, double originX, double pxPerTick, double sp) {
+  /// [map] is null for header items, which are placed by dx alone.
+  void _item(Canvas canvas, Item it, double originX, TickMap? map, double sp) {
     final colour = _colour(it);
     if (colour == null) return;
-    double x(double t, double dx) => originX + t * pxPerTick + dx * sp;
+    double x(double t, double dx) => originX + (map?.tickToX(t) ?? 0) + dx * sp;
     switch (it.kind) {
       case ItemKind.glyph:
         final g = it.glyph!;
@@ -405,7 +409,7 @@ class StaffPainter extends CustomPainter {
         canvas.drawLine(Offset(x0, it.y0 * sp), Offset(x1, it.y1 * sp), _stroke);
       case ItemKind.stem:
         final sx = x(it.t0, it.dx0);
-        final y1 = it.beam >= 0 ? _beamY(layout.engraving.beams[it.beam], sx, originX, pxPerTick, sp) : it.y1 * sp;
+        final y1 = it.beam >= 0 ? _beamY(layout.engraving.beams[it.beam], sx, originX, map, sp) : it.y1 * sp;
         _stroke
           ..color = colour
           ..strokeWidth = it.thickness * sp;
@@ -413,8 +417,8 @@ class StaffPainter extends CustomPainter {
       case ItemKind.beam:
         final line = layout.engraving.beams[it.beam];
         final xa = x(it.t0, it.dx0), xb = x(it.t1, it.dx1);
-        final ya = _beamY(line, xa, originX, pxPerTick, sp) + it.y0 * sp;
-        final yb = _beamY(line, xb, originX, pxPerTick, sp) + it.y0 * sp;
+        final ya = _beamY(line, xa, originX, map, sp) + it.y0 * sp;
+        final yb = _beamY(line, xb, originX, map, sp) + it.y0 * sp;
         final th = it.thickness * sp * (it.flag ? 1 : -1);
         _fill.color = colour;
         canvas.drawPath(
@@ -448,9 +452,9 @@ class StaffPainter extends CustomPainter {
     }
   }
 
-  double _beamY(BeamLine b, double atX, double originX, double pxPerTick, double sp) {
-    final xa = originX + b.t0 * pxPerTick + b.dx0 * sp;
-    final xb = originX + b.t1 * pxPerTick + b.dx1 * sp;
+  double _beamY(BeamLine b, double atX, double originX, TickMap? map, double sp) {
+    final xa = originX + (map?.tickToX(b.t0) ?? 0) + b.dx0 * sp;
+    final xb = originX + (map?.tickToX(b.t1) ?? 0) + b.dx1 * sp;
     final ya = b.y0 * sp, yb = b.y1 * sp;
     if ((xb - xa).abs() < 1e-6) return ya;
     return ya + (atX - xa) * (yb - ya) / (xb - xa);

@@ -8,6 +8,12 @@ import 'smufl.dart';
 
 const graceScale = 0.65;
 const _clefChangeScale = 0.8;
+
+/// Space between a barline and the key or time change drawn after it.
+const _changePad = 0.7;
+
+/// Space on each side of a clef change drawn before a barline.
+const _clefPad = 0.5;
 const _numberScale = 0.5;
 const _tupletScale = 0.7;
 const _fingerScale = 0.85;
@@ -327,6 +333,9 @@ class Engraver {
   late final List<List<Clef>> _clefStart;
   late final List<List<Clef>> _clefEnd;
   final _barlines = <(Tick, double)>[];
+
+  /// Room made after a barline for an inline change: tick and staff spaces.
+  final _gaps = <(Tick, double)>[];
   final _drafts = <_HeaderDraft>[];
 
   Engraving build() {
@@ -345,27 +354,29 @@ class Engraver {
       for (var s = 0; s < _staves; s++) {
         lead = math.max(lead, _staffMeasure(u, s, midClefs));
       }
-      final barDx = -(math.max(lead, 0.6) + 0.8);
+      var barDx = -(math.max(lead, 0.6) + 0.8);
       if (i == 0) {
         _drafts.add(_HeaderDraft(u.performanceStart, startClefs, k, ts));
       } else {
-        _barlines.add((u.performanceStart, barDx));
-        _measureNumber(u, barDx);
         final clefChange = [for (var s = 0; s < _staves; s++) startClefs[s] != clefs[s] ? startClefs[s] : null];
         final keyChange = k.fifths != key.fifths;
         final timeChange = ts != time;
         if (keyChange || timeChange || clefChange.any((c) => c != null)) {
-          _inlineChange(
+          final (bar, room) = _inlineChange(
             u.performanceStart,
-            barDx - 0.6,
+            barDx,
             clefChange,
             startClefs,
             keyChange ? key : null,
             k,
             timeChange ? ts : null,
           );
+          _gaps.add((u.performanceStart, room));
+          barDx = bar;
           _drafts.add(_HeaderDraft(u.performanceStart, startClefs, k, ts));
         }
+        _barlines.add((u.performanceStart, barDx));
+        _measureNumber(u, barDx);
       }
       midClefs.sort((a, b) => a.$1.compareTo(b.$1));
       var current = startClefs;
@@ -1291,7 +1302,9 @@ class Engraver {
     _track(0, -1.3 - 1.5 * _numberScale, -1.3);
   }
 
-  void _inlineChange(
+  /// Draws a small clef, the barline's place, then key and time ending at
+  /// [right]. Returns the barline dx and the room all of it takes.
+  (double, double) _inlineChange(
     Tick t,
     double right,
     List<Clef?> clefChange,
@@ -1308,16 +1321,19 @@ class Engraver {
         ? 0.0
         : clefs.fold(0.0, (w, c) => math.max(w, keySignature(c, from.fifths, to.fifths).width));
     final timeW = time == null ? 0.0 : timeSignature(time).width;
-    final widths = [clefW, keyW, timeW].where((w) => w > 0).toList();
     const gap = 0.6;
-    var x = right - widths.fold(0.0, (a, w) => a + w) - gap * math.max(0, widths.length - 1);
+    final after = keyW + timeW + (keyW > 0 && timeW > 0 ? gap : 0);
+    var x = right - after;
+    final bar = after > 0 ? x - _changePad : right;
+    var room = right - bar;
     if (clefW > 0) {
+      final left = bar - _clefPad - clefW;
       for (var s = 0; s < _staves; s++) {
         final c = clefChange[s];
         if (c == null) continue;
-        _glyphAt(s, t, x, clefY(c), clefGlyph(c), scale: _clefChangeScale);
+        _glyphAt(s, t, left, clefY(c), clefGlyph(c), scale: _clefChangeScale);
       }
-      x += clefW + gap;
+      room += clefW + 2 * _clefPad;
     }
     if (keyW > 0) {
       for (var s = 0; s < _staves; s++) {
@@ -1335,6 +1351,34 @@ class Engraver {
         }
       }
     }
+    return (bar, room);
+  }
+
+  /// Extra width ramps up from the last thing placed before each change, so
+  /// nothing is anchored inside a ramp and x stays continuous.
+  List<(double, double)> _breakpoints() {
+    if (_gaps.isEmpty) return const [];
+    final anchors = <double>[
+      for (final it in _items) ...[it.t0, it.t1],
+    ]..sort();
+    final out = <(double, double)>[];
+    var extra = 0.0;
+    for (final (t, room) in _gaps) {
+      var lo = 0, hi = anchors.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        if (anchors[mid] < t) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      final from = lo > 0 ? anchors[lo - 1] : t - 1.0;
+      if (out.isEmpty || out.last.$1 < from) out.add((from, extra));
+      extra += room;
+      out.add((t.toDouble(), extra));
+    }
+    return out;
   }
 
   void _ties() {
@@ -1534,6 +1578,7 @@ class Engraver {
       startTick: startTick,
       endTick: endTick,
       endDx: -0.5,
+      breakpoints: _breakpoints(),
     );
   }
 

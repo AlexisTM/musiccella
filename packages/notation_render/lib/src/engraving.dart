@@ -23,7 +23,7 @@ enum ItemInk {
   chordMuted,
 }
 
-/// One positioned drawing primitive. x is `tick * pixelsPerTick + dx * staffSpace`,
+/// One positioned drawing primitive. x is `tickMap.tickToX(tick) + dx * staffSpace`,
 /// y is in staff spaces from the layout top, so zoom never needs a relayout.
 class Item {
   Item.glyph(
@@ -180,6 +180,7 @@ class Engraving {
     required this.startTick,
     required this.endTick,
     required this.endDx,
+    this.breakpoints = const [],
   }) : maxEnd = _runningMax(items),
        maxDx = _maxDx(items);
 
@@ -206,6 +207,9 @@ class Engraving {
   final int startTick;
   final int endTick;
   final double endDx;
+
+  /// Breakpoints of the layout's [TickMap], extra width in staff spaces.
+  final List<(double, double)> breakpoints;
 
   /// Running maximum of [Item.t1], for finding the first visible item.
   final Float64List maxEnd;

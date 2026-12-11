@@ -117,3 +117,59 @@ class HeaderState {
   /// In staff spaces.
   final double width;
 }
+
+/// Tick to x mapping of a layout: linear time plus the room made for the
+/// clef, key and time changes drawn after a barline.
+///
+/// A breakpoint is a tick and the extra width, in staff spaces, added up to
+/// it. The extra grows linearly between two breakpoints, so x is continuous
+/// and the playhead never jumps.
+class TickMap {
+  TickMap(this.breakpoints, {required this.pixelsPerTick, required this.staffSpace})
+    : _xs = [for (final (t, extra) in breakpoints) t * pixelsPerTick + extra * staffSpace];
+
+  /// Strictly increasing ticks; empty when the layout is purely linear.
+  final List<(double, double)> breakpoints;
+  final double pixelsPerTick;
+  final double staffSpace;
+  final List<double> _xs;
+
+  /// Layout x of a performance tick; tick 0 is x 0.
+  double tickToX(num tick) {
+    final n = breakpoints.length;
+    if (n == 0) return tick * pixelsPerTick;
+    if (tick <= breakpoints[0].$1) return tick * pixelsPerTick + breakpoints[0].$2 * staffSpace;
+    if (tick >= breakpoints[n - 1].$1) return tick * pixelsPerTick + breakpoints[n - 1].$2 * staffSpace;
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      final mid = (lo + hi) >> 1;
+      if (breakpoints[mid].$1 <= tick) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    final t0 = breakpoints[lo].$1, t1 = breakpoints[hi].$1;
+    return _xs[lo] + (tick - t0) * (_xs[hi] - _xs[lo]) / (t1 - t0);
+  }
+
+  /// Fractional performance tick at layout x, the inverse of [tickToX].
+  double xToTick(double x) {
+    final n = breakpoints.length;
+    if (n == 0) return pixelsPerTick > 0 ? x / pixelsPerTick : 0;
+    final edge = x <= _xs[0] ? breakpoints[0] : (x >= _xs[n - 1] ? breakpoints[n - 1] : null);
+    if (edge != null) return pixelsPerTick > 0 ? (x - edge.$2 * staffSpace) / pixelsPerTick : edge.$1;
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      final mid = (lo + hi) >> 1;
+      if (_xs[mid] <= x) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    final t0 = breakpoints[lo].$1, t1 = breakpoints[hi].$1;
+    final span = _xs[hi] - _xs[lo];
+    return span > 0 ? t0 + (x - _xs[lo]) * (t1 - t0) / span : t0;
+  }
+}

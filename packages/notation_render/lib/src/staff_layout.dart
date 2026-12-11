@@ -5,7 +5,8 @@ import 'engraving.dart';
 import 'layout_types.dart';
 
 /// Practice staff layout for one part: the unrolled playback order on one
-/// continuous system, x strictly proportional to performance ticks.
+/// continuous system, x proportional to performance ticks except for the
+/// room [tickMap] makes before a clef, key or time change.
 ///
 /// The engraving is computed once; [copyWith] changes zoom or staff size
 /// without recomputing it.
@@ -40,8 +41,14 @@ class StaffLayout {
 
   double get pixelsPerTick => pixelsPerQuarter / engraving.ticksPerQuarter;
 
+  /// The one tick to x mapping; everything drawn or scrolled goes through it.
+  late final TickMap tickMap = TickMap(engraving.breakpoints, pixelsPerTick: pixelsPerTick, staffSpace: staffSpace);
+
   /// Layout x of a performance tick; tick 0 is x 0.
-  double xOfTick(num performanceTick) => performanceTick * pixelsPerTick;
+  double xOfTick(num performanceTick) => tickMap.tickToX(performanceTick);
+
+  /// Fractional performance tick at layout x.
+  double tickOfX(double x) => tickMap.xToTick(x);
 
   double get height => engraving.height * staffSpace;
 
