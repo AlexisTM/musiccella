@@ -120,6 +120,7 @@ class MusicXmlImporter implements ScoreImporter {
       };
       final r = _PartReader(d, dp, pi == 0, keys, unpitched, octaveDisplayed);
       r.read(entry.value);
+      if (ch == null && r.sawUnpitched && !r.sawPitched) dp.channel = 9;
       keysByPart.add(keys);
       transposes.add(dp.transpose);
       sawBeam |= r.sawBeam;
@@ -177,6 +178,8 @@ class _PartReader {
   var divisionsLcm = 1;
   var sawBeam = false;
   var transposeSet = false;
+  var sawPitched = false;
+  var sawUnpitched = false;
 
   final _openPedals = <ControlKind>[];
   final _markers = <RoadMarker>[];
@@ -540,7 +543,9 @@ class _PartReader {
               acc.attr('parentheses') == 'yes' ||
               acc.attr('bracket') == 'yes');
       s = Spelling(step, octave, alter, courtesy ? true : null);
+      sawPitched = true;
     } else if (u != null) {
+      sawUnpitched = true;
       s = Spelling(Step.parse(u.txt('display-step') ?? 'C'), u.intOf('display-octave') ?? 4);
       final id = note.child('instrument')?.attr('id');
       sounding = id != null ? unpitched[id] : (unpitched.length == 1 ? unpitched.values.first : null);
