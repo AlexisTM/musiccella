@@ -12,7 +12,7 @@ class WorkoutDrill {
   /// Skill tag to weakness, 0..1.
   final Map<String, double> skills;
 
-  /// From the weakest `role:` tag, null when no role is weak.
+  /// Cycles through the weak `role:` tags, weakest first; null when no role is weak.
   final RoleId? role;
   final int bars;
   final int seed;
@@ -39,7 +39,7 @@ abstract final class Workout {
       return c != 0 ? c : a.compareTo(b);
     }
 
-    final roles = weakness.keys.where((k) => k.startsWith('role:')).toList()..sort(byWeakness);
+    final roles = weakness.keys.where((k) => k.startsWith('role:') && weakness[k]! > 0).toList()..sort(byWeakness);
     final content = weakness.keys.where((k) => !k.startsWith('role:')).toList()..sort(byWeakness);
     final drills = <WorkoutDrill>[];
     for (var i = 0; i < drillCount; i++) {
