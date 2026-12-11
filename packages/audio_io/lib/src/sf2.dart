@@ -75,6 +75,7 @@ abstract final class Sf2Reader {
       final body = pos + 8;
       if (body + size > bytes.length) throw Sf2FormatException('chunk $id runs past the end of the file');
       if (id == 'LIST') {
+        if (size < 4) throw Sf2FormatException('LIST chunk too short');
         final kind = _fourcc(d, body);
         var p = body + 4;
         while (p + 8 <= body + size) {
