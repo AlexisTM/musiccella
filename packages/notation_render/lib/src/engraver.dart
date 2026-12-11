@@ -332,9 +332,14 @@ class Engraver {
   late final List<Map<int, StaffMeasure>> _byMeasure;
   late final List<List<Clef>> _clefStart;
   late final List<List<Clef>> _clefEnd;
+  late final List<KeySignature> _keys;
+  late final List<TimeSignature> _times;
+
+  /// Whole-measure rests waiting for the next barline: staff, tick, y, glyph.
+  final _wholeRests = <(int, num, double, Glyph)>[];
   final _barlines = <(Tick, double)>[];
 
-  /// Room made after a barline for an inline change: tick and staff spaces.
+  /// Room made for an inline change: tick and staff spaces.
   final _gaps = <(Tick, double)>[];
   final _drafts = <_HeaderDraft>[];
 
@@ -347,8 +352,11 @@ class Engraver {
     for (var i = 0; i < unrolled.length; i++) {
       final u = unrolled[i];
       final startClefs = [for (var s = 0; s < _staves; s++) _clefStart[s][u.measure]];
-      final k = score.keyAt(u.measure);
-      final ts = score.timeAt(u.measure);
+      final k = _keys[u.measure];
+      final ts = _times[u.measure];
+      final rests = [..._wholeRests];
+      _wholeRests.clear();
+      var restShift = 0.0;
       final midClefs = <(Tick, int, Clef)>[];
       var lead = 0.0;
       for (var s = 0; s < _staves; s++) {
@@ -372,15 +380,24 @@ class Engraver {
             timeChange ? ts : null,
           );
           _gaps.add((u.performanceStart, room));
+          // A clef change pushes the barline right; keep a whole rest centred.
+          restShift = (room - (barDx - bar)) / 2;
           barDx = bar;
           _drafts.add(_HeaderDraft(u.performanceStart, startClefs, k, ts));
         }
         _barlines.add((u.performanceStart, barDx));
         _measureNumber(u, barDx);
       }
+      _emitWholeRests(rests, restShift);
       midClefs.sort((a, b) => a.$1.compareTo(b.$1));
       var current = startClefs;
       for (final (t, s, c) in midClefs) {
+        final room = clefGlyph(c).width * _clefChangeScale + 0.4 + _clefPad;
+        if (_gaps.isNotEmpty && _gaps.last.$1 == t) {
+          _gaps[_gaps.length - 1] = (t, math.max(_gaps.last.$2, room));
+        } else {
+          _gaps.add((t, room));
+        }
         current = [...current]..[s] = c;
         final draft = _HeaderDraft(t, current, k, ts);
         if (_drafts.last.at == t) {
@@ -393,6 +410,7 @@ class Engraver {
       key = k;
       time = ts;
     }
+    _emitWholeRests([..._wholeRests], 0);
     _ties();
     return _finish(unrolled);
   }
@@ -401,6 +419,16 @@ class Engraver {
     _byMeasure = [
       for (final st in part.staves) {for (final m in st.measures) m.index: m},
     ];
+    _keys = [];
+    _times = [];
+    var key = KeySignature.cMajor;
+    var time = TimeSignature.common;
+    for (final m in score.measures) {
+      key = m.key ?? key;
+      time = m.time ?? time;
+      _keys.add(key);
+      _times.add(time);
+    }
     _clefStart = [];
     _clefEnd = [];
     for (var s = 0; s < _staves; s++) {
@@ -413,10 +441,13 @@ class Engraver {
           if (ch.offset <= 0) c = ch.clef;
         }
         starts.add(c);
+        // A change at the very end belongs to the next measure's barline.
+        var end = c;
         for (final ch in changes) {
+          if (ch.offset < score.measures[m].length) end = ch.clef;
           c = ch.clef;
         }
-        ends.add(c);
+        ends.add(end);
       }
       _clefStart.add(starts);
       _clefEnd.add(ends);
@@ -496,7 +527,9 @@ class Engraver {
     final sm = _byMeasure[s][u.measure];
     if (sm == null) return 0;
     final start = u.performanceStart;
-    final changes = sm.clefChanges.where((c) => c.offset > 0).toList()..sort((a, b) => a.offset.compareTo(b.offset));
+    final length = score.measures[u.measure].length;
+    final changes = sm.clefChanges.where((c) => c.offset > 0 && c.offset < length).toList()
+      ..sort((a, b) => a.offset.compareTo(b.offset));
     Clef clefAt(Tick off) {
       var c = _clefStart[s][u.measure];
       for (final ch in changes) {
@@ -528,7 +561,7 @@ class Engraver {
       byVoice.add(list);
     }
 
-    _accidentals(all, score.keyAt(u.measure));
+    _accidentals(all, _keys[u.measure]);
     final groups = [for (final list in byVoice) ..._groups(list)];
     for (final j in all) {
       if (!j.grace) _layout(j);
@@ -693,7 +726,7 @@ class Engraver {
               d.glyphs.first == up.glyphs.first &&
               d.chord.duration.dots == up.chord.duration.dots;
           if (unison) continue;
-          d.base = math.max(d.base, up.base + up.headRight - d.headLeft);
+          d.base = math.max(d.base, up.base + up.headRight - d.left);
         }
       }
     }
@@ -1160,7 +1193,7 @@ class Engraver {
       var y = g == Smufl.restWhole ? 1.0 : 2.0;
       if (forced == _up) y -= 1;
       if (forced == _down) y += 2;
-      _glyphAt(s, u.performanceStart + u.length / 2, -g.width / 2, y, g);
+      _wholeRests.add((s, u.performanceStart + u.length / 2, y, g));
       return 0;
     }
     final v = r.duration.value;
@@ -1173,6 +1206,12 @@ class Engraver {
       _glyphAt(s, t, g.width / 2 + 0.3 + k * 0.5, dotY, Smufl.augmentationDot);
     }
     return g.width / 2;
+  }
+
+  void _emitWholeRests(List<(int, num, double, Glyph)> rests, double shift) {
+    for (final (s, t, y, g) in rests) {
+      _glyphAt(s, t, shift - g.width / 2, y, g);
+    }
   }
 
   double _restY(NoteValue v, StemDirection? forced) {
@@ -1389,7 +1428,7 @@ class Engraver {
         if (ha.grace != hb.grace) return ha.grace ? -1 : 1;
         return a.compareTo(b);
       });
-    final pending = <(int, int), int>{};
+    final pending = <(int, int, int), int>{};
     void stub(int hi) {
       final h = _heads[hi];
       _items.add(
@@ -1409,13 +1448,24 @@ class Engraver {
 
     for (final hi in order) {
       final h = _heads[hi];
-      final key = (h.staff, h.head.spelling.pitch);
-      final prev = pending[key];
+      final pitch = h.head.spelling.pitch;
+      var key = (h.staff, h.voice, pitch);
+      var prev = pending[key];
+      bool joins(int p) => h.tick <= _heads[p].end + tpq ~/ 8 && h.tick > _heads[p].tick;
+      if (prev == null && h.head.tiedBackward) {
+        for (final e in pending.entries) {
+          if (e.key.$1 == h.staff && e.key.$3 == pitch && joins(e.value)) {
+            key = e.key;
+            prev = e.value;
+            break;
+          }
+        }
+      }
       // A same-pitch grace before the tie target must not break the tie.
       final passing = h.grace && !h.head.tiedBackward;
       if (prev != null && !passing) {
         final p = _heads[prev];
-        if (h.head.tiedBackward && h.tick <= p.end + tpq ~/ 8 && h.tick > p.tick) {
+        if (h.head.tiedBackward && joins(prev)) {
           final dy = p.tieUp ? -0.6 : 0.6;
           _items.add(
             Item.tie(
@@ -1440,7 +1490,7 @@ class Engraver {
       }
       if (h.head.tiedForward) {
         if (passing && prev != null) stub(prev);
-        pending[key] = hi;
+        pending[(h.staff, h.voice, pitch)] = hi;
       }
     }
     for (final hi in pending.values) {
