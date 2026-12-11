@@ -35,13 +35,20 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
   ref.listen(instrumentTuningProvider, (_, next) => tuning = next.value ?? tuning);
   final learn = ref.read(instrumentTuningProvider.notifier);
   final mic = await mics.open();
+  if (mic == null) {
+    if (!ref.mounted) return;
+    throw const TunerMicException(MicProblem.denied);
+  }
   if (!ref.mounted) {
     await mics.close();
     return;
   }
-  if (mic == null) throw const TunerMicException(MicProblem.denied);
-  // The mic's notes go unused here; the monophonic path costs less.
-  mic.setInstrument(profile.range, polyphonic: false, stretchCentsPerOctave: profile.stretchCentsPerOctave);
+  ref.onDispose(() => unawaited(mics.close()));
+  // The mic's notes go unused here; the monophonic path costs less. Left alone
+  // when shared, so whoever else listens keeps their settings.
+  if (!mics.shared) {
+    mic.setInstrument(profile.range, polyphonic: false, stretchCentsPerOctave: profile.stretchCentsPerOctave);
+  }
   final tuner = Tuner(
     sampleRate: ref.read(audioServiceProvider).engine?.sampleRate ?? 48000,
     range: profile.range,
@@ -57,7 +64,6 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
   ref.onDispose(() {
     commit();
     tuner.dispose();
-    unawaited(mics.close());
   });
   yield null;
   TunerReading? last;

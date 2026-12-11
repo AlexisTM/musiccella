@@ -64,8 +64,10 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
 
   Future<void> _saveRange(PitchRange range) async {
     final base = _instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
+    final container = ProviderScope.containerOf(context, listen: false);
     await ref.read(instrumentRepoProvider).save(_deviceKey, base.copyWith(range: range));
-    ref.invalidate(activeInstrumentProvider);
+    container.invalidate(activeInstrumentProvider);
+    if (!mounted) return;
     setState(
       () => _status =
           'Saved range ${ref.readPitchText(range.low)} to ${ref.readPitchText(range.high)} (${range.span} keys).',
@@ -73,10 +75,12 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   }
 
   Future<void> _setInput(String key) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final midi = ref.read(midiProvider.notifier);
     await ref.read(databaseProvider).putSetting('inputDevice', key);
-    if (key != 'midi') await ref.read(midiProvider.notifier).disconnect();
-    setState(() => _input = key);
-    ref.invalidate(activeInstrumentProvider);
+    if (key != 'midi') await midi.disconnect();
+    container.invalidate(activeInstrumentProvider);
+    if (mounted) setState(() => _input = key);
   }
 
   @override
@@ -99,9 +103,10 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           RadioGroup<String>(
             groupValue: _instrument,
             onChanged: (v) async {
+              final container = ProviderScope.containerOf(context, listen: false);
               await ref.read(databaseProvider).putSetting('instrument', v!);
-              setState(() => _instrument = v);
-              ref.invalidate(activeInstrumentProvider);
+              container.invalidate(activeInstrumentProvider);
+              if (mounted) setState(() => _instrument = v);
             },
             child: const Column(
               children: [
@@ -129,14 +134,19 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               title: Text(d.name),
               subtitle: Text('${d.link.name.toUpperCase()}${d.hasOutput ? ', can light keys / play sound' : ''}'),
               trailing: midi.connection?.device.id == d.id
-                  ? TextButton(
-                      onPressed: () => ref.read(midiProvider.notifier).disconnect(),
-                      child: const Text('Disconnect'),
-                    )
+                  ? TextButton(onPressed: () => _setInput('none'), child: const Text('Disconnect'))
                   : FilledButton.tonal(
                       onPressed: () async {
-                        await ref.read(midiProvider.notifier).connect(d);
-                        await _setInput('midi');
+                        try {
+                          await ref.read(midiProvider.notifier).connect(d);
+                        } on Object catch (e) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text('Could not connect: $e')));
+                          }
+                          return;
+                        }
+                        if (mounted) await _setInput('midi');
                       },
                       child: const Text('Connect'),
                     ),
@@ -201,7 +211,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           header('Timing'),
           _LatencyTiles(input: _input),
           if (midi.connection != null && midi.connection!.device.hasOutput)
-            _MidiOutLatency(deviceName: midi.connection!.device.name),
+            _MidiOutLatency(key: ValueKey(midi.connection!.device.name), deviceName: midi.connection!.device.name),
           if (midi.connection != null && midi.connection!.device.hasOutput) ...[
             header('Key lights'),
             ListTile(
@@ -293,22 +303,39 @@ class _MicCalibration extends ConsumerStatefulWidget {
 
 class _MicCalibrationState extends ConsumerState<_MicCalibration> {
   final _cal = MicRangeCalibration();
+  late final MicService _mics;
+  MicStream? _mic;
   StreamSubscription<NoteInput>? _sub;
 
   Future<void> _listen() async {
-    final mic = await ref.read(micServiceProvider).open();
-    if (mic == null) return;
+    var mic = _mic;
+    if (mic == null) {
+      mic = await _mics.open();
+      if (mic == null) return;
+      if (!mounted || _mic != null) {
+        unawaited(_mics.close());
+        if (!mounted) return;
+      }
+      _mic = mic;
+    }
     mic.setInstrument(const PitchRange(21, 108), polyphonic: true, stretchCentsPerOctave: 1.5);
     mic.setExpected(const {});
+    unawaited(_sub?.cancel());
     _sub = mic.notes.listen((n) {
       if (n.on && n.pitch != null) setState(() => _cal.onDetected(n.pitch!));
     });
   }
 
   @override
+  void initState() {
+    super.initState();
+    _mics = ref.read(micServiceProvider);
+  }
+
+  @override
   void dispose() {
     _sub?.cancel();
-    ref.read(micServiceProvider).close();
+    if (_mic != null) unawaited(_mics.close());
     super.dispose();
   }
 
@@ -351,6 +378,7 @@ class _MicCalibrationState extends ConsumerState<_MicCalibration> {
                   onPressed: () {
                     _cal.skipCheck();
                     widget.onDone(_cal.result!);
+                    _sub?.cancel();
                     setState(() {});
                   },
                   child: const Text('Skip'),
@@ -408,6 +436,7 @@ class _LatencyTilesState extends ConsumerState<_LatencyTiles> {
   Duration? _output;
   Duration? _mic;
   bool _running = false;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -416,22 +445,29 @@ class _LatencyTilesState extends ConsumerState<_LatencyTiles> {
   }
 
   Future<void> _load() async {
-    final engine = await ref.read(audioServiceProvider).ensure();
-    final mic = await ref.read(latencyRepoProvider).get('mic', LatencyDirection.input);
-    if (!mounted) return;
-    setState(() {
-      _output = engine.outputLatency;
-      _mic = mic;
-    });
+    final audio = ref.read(audioServiceProvider);
+    final repo = ref.read(latencyRepoProvider);
+    try {
+      final engine = await audio.ensure();
+      final mic = await repo.get('mic', LatencyDirection.input);
+      if (!mounted) return;
+      setState(() {
+        _output = engine.outputLatency;
+        _mic = mic;
+      });
+    } on Object {
+      if (mounted) setState(() => _failed = true);
+    }
   }
 
   Future<void> _calibrate() async {
     setState(() => _running = true);
     try {
+      final mics = ref.read(micServiceProvider);
       final engine = await ref.read(audioServiceProvider).ensure();
       final result = await LoopbackCalibrator().run(engine);
-      await ref.read(micServiceProvider).saveCalibration(result.micLatency, result.ownLevelByBand);
-      setState(() => _mic = result.micLatency);
+      await mics.saveCalibration(result.micLatency, result.ownLevelByBand);
+      if (mounted) setState(() => _mic = result.micLatency);
     } on Object catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Calibration failed: $e')));
     } finally {
@@ -446,7 +482,11 @@ class _LatencyTilesState extends ConsumerState<_LatencyTiles> {
       children: [
         ListTile(
           leading: const Icon(Icons.speaker),
-          title: Text(echo == null ? 'Speaker latency: measuring' : 'Touch to sound: about $echo ms'),
+          title: Text(
+            echo != null
+                ? 'Touch to sound: about $echo ms'
+                : (_failed ? 'Speaker latency: audio did not start' : 'Speaker latency: measuring'),
+          ),
           subtitle: Text(
             echo != null && echo > 50
                 ? 'Above the 50 ms target on this device. A MIDI piano does not need it.'
@@ -476,7 +516,7 @@ class _LatencyTilesState extends ConsumerState<_LatencyTiles> {
 
 /// MIDI out to the piano: a small fixed default, adjustable by ear (7.6).
 class _MidiOutLatency extends ConsumerStatefulWidget {
-  const _MidiOutLatency({required this.deviceName});
+  const _MidiOutLatency({super.key, required this.deviceName});
   final String deviceName;
 
   @override
@@ -569,15 +609,28 @@ class _SoundSources extends ConsumerWidget {
                 subtitle: Text(r.kind.toUpperCase()),
                 trailing: r.selected ? const Icon(Icons.check) : null,
                 onTap: () async {
+                  try {
+                    await ref
+                        .read(audioServiceProvider)
+                        .reloadSound(
+                          SoundSource(
+                            id: r.id,
+                            name: r.name,
+                            kind: SoundSourceKind.values.byName(r.kind),
+                            path: r.path,
+                          ),
+                        );
+                  } on Object catch (e) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text('Could not use ${r.name}: $e')));
+                    }
+                    return;
+                  }
                   await db.update(db.soundSources).write(const SoundSourcesCompanion(selected: Value(false)));
                   await (db.update(
                     db.soundSources,
                   )..where((t) => t.id.equals(r.id))).write(const SoundSourcesCompanion(selected: Value(true)));
-                  await ref
-                      .read(audioServiceProvider)
-                      .reloadSound(
-                        SoundSource(id: r.id, name: r.name, kind: SoundSourceKind.values.byName(r.kind), path: r.path),
-                      );
                 },
               ),
             ListTile(

@@ -14,6 +14,7 @@ import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 
 import '../data/repositories.dart';
+import '../platform/device_info.dart';
 import 'metronome.dart';
 import 'providers.dart';
 
@@ -52,21 +53,26 @@ class AudioService {
 
   Future<AudioEngine> _start() async {
     final engine = await AudioEngine.start();
-    final db = _ref.read(databaseProvider);
-    final selected = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
-    final source = selected != null && File(selected.path).existsSync()
-        ? SoundSource(
-            id: selected.id,
-            name: selected.name,
-            kind: SoundSourceKind.values.byName(selected.kind),
-            path: selected.path,
-          )
-        : await _bundled();
-    await engine.synth.loadInstrument(source);
-    engine.synth.setReverb(0.3);
-    engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
-    final correction = await _ref.read(latencyRepoProvider).get(outputDeviceKey, LatencyDirection.correction);
-    if (correction != null) engine.setLatencyCorrection(correction);
+    try {
+      final db = _ref.read(databaseProvider);
+      final selected = await (db.select(db.soundSources)..where((t) => t.selected.equals(true))).getSingleOrNull();
+      final source = selected != null && File(selected.path).existsSync()
+          ? SoundSource(
+              id: selected.id,
+              name: selected.name,
+              kind: SoundSourceKind.values.byName(selected.kind),
+              path: selected.path,
+            )
+          : await _bundled();
+      await engine.synth.loadInstrument(source);
+      engine.synth.setReverb(0.3);
+      engine.synth.setClickVolume((await _ref.read(metronomeProvider.future)).level);
+      final correction = await _ref.read(latencyRepoProvider).get(await outputDeviceKey(), LatencyDirection.correction);
+      if (correction != null) engine.setLatencyCorrection(correction);
+    } on Object {
+      await engine.dispose();
+      rethrow;
+    }
     _engine = engine;
     return engine;
   }
@@ -74,9 +80,12 @@ class AudioService {
   Future<SoundSource> _bundled() async {
     final dir = Directory(p.join(_ref.read(storageDirProvider).path, 'sounds'))..createSync(recursive: true);
     final file = File(p.join(dir.path, 'piano.sf3'));
-    if (!file.existsSync()) {
-      final data = await rootBundle.load(bundledSoundAsset);
-      await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
+    final data = await rootBundle.load(bundledSoundAsset);
+    // Size stands in for a version: catches an updated asset and a copy cut short.
+    if (!file.existsSync() || file.lengthSync() != data.lengthInBytes) {
+      final tmp = File('${file.path}.tmp');
+      await tmp.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
+      await tmp.rename(file.path);
     }
     return SoundSource(id: 'bundled-piano', name: 'Piano', kind: SoundSourceKind.sf3, path: file.path);
   }
@@ -89,11 +98,19 @@ class AudioService {
     return (e.clock, e.synth as SoundSink);
   }
 
-  Future<void> dispose() async => _engine?.dispose();
+  Future<void> dispose() async {
+    try {
+      await _starting;
+    } on Object {
+      return;
+    }
+    await _engine?.dispose();
+  }
 }
 
 /// Output device key for stored latencies; Bluetooth gets its own entry.
-String get outputDeviceKey => 'speaker';
+/// Asks the platform each time, so it follows the current audio route.
+Future<String> outputDeviceKey() async => (await DeviceInfo.load()).bluetoothAudio ? 'bluetooth' : 'speaker';
 
 /// Starts the engine and loads the sound while the user is still on the home
 /// screen, so the first lesson opens without waiting.
@@ -132,10 +149,13 @@ class MidiController extends Notifier<MidiState> {
   MidiState build() => const MidiState();
 
   Future<void> connect(MidiDeviceInfo device) async {
-    await disconnect();
     if (device.link == MidiLink.ble && defaultTargetPlatform == TargetPlatform.android) {
-      await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
+      final statuses = await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
+      if (!statuses.values.every((s) => s.isGranted)) {
+        throw StateError('Bluetooth permission is needed to connect ${device.name}.');
+      }
     }
+    await disconnect();
     final c = await ref.read(midiServiceProvider).connect(device);
     final db = ref.read(databaseProvider);
     final ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
@@ -160,6 +180,7 @@ class MidiController extends Notifier<MidiState> {
     final c = state.connection;
     if (c == null) return;
     await ref.read(databaseProvider).putSetting('ownSound:${c.device.name}', '$v');
+    if (!identical(state.connection, c)) return;
     state = MidiState(connection: c, lights: state.lights, makesOwnSound: v);
   }
 
@@ -167,6 +188,8 @@ class MidiController extends Notifier<MidiState> {
     final c = state.connection;
     if (c == null) return;
     final profile = KeyLightProfiles.match(c.device.name) ?? await _manualProfile(c.device.name);
+    if (!identical(state.connection, c)) return;
+    state.lights?.allOff();
     state = MidiState(
       connection: c,
       lights: profile == null || !c.device.hasOutput ? null : KeyLightDriver(c, profile),
@@ -176,8 +199,11 @@ class MidiController extends Notifier<MidiState> {
 
   Future<void> disconnect() async {
     state.lights?.allOff();
-    await state.connection?.close();
-    state = const MidiState();
+    try {
+      await state.connection?.close();
+    } finally {
+      state = const MidiState();
+    }
   }
 }
 
@@ -188,6 +214,8 @@ class MicService {
   MicService(this._ref);
   final Ref _ref;
   MicStream? _stream;
+  Future<MicStream?>? _opening;
+  int _users = 0;
 
   Future<bool> available() async {
     if (!_ref.read(deviceInfoProvider).microphone) return false;
@@ -199,7 +227,17 @@ class MicService {
     }
   }
 
+  /// The shared mic stream. Each non-null result needs one [close].
   Future<MicStream?> open() async {
+    final stream = await (_opening ??= _open().whenComplete(() => _opening = null));
+    if (stream != null) _users++;
+    return stream;
+  }
+
+  /// Someone else holds the mic too.
+  bool get shared => _users > 1;
+
+  Future<MicStream?> _open() async {
     if (_stream != null) return _stream;
     if (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) {
       if (!(await Permission.microphone.request()).isGranted) return null;
@@ -228,14 +266,22 @@ class MicService {
   }
 
   Future<void> close() async {
-    await _stream?.close();
+    if (_users > 0) _users--;
+    if (_users > 0) return;
+    final s = _stream;
     _stream = null;
+    await s?.close();
+  }
+
+  Future<void> dispose() {
+    _users = 0;
+    return close();
   }
 }
 
 final micServiceProvider = Provider<MicService>((ref) {
   final s = MicService(ref);
-  ref.onDispose(s.close);
+  ref.onDispose(s.dispose);
   return s;
 });
 

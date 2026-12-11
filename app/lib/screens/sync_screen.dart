@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:audio_io/audio_io.dart';
@@ -27,6 +28,8 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
   Timestamp? _origin;
   int _scheduled = 0;
   double _correctionMs = 0;
+  LatencyRepository? _repo;
+  String? _deviceKey;
 
   @override
   void initState() {
@@ -35,14 +38,25 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
   }
 
   Future<void> _init() async {
-    final engine = await ref.read(audioServiceProvider).ensure();
-    final saved = await ref.read(latencyRepoProvider).get(outputDeviceKey, LatencyDirection.correction);
-    _correctionMs = (saved?.inMicroseconds ?? 0) / 1000;
-    _engine = engine;
-    _origin = engine.clock.now() + const Duration(milliseconds: 500);
-    _scheduled = 0;
-    _ticker.start();
-    if (mounted) setState(() {});
+    final audio = ref.read(audioServiceProvider);
+    final repo = ref.read(latencyRepoProvider);
+    try {
+      final key = await outputDeviceKey();
+      final engine = await audio.ensure();
+      final saved = await repo.get(key, LatencyDirection.correction);
+      if (!mounted) return;
+      engine.setLatencyCorrection(saved ?? Duration.zero);
+      _correctionMs = (saved?.inMicroseconds ?? 0) / 1000;
+      _repo = repo;
+      _deviceKey = key;
+      _engine = engine;
+      _origin = engine.clock.now() + const Duration(milliseconds: 500);
+      _scheduled = 0;
+      _ticker.start();
+      setState(() {});
+    } on Object catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Audio did not start: $e')));
+    }
   }
 
   void _tick(Duration _) {
@@ -68,9 +82,11 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
   @override
   void dispose() {
     _ticker.dispose();
-    ref
-        .read(latencyRepoProvider)
-        .put(outputDeviceKey, LatencyDirection.correction, Duration(microseconds: (_correctionMs * 1000).round()));
+    final repo = _repo;
+    final key = _deviceKey;
+    if (repo != null && key != null) {
+      unawaited(repo.put(key, LatencyDirection.correction, Duration(microseconds: (_correctionMs * 1000).round())));
+    }
     _phase.dispose();
     super.dispose();
   }
