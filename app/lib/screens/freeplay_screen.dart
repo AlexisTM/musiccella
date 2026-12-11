@@ -39,6 +39,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   var _pedal = false;
   int? _low;
   int? _octaves;
+  KeyboardLayout? _layout;
+  (int, int)? _layoutRange;
+  var _ownSound = false;
 
   @override
   void initState() {
@@ -62,15 +65,17 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   }
 
   void _listenTo(MidiState midi) {
+    final c = midi.connection;
+    final changed = !identical(c, _connection);
+    if (_pedal && (changed || (midi.makesOwnSound && !_ownSound))) _setPedal(false);
+    _ownSound = midi.makesOwnSound;
+    if (!changed) return;
     for (final s in _subs) {
       unawaited(s.cancel());
     }
     _subs.clear();
-    final c = midi.connection;
-    if (!identical(c, _connection)) {
-      for (final p in _midi.toList()) {
-        _play(p, false, 0, midi: true);
-      }
+    for (final p in _midi.toList()) {
+      _play(p, false, 0, midi: true);
     }
     _connection = c;
     if (c == null) return;
@@ -116,6 +121,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     final clock = _clock, sink = _sink;
     if (clock != null && sink != null) {
       if (down && echo) {
+        if (was) sink.scheduleNoteOff(pitch, clock.now());
         sink.scheduleNoteOn(pitch, velocity, clock.now());
       } else if (!down && was && !_sounding(pitch)) {
         sink.scheduleNoteOff(pitch, clock.now());
@@ -123,7 +129,6 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     }
     _highlights.value = KeyHighlights(pressed: _held);
     if (down) _follow(pitch);
-    if (mounted) setState(() {});
   }
 
   /// A MIDI note off the visible keys moves them by octaves until it shows.
@@ -132,9 +137,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     if (low == null || octaves == null) return;
     final high = low + octaves * 12;
     if (pitch < _visibleLow(low)) {
-      _low = _clampLow(low - ((low - pitch + 11) ~/ 12) * 12, octaves);
+      setState(() => _low = _clampLow(low - ((low - pitch + 11) ~/ 12) * 12, octaves));
     } else if (pitch > high) {
-      _low = _clampLow(low + ((pitch - high + 11) ~/ 12) * 12, octaves);
+      setState(() => _low = _clampLow(low + ((pitch - high + 11) ~/ 12) * 12, octaves));
     }
   }
 
@@ -181,7 +186,6 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         : device != null
         ? 'Playing from $device'
         : 'Touch the keys, or connect a keyboard in Instrument setup';
-    final held = (_held.toList()..sort()).map((p) => noteLabel(p, system, octave: true));
 
     return Scaffold(
       appBar: AppBar(
@@ -234,7 +238,12 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
             // Keys about a phone's thumb wide at first; the zoom buttons change it after.
             _octaves ??= (box.maxWidth / 7 / 56).floor().clamp(2, 4);
             _low ??= _clampLow(60 - 12 * (_octaves! ~/ 2), _octaves!);
-            final layout = KeyboardLayout(PitchRange(_visibleLow(_low!), math.min(_highest, _low! + _octaves! * 12)));
+            final from = _visibleLow(_low!), to = math.min(_highest, _low! + _octaves! * 12);
+            if (_layoutRange != (from, to)) {
+              _layoutRange = (from, to);
+              _layout = KeyboardLayout(PitchRange(from, to));
+            }
+            final layout = _layout!;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -252,13 +261,21 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
                               FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerLeft,
-                                child: Text(
-                                  held.isEmpty ? ' ' : held.join('  '),
-                                  key: const Key('heldNotes'),
-                                  style: theme.textTheme.displaySmall?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: FeedbackColours.pressed,
-                                  ),
+                                child: ValueListenableBuilder(
+                                  valueListenable: _highlights,
+                                  builder: (context, h, _) {
+                                    final held = (h.pressed.toList()..sort()).map(
+                                      (p) => noteLabel(p, system, octave: true),
+                                    );
+                                    return Text(
+                                      held.isEmpty ? ' ' : held.join('  '),
+                                      key: const Key('heldNotes'),
+                                      style: theme.textTheme.displaySmall?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: FeedbackColours.pressed,
+                                      ),
+                                    );
+                                  },
                                 ),
                               ),
                               const SizedBox(height: 6),
