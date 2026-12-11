@@ -26,8 +26,8 @@ class MidiConnection {
   final MidiService _service;
   final MidiDeviceInfo device;
   final MidiTiming _timing;
-  final bool _input;
-  final bool _output;
+  bool _input;
+  bool _output;
   final LoopGuard _guard = LoopGuard();
   late final SendScheduler _scheduler;
   MidiPortCapabilities _caps;
@@ -137,6 +137,21 @@ class MidiConnection {
       await echo.future.timeout(timeout);
     } on TimeoutException {
       // No echo: the device does not loop input back.
+    }
+  }
+
+  /// Adds directions in place, so holders of this connection keep working.
+  void _upgrade({required bool input, required bool output}) {
+    _input |= input;
+    _output |= output;
+    final caps = _caps.copyWith(
+      timestampedIn: _input && _timing.timestampedIn,
+      timestampedOut: _output && _timing.timestampedOut && !_caps.echoesInput,
+    );
+    _scheduler.horizon = _platformHorizon;
+    if (caps != _caps) {
+      _caps = caps;
+      _capsCtrl.add(_caps);
     }
   }
 

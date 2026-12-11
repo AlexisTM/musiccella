@@ -130,21 +130,26 @@ class MidiService {
     }
   }
 
-  /// Reopens with the union of [existing]'s directions and the requested ones.
+  /// Opens [d], or adds the requested directions to [existing] in place.
   Future<MidiConnection> _open(MidiDeviceInfo d, MidiConnection? existing, bool input, bool output) async {
+    final MidiConnection c;
+    final bool probe;
     if (existing != null && existing.isOpen) {
-      input |= existing._input;
-      output |= existing._output;
-      await existing.close();
+      probe = !(existing._input && existing._output);
+      // Backend links have no direction, so there is nothing to reconnect.
+      existing._upgrade(input: input, output: output);
+      c = existing;
+    } else {
+      await _backend.connect(d);
+      if (_disposed) {
+        await _backend.disconnect(d);
+        throw StateError('MidiService disposed');
+      }
+      c = MidiConnection._(this, d, _backend.timingFor(d.link), input: input, output: output);
+      _connections[d.id] = c;
+      probe = true;
     }
-    await _backend.connect(d);
-    if (_disposed) {
-      await _backend.disconnect(d);
-      throw StateError('MidiService disposed');
-    }
-    final c = MidiConnection._(this, d, _backend.timingFor(d.link), input: input, output: output);
-    _connections[d.id] = c;
-    if (c._input && c._output) await c._probe(probeTimeout);
+    if (probe && c._input && c._output) await c._probe(probeTimeout);
     if (_disposed) throw StateError('MidiService disposed');
     if (!c.isOpen) throw StateError('MIDI device ${d.id} disconnected while connecting');
     return c;
