@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:notation_render/notation_render.dart' as nr;
@@ -11,7 +12,7 @@ import 'pitch_meter.dart';
 
 /// The stacked practice views for one resolved config: staff, falling notes,
 /// and the keys, key ruler or pitch meter.
-class PlayerViewStack extends StatelessWidget {
+class PlayerViewStack extends StatefulWidget {
   const PlayerViewStack({
     super.key,
     required this.config,
@@ -60,7 +61,48 @@ class PlayerViewStack extends StatelessWidget {
   static Widget _plain(Widget child) => child;
 
   @override
+  State<PlayerViewStack> createState() => _PlayerViewStackState();
+}
+
+class _PlayerViewStackState extends State<PlayerViewStack> {
+  FallingNotesModel? _model;
+  LyricsStrip? _lyrics;
+
+  FallingNotesModel get model =>
+      _model ??= FallingNotesModel(widget.score, part: widget.part, played: widget.played, shown: widget.shownRoles);
+
+  LyricsStrip get lyrics => _lyrics ??= LyricsStrip(score: widget.score, part: widget.part, position: widget.position);
+
+  @override
+  void didUpdateWidget(PlayerViewStack old) {
+    super.didUpdateWidget(old);
+    final sameScore = old.score == widget.score && old.part == widget.part;
+    if (!sameScore || !setEquals(old.played, widget.played) || !setEquals(old.shownRoles, widget.shownRoles)) {
+      _model = null;
+    }
+    if (!sameScore || old.position != widget.position) _lyrics = null;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final PlayerViewStack(
+      :config,
+      :score,
+      :part,
+      :position,
+      :highlights,
+      :noteColours,
+      :keys,
+      :roleColour,
+      :visualizer,
+      :appPlays,
+      :hideNotes,
+      :onKey,
+      :expected,
+      :heard,
+      :rangeBar,
+      :system,
+    ) = widget;
     final cfg = config;
     final views = <Widget>[];
     if (cfg.staff) {
@@ -92,7 +134,7 @@ class PlayerViewStack extends StatelessWidget {
             valueListenable: noteColours,
             builder: (context, colours, _) => rangeBar(
               FallingNotesView(
-                model: FallingNotesModel(score, part: part, played: played, shown: shownRoles),
+                model: model,
                 layout: keys,
                 position: position,
                 roleColour: roleColour,
@@ -105,16 +147,20 @@ class PlayerViewStack extends StatelessWidget {
         ),
       );
     }
-    // Without the staff the words have no notes to sit under, so the line being sung shows above the keys.
-    if (!cfg.staff) {
-      final strip = LyricsStrip(score: score, part: part, position: position);
-      if (!strip.isEmpty) views.add(strip);
+    // Without the staff the words have no notes to sit under, so the line being sung shows above the keys,
+    // and above the falling notes so they still land on their keys.
+    if (!cfg.staff && !lyrics.isEmpty) {
+      if (cfg.fallingNotes) {
+        views.insert(0, lyrics);
+      } else {
+        views.add(lyrics);
+      }
     }
     if (visualizer == VisualizerKind.pitchMeter && cfg.visualizer && expected != null && heard != null) {
       views.add(
         Expanded(
           flex: 2,
-          child: PitchMeter(expected: expected!, heard: heard!, noteNames: cfg.noteNames, system: system),
+          child: PitchMeter(expected: expected, heard: heard, noteNames: cfg.noteNames, system: system),
         ),
       );
     } else if (cfg.keyRuler) {
