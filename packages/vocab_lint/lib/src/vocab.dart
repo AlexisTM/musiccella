@@ -3,7 +3,7 @@ const forbiddenWords = {'piano', 'pianos', 'hand', 'hands', 'keyboard', 'keyboar
 const guardedPackages = ['score_model', 'score_io', 'practice_engine'];
 
 final _letters = RegExp('[A-Za-z]+');
-final _camel = RegExp('[A-Z]?[a-z]+|[A-Z]+(?![a-z])');
+final _camel = RegExp('[A-Z]?[a-z]+|[A-Z]+s(?![a-z])|[A-Z]+(?![a-z])');
 
 /// Whether a file path belongs to one of the instrument-neutral packages.
 bool isGuarded(String path) {
