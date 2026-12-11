@@ -58,7 +58,8 @@ class StaffLayout {
   Tick get startTick => engraving.startTick;
   Tick get endTick => engraving.endTick;
 
-  /// Every drawn head occurrence, in timeline order per staff.
+  /// Every drawn head occurrence, in emit order: voice by voice within each
+  /// staff measure, so not sorted by tick.
   List<PlacedHead> get heads => engraving.heads;
 
   /// Logical x of a head centre.
