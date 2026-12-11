@@ -130,20 +130,28 @@ class NativeSynth implements SoundSink {
   }
 
   /// Frees a SoundFont the audio thread has swapped out.
-  void collect() => aiEngineCollect(_engine);
+  void collect() {
+    if (!_disposed) aiEngineCollect(_engine);
+  }
 
   /// Selects a preset on [channel], applied at [atFrame] (now when null).
   void selectPreset({int channel = 0, required int bank, required int program, int? atFrame}) {
     _post(evPreset, channel, bank, program, atFrame ?? 0);
   }
 
-  void setGain(double gain) => aiEngineSetGain(_engine, gain);
+  void setGain(double gain) {
+    if (!_disposed) aiEngineSetGain(_engine, gain);
+  }
 
   /// Room reverb wet level; 0 turns it off.
-  void setReverb(double wet) => aiEngineSetReverb(_engine, wet);
+  void setReverb(double wet) {
+    if (!_disposed) aiEngineSetReverb(_engine, wet);
+  }
 
   /// Metronome click level, 1 by default; 0 silences it.
-  void setClickVolume(double volume) => aiEngineSetClickVolume(_engine, volume);
+  void setClickVolume(double volume) {
+    if (!_disposed) aiEngineSetClickVolume(_engine, volume);
+  }
 
   void noteOnAtFrame(int pitch, int velocity, int atFrame, {int channel = 0}) {
     if (velocity <= 0) {
@@ -193,6 +201,7 @@ class NativeSynth implements SoundSink {
   /// Cancels everything scheduled, lifts the pedal and fades all voices out.
   @override
   void allNotesOff() {
+    if (_disposed) return;
     own.cancelAfter(presentedFrame);
     _post(evAllOff, 0, 0, 0, 0);
   }

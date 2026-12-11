@@ -89,6 +89,7 @@ class AudioEngine {
 
   /// Name of the platform backend in use (aaudio, opensl, coreaudio, ...).
   String get backend {
+    _check();
     final buf = calloc<Uint8>(32);
     aiEngineBackend(_engine, buf, 32);
     final s = buf.cast<Utf8>().toDartString();
@@ -101,7 +102,7 @@ class AudioEngine {
   Duration get outputLatency => platformOutputLatency + clock.correction;
 
   Duration get platformOutputLatency {
-    final s = _source.read();
+    final s = _readClock();
     return Duration(microseconds: s.outputLatencyNs ~/ 1000);
   }
 
@@ -116,7 +117,7 @@ class AudioEngine {
 
   /// How the presented position is known: AAudio timestamps, AVAudioSession, or
   /// a buffer-size estimate.
-  String get latencySource => switch (_source.read().latencySource) {
+  String get latencySource => switch (_readClock().latencySource) {
     latencyAAudio => 'aaudio-timestamp',
     latencyApple => 'avaudiosession',
     latencyBuffer => 'buffer-estimate',
@@ -125,7 +126,7 @@ class AudioEngine {
   };
 
   /// Times the stream stalled and the timeline skipped ahead to stay on time.
-  int get gaps => _source.read().gaps;
+  int get gaps => _readClock().gaps;
 
   /// Opens the microphone (or returns the open one). The app must hold the
   /// record permission first.
@@ -159,12 +160,17 @@ class AudioEngine {
 
   Future<void> dispose() async {
     if (_disposed) return;
-    await _mic?.close();
     _disposed = true;
+    await _mic?.close();
     synth.markDisposed();
     aiEngineDestroy(_engine);
     _source.free();
     if (_renderBuf != nullptr) calloc.free(_renderBuf);
+  }
+
+  AiClock _readClock() {
+    _check();
+    return _source.read();
   }
 
   void _check() {
