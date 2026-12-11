@@ -5,6 +5,8 @@
 #if defined(__ANDROID__)
 #include <dlfcn.h>
 #include <pthread.h>
+
+static void ai_aaudio_preload(void);
 #endif
 
 int64_t ai_platform_monotonic_ns(void) {
@@ -16,6 +18,9 @@ int64_t ai_platform_monotonic_ns(void) {
 void ai_platform_session(int record, int sample_rate) {
   (void)record;
   (void)sample_rate;
+#if defined(__ANDROID__)
+  ai_aaudio_preload();
+#endif
 }
 
 int ai_platform_latencies(int64_t* output_ns, int64_t* input_ns, int64_t* io_buffer_ns) {
@@ -42,6 +47,9 @@ static void ai_aaudio_load(void) {
   g_frames_written = (ai_pfn_frames)dlsym(lib, "AAudioStream_getFramesWritten");
   g_frames_read = (ai_pfn_frames)dlsym(lib, "AAudioStream_getFramesRead");
 }
+
+// Keeps dlopen off the audio thread.
+static void ai_aaudio_preload(void) { pthread_once(&g_aaudio_once, ai_aaudio_load); }
 
 int ai_aaudio_timestamp(void* stream, int64_t* frame, int64_t* time_ns) {
   pthread_once(&g_aaudio_once, ai_aaudio_load);
