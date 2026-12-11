@@ -55,7 +55,7 @@ class MicRangeCalibration {
 
   /// Latest pitch heard while the user holds the lowest key.
   void onDetected(int pitch) {
-    if (step == MicCalibrationStep.lowest) detectedLowest = pitch;
+    if (step == MicCalibrationStep.lowest) detectedLowest = pitch.clamp(0, 128 - (keys ?? 1));
   }
 
   void nudge(int semitones) {
