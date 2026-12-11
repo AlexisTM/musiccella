@@ -98,6 +98,7 @@ class MicStream {
   }
 
   void setInstrument(PitchRange range, {required bool polyphonic, double stretchCentsPerOctave = 0}) {
+    _check();
     _range = range;
     _polyphonic = polyphonic;
     _stretch = stretchCentsPerOctave;
@@ -129,11 +130,13 @@ class MicStream {
 
   /// Input latency the platform reports now; the stamps already include it.
   Duration get platformInputLatency {
+    _check();
     aiEngineMicInfo(_native, _info);
     return Duration(microseconds: _info.ref.inputLatencyNs ~/ 1000);
   }
 
   int get droppedSamples {
+    _check();
     aiEngineMicInfo(_native, _info);
     return _info.ref.dropped;
   }
@@ -195,6 +198,10 @@ class MicStream {
     _levelAcc = 0;
     _levelCount = 0;
     if (_level.hasListener) _level.add(((db + 60) / 60).clamp(0.0, 1.0));
+  }
+
+  void _check() {
+    if (_closed) throw StateError('MicStream used after close');
   }
 
   Future<void> close() async {

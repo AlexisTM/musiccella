@@ -109,7 +109,10 @@ class SalienceDetector implements Finalizable {
   }
 
   /// Longest analysis window in samples.
-  int get window => aiSalWindow(_handle);
+  int get window {
+    _check();
+    return aiSalWindow(_handle);
+  }
 
   /// Sample index just past the last sample of [frame]; windows end there.
   int frameEnd(int frame) => (frame + 1) * hop;
