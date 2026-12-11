@@ -195,7 +195,9 @@ class ProgressRepository {
           .watch();
 
   Future<List<String>> songsPlayed() async {
-    final rows = await db.customSelect('SELECT DISTINCT piece_id FROM sessions WHERE piece_id IS NOT NULL').get();
+    final rows = await db
+        .customSelect('SELECT DISTINCT s.piece_id FROM sessions s JOIN pieces p ON p.id = s.piece_id')
+        .get();
     return [for (final r in rows) r.read<String>('piece_id')];
   }
 }
