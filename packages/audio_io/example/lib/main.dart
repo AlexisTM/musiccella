@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:audio_io/audio_io.dart';
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 void main() => runApp(const MaterialApp(home: DemoPage()));
 
@@ -20,6 +22,7 @@ class _DemoPageState extends State<DemoPage> {
   Timer? _ticker;
   StreamSubscription<double>? _levelSub;
   String _status = 'starting';
+  String? _micStatus;
 
   @override
   void initState() {
@@ -43,13 +46,22 @@ class _DemoPageState extends State<DemoPage> {
     try {
       await e.synth.loadSoundFontBytes(_squareFont());
       if (!mounted) return;
-      try {
-        final mic = await e.openMic();
-        _levelSub = mic.level.listen((l) => _level = l);
-        _mic = mic;
-      } on AudioException catch (err) {
-        debugPrint('audio_io: no mic: $err');
+      if (await _micAllowed()) {
+        if (!mounted) return;
+        try {
+          final mic = await e.openMic();
+          _levelSub = mic.level.listen((l) => _level = l);
+          _mic = mic;
+        } on AudioException catch (err) {
+          debugPrint('audio_io: no mic: $err');
+          _micStatus = 'Mic off: $err';
+        }
+      } else {
+        _micStatus =
+            'Mic off: microphone permission denied. Allow it in system '
+            'settings to see the input level.';
       }
+      if (!mounted) return;
       _ticker = Timer.periodic(const Duration(milliseconds: 100), (t) {
         if (t.tick % 20 == 0) {
           debugPrint(
@@ -68,6 +80,12 @@ class _DemoPageState extends State<DemoPage> {
       unawaited(e.dispose());
       setState(() => _status = '$err');
     }
+  }
+
+  Future<bool> _micAllowed() async {
+    // permission_handler has no Linux backend; desktop needs no runtime grant.
+    if (!Platform.isAndroid) return true;
+    return (await Permission.microphone.request()).isGranted;
   }
 
   void _play() {
@@ -104,6 +122,12 @@ class _DemoPageState extends State<DemoPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(_status),
+            if (_micStatus != null)
+              Text(
+                _micStatus!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            if (_mic != null) Text('mic level ${_level.toStringAsFixed(2)}'),
             if (e != null) ...[
               Text('clock ${e.clock.now().seconds.toStringAsFixed(2)} s'),
               Text(

@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "dev.musiccella.audio_io_example"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
