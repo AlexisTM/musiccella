@@ -38,7 +38,9 @@ class MidiOutSink implements SoundSink {
   final int accentClickVelocity;
   final Duration clickLength;
 
-  final _live = <(int, int), int>{};
+  final _live = <(int, int), List<int>>{};
+  final _routes = <int, Set<int>>{};
+  final _held = <int, Map<int, int>>{};
   final _touched = <(int, int)>{};
   final _usedChannels = <int>{};
 
@@ -77,7 +79,13 @@ class MidiOutSink implements SoundSink {
   void scheduleNoteOn(int pitch, int velocity, Timestamp at, {int channel = 0}) {
     if (pitch < 0 || pitch > 127) return;
     final ch = physicalChannel(channel);
-    _live[(channel, pitch)] = ch;
+    // The mapping moves when the keyboard starts sending on our channel; carry held pedals over.
+    if (_routes.putIfAbsent(channel, () => {}).add(ch)) {
+      for (final MapEntry(key: cc, value: v) in (_held[channel] ?? const <int, int>{}).entries) {
+        _send(MidiBytes.controlChange(ch, cc, v), _due(at));
+      }
+    }
+    _live.putIfAbsent((channel, pitch), () => []).add(ch);
     _touched.add((ch, pitch));
     _usedChannels.add(ch);
     _send(MidiBytes.noteOn(ch, pitch, velocity.clamp(1, 127)), _due(at));
@@ -86,15 +94,22 @@ class MidiOutSink implements SoundSink {
   @override
   void scheduleNoteOff(int pitch, Timestamp at, {int channel = 0}) {
     if (pitch < 0 || pitch > 127) return;
-    final ch = _live.remove((channel, pitch)) ?? physicalChannel(channel);
+    final chs = _live[(channel, pitch)];
+    final ch = chs == null || chs.isEmpty ? physicalChannel(channel) : chs.removeAt(0);
+    if (chs != null && chs.isEmpty) _live.remove((channel, pitch));
     _send(MidiBytes.noteOff(ch, pitch), _due(at));
   }
 
   @override
   void scheduleCc(int cc, int value, Timestamp at, {int channel = 0}) {
     final ch = physicalChannel(channel);
+    final v = value.clamp(0, 127);
+    final routes = _routes.putIfAbsent(channel, () => {})..add(ch);
     _usedChannels.add(ch);
-    _send(MidiBytes.controlChange(ch, cc, value.clamp(0, 127)), _due(at));
+    _held.putIfAbsent(channel, () => {})[cc] = v;
+    for (final r in routes) {
+      _send(MidiBytes.controlChange(r, cc, v), _due(at));
+    }
   }
 
   @override
@@ -103,7 +118,8 @@ class MidiOutSink implements SoundSink {
     final pitch = accent ? accentClickPitch : clickPitch;
     _touched.add((ch, pitch));
     _send(MidiBytes.noteOn(ch, pitch, accent ? accentClickVelocity : clickVelocity), _due(at));
-    _send(MidiBytes.noteOff(ch, pitch), _due(at + clickLength));
+    // Untagged so cancelScheduledAfter never strands a click that already sounded.
+    connection.send(MidiBytes.noteOff(ch, pitch), at: _due(at + clickLength));
   }
 
   /// Sends already handed to the platform (one [MidiConnection.platformLookahead]
@@ -130,6 +146,8 @@ class MidiOutSink implements SoundSink {
     if (ahead > Duration.zero) silence(connection.clock.now() + ahead);
     _touched.clear();
     _live.clear();
+    _routes.clear();
+    _held.clear();
     _usedChannels.clear();
   }
 }

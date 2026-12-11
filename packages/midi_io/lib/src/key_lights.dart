@@ -252,12 +252,18 @@ class KeyLightProfileDraft {
 
   bool get isValid => !validate().any((i) => i.blocking);
 
-  KeyLightProfile build() {
+  /// [taken] holds the ids already stored, so a new profile never reuses one.
+  KeyLightProfile build({Set<String> taken = const {}}) {
     final blocking = validate().where((i) => i.blocking).toList();
     if (blocking.isNotEmpty) throw StateError('Invalid key light profile: ${blocking.map((i) => i.name).join(', ')}');
-    final slug = label.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+    var slug = label.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+    if (slug.isEmpty) slug = 'profile';
+    var newId = 'custom-$slug';
+    for (var n = 2; taken.contains(newId); n++) {
+      newId = 'custom-$slug-$n';
+    }
     return KeyLightProfile(
-      id: id ?? 'custom-$slug',
+      id: id ?? newId,
       label: label.trim(),
       deviceNames: List.unmodifiable(deviceNames.map((n) => n.trim())),
       channel: channel,
@@ -295,10 +301,11 @@ class KeyLightDriver {
     if (pitch < 0 || pitch > 127) return;
     var when = at;
     if (_lit.contains(pitch)) {
+      _remember(at, pitch, true);
       connection.send(profile.offMessage(pitch), at: at, tag: this);
       when = at + darkGap;
     }
-    _remember(when, pitch, _lit.contains(pitch));
+    _remember(when, pitch, false);
     _lit.add(pitch);
     _touched.add(pitch);
     connection.send(profile.onMessage(pitch), at: when, tag: this);
@@ -319,9 +326,11 @@ class KeyLightDriver {
   /// Drops light changes scheduled after [t]; lit keys stay lit.
   void cancelScheduledAfter(Timestamp t) {
     connection.cancelPendingAfter(this, t);
+    // Changes already handed to the platform still land.
+    final released = connection.clock.now() + connection.platformLookahead;
     for (var i = _ahead.length - 1; i >= 0; i--) {
       final a = _ahead[i];
-      if (a.at <= t) continue;
+      if (a.at <= t || a.at <= released) continue;
       if (a.wasLit) {
         _lit.add(a.pitch);
       } else {
