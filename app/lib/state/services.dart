@@ -74,6 +74,9 @@ class AudioService {
       rethrow;
     }
     _engine = engine;
+    // A metronome change made while we were starting only reached a null engine.
+    final metronome = _ref.read(metronomeProvider).value;
+    if (metronome != null) engine.synth.setClickVolume(metronome.level);
     return engine;
   }
 

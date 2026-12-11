@@ -110,7 +110,7 @@ void main() {
       final r = _resolve(SessionConfig.defaults.copyWith(touch: TouchMode.on), caps: _midi.copyWith(keyWidthMm: 5.5));
       expect(r.config.touch, isFalse);
       expect(r.config.touchDisplayOnly, isTrue);
-      expect(_issue(r.issues, ConfigRule.touchSmallKeys)!.kind, IssueKind.fix);
+      expect(_issue(r.issues, ConfigRule.touchSmallKeys)!.kind, IssueKind.block);
       expect(_resolve(SessionConfig.defaults).config.touchDisplayOnly, isFalse);
     });
 
@@ -152,13 +152,13 @@ void main() {
       expect(_issue(r.issues, ConfigRule.midiInUnavailable)!.kind, IssueKind.block);
     });
 
-    test('MIDI out sound without a port is blocked and falls back to the speaker', () {
+    test('MIDI out sound without a port falls back to the speaker (fix)', () {
       final r = _resolve(
         SessionConfig.defaults.copyWith(sound: SoundOutput.midiOut),
         caps: _midi.copyWith(midiOutAvailable: false),
       );
       expect(r.config.sound, SoundOutput.speakerSynth);
-      expect(_issue(r.issues, ConfigRule.midiOutUnavailable)!.kind, IssueKind.block);
+      expect(_issue(r.issues, ConfigRule.midiOutUnavailable)!.kind, IssueKind.fix);
     });
 
     test('touch needs the full visualizer on screen', () {

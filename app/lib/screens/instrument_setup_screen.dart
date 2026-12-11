@@ -36,13 +36,14 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   String _instrument = 'piano';
   String _input = 'none';
   String? _status;
+  late final MidiService _midi;
 
   @override
   void initState() {
     super.initState();
-    final midi = ref.read(midiServiceProvider);
-    _devicesSub = midi.devices.listen((d) => setState(() => _devices = d));
-    midi.startScan();
+    _midi = ref.read(midiServiceProvider);
+    _devicesSub = _midi.devices.listen((d) => setState(() => _devices = d));
+    _midi.startScan();
     _loadChoices();
   }
 
@@ -56,7 +57,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   @override
   void dispose() {
     _devicesSub?.cancel();
-    ref.read(midiServiceProvider).stopScan();
+    _midi.stopScan();
     super.dispose();
   }
 

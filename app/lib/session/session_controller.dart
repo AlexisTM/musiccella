@@ -77,6 +77,9 @@ class SessionController extends ChangeNotifier {
   List<ConfigIssue> issues = const [];
   SessionConfig requested = SessionConfig.defaults;
   late Mode mode;
+
+  /// What the user picked; [mode] is what the resolver made of it.
+  late Mode requestedMode;
   late Set<RoleId> played;
   double tempoScale = 1.0;
   TickRange? loop;
@@ -117,7 +120,7 @@ class SessionController extends ChangeNotifier {
     try {
       profile = await _ref.read(activeInstrumentProvider.future);
       piece = await _prepare();
-      mode = piece.mode;
+      mode = requestedMode = piece.mode;
       played = {...piece.defaultPlayed};
       tempoScale = piece.tempoScale;
       requested = piece.requested;
@@ -271,7 +274,7 @@ class SessionController extends ChangeNotifier {
       requested.copyWith(sounding: {...sounding, if (on) Sounding.metronome}),
       await capabilities(),
       layoutClass,
-      mode,
+      requestedMode,
     );
     config = r.config;
     issues = r.issues;
@@ -318,7 +321,14 @@ class SessionController extends ChangeNotifier {
     if (config.touch) sources[touchSource] = InputCapabilities.touch;
     if (config.mic) {
       sources['mic'] = InputCapabilities.mic;
-      _mic = await _micService.open();
+      if (_mic == null) {
+        final m = await _micService.open();
+        if (m != null && (_mic != null || _disposed)) {
+          await _micService.close();
+        } else {
+          _mic = m;
+        }
+      }
     } else if (_mic != null) {
       _mic = null;
       await _micService.close();
@@ -470,7 +480,7 @@ class SessionController extends ChangeNotifier {
   Future<void> _finish(SessionResult r) async {
     if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear && earPhase == 1) {
       earPhase = 2;
-      mode = Mode.wait;
+      requestedMode = Mode.wait;
       await build();
       if (_disposed) return;
       start();
@@ -593,7 +603,7 @@ class SessionController extends ChangeNotifier {
 
   Future<void> restart() async {
     earPhase = 1;
-    if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) mode = Mode.listen;
+    if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) requestedMode = Mode.listen;
     await build();
     start();
   }
@@ -645,7 +655,7 @@ class SessionController extends ChangeNotifier {
     final at = state == null || state == TransportState.stopped || state == TransportState.finished
         ? null
         : s!.positionTicks.round();
-    mode = m;
+    requestedMode = m;
     if (request is LessonStepRequest && (request as LessonStepRequest).step.kind == StepKind.ear) {
       earPhase = m == Mode.listen ? 1 : 2;
     }
@@ -698,7 +708,10 @@ class SessionController extends ChangeNotifier {
     _disposed = true;
     _ticker?.dispose();
     unawaited(_teardown());
-    unawaited(_micService.close());
+    if (_mic != null) {
+      _mic = null;
+      unawaited(_micService.close());
+    }
     position.dispose();
     highlights.dispose();
     noteColours.dispose();
