@@ -100,6 +100,7 @@ class MusicXmlImporter implements ScoreImporter {
     var sawBeam = false;
     var divisionsLcm = 1;
     var pi = 0;
+    final tempoOwner = <(int, Frac), DraftPart>{};
     for (final entry in parts.entries) {
       final sp = info[entry.key];
       final dp = DraftPart(entry.key, sp?.txt('part-name') ?? entry.key);
@@ -118,7 +119,7 @@ class MusicXmlImporter implements ScoreImporter {
               (mi.intOf('midi-unpitched') ?? 0) <= 88)
             mi.attr('id')!: mi.intOf('midi-unpitched')! - 1,
       };
-      final r = _PartReader(d, dp, pi == 0, keys, unpitched, octaveDisplayed);
+      final r = _PartReader(d, dp, pi == 0, keys, unpitched, octaveDisplayed, tempoOwner);
       r.read(entry.value);
       if (ch == null && r.sawUnpitched && !r.sawPitched) dp.channel = 9;
       keysByPart.add(keys);
@@ -162,7 +163,7 @@ class MusicXmlImporter implements ScoreImporter {
 }
 
 class _PartReader {
-  _PartReader(this.d, this.part, this.global, this.keys, this.unpitched, this.octaveDisplayed);
+  _PartReader(this.d, this.part, this.global, this.keys, this.unpitched, this.octaveDisplayed, this._tempoOwner);
   final DraftScore d;
   final DraftPart part;
   final bool global;
@@ -174,6 +175,10 @@ class _PartReader {
   /// Notes under octave lines are written as displayed (Sibelius direct
   /// export) rather than at sounding pitch as MusicXML specifies.
   final bool octaveDisplayed;
+
+  /// Where a tempo mark sits, and the first part that wrote one there.
+  final Map<(int, Frac), DraftPart> _tempoOwner;
+  bool _ownsTempo(int mi, Frac at) => identical(_tempoOwner.putIfAbsent((mi, at), () => part), part);
   var divisions = 1;
   var divisionsLcm = 1;
   var sawBeam = false;
@@ -847,16 +852,20 @@ class _PartReader {
       }
     }
     if (bpm != null && bpm > 0) {
-      st.directions.add(
-        DraftDirection(
-          mi,
-          at,
-          DirectionKind.tempoMark,
-          text: free.isEmpty ? null : free.join(' '),
-          bpm: bpm,
-          beatUnit: unit,
-        ),
-      );
+      if (_ownsTempo(mi, at)) {
+        st.directions.add(
+          DraftDirection(
+            mi,
+            at,
+            DirectionKind.tempoMark,
+            text: free.isEmpty ? null : free.join(' '),
+            bpm: bpm,
+            beatUnit: unit,
+          ),
+        );
+      } else if (free.isNotEmpty) {
+        st.directions.add(DraftDirection(mi, at, DirectionKind.text, text: free.join(' ')));
+      }
     } else if (free.isNotEmpty) {
       st.directions.add(DraftDirection(mi, at, DirectionKind.text, text: free.join(' ')));
     }
@@ -877,7 +886,7 @@ class _PartReader {
     final st = part.staff(staff < 0 ? 0 : staff);
     if (!tempoDone) {
       final t = double.tryParse(s.attr('tempo') ?? '');
-      if (t != null && t > 0) {
+      if (t != null && t > 0 && _ownsTempo(mi, at)) {
         st.directions.add(
           DraftDirection(mi, at, DirectionKind.tempoMark, bpm: t, beatUnit: const NotatedDuration(NoteValue.quarter)),
         );

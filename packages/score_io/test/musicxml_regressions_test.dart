@@ -263,4 +263,20 @@ void main() {
     expect(s.parts.single.staves.length, lessThanOrEqualTo(16));
     expect(s.parts.single.notes.single.pitch, 60);
   });
+
+  test('the first part keeps its metronome mark when a later part repeats it at the same spot', () {
+    String metro(String dots) =>
+        '<direction><direction-type><metronome><beat-unit>quarter</beat-unit>$dots'
+        '<per-minute>132</per-minute></metronome></direction-type></direction>';
+    String part(String id, String dots) =>
+        '<part id="$id"><measure number="1">${attrs(2, beats: 6, type: 8)}${metro(dots)}'
+        '${note('C', 4, 6, 'half', extra: '<dot/>')}</measure></part>';
+    const list =
+        '<score-part id="A"><part-name>a</part-name></score-part><score-part id="B"><part-name>b</part-name></score-part>';
+    final xml =
+        '<score-partwise><part-list>$list</part-list>'
+        '${part('A', '<beat-unit-dot/>')}${part('B', '<beat-unit-dot/><beat-unit-dot/>')}</score-partwise>';
+    final s = MusicXmlImporter().read(Uint8List.fromList(utf8.encode(xml)));
+    expect(s.tempoMap.changes.map((c) => c.bpm.round()), [198]);
+  });
 }
