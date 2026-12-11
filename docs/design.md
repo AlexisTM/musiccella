@@ -216,11 +216,11 @@ Each input source and output sink declares what it can do. The matcher, the reso
 | Mic | estimated | no | no | rough | yes (clap, any strike) |
 | Autoplay | exact | yes | yes | yes | yes |
 
-`NoteInput { int? pitch, Timestamp at, bool on, int velocity, SourceId source }`. A null pitch is an unpitched onset.
+`NoteInput { int? pitch, Timestamp at, bool on, int velocity, SourceId source, InputCertainty certainty }`. A null pitch is an unpitched onset.
 
 ### 7.2 MIDI
 
-- `MidiService`: discover USB and BLE devices, open in and out ports independently, expose `Stream<NoteInput>` and `send(MidiMessage, at: Timestamp)`.
+- `MidiService`: discover USB and BLE devices, open in and out ports independently, and hand out a `MidiConnection` per device with `Stream<NoteInput> notes` and `send(List<int> bytes, {Timestamp? at, Object? tag})`.
 - Timestamps are used wherever the platform and plugin provide them, and each port reports this as a capability (`timestampedIn`, `timestampedOut`).
   - In: `flutter_midi_command` delivers a timestamp with every received packet, so judging uses it instead of the time the event reached Dart. Its unit and time base differ per platform and need a conversion to the master clock, checked on both platforms.
   - Out: `flutter_midi_command` 1.4.0 has a timestamped send on Android (`MidiInputPort.send` with a `System.nanoTime` stamp) and on iOS (`MIDIPacket.timeStamp` in host ticks). Messages go to the OS a little early with their stamp. BLE and Linux ignore the stamp, so there, and for echoing devices, messages fire from a short-lookahead timer.
@@ -234,7 +234,7 @@ Loop guard
 
 Key lights
 - The MIDI out port can be open for lights alone while sound goes to the speaker or nowhere.
-- `KeyLightDriver { lightOn(pitch, role), lightOff(pitch), allOff(); bool audible }`
+- `KeyLightDriver { lightOn(pitch, role, at), lightOff(pitch, at), cancelScheduledAfter(t), allOff(); bool audible }`
 - Drivers are data: match by device name, then channel, message type, velocity and whether local control must be off. `audible` says whether lighting a key also plays it on that device. Ships with a generic "note on a chosen channel" profile marked audible and a manual profile editor. Each brand must be verified on hardware.
 - Timing: in `wait` mode a key lights when its group becomes current. In `tempo` mode it lights one beat ahead, clamped to between 150 ms and 1 s, and goes off when the user plays it or the note ends. A repeated key gets an 80 ms dark gap so the second strike is visible.
 
@@ -302,7 +302,7 @@ Consequences
 
 ### 8.1 Symbolic formats
 
-All importers share `ScoreImporter { bool canRead(bytes, name); Score read(bytes) }`.
+All importers share `ScoreImporter { bool canRead(bytes, name); Score read(bytes, {String? name}) }`.
 
 | Format | Files | Notes |
 |---|---|---|
@@ -387,12 +387,13 @@ Every lesson step is a mode plus overrides. No step has an engine of its own.
 ### 9.4 Curriculum
 
 - `Course > Lane / Stage > Lesson > Step`.
-- Lessons are data files in `app/assets/curriculum/`: metadata plus ABC snippets and a default `SessionConfig`. Adding a lesson needs no code.
+- `app/assets/curriculum/courses.yaml` lists the courses in order; each course is a file in `courses/` (`basics`, `scales`, `rhythm`, `chords`, `songs`).
+- Lessons are data files in `app/assets/curriculum/lessons/`: metadata plus ABC snippets and a default `SessionConfig`. Adding a lesson needs no code.
 - Each step is tagged with skills (`note:C4`, `role:lh`, `rhythm:eighths`, `interval:third`, `chord:C`). Results update a per-skill mastery score with decay over time.
-- `ExerciseGenerator { Score generate(SkillSet, RoleId, bars, seed) }` builds drills from weak skills. The 5 minute workout is three generated drills plus one known song.
+- `ExerciseGenerator { Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) }` builds drills from weak skills. The 5 minute workout is three generated drills plus one known song.
 - First course outline: keyboard geography and middle C · right hand C position · left hand C position · hands alternating · hands together · eighth notes · G position · first chords · reading across both staves.
 
-The course is a set of lanes, one per thing being trained (Notes, Right hand, Left hand, Both hands, Rhythm, Chords), drawn as a left to right path because the app runs in landscape. `course.yaml` lists the lanes, then stages: each stage gives every lane its lessons in order and may end with a check-up, an ordinary lesson file that spans all lanes and mixes the skills of every lane up to that column. A lesson is done when every step has at least one star. Inside a lane a lesson opens when the one before it is done or tested out, so lanes advance in parallel and the first lesson of each lane at the start of the path is open from day one. A lane whose material depends on others (hands together, rhythm, chords) starts after a check-up and opens when that check-up is passed or every lesson before it is done. Check-ups are always open; one is passed when every step has `checkupPassStars` (2) stars or more, and passing it tests out every lesson and check-up before it in every lane. Lane progress alone is enough to move past a check-up; the check-up is the shortcut. Progress is derived from step stars in `sessions`, so nothing new is stored. Home's Continue goes to the leftmost open lesson on the path.
+The course is a set of lanes, one per thing being trained (Notes, Right hand, Left hand, Both hands, Rhythm, Chords), drawn as a left to right path because the app runs in landscape. Each course file lists the lanes, then stages: each stage gives every lane its lessons in order and may end with a check-up, an ordinary lesson file that spans all lanes and mixes the skills of every lane up to that column. A lesson is done when every step has at least one star. Inside a lane a lesson opens when the one before it is done or tested out, so lanes advance in parallel and the first lesson of each lane at the start of the path is open from day one. A lane whose material depends on others (hands together, rhythm, chords) starts after a check-up and opens when that check-up is passed or every lesson before it is done. Check-ups are always open; one is passed when every step has `checkupPassStars` (2) stars or more, and passing it tests out every lesson and check-up before it in every lane. Lane progress alone is enough to move past a check-up; the check-up is the shortcut. Progress is derived from step stars in `sessions`, so nothing new is stored. Home's Continue goes to the leftmost open lesson on the path.
 
 ## 10. Instrument setup
 
