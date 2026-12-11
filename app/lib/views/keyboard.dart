@@ -164,6 +164,42 @@ class _KeyboardViewState extends State<KeyboardView> {
     if (old != null) widget.onKey!(old, false);
   }
 
+  ModalRoute<Object?>? _route;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
+  }
+
+  // After the frame since owners setState; a closed route's teardown already silenced them.
+  void _releaseAll(void Function(int pitch, bool down) onKey) {
+    if (_fingers.isEmpty) return;
+    final held = _fingers.values.toSet();
+    _fingers.clear();
+    final route = _route;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (route != null && !route.isActive) return;
+      for (final p in held) {
+        onKey(p, false);
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(KeyboardView old) {
+    super.didUpdateWidget(old);
+    final onKey = old.onKey;
+    if (widget.onKey == null && onKey != null) _releaseAll(onKey);
+  }
+
+  @override
+  void dispose() {
+    final onKey = widget.onKey;
+    if (onKey != null) _releaseAll(onKey);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
