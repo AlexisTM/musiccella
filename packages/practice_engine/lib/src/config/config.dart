@@ -412,7 +412,8 @@ class ResolvedConfig {
     touchDisplayOnly: touchDisplayOnly ?? this.touchDisplayOnly,
   );
 
-  /// The effective values as a request, for saving presets.
+  /// The effective values as a request. Device fallbacks are baked in, so
+  /// never save this as a preset; save the requested [SessionConfig].
   SessionConfig toSessionConfig() => SessionConfig(
     staff: staff,
     fallingNotes: fallingNotes,
