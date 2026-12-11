@@ -1455,7 +1455,13 @@ class PracticeSession {
 
   void _scheduleSound(Timestamp now) {
     _sent.removeWhere((e) => e.at <= now);
-    final hi = _transport.uAt(now + lookahead);
+    var horizon = now + lookahead;
+    final s = sound;
+    if (s is RenderHorizon) {
+      final earliest = s.earliestOnTime;
+      if (earliest > horizon) horizon = earliest;
+    }
+    final hi = _transport.uAt(horizon);
     final lo = _schedU;
     if (hi <= lo) return;
     _schedU = hi;

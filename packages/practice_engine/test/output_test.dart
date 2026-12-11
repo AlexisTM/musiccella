@@ -45,6 +45,17 @@ void main() {
       expect(_notes(h), ['on 48 @0', 'off 48 @500', 'on 52 @500', 'off 52 @1000']);
     });
 
+    test('a sink that renders ahead pushes the schedule past its render head', () {
+      final sink = _AheadSink(const Duration(milliseconds: 400));
+      final h = Harness(_duet(), accompanied: const {'lower'}, sink: sink);
+      sink.clock = h.clock;
+      h.start();
+      h.runTo(90);
+      expect(_notes(h), ['on 48 @0']);
+      h.runTo(110);
+      expect(_notes(h), ['on 48 @0', 'off 48 @500', 'on 52 @500']);
+    });
+
     test('sounding and sound output are honoured', () {
       final noAccompaniment = Harness(
         _duet(),
@@ -280,4 +291,13 @@ void main() {
       expect(h.lights.events, isEmpty);
     });
   });
+}
+
+class _AheadSink extends RecordingSink implements RenderHorizon {
+  _AheadSink(this.ahead);
+  final Duration ahead;
+  late MasterClock clock;
+
+  @override
+  Timestamp get earliestOnTime => clock.now() + ahead;
 }

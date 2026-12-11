@@ -46,7 +46,7 @@ class SoundFontLoadException implements Exception {
 ///
 /// It is the [SoundSink] the practice engine schedules into (Timestamps on the
 /// [AudioMasterClock]); [frames] is the same synth as a frame-stamped [Synth].
-class NativeSynth implements SoundSink {
+class NativeSynth implements RenderHorizon {
   NativeSynth.internal(this._engine, this.clock, this.sampleRate);
 
   final Pointer<AiEngine> _engine;
@@ -79,6 +79,7 @@ class NativeSynth implements SoundSink {
   int get lateEvents => _late;
 
   /// The earliest time a note or click can still be heard on time.
+  @override
   Timestamp get earliestOnTime => clock.frameToTimestamp(clock.renderHeadFrame + sampleRate ~/ 50);
 
   int get presentedFrame => clock.presentedFrame.floor();

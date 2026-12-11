@@ -128,7 +128,8 @@ class Harness {
     TickRange? loop,
     Map<SourceId, InputCapabilities> inputs = sources,
     this.t0 = 1000,
-  }) {
+    RecordingSink? sink,
+  }) : sink = sink ?? RecordingSink() {
     clock.set(ms(t0));
     session = PracticeSession(
       score: score,
@@ -139,7 +140,7 @@ class Harness {
       step: step,
       tempoScale: tempoScale,
       range: range,
-      sound: sink,
+      sound: this.sink,
       lights: lights,
     );
     session.feedback.listen(events.add);
@@ -148,7 +149,7 @@ class Harness {
   final Score score;
   final num t0;
   final clock = ManualClock();
-  final sink = RecordingSink();
+  final RecordingSink sink;
   final lights = RecordingLights();
   final events = <FeedbackEvent>[];
   late final PracticeSession session;

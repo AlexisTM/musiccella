@@ -173,6 +173,12 @@ abstract interface class SoundSink {
   void allNotesOff();
 }
 
+/// A [SoundSink] that renders ahead of the clock: anything scheduled before
+/// [earliestOnTime] is heard late.
+abstract interface class RenderHorizon implements SoundSink {
+  Timestamp get earliestOnTime;
+}
+
 class NullSink implements SoundSink {
   const NullSink();
   @override

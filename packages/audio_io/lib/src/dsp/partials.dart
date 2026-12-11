@@ -98,6 +98,9 @@ class PartialAnalyzer {
   static const _dynamicRange = 1e-7;
 
   Float64List _x = Float64List(0);
+
+  // Held windows keep one length, so the last window is the one reused.
+  Float64List _hann = Float64List(0);
   int _len = 0;
   double _bin = 1;
 
@@ -148,10 +151,7 @@ class PartialAnalyzer {
   }
 
   void _load(List<double> samples, int factor) {
-    final raw = _rawBuf.view(samples.length);
-    for (var i = 0; i < samples.length; i++) {
-      raw[i] = samples[i];
-    }
+    final raw = _rawBuf.view(samples.length)..setAll(0, samples);
     if (factor > 1) {
       _len = aiDecimate(_rawBuf.ensure(samples.length), samples.length, factor, _xBuf.ensure(samples.length));
     } else {
@@ -161,9 +161,12 @@ class PartialAnalyzer {
     _rate = sampleRate / factor;
     _top = factor > 1 ? math.min(maxHz, 0.4 * _rate) : maxHz;
     _x = _xBuf.view(_len);
-    final m = _len - 1;
+    if (_hann.length != _len) {
+      final m = _len - 1;
+      _hann = Float64List.fromList([for (var i = 0; i < _len; i++) 0.5 - 0.5 * math.cos(2 * math.pi * i / m)]);
+    }
     for (var i = 0; i < _len; i++) {
-      _x[i] *= 0.5 - 0.5 * math.cos(2 * math.pi * i / m);
+      _x[i] *= _hann[i];
     }
     _bin = _rate / _len;
     if (exact) return;
