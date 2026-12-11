@@ -182,6 +182,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('category-easy')));
       await tester.pumpAndSettle();
       expect(find.text('Easy'), findsWidgets);
+      final complexity = {for (final r in rows) r.id: r.complexity};
       final values = [
         for (final w in tester.widgetList<Text>(
           find.descendant(
@@ -191,7 +192,7 @@ void main() {
             ),
           ),
         ))
-          double.parse(w.data!),
+          complexity[(w.key! as ValueKey<String>).value.substring('complexity-'.length)]!,
       ];
       expect(values, isNotEmpty);
       expect(values, orderedEquals([...values]..sort()));
