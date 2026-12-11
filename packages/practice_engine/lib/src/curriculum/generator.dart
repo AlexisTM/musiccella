@@ -62,20 +62,35 @@ class ExerciseGenerator {
     return low <= high ? PitchRange(low, high) : r;
   }
 
-  Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) {
-    final rng = math.Random(seed);
+  /// The tags of [weakSkills] that [generate] uses for [role]; the rest are dropped,
+  /// e.g. notes or chords outside the role's playable range.
+  Set<String> keptSkills(Map<String, double> weakSkills, GeneratorRole role) {
     final range = playableRange(role);
+    return _parse(weakSkills, range, _pool(range).length).kept;
+  }
+
+  static List<int> _pool(PitchRange range) {
     const whites = {0, 2, 4, 5, 7, 9, 11};
-    var pool = [
+    final pool = [
       for (var p = range.low; p <= range.high; p++)
         if (whites.contains(p % 12)) p,
     ];
-    if (pool.isEmpty) pool = [for (var p = range.low; p <= range.high; p++) p];
+    return pool.isEmpty ? [for (var p = range.low; p <= range.high; p++) p] : pool;
+  }
 
+  static ({
+    Map<int, double> notes,
+    Map<int, double> intervals,
+    Map<String, double> rhythms,
+    Map<List<int>, double> chords,
+    Set<String> kept,
+  })
+  _parse(Map<String, double> weakSkills, PitchRange range, int poolSize) {
     final notes = <int, double>{};
     final intervals = <int, double>{};
     final rhythms = <String, double>{};
     final chords = <List<int>, double>{};
+    final kept = <String>{};
     for (final tag in weakSkills.keys.toList()..sort()) {
       final w = weakSkills[tag]!;
       if (w <= 0) continue;
@@ -86,17 +101,33 @@ class ExerciseGenerator {
       switch (kind) {
         case 'note':
           final p = _tryPitch(value);
-          if (p != null && range.contains(p)) notes[p] = w;
+          if (p == null || !range.contains(p)) continue;
+          notes[p] = w;
         case 'interval':
           final steps = _stepsByInterval[value];
-          if (steps != null && steps < pool.length) intervals[steps] = w;
+          if (steps == null || steps >= poolSize) continue;
+          intervals[steps] = w;
         case 'rhythm':
-          if (_patterns.containsKey(value)) rhythms[value] = w;
+          if (!_patterns.containsKey(value)) continue;
+          rhythms[value] = w;
         case 'chord':
           final voicing = _voiceChord(value, range);
-          if (voicing != null) chords[voicing] = w;
+          if (voicing == null) continue;
+          chords[voicing] = w;
+        default:
+          continue;
       }
+      kept.add(tag);
     }
+    return (notes: notes, intervals: intervals, rhythms: rhythms, chords: chords, kept: kept);
+  }
+
+  Score generate(Map<String, double> weakSkills, GeneratorRole role, int bars, int seed) {
+    final rng = math.Random(seed);
+    final range = playableRange(role);
+    final pool = _pool(range);
+
+    final (:notes, :intervals, :rhythms, :chords, kept: _) = _parse(weakSkills, range, pool.length);
 
     final plan = _plan(bars, rhythms, chords, rng);
     final slots = plan.fold<int>(0, (a, b) => a + (b is _MelodyBar ? _patterns[b.rhythm]!.length : 0));
