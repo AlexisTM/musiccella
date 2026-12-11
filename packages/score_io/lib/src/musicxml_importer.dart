@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:score_model/score_model.dart';
@@ -328,7 +329,7 @@ class _PartReader {
           final grace = c.has('grace');
           final chord = c.has('chord');
           final dur = _dur(c.intOf('duration'));
-          final staff = (c.intOf('staff') ?? 1) - 1;
+          final staff = max(0, (c.intOf('staff') ?? 1) - 1);
           final voice = _voiceNumber(c.txt('voice'));
           final head = _head(c, staff);
           if (head != null && c.has('cue')) head.silent = true;
@@ -663,9 +664,9 @@ class _PartReader {
       }
     }
     final staves = a.intOf('staves');
-    if (staves != null) part.staff(staves - 1);
+    if (staves != null && staves > 0) part.staff(staves - 1);
     for (final c in a.kids('clef')) {
-      final n = (c.intAttr('number') ?? 1) - 1;
+      final n = max(0, (c.intAttr('number') ?? 1) - 1);
       final sign = (c.txt('sign') ?? 'G').toUpperCase();
       final oct = c.intOf('clef-octave-change') ?? 0;
       final clef = switch (sign) {
@@ -678,7 +679,7 @@ class _PartReader {
     }
     for (final sd in a.kids('staff-details')) {
       final lines = sd.intOf('staff-lines');
-      final n = (sd.intAttr('number') ?? 1) - 1;
+      final n = max(0, (sd.intAttr('number') ?? 1) - 1);
       if (lines != null) part.staff(n).lines = lines;
     }
     final tr = a.child('transpose');
@@ -689,7 +690,7 @@ class _PartReader {
   }
 
   void _direction(int mi, XmlElement dir, Frac cursor, {required Frac end, required bool notesSeen}) {
-    final staff = (dir.intOf('staff') ?? 1) - 1;
+    final staff = max(0, (dir.intOf('staff') ?? 1) - 1);
     final off = dir.intOf('offset');
     var at = off == null ? cursor : cursor + Frac(off, divisions);
     if (at.isNegative) at = Frac.zero;
