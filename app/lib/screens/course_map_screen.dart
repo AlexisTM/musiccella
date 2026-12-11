@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,6 +133,8 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
       ),
       body: c == null || l == null || p == null
           ? Center(child: error != null ? Text('$error') : const CircularProgressIndicator())
+          : c.nodes.isEmpty || c.lanes.isEmpty
+          ? const Center(child: Text('This course has no lessons yet.'))
           : SafeArea(
               top: false,
               child: LayoutBuilder(
@@ -172,12 +175,12 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
         ),
       ),
       for (final (lane, row) in _rows.indexed)
-        if (_lateStart(c, row, p, m) case (final from, final to, final gate))
+        for (final (from, to, gate, above) in _lateStarts(c, row, p, m))
           Positioned(
             left: from,
             width: to - from,
             top: m.y(lane) - m.laneH / 2,
-            height: m.laneH,
+            height: above ? m.laneH / 2 - m.node * 0.1 : m.laneH,
             child: Center(
               child: Text(
                 'Opens after ${_title(gate)}',
@@ -282,13 +285,24 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
     return complete.length / nodes.length;
   }
 
-  /// The empty stretch before a lane that opens after a check-up, while it is still locked.
-  (double, double, String)? _lateStart(Course c, List<PathNode> row, CourseProgress p, _Metrics m) {
-    if (row.length < 2 || !row.first.isCheckup || !p[row[1].id].locked) return null;
-    final gate = row.first;
-    final before = c.checkupIds.map(c.node).where((n) => n!.column < gate.column).lastOrNull;
-    final from = before == null ? m.padX : m.x(before.column) + m.node / 2 + 8;
-    return (from, m.x(gate.column) - m.node / 2 - 8, gate.id);
+  /// Locked stretches that open after a check-up: before a late lane start, or above a mid-lane gap.
+  Iterable<(double, double, String, bool)> _lateStarts(
+    Course c,
+    List<PathNode> row,
+    CourseProgress p,
+    _Metrics m,
+  ) sync* {
+    if (row.length >= 2 && row.first.isCheckup && p[row[1].id].locked) {
+      final gate = row.first;
+      final before = c.checkupIds.map(c.node).where((n) => n!.column < gate.column).lastOrNull;
+      final from = before == null ? m.padX : m.x(before.column) + m.node / 2 + 8;
+      yield (from, m.x(gate.column) - m.node / 2 - 8, gate.id, false);
+    }
+    for (var k = 2; k < row.length; k++) {
+      final gate = row[k - 1], n = row[k];
+      if (!gate.isCheckup || n.isCheckup || p[n.id].gate == null) continue;
+      yield (m.x(gate.column) + m.node / 2 + 4, m.x(n.column) - m.box / 2 - 4, gate.id, true);
+    }
   }
 
   String _describe(String id) {
@@ -319,13 +333,17 @@ class _CourseMapScreenState extends ConsumerState<CourseMapScreen> {
 
   Future<void> _explainLocked(String id, NodeProgress p) async {
     final c = _course!;
-    final lane = c.lanes[c.node(id)!.lane!].title;
+    final laneIndex = c.node(id)!.lane!;
+    final lane = c.lanes[laneIndex].title;
+    final first = c.laneNodes(laneIndex).first.id == id;
     final shortcut = p.shortcut;
     final why = [
       if (p.waitsFor case final before?)
         'Opens when "${_title(before)}" has a star on every step.'
       else if (p.gate case final gate?)
-        'The $lane lane starts after "${_title(gate)}". Pass it, or finish every lesson before it.'
+        first
+            ? 'The $lane lane starts after "${_title(gate)}". Pass it, or finish every lesson before it.'
+            : 'Opens after "${_title(gate)}". Pass it, or finish every lesson before it.'
       else
         'Opens when every lesson before it is done.',
       if (shortcut != null && p.waitsFor != null)
@@ -559,7 +577,8 @@ class _PathPainter extends CustomPainter {
       old.m.size != m.size ||
       old.rows != rows ||
       old.stripe != stripe ||
-      old.colours.first != colours.first;
+      old.muted != muted ||
+      !listEquals(old.colours, colours);
 }
 
 class _LaneLabel extends StatelessWidget {
