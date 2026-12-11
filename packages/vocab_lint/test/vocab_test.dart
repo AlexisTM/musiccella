@@ -10,6 +10,16 @@ void main() {
     expect(findForbidden('handle handler shorthand keyboardist pianola'), isEmpty);
   });
 
+  test('all-caps runs split on the right boundary', () {
+    List<String> words(String s) => findForbidden(s).map((f) => f.$3).toList();
+    expect(words('HANDs'), ['hands']);
+    expect(words('PIANOS'), ['pianos']);
+    expect(words('KEYBOARD'), ['keyboard']);
+    expect(words('HTMLParser'), isEmpty);
+    expect(words('MIDIkeyboard'), ['keyboard']);
+    expect(words('PIANOsolo'), ['piano']);
+  });
+
   test('offsets point at the word', () {
     const text = 'xx Hands';
     final (offset, length, _) = findForbidden(text).single;
