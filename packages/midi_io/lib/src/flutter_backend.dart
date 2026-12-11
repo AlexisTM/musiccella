@@ -12,9 +12,10 @@ import 'timing.dart';
 /// [MidiBackend] over flutter_midi_command, with the universal_ble transport
 /// for BLE MIDI.
 class FlutterMidiBackend implements MidiBackend {
-  FlutterMidiBackend({MidiCommand? command, MidiBleTransport? bleTransport, bool ble = true})
+  /// [MidiCommand] is a process-wide singleton, so [dispose] only disposes it
+  /// when [ownsCommand] is set.
+  FlutterMidiBackend({MidiCommand? command, MidiBleTransport? bleTransport, bool ble = true, this.ownsCommand = false})
     : _command = command ?? MidiCommand(),
-      _ownsCommand = command == null,
       _platform = defaultTargetPlatform {
     // The plugin merges BLE streams only if the transport is set before they are read.
     if (ble && !kIsWeb) _command.configureBleTransport(bleTransport ?? UniversalBleMidiTransport());
@@ -24,7 +25,7 @@ class FlutterMidiBackend implements MidiBackend {
   }
 
   final MidiCommand _command;
-  final bool _ownsCommand;
+  final bool ownsCommand;
   final TargetPlatform _platform;
   MachTimebase? _mach;
   StreamSubscription<MidiPacket>? _packetSub;
@@ -36,7 +37,8 @@ class FlutterMidiBackend implements MidiBackend {
   final _watches = <String, StreamSubscription<MidiConnectionState>>{};
 
   @override
-  MidiTiming timingFor(MidiLink link) => MidiTiming.forPlatform(_platform, link, mach: _mach);
+  MidiTiming timingFor(MidiLink link) =>
+      MonotonicClock.isNative ? MidiTiming.forPlatform(_platform, link, mach: _mach) : MidiTiming.untimed;
 
   @override
   Stream<void> get setupChanges => _setup.stream;
@@ -140,17 +142,14 @@ class FlutterMidiBackend implements MidiBackend {
 
   @override
   Future<void> dispose() async {
-    for (final w in _watches.values) {
-      await w.cancel();
+    for (final id in _watches.keys.toList()) {
+      await _watches.remove(id)?.cancel();
+      final d = _devices[id];
+      if (d != null) _command.disconnectDevice(d);
     }
-    _watches.clear();
     await _packetSub?.cancel();
     await _setupSub?.cancel();
-    if (_ownsCommand) {
-      _command.dispose();
-    } else {
-      _command.teardown();
-    }
+    if (ownsCommand) _command.dispose();
     await _setup.close();
     await _packets.close();
     await _disconnects.close();

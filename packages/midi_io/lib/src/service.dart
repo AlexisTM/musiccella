@@ -17,7 +17,7 @@ part 'connection.dart';
 class MidiService {
   MidiService({required this.clock, MidiBackend? backend, this.probeTimeout = const Duration(milliseconds: 300)})
     : _backend = backend ?? FlutterMidiBackend() {
-    _subs.add(_backend.setupChanges.listen((_) => unawaited(refresh())));
+    _subs.add(_backend.setupChanges.listen((_) => refresh().ignore()));
     _subs.add(_backend.packets.listen(_onPacket));
     _subs.add(_backend.disconnects.listen(_onDisconnect));
   }
@@ -30,11 +30,13 @@ class MidiService {
   final MidiBackend _backend;
   final _subs = <StreamSubscription<Object?>>[];
   final _connections = <String, MidiConnection>{};
+  final _connecting = <String, Future<MidiConnection>>{};
   final _devicesCtrl = StreamController<List<MidiDeviceInfo>>.broadcast();
   final _bleCtrl = StreamController<MidiBleStatus>.broadcast();
   List<MidiDeviceInfo> _devices = const [];
   MidiBleStatus _ble = MidiBleStatus.idle;
   var _disposed = false;
+  var _refreshGen = 0;
 
   /// The current device list on listen, then every change.
   Stream<List<MidiDeviceInfo>> get devices => Stream.multi((c) {
@@ -52,8 +54,9 @@ class MidiService {
 
   Future<void> refresh() async {
     if (_disposed) return;
+    final gen = ++_refreshGen;
     final list = await _backend.listDevices();
-    if (_disposed || listEquals(list, _devices)) return;
+    if (_disposed || gen != _refreshGen || listEquals(list, _devices)) return;
     _devices = List.unmodifiable(list);
     _devicesCtrl.add(_devices);
   }
@@ -81,19 +84,47 @@ class MidiService {
   /// drive key lights only, or `output: false` to listen only. When both are
   /// open the echo probe runs before this completes.
   Future<MidiConnection> connect(MidiDeviceInfo d, {bool input = true, bool output = true}) async {
+    while (true) {
+      final pending = _connecting[d.id];
+      if (pending == null) break;
+      try {
+        await pending;
+      } on Object {
+        // Reported to the caller that started it.
+      }
+    }
     if (_disposed) throw StateError('MidiService disposed');
+    final wantIn = input && d.hasInput;
+    final wantOut = output && d.hasOutput;
     final existing = _connections[d.id];
-    if (existing != null && existing.isOpen) return existing;
+    if (existing != null && existing.isOpen && (existing._input || !wantIn) && (existing._output || !wantOut)) {
+      return existing;
+    }
+    final opening = _open(d, existing, wantIn, wantOut);
+    _connecting[d.id] = opening;
+    try {
+      return await opening;
+    } finally {
+      _connecting.removeWhere((_, f) => identical(f, opening));
+    }
+  }
+
+  /// Reopens with the union of [existing]'s directions and the requested ones.
+  Future<MidiConnection> _open(MidiDeviceInfo d, MidiConnection? existing, bool input, bool output) async {
+    if (existing != null && existing.isOpen) {
+      input |= existing._input;
+      output |= existing._output;
+      await existing.close();
+    }
     await _backend.connect(d);
-    final c = MidiConnection._(
-      this,
-      d,
-      _backend.timingFor(d.link),
-      input: input && d.hasInput,
-      output: output && d.hasOutput,
-    );
+    if (_disposed) {
+      await _backend.disconnect(d);
+      throw StateError('MidiService disposed');
+    }
+    final c = MidiConnection._(this, d, _backend.timingFor(d.link), input: input, output: output);
     _connections[d.id] = c;
     if (c._input && c._output) await c._probe(probeTimeout);
+    if (_disposed) throw StateError('MidiService disposed');
     return c;
   }
 
@@ -103,16 +134,16 @@ class MidiService {
 
   void _onDisconnect(String id) {
     _connections.remove(id)?._finish();
-    unawaited(refresh());
+    refresh().ignore();
   }
 
   Future<void> dispose() async {
     if (_disposed) return;
+    _disposed = true;
     for (final c in _connections.values.toList()) {
       await c.close();
     }
     await stopScan();
-    _disposed = true;
     for (final s in _subs) {
       await s.cancel();
     }
