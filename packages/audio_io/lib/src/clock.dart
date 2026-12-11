@@ -89,6 +89,14 @@ class AudioMasterClock implements MasterClock {
     return s.anchorFrame + (nanos - s.anchorNs) * sampleRate / 1e9 - _correctionFrames;
   }
 
+  /// The frame the engine renders next, on this clock: anything scheduled
+  /// before it plays late, at the start of the next buffer.
+  int get renderHeadFrame {
+    final s = _source.read();
+    if (_source.offline || s.callbacks == 0) return s.callbackFrame;
+    return s.callbackFrame + ((monotonicNanos() - s.callbackNs) * sampleRate / 1e9).ceil();
+  }
+
   double get presentedFrame {
     _source.refreshPlatformLatency();
     return presentedFrameAt(monotonicNanos());

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
@@ -57,6 +58,10 @@ class NativeSynth implements SoundSink {
 
   List<SoundFontPreset> _presets = const [];
   int _dropped = 0;
+  int _late = 0;
+  int _headHint = 0;
+  int _loads = 0;
+  final Stopwatch _sincePrune = Stopwatch()..start();
   bool _disposed = false;
 
   late final Synth frames = _FrameSynth(this);
@@ -70,6 +75,12 @@ class NativeSynth implements SoundSink {
   /// Events the native queue refused because it was full.
   int get droppedEvents => _dropped;
 
+  /// Notes and clicks posted behind the render head, played at the next buffer.
+  int get lateEvents => _late;
+
+  /// The earliest time a note or click can still be heard on time.
+  Timestamp get earliestOnTime => clock.frameToTimestamp(clock.renderHeadFrame + sampleRate ~/ 50);
+
   int get presentedFrame => clock.presentedFrame.floor();
 
   int frameOf(Timestamp t) => clock.timestampToFrame(t);
@@ -81,6 +92,7 @@ class NativeSynth implements SoundSink {
   /// Loads an SF2 or SF3 from memory, off the UI isolate, and swaps it in.
   Future<List<SoundFontPreset>> loadSoundFontBytes(Uint8List bytes) async {
     final rate = sampleRate;
+    final load = ++_loads;
     final address = await Isolate.run(() {
       final mem = calloc<Uint8>(bytes.length);
       mem.asTypedList(bytes.length).setAll(0, bytes);
@@ -88,27 +100,33 @@ class NativeSynth implements SoundSink {
       calloc.free(mem);
       return font.address;
     });
-    return _install(Pointer<Void>.fromAddress(address), 'memory');
+    return _install(Pointer<Void>.fromAddress(address), 'memory', load);
   }
 
   /// Loads an SF2 or SF3 file, off the UI isolate, and swaps it in.
   Future<List<SoundFontPreset>> loadSoundFontFile(String path) async {
     if (!File(path).existsSync()) throw SoundFontLoadException('no such file: $path');
     final rate = sampleRate;
+    final load = ++_loads;
     final address = await Isolate.run(() {
       final p = path.toNativeUtf8();
       final font = aiFontLoadFile(p.cast(), rate);
       calloc.free(p);
       return font.address;
     });
-    return _install(Pointer<Void>.fromAddress(address), path);
+    return _install(Pointer<Void>.fromAddress(address), path, load);
   }
 
-  List<SoundFontPreset> _install(Pointer<Void> font, String what) {
+  List<SoundFontPreset> _install(Pointer<Void> font, String what, int load) {
     if (font == nullptr) throw SoundFontLoadException('not a playable SoundFont: $what');
     if (_disposed) {
       aiFontFree(font);
       throw StateError('NativeSynth disposed');
+    }
+    // A newer load started meanwhile: it wins, whichever finishes first.
+    if (load != _loads) {
+      aiFontFree(font);
+      return _presets;
     }
     final list = <SoundFontPreset>[];
     final bank = calloc<Int32>();
@@ -125,6 +143,8 @@ class NativeSynth implements SoundSink {
     calloc.free(name);
     aiEngineCollect(_engine);
     aiEngineSetFont(_engine, font);
+    // The audio thread retires the old font on its next callback.
+    Timer(const Duration(milliseconds: 250), collect);
     _presets = List.unmodifiable(list);
     return _presets;
   }
@@ -158,8 +178,7 @@ class NativeSynth implements SoundSink {
       noteOffAtFrame(pitch, atFrame, channel: channel);
       return;
     }
-    own.noteOn(atFrame, pitch, velocity, channel: channel);
-    _post(evNoteOn, channel, pitch, velocity, atFrame);
+    if (_post(evNoteOn, channel, pitch, velocity, atFrame)) own.noteOn(atFrame, pitch, velocity, channel: channel);
   }
 
   void noteOffAtFrame(int pitch, int atFrame, {int channel = 0}) => _post(evNoteOff, channel, pitch, 0, atFrame);
@@ -167,8 +186,7 @@ class NativeSynth implements SoundSink {
   void ccAtFrame(int cc, int value, int atFrame, {int channel = 0}) => _post(evCc, channel, cc, value, atFrame);
 
   void clickAtFrame(int atFrame, {bool accent = false}) {
-    own.click(atFrame);
-    _post(evClick, 0, accent ? 1 : 0, 0, atFrame);
+    if (_post(evClick, 0, accent ? 1 : 0, 0, atFrame)) own.click(atFrame);
   }
 
   void pitchBendAtFrame(int value, int atFrame, {int channel = 0}) =>
@@ -206,11 +224,21 @@ class NativeSynth implements SoundSink {
     _post(evAllOff, 0, 0, 0, 0);
   }
 
-  void _post(int type, int channel, int a, int b, int frame) {
-    if (_disposed) return;
-    if (aiEnginePost(_engine, type, channel, a, b, frame) == 0) _dropped++;
-    if (own.isEmpty) return;
-    own.prune(presentedFrame - 10 * sampleRate);
+  bool _post(int type, int channel, int a, int b, int frame) {
+    if (_disposed) return false;
+    if (aiEnginePost(_engine, type, channel, a, b, frame) == 0) {
+      _dropped++;
+      return false;
+    }
+    if ((type == evNoteOn || type == evClick) && frame < _headHint + sampleRate) {
+      _headHint = clock.renderHeadFrame;
+      if (frame < _headHint) _late++;
+    }
+    if (!own.isEmpty && _sincePrune.elapsedMilliseconds >= 1000) {
+      _sincePrune.reset();
+      own.prune(presentedFrame - 10 * sampleRate);
+    }
+    return true;
   }
 
   void markDisposed() => _disposed = true;

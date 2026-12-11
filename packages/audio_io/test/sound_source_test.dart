@@ -150,6 +150,15 @@ void main() {
     await expectLater(SoundSourceImporter.import(bytes, 'bad.npno', dir), throwsA(isA<InvalidNpnoException>()));
   });
 
+  test('an npno stroke claiming more frames than its blocks hold is rejected', () {
+    final bytes = encodeNpno([Int16List.fromList(List.filled(1000, 100))], generation: 0);
+    ByteData.sublistView(bytes).setUint32(0x18 + 0x732 + 0x06, 1 << 30);
+    expect(
+      () => NpnoLibrary.parse(bytes),
+      throwsA(isA<NpnoFormatException>().having((e) => e.message, 'message', contains('more frames'))),
+    );
+  });
+
   test('npno imports as a playable SoundFont', () async {
     final s = await SoundSourceImporter.import(fixture('npno/drawbar-tine.npno'), 'tine.npno', dir);
     expect(s.kind, SoundSourceKind.npno);

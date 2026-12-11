@@ -81,20 +81,25 @@ abstract final class SoundSourceImporter {
     return null;
   }
 
-  /// Validates [bytes] and stores a playable SoundFont in [into]. SF3 stays
-  /// compressed (TinySoundFont decodes its Vorbis samples at load); a `.npno`
-  /// is decoded and written as SF2.
+  /// Validates [bytes] and stores a playable SoundFont in [into], all in a
+  /// worker isolate. SF3 stays compressed (TinySoundFont decodes its Vorbis
+  /// samples at load); a `.npno` is decoded and written as SF2.
   static Future<SoundSource> import(Uint8List bytes, String name, Directory into, {int maxVelocityLayers = 4}) async {
+    final dir = into.path;
+    return Isolate.run(() => _import(bytes, name, dir, maxVelocityLayers));
+  }
+
+  static Future<SoundSource> _import(Uint8List bytes, String name, String dir, int maxVelocityLayers) async {
     final kind = detect(bytes);
     if (kind == null) {
       throw UnknownSoundFormatException('$name is not a SoundFont (SF2/SF3) or a Nord Piano Library (.npno)');
     }
     final id = _hash(bytes);
-    await into.create(recursive: true);
+    await Directory(dir).create(recursive: true);
     Uint8List stored;
     if (kind == SoundSourceKind.npno) {
       try {
-        stored = await Isolate.run(() => NpnoLibrary.parse(bytes).toSf2(maxVelocityLayers: maxVelocityLayers));
+        stored = NpnoLibrary.parse(bytes).toSf2(maxVelocityLayers: maxVelocityLayers);
       } on NpnoFormatException catch (e) {
         throw InvalidNpnoException(e.message);
       }
@@ -109,7 +114,7 @@ abstract final class SoundSourceImporter {
     }
     if (info.presets.isEmpty) throw InvalidSoundFontException('$name has no presets');
     final ext = kind == SoundSourceKind.sf3 ? 'sf3' : 'sf2';
-    final file = File('${into.path}${Platform.pathSeparator}$id.$ext');
+    final file = File('$dir${Platform.pathSeparator}$id.$ext');
     await file.writeAsBytes(stored, flush: true);
     final base = name.contains('.') ? name.substring(0, name.lastIndexOf('.')) : name;
     return SoundSource(

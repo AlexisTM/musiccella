@@ -152,6 +152,7 @@ class Tuner {
   /// partials let the audio be decimated further.
   late final PartialAnalyzer _liveAnalyzer;
   Float64List _window = Float64List(0);
+  Float64List _liveWindow = Float64List(0);
   double _prevDb = -120;
   int? _heldPitch;
   int _noteStart = 0;
@@ -317,15 +318,18 @@ class Tuner {
     final least = live ? math.max(0.06, 6 / heard) : math.max(0.1, 10 / heard);
     if (len < least * sampleRate || len > _ring.length) return null;
     if (!live) _lastFit = end;
-    if (_window.length != len) _window = Float64List(len);
+    if (live && _liveWindow.length < len) _liveWindow = Float64List(len);
+    if (!live && _window.length < len) _window = Float64List(len);
+    final buf = live ? _liveWindow : _window;
     final mask = _ring.length - 1;
     for (var k = 0; k < len; k++) {
-      _window[k] = _ring[(from + k) & mask];
+      buf[k] = _ring[(from + k) & mask];
     }
+    final window = Float64List.sublistView(buf, 0, len);
     final p = (69 + 12 * math.log(heard / referenceHz) / math.ln2).round();
     final prior = priorB?.call(p) ?? 4e-4;
-    if (live) return _liveAnalyzer.analyze(_window, heard, fixedB: math.max(_b ?? prior, 0));
-    return _analyzer.analyze(_window, heard, priorB: prior);
+    if (live) return _liveAnalyzer.analyze(window, heard, fixedB: math.max(_b ?? prior, 0));
+    return _analyzer.analyze(window, heard, priorB: prior);
   }
 
   /// A quarter second or so: a dozen periods, short enough to follow a pin.
