@@ -10,12 +10,14 @@ import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart';
 
 import '../state/guitar.dart';
+import '../state/heard_notes.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import '../theme.dart';
 import '../views/fretboard_view.dart';
 import '../views/keyboard.dart';
+import '../views/mic_button.dart';
 import '../views/recorder_fingering.dart';
 import '../platform/keep_awake.dart';
 
@@ -23,7 +25,7 @@ const _sustain = 64;
 const _lowest = 21, _highest = 108;
 
 /// The keys and nothing else: touch or a MIDI keyboard plays the piano sound,
-/// with no score, no judging and no progress.
+/// the microphone lights up what a real instrument plays, with no score, no judging and no progress.
 class FreeplayScreen extends ConsumerStatefulWidget {
   const FreeplayScreen({super.key});
 
@@ -57,44 +59,81 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
 
   /// The recorder note whose holes are shown: the last one heard or tapped.
   final _shown = ValueNotifier<int?>(null);
-  MicService? _micService;
+  late final MicService _micService = ref.read(micServiceProvider);
+  MicStream? _mic;
   StreamSubscription<Object?>? _micSub;
-  var _micAsked = false;
+  Future<void> _micSync = Future.value();
+  final _heard = HeardNotes();
 
   @override
   void initState() {
     super.initState();
     unawaited(_startSound());
+    _heard.addListener(_refresh);
     ref.listenManual(midiProvider, (_, midi) => _listenTo(midi), fireImmediately: true);
-    ref.listenManual(activeInstrumentProvider, (_, p) {
-      final profile = p.value;
-      if (profile != null && profile.id == 'recorder' && !_micAsked) unawaited(_listenToMic(profile));
-    }, fireImmediately: true);
+    ref.listenManual(micOnProvider, (_, _) => _syncMic(), fireImmediately: true);
+    ref.listenManual(activeInstrumentProvider, (_, _) => _syncMic(), fireImmediately: true);
   }
 
-  /// The recorder follows the note the microphone hears, when the mic is the chosen input.
-  Future<void> _listenToMic(InstrumentProfile profile) async {
-    _micAsked = true;
-    final service = ref.read(micServiceProvider);
-    if (await ref.read(databaseProvider).setting('inputDevice') != 'mic' || !mounted) return;
-    final MicStream? mic;
-    try {
-      mic = await service.available() ? await service.open() : null;
-    } on Object catch (e) {
-      debugPrint('Free play could not open the microphone: $e');
+  /// Opens or closes the microphone to match the app-wide choice, one change at a time.
+  void _syncMic() => _micSync = _micSync.then((_) => _applyMic()).catchError((Object e) {
+    debugPrint('Free play could not open the microphone: $e');
+  });
+
+  Future<void> _applyMic() async {
+    final profile = ref.read(activeInstrumentProvider).value;
+    final want = mounted && ref.read(micOnProvider) && profile != null;
+    if (!want) {
+      if (_mic != null) {
+        _mic = null;
+        await _micSub?.cancel();
+        _micSub = null;
+        _heard.clear();
+        await _micService.close();
+        if (mounted) setState(() {});
+      }
       return;
     }
-    if (mic == null) return;
-    if (!mounted) {
-      unawaited(service.close());
-      return;
+    var mic = _mic;
+    if (mic == null) {
+      mic = await _micService.available() ? await _micService.open() : null;
+      if (mic == null) return;
+      if (!mounted || _mic != null) {
+        await _micService.close();
+        return;
+      }
+      _mic = mic;
+      _micSub = mic.notes.listen(_onHeard);
+      setState(() {});
     }
-    _micService = service;
-    mic.setInstrument(profile.range, polyphonic: false);
-    _micSub = mic.notes.listen((n) {
-      final p = n.pitch;
-      if (p != null && n.on) _shown.value = p;
-    });
+    mic.setExpected(const {});
+    mic.setInstrument(
+      profile.range,
+      polyphonic: profile.polyphonic,
+      stretchCentsPerOctave: profile.stretchCentsPerOctave,
+    );
+  }
+
+  void _onHeard(NoteInput n) {
+    if (!mounted) return;
+    _heard.add(n);
+    final p = n.pitch;
+    if (p != null && n.on) {
+      _shown.value = p;
+      _follow(p);
+    }
+  }
+
+  /// Played notes in the pressed colour; heard ones in their own unless also played.
+  void _refresh() {
+    final held = _held;
+    _highlights.value = KeyHighlights(
+      pressed: held,
+      flash: {
+        for (final p in _heard.value)
+          if (!held.contains(p)) p: FeedbackColours.heard,
+      },
+    );
   }
 
   Future<void> _startSound() async {
@@ -166,7 +205,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       _ringShown.remove(pitch)?.cancel();
       _ringShown[pitch] = Timer(_ringFor, () {
         _ringShown.remove(pitch);
-        if (mounted) _highlights.value = KeyHighlights(pressed: _held);
+        if (mounted) _refresh();
       });
       _follow(pitch);
     } else if (strings > 1) {
@@ -176,7 +215,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       _ringShown.remove(pitch)?.cancel();
       if (clock != null && sink != null && !_sounding(pitch)) sink.scheduleNoteOff(pitch, clock.now());
     }
-    _highlights.value = KeyHighlights(pressed: _held);
+    _refresh();
   }
 
   bool _sounding(int pitch) => _touch.contains(pitch) || _midiEchoed.contains(pitch) || _plucked.containsKey(pitch);
@@ -203,7 +242,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         sink.scheduleNoteOff(pitch, clock.now());
       }
     }
-    _highlights.value = KeyHighlights(pressed: _held);
+    _refresh();
     if (down) _follow(pitch);
   }
 
@@ -251,7 +290,8 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     }
     unawaited(_micSub?.cancel());
     // Kept from opening: ref is not usable once the screen is unmounting.
-    if (_micService case final mic?) unawaited(mic.close());
+    if (_mic != null) unawaited(_micService.close());
+    _heard.dispose();
     _highlights.dispose();
     _shown.dispose();
     super.dispose();
@@ -274,24 +314,50 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
                   child: ValueListenableBuilder(
                     valueListenable: _highlights,
                     builder: (context, h, _) {
-                      final held = (h.pressed.toList()..sort()).map((p) => noteLabel(p, system, octave: true));
-                      return Text(
-                        held.isEmpty ? ' ' : held.join('  '),
-                        key: const Key('heldNotes'),
-                        style: theme.textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: FeedbackColours.pressed,
+                      String names(Iterable<int> ps) =>
+                          (ps.toList()..sort()).map((p) => noteLabel(p, system, octave: true)).join('  ');
+                      final held = names(h.pressed);
+                      final heard = names(h.flash.keys);
+                      final style = theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w600);
+                      return Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: held,
+                              style: const TextStyle(color: FeedbackColours.pressed),
+                            ),
+                            if (held.isNotEmpty && heard.isNotEmpty) const TextSpan(text: '  '),
+                            TextSpan(
+                              text: heard,
+                              style: const TextStyle(color: FeedbackColours.heard),
+                            ),
+                            if (held.isEmpty && heard.isEmpty) const TextSpan(text: ' '),
+                          ],
                         ),
+                        key: const Key('heldNotes'),
+                        style: style,
                       );
                     },
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  status,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                Row(
+                  children: [
+                    if (_mic case final mic?) ...[
+                      const Icon(Icons.mic, size: 18, color: FeedbackColours.heard),
+                      const SizedBox(width: 6),
+                      MicLevel(level: mic.level, width: 72),
+                      const SizedBox(width: 10),
+                    ],
+                    Expanded(
+                      child: Text(
+                        status,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -381,15 +447,24 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     final guitar = profile?.fretted ?? false;
     final recorder = profile?.id == 'recorder';
     final tuning = ref.watch(guitarProvider).value?.tuning ?? GuitarTuning.standard;
+    final listening = _mic != null;
+    final micHere = ref.watch(deviceInfoProvider).microphone;
+    final thing = guitar
+        ? 'guitar'
+        : recorder
+        ? 'recorder'
+        : 'piano';
     final status = _soundError != null
         ? 'The sound could not start: $_soundError'
+        : listening
+        ? 'Listening: play your $thing and the notes light up'
         : device != null
         ? 'Playing from $device'
         : guitar
-        ? 'Touch a string at a fret, or connect a MIDI instrument in Instrument setup'
+        ? (micHere ? 'Touch a string at a fret, or tap the mic to see what you play' : 'Touch a string at a fret')
         : recorder
-        ? 'Play into the microphone, or tap a note to see its fingering and hear it'
-        : 'Touch the keys, or connect a keyboard in Instrument setup';
+        ? (micHere ? 'Tap the mic and play, or tap a note to see its fingering' : 'Tap a note to see its fingering')
+        : (micHere ? 'Touch the keys, or tap the mic to see what you play' : 'Touch the keys');
 
     return Scaffold(
       appBar: AppBar(
@@ -401,6 +476,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         ),
         title: const Text('Free play'),
         actions: [
+          const MicButton(),
           if (guitar) ...[
             IconButton(
               key: const Key('fewerFrets'),

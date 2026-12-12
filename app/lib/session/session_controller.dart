@@ -20,6 +20,7 @@ import '../platform/device_info.dart';
 import '../state/guitar.dart';
 import '../state/metronome.dart';
 import '../state/providers.dart';
+import '../state/heard_notes.dart';
 import '../state/services.dart';
 import '../theme.dart';
 import '../views/keyboard.dart';
@@ -141,6 +142,9 @@ class SessionController extends ChangeNotifier {
   final noteColours = ValueNotifier<Map<NoteEventId, Color>>(const {});
   final expectedNotifier = ValueNotifier<Set<int>>(const {});
   final heardNotifier = ValueNotifier<int?>(null);
+
+  /// What the microphone heard last, for the player to check it hears them right.
+  final micHeard = HeardNotes();
   final transport = ValueNotifier<TransportState>(TransportState.stopped);
 
   Ticker? _ticker;
@@ -351,10 +355,12 @@ class SessionController extends ChangeNotifier {
   Future<void> resolve() async {
     // The metronome is one setting for the whole app, not per piece.
     final on = (await _ref.read(metronomeProvider.future)).on;
+    // Like the metronome, the mic is the player's choice for every piece.
+    final mic = await _ref.read(inputDeviceProvider.future) == 'mic';
     if (_disposed) return;
     final sounding = {...requested.sounding}..remove(Sounding.metronome);
     final r = ConfigResolver.resolve(
-      requested.copyWith(sounding: {...sounding, if (on) Sounding.metronome}),
+      requested.copyWith(sounding: {...sounding, if (on) Sounding.metronome}, mic: mic),
       await capabilities(),
       layoutClass,
       requestedMode,
@@ -481,7 +487,12 @@ class SessionController extends ChangeNotifier {
             polyphonic: profile.polyphonic,
             stretchCentsPerOctave: profile.stretchCentsPerOctave,
           );
-          _subs.add(_mic!.notes.listen(_userInput));
+          _subs.add(
+            _mic!.notes.listen((n) {
+              micHeard.add(n);
+              _userInput(n);
+            }),
+          );
         }
       }
       _subs.add(s.feedback.listen(_onFeedback));
@@ -851,6 +862,7 @@ class SessionController extends ChangeNotifier {
     noteColours.dispose();
     expectedNotifier.dispose();
     heardNotifier.dispose();
+    micHeard.dispose();
     transport.dispose();
     super.dispose();
   }

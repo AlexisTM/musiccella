@@ -170,6 +170,34 @@ void main() {
     expect(steady(SynthVoice.recorderPlastic), greaterThan(steady(SynthVoice.recorderWood) * 1.1));
   });
 
+  test('the two recorders tell apart on a phone speaker: 15 dB apart on the 2nd and 3rd harmonics', () {
+    const pitch = 79;
+    final f0 = 440 * math.pow(2, (pitch - 69) / 12).toDouble();
+    double goertzel(Float64List x, int from, int len, double hz) {
+      final c = 2 * math.cos(2 * math.pi * hz / _rate);
+      var s1 = 0.0, s2 = 0.0;
+      for (var i = 0; i < len; i++) {
+        final s = x[from + i] * (0.5 - 0.5 * math.cos(2 * math.pi * i / (len - 1))) + c * s1 - s2;
+        s2 = s1;
+        s1 = s;
+      }
+      return math.sqrt(s1 * s1 + s2 * s2 - c * s1 * s2);
+    }
+
+    List<double> partialsDb(SynthVoice v) {
+      final e = _engine(v);
+      e.synth.frames.scheduleNoteOn(pitch, 90, 0);
+      final x = _left(e, _rate);
+      final h1 = goertzel(x, 14400, 9600, f0);
+      return [for (final k in [2, 3]) 20 * math.log(goertzel(x, 14400, 9600, k * f0) / h1) / math.ln10];
+    }
+
+    final wood = partialsDb(SynthVoice.recorderWood), plastic = partialsDb(SynthVoice.recorderPlastic);
+    for (var i = 0; i < 2; i++) {
+      expect(plastic[i] - wood[i], greaterThan(15), reason: 'harmonic ${i + 2}: wood $wood, plastic $plastic');
+    }
+  });
+
   test('a held recorder note is steady and stops quickly without a click', () {
     final e = _engine(SynthVoice.recorderWood);
     e.synth.frames

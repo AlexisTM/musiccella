@@ -22,6 +22,10 @@ import '../state/note_system.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
 import '../state/sounds.dart';
+import '../state/heard_notes.dart';
+import '../theme.dart';
+import '../views/keyboard.dart' show noteLabel;
+import '../views/mic_button.dart';
 import 'key_light_editor_screen.dart';
 import 'sync_screen.dart';
 import 'tuner_screen.dart';
@@ -63,7 +67,6 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   StreamSubscription<List<MidiDeviceInfo>>? _devicesSub;
   List<MidiDeviceInfo> _devices = const [];
   String _instrument = 'piano';
-  String _input = 'none';
   String? _status;
   late final MidiService _midi;
 
@@ -77,9 +80,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   }
 
   Future<void> _loadChoices() async {
-    final db = ref.read(databaseProvider);
     _instrument = await ref.read(instrumentIdProvider.future) ?? 'piano';
-    _input = await db.setting('inputDevice') ?? 'none';
     if (mounted) setState(() {});
   }
 
@@ -111,7 +112,10 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
     ),
   };
 
-  String get _deviceKey => ref.read(midiProvider).connection?.device.name ?? _input;
+  String get _input => ref.watch(inputDeviceProvider).value ?? 'none';
+
+  String get _deviceKey =>
+      ref.read(midiProvider).connection?.device.name ?? ref.read(inputDeviceProvider).value ?? 'none';
 
   Future<void> _saveRange(PitchRange range) async {
     final base = _instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
@@ -126,12 +130,13 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   }
 
   Future<void> _setInput(String key) async {
-    final container = ProviderScope.containerOf(context, listen: false);
     final midi = ref.read(midiProvider.notifier);
-    await ref.read(databaseProvider).putSetting('inputDevice', key);
+    if (key == 'mic') {
+      if (!await toggleMic(context, ref, true)) return;
+    } else {
+      await ref.read(inputDeviceProvider.notifier).set(key);
+    }
     if (key != 'midi') await midi.disconnect();
-    container.invalidate(activeInstrumentProvider);
-    if (mounted) setState(() => _input = key);
   }
 
   @override
@@ -227,6 +232,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
             ),
           // The recorder goes through the one-note tracker, which has nothing to tune.
           if (device.microphone && _input == 'mic' && _instrument != 'recorder') const MicResponseTile(),
+          if (device.microphone && _input == 'mic') const MicTryPanel(),
           ListTile(
             leading: const Icon(Icons.touch_app),
             title: Text(
@@ -713,14 +719,20 @@ class _SoundSources extends ConsumerWidget {
         final names = {for (final b in builtIn) b.$1: b.$2, for (final r in rows) 'font:${r.id}': r.name};
         return RadioGroup<String>(
           groupValue: chosen,
+          // Toggleable tiles report a tap on the picked sound as null: it plays again, to compare.
           onChanged: (v) {
-            if (v != null && v != chosen) _use(context, ref, v, names[v] ?? v);
+            if (v == null || v == chosen) {
+              unawaited(ref.read(audioServiceProvider).preview(instrument));
+            } else {
+              _use(context, ref, v, names[v] ?? v);
+            }
           },
           child: Column(
             children: [
               for (final (id, label, detail) in builtIn)
                 RadioListTile<String>(
                   key: ValueKey('sound-$id'),
+                  toggleable: true,
                   value: id,
                   secondary: Icon(icon),
                   title: Text(label),
@@ -737,6 +749,7 @@ class _SoundSources extends ConsumerWidget {
               for (final r in rows)
                 RadioListTile<String>(
                   key: ValueKey('sound-font:${r.id}'),
+                  toggleable: true,
                   value: 'font:${r.id}',
                   secondary: const Icon(Icons.library_music_outlined),
                   title: Text(r.name),
@@ -755,7 +768,7 @@ class _SoundSources extends ConsumerWidget {
   }
 }
 
-/// How the mic judges strikes: the response mode, or the AI and its deadline.
+/// How the mic judges strikes: one pick among the response modes and the AI, then the AI's own options.
 class MicResponseTile extends ConsumerWidget {
   const MicResponseTile({super.key});
 
@@ -766,62 +779,112 @@ class MicResponseTile extends ConsumerWidget {
     final settings =
         ref.watch(micDetectionProvider).value ??
         const MicDetectionSettings(MicDetection.standard, MicDetection.defaultAiDeadlineMs);
-    final ai = settings.detection == MicDetection.ai;
+    final ai = settings.detection == MicDetection.ai && ref.watch(mpeAvailableProvider);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (ref.watch(mpeAvailableProvider)) _detection(context, ref, ai),
+        _mode(context, ref, ai),
         if (ai &&
             ref.watch(mpeNpuBuiltProvider) &&
             ref.watch(deviceInfoProvider).qualcommNpu &&
             ref.watch(mpeModelProvider).status == MpeModelStatus.ready)
           _npu(ref),
         if (ai && ref.watch(mpeModelProvider).calibration != null) _processor(ref),
-        if (ai) _deadline(ref, settings.aiDeadlineMs) else _response(ref),
       ],
     );
   }
 
-  Widget _detection(BuildContext context, WidgetRef ref, bool ai) {
+  /// Fast and Chords are the standard detector's response; AI is the network, which judges chords at 100 ms.
+  Widget _mode(BuildContext context, WidgetRef ref, bool ai) {
+    final theme = Theme.of(context);
+    final response = ref.watch(micResponseProvider).value ?? MicResponse.fast;
+    final offerAi = ref.watch(mpeAvailableProvider);
     final model = ref.watch(mpeModelProvider).status;
     void load() => unawaited(ref.read(mpeModelProvider.notifier).load());
-    final (String subtitle, Widget? action) = !ai
-        ? ('Harmonic analysis of each strike', null)
-        : switch (model) {
-            MpeModelStatus.ready => ('A neural network hears the chords', null),
-            MpeModelStatus.downloading => (
-              'Downloading the AI model',
-              const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-            ),
-            MpeModelStatus.failed => (
-              'Download failed',
-              TextButton(key: const Key('micAiRetry'), onPressed: load, child: const Text('Retry')),
-            ),
-            MpeModelStatus.idle => (
-              'The AI model is not downloaded yet',
-              TextButton(key: const Key('micAiDownload'), onPressed: load, child: const Text('Download')),
-            ),
-          };
-    return ListTile(
-      contentPadding: _padding,
-      title: const Text('Detection'),
-      subtitle: Row(
-        children: [
-          Flexible(child: Text(subtitle)),
-          if (action != null) ...[const SizedBox(width: 8), action],
-        ],
+    const fast = 'fast', chords = 'chords', aiKey = 'ai';
+    final selected = ai
+        ? aiKey
+        : response == MicResponse.fast
+        ? fast
+        : chords;
+    final (String what, Widget? action) = switch (selected) {
+      fast => (
+        'Names a note about 80 ms after you play it, always within 100 ms. '
+            'Best for melodies and quick passages; a chord with low notes may get no verdict.',
+        null,
       ),
-      trailing: SegmentedButton<MicDetection>(
-        key: const Key('micDetection'),
-        segments: const [
-          ButtonSegment(value: MicDetection.standard, label: Text('Standard')),
-          ButtonSegment(value: MicDetection.ai, label: Text('AI')),
+      chords => (
+        'Waits for the low notes of a chord to settle: about 135 ms, up to 200 ms. '
+            'Hears the most of each chord.',
+        null,
+      ),
+      _ => switch (model) {
+        MpeModelStatus.ready => (
+          'In lessons and pieces a neural network judges each chord after hearing 100 ms of it. '
+              'Single notes, and free play, use Fast.',
+          null,
+        ),
+        MpeModelStatus.downloading => (
+          'Downloading the AI model',
+          const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+        ),
+        MpeModelStatus.failed => (
+          'Download failed',
+          TextButton(key: const Key('micAiRetry'), onPressed: load, child: const Text('Retry')),
+        ),
+        MpeModelStatus.idle => (
+          'The AI model is not downloaded yet',
+          TextButton(key: const Key('micAiDownload'), onPressed: load, child: const Text('Download')),
+        ),
+      },
+    };
+    return Padding(
+      padding: _padding.add(const EdgeInsets.symmetric(vertical: 8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('How it listens', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 2),
+          Text(
+            'Your timing is measured from the moment you play, so none of these makes you late. '
+            'They change how soon the app reacts, and how much of a chord it hears first.',
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<String>(
+              key: const Key('micMode'),
+              showSelectedIcon: false,
+              segments: [
+                const ButtonSegment(value: fast, label: Text('Fast')),
+                const ButtonSegment(value: chords, label: Text('Chords')),
+                if (offerAi) const ButtonSegment(value: aiKey, label: Text('AI')),
+              ],
+              selected: {selected},
+              onSelectionChanged: (s) {
+                final v = s.single;
+                // The AI was measured over the fast comb, which also takes the single notes.
+                unawaited(
+                  ref.read(micResponseProvider.notifier).set(v == chords ? MicResponse.slow : MicResponse.fast),
+                );
+                unawaited(
+                  ref
+                      .read(micDetectionProvider.notifier)
+                      .setDetection(v == aiKey ? MicDetection.ai : MicDetection.standard),
+                );
+                if (v == aiKey) load();
+              },
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Flexible(child: Text(what, style: theme.textTheme.bodyMedium)),
+              if (action != null) ...[const SizedBox(width: 8), action],
+            ],
+          ),
         ],
-        selected: {ai ? MicDetection.ai : MicDetection.standard},
-        onSelectionChanged: (s) {
-          unawaited(ref.read(micDetectionProvider.notifier).setDetection(s.single));
-          if (s.single == MicDetection.ai) load();
-        },
       ),
     );
   }
@@ -929,42 +992,221 @@ class MicResponseTile extends ConsumerWidget {
         ),
       ) ??
       false;
+}
 
-  Widget _deadline(WidgetRef ref, int ms) => ListTile(
-    contentPadding: _padding,
-    title: const Text('AI answers within'),
-    subtitle: Slider(
-      key: const Key('micAiDeadline'),
-      min: MicDetection.aiDeadlines.first.toDouble(),
-      max: MicDetection.aiDeadlines.last.toDouble(),
-      divisions: MicDetection.aiDeadlines.length - 1,
-      value: ms.toDouble(),
-      label: '$ms ms',
-      onChanged: (v) => ref.read(micDetectionProvider.notifier).setAiDeadline(v.round()),
-    ),
-    trailing: Text('$ms ms'),
-  );
+/// Listens while the mic options are on screen: the input gain, and each choice tried on the spot.
+class MicTryPanel extends ConsumerStatefulWidget {
+  const MicTryPanel({super.key});
 
-  Widget _response(WidgetRef ref) {
-    final response = ref.watch(micResponseProvider).value ?? MicResponse.fast;
-    final subtitle = switch (response) {
-      MicResponse.fast => 'Answers within a tenth of a second',
-      MicResponse.medium => 'A little later, hears more of each chord',
-      MicResponse.slow => 'Waits for low notes in chords to settle',
-    };
-    return ListTile(
-      contentPadding: _padding,
-      title: const Text('Response'),
-      subtitle: Text(subtitle),
-      trailing: SegmentedButton<MicResponse>(
-        key: const Key('micResponse'),
-        segments: const [
-          ButtonSegment(value: MicResponse.fast, label: Text('Fast')),
-          ButtonSegment(value: MicResponse.medium, label: Text('Medium')),
-          ButtonSegment(value: MicResponse.slow, label: Text('Slow')),
-        ],
-        selected: {response},
-        onSelectionChanged: (s) => ref.read(micResponseProvider.notifier).set(s.single),
+  @override
+  ConsumerState<MicTryPanel> createState() => _MicTryPanelState();
+}
+
+class _MicTryPanelState extends ConsumerState<MicTryPanel> {
+  late final MicService _mics = ref.read(micServiceProvider);
+  final _heard = HeardNotes(hold: const Duration(seconds: 3));
+  MicStream? _mic;
+  AudioEngine? _engine;
+  StreamSubscription<NoteInput>? _sub;
+  String? _failed;
+
+  /// How long each recent strike took to be named, in ms; cleared when the choice changes.
+  final _answers = <int>[];
+
+  /// Redraws the automatic gain as it follows the room.
+  Timer? _gainTick;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_open());
+    ref.listenManual(micResponseProvider, (_, _) => _restart());
+    ref.listenManual(micDetectionProvider, (_, _) => _restart());
+    ref.listenManual(micInputGainProvider, (_, _) => _restart());
+    ref.listenManual(activeInstrumentProvider, (_, _) => _fit());
+  }
+
+  void _restart() {
+    _heard.clear();
+    if (mounted) setState(_answers.clear);
+  }
+
+  Future<void> _open() async {
+    // The answer times need the engine's clock; the mic must not wait for it.
+    unawaited(ref.read(audioServiceProvider).ensure().then((e) => _engine = e, onError: (Object _) => null));
+    try {
+      final mic = await _mics.open();
+      if (mic == null) {
+        if (mounted) setState(() => _failed = 'The microphone could not be opened.');
+        return;
+      }
+      if (!mounted) {
+        unawaited(_mics.close());
+        return;
+      }
+      _mic = mic;
+      _fit();
+      _sub = mic.notes.listen(_onNote);
+      _gainTick = Timer.periodic(const Duration(milliseconds: 400), (_) {
+        if (mounted && ref.read(micInputGainProvider).value == null) setState(() {});
+      });
+      setState(() {});
+    } on Object catch (e) {
+      if (mounted) setState(() => _failed = 'The microphone could not be opened: $e');
+    }
+  }
+
+  void _fit() {
+    final mic = _mic, profile = ref.read(activeInstrumentProvider).value;
+    if (mic == null || mic.isClosed || profile == null) return;
+    mic.setExpected(const {});
+    mic.setInstrument(
+      profile.range,
+      polyphonic: profile.polyphonic,
+      stretchCentsPerOctave: profile.stretchCentsPerOctave,
+    );
+  }
+
+  void _onNote(NoteInput n) {
+    final startsChord = n.on && n.pitch != null && _heard.value.isEmpty;
+    _heard.add(n);
+    final engine = _engine;
+    if (!startsChord || engine == null || !mounted) return;
+    final ms = (engine.clock.now().micros - n.at.micros) ~/ 1000;
+    if (ms < 0 || ms > 2000) return;
+    setState(() {
+      _answers.add(ms);
+      if (_answers.length > 8) _answers.removeAt(0);
+    });
+  }
+
+  @override
+  void dispose() {
+    _gainTick?.cancel();
+    unawaited(_sub?.cancel());
+    if (_mic != null) unawaited(_mics.close());
+    _heard.dispose();
+    super.dispose();
+  }
+
+  /// Automatic follows the room's noise; the slider sets it by hand.
+  Widget _gain(ThemeData theme, MicStream? mic) {
+    final manual = ref.watch(micInputGainProvider).value;
+    final auto = manual == null;
+    final now = manual ?? mic?.inputGain.db ?? 0;
+    final store = ref.read(micInputGainProvider.notifier);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text('Input gain', style: theme.textTheme.titleSmall),
+            const SizedBox(width: 8),
+            Text('+${now.round()} dB', key: const Key('micGainValue'), style: theme.textTheme.titleSmall),
+            const Spacer(),
+            FilterChip(
+              key: const Key('micGainAuto'),
+              label: const Text('Automatic'),
+              selected: auto,
+              onSelected: (on) => store.set(on ? null : now.roundToDouble()),
+            ),
+          ],
+        ),
+        Slider(
+          key: const Key('micGain'),
+          min: 0,
+          max: 30,
+          divisions: 30,
+          value: now.clamp(0, 30).toDouble(),
+          label: '+${now.round()} dB',
+          // Dragging takes it off automatic at once, so the player hears the change.
+          onChanged: (v) => store.set(v.roundToDouble()),
+        ),
+        Text(
+          auto
+              ? 'Automatic lifts a quiet mic until the room\'s background sits just under what counts as a note. '
+                    'It stays low in a noisy room, where a louder mic only hears more noise.'
+              : 'Fixed by you. Automatic follows the room instead.',
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final system = ref.watchNoteSystem();
+    String chord(Set<int> notes) => (notes.toList()..sort()).map((p) => noteLabel(p, system, octave: true)).join(' ');
+    final mic = _mic;
+    final sorted = [..._answers]..sort();
+    final answer = sorted.isEmpty ? null : sorted[sorted.length ~/ 2];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(56, 4, 16, 12),
+      child: Card.outlined(
+        key: const Key('micTry'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.hearing, color: FeedbackColours.heard),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text('Microphone check', style: theme.textTheme.titleMedium)),
+                  if (mic != null) MicLevel(level: mic.level),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _failed ??
+                    'Play a note, then a chord, from where you usually sit. If nothing shows, raise the gain; '
+                        'if notes show while you are not playing, lower it. Then try how it listens above.',
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 8),
+              _gain(theme, mic),
+              const SizedBox(height: 4),
+              SizedBox(
+                height: 48,
+                child: ValueListenableBuilder(
+                  valueListenable: _heard,
+                  builder: (context, notes, _) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      notes.isEmpty ? (mic == null ? '' : 'Listening...') : chord(notes),
+                      key: const Key('micTryHeard'),
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: notes.isEmpty ? theme.colorScheme.outline : FeedbackColours.heard,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              ValueListenableBuilder(
+                valueListenable: _heard.recent,
+                builder: (context, recent, _) => Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final c in recent.skip(1)) Chip(label: Text(chord(c)), visualDensity: VisualDensity.compact),
+                  ],
+                ),
+              ),
+              if (answer != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'Here it names a strike about $answer ms after you play it',
+                  key: const Key('micTryDelay'),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

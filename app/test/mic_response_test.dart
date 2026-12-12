@@ -71,7 +71,7 @@ void main() {
     expect(await _container(db).read(micResponseProvider.future), MicResponse.slow);
   });
 
-  test('AI and its deadline are kept across restarts, the deadline on the 20 ms grid', () async {
+  test('AI is kept across restarts and always answers at 100 ms, whatever an older version stored', () async {
     final db = _db();
     final c = _container(db);
     expect(
@@ -79,10 +79,19 @@ void main() {
       const MicDetectionSettings(MicDetection.standard, MicDetection.defaultAiDeadlineMs),
     );
     await c.read(micDetectionProvider.notifier).setDetection(MicDetection.ai);
-    await c.read(micDetectionProvider.notifier).setAiDeadline(70);
+    await db.putSetting('micAiDeadlineMs', '40');
     final kept = await _container(db).read(micDetectionProvider.future);
     expect(kept.detection, MicDetection.ai);
-    expect(kept.aiDeadlineMs, anyOf(60, 80));
+    expect(kept.aiDeadlineMs, 100);
+  });
+
+  test('the input gain is automatic until set, and a set gain is kept', () async {
+    final db = _db();
+    expect(await _container(db).read(micInputGainProvider.future), isNull);
+    await _container(db).read(micInputGainProvider.notifier).set(12);
+    expect(await _container(db).read(micInputGainProvider.future), 12);
+    await _container(db).read(micInputGainProvider.notifier).set(null);
+    expect(await _container(db).read(micInputGainProvider.future), isNull);
   });
 
   test('a stored AI reads as Standard where the network cannot run', () async {
@@ -96,12 +105,41 @@ void main() {
     await _container(db).read(micDetectionProvider.notifier).setDetection(MicDetection.ai);
     await _pumpTile(tester, db, available: false);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('micDetection')), findsNothing);
+    expect(find.byKey(const Key('micMode')), findsOneWidget);
+    expect(find.text('AI'), findsNothing);
     expect(find.byKey(const Key('micAiDeadline')), findsNothing);
-    expect(find.byKey(const Key('micResponse')), findsOneWidget);
   });
 
-  testWidgets('picking AI downloads the model, offers a retry on failure, then a 20..140 ms slider', (tester) async {
+  testWidgets('one picker sets the response or the AI, and the choice is saved', (tester) async {
+    final db = _db();
+    await _pumpTile(tester, db, available: true, files: () async => throw StateError('offline'));
+    await tester.pumpAndSettle();
+    expect(find.text('Medium'), findsNothing);
+    await tester.tap(find.text('Chords'));
+    await tester.pumpAndSettle();
+    expect(await tester.runAsync(() => db.setting('micResponse')), 'slow');
+    expect(find.textContaining('about 135 ms, up to 200 ms'), findsOneWidget);
+    await tester.tap(find.text('AI'));
+    await tester.pumpAndSettle();
+    expect(await tester.runAsync(() => db.setting('micDetection')), 'ai');
+    expect(await tester.runAsync(() => db.setting('micResponse')), 'fast', reason: 'the AI runs over the fast comb');
+    await tester.tap(find.text('Fast'));
+    await tester.pumpAndSettle();
+    expect(await tester.runAsync(() => db.setting('micDetection')), 'standard');
+    expect(await tester.runAsync(() => db.setting('micResponse')), 'fast');
+    expect(find.byKey(const Key('micAiDeadline')), findsNothing);
+  });
+
+  testWidgets('a stored medium response shows as Chords', (tester) async {
+    final db = _db();
+    await db.putSetting('micResponse', 'medium');
+    await _pumpTile(tester, db, available: false);
+    await tester.pumpAndSettle();
+    final picker = tester.widget<SegmentedButton<String>>(find.byKey(const Key('micMode')));
+    expect(picker.selected, {'chords'});
+  });
+
+  testWidgets('picking AI downloads the model and offers a retry on failure, with no time to tune', (tester) async {
     final db = _db();
     var fail = true;
     final model = {
@@ -118,23 +156,17 @@ void main() {
       },
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('micResponse')), findsOneWidget);
+    expect(find.byKey(const Key('micMode')), findsOneWidget);
     await tester.tap(find.text('AI'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('micAiRetry')), findsOneWidget);
 
-    final slider = tester.widget<Slider>(find.byKey(const Key('micAiDeadline')));
-    final steps = [
-      for (var i = 0; i <= slider.divisions!; i++)
-        (slider.min + (slider.max - slider.min) * i / slider.divisions!).round(),
-    ];
-    expect(steps, [20, 40, 60, 80, 100, 120, 140]);
-    expect(find.byKey(const Key('micResponse')), findsNothing);
+    expect(find.byKey(const Key('micAiDeadline')), findsNothing);
 
     fail = false;
     await tester.tap(find.byKey(const Key('micAiRetry')));
     await tester.pumpAndSettle();
-    expect(find.text('A neural network hears the chords'), findsOneWidget);
+    expect(find.textContaining('judges each chord after hearing 100 ms of it'), findsOneWidget);
   });
 
   Map<String, Uint8List> modelFiles() => {

@@ -16,8 +16,10 @@ import '../state/guitar.dart';
 import '../state/metronome.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
+import '../state/services.dart';
 import '../views/fit_box.dart';
 import '../views/fretboard_view.dart' show placeOf;
+import '../views/mic_button.dart';
 import '../views/player_views.dart';
 import 'session_settings_sheet.dart';
 import 'metronome_controls.dart';
@@ -42,6 +44,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   bool _briefed = false;
   bool _toolbarVisible = true;
   bool _inSettings = false;
+  bool _noticesClosed = false;
   int _buildGen = 0;
   (PracticeSession?, PitchRange)? _fitted;
   (PracticeSession?, GuitarTuning, FretboardLayout)? _neck;
@@ -220,6 +223,13 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
         unawaited(_buildFor(_lastSize!, keep: keep));
       }
     });
+    ref.listen(micOnProvider, (was, on) {
+      if (was != on && _built && _lastSize != null && !_inSettings) {
+        final keep = _where();
+        c.pause();
+        unawaited(_buildFor(_lastSize!, keep: keep));
+      }
+    });
     ref.listen(guitarProvider.select((g) => g.value?.tuning), (was, now) {
       if (was != null && now != null && was != now && _built && _lastSize != null && c.ready && c.profile.fretted) {
         final keep = _where();
@@ -291,8 +301,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
                           )
                         else
                           _ToolbarHandle(c: c, onTap: () => setState(() => _toolbarVisible = true)),
-                        if (showToolbar && c.issues.any((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint))
-                          _IssueStrip(issues: c.issues),
+                        if (showToolbar) _ProgressBar(c: c),
+                        if (showToolbar && !_noticesClosed && _IssueStrip.shown(c.issues).isNotEmpty)
+                          _IssueStrip(
+                            issues: _IssueStrip.shown(c.issues),
+                            onClose: () => setState(() => _noticesClosed = true),
+                          ),
                         Expanded(child: _views(context)),
                       ],
                     ),
@@ -518,6 +532,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
     final keep = _where();
     final requested = c.requested;
     final metronome = ref.read(metronomeProvider).value?.on;
+    final mic = ref.read(micOnProvider);
     c.pause();
     _inSettings = true;
     try {
@@ -530,7 +545,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
       _inSettings = false;
     }
     if (!mounted) return;
-    final changed = c.requested != requested || ref.read(metronomeProvider).value?.on != metronome;
+    final changed =
+        c.requested != requested ||
+        ref.read(metronomeProvider).value?.on != metronome ||
+        ref.read(micOnProvider) != mic;
     if (changed && _lastSize != null) {
       await _buildFor(_lastSize!, keep: keep);
     } else if (keep.$2) {
@@ -740,6 +758,7 @@ class _ToolbarState extends State<_Toolbar> {
           ],
           TempoControl(c: c),
           const MetronomeButton(),
+          MicButton(heard: c.micHeard),
           if (c.request case PieceRequest(:final pieceId))
             IconButton(
               key: const Key('scoreInfo'),
@@ -807,6 +826,7 @@ class _ToolbarState extends State<_Toolbar> {
                     ),
                   const SizedBox(width: 4),
                   TempoChip(c: c),
+                  MicButton(heard: c.micHeard),
                   if (_isEar) IconButton(tooltip: 'Replay', icon: const Icon(Icons.hearing), onPressed: c.replay),
                 ],
               ),
@@ -923,39 +943,100 @@ class _ToolbarHandle extends StatelessWidget {
   );
 }
 
-class _IssueStrip extends StatefulWidget {
-  const _IssueStrip({required this.issues});
+/// Notices that change what the player can do; layout and sound housekeeping stays in the settings.
+class _IssueStrip extends ConsumerWidget {
+  const _IssueStrip({required this.issues, required this.onClose});
   final List<ConfigIssue> issues;
+  final VoidCallback onClose;
+
+  static const _quiet = {
+    ConfigRule.compactKeepsTouch,
+    ConfigRule.compactThreeViews,
+    ConfigRule.echoWithMidiOut,
+    ConfigRule.echoWithOwnSound,
+  };
+
+  static List<ConfigIssue> shown(List<ConfigIssue> issues) => [
+    for (final i in issues)
+      if ((i.kind == IssueKind.fix || i.kind == IssueKind.hint) && !_quiet.contains(i.rule)) i,
+  ];
 
   @override
-  State<_IssueStrip> createState() => _IssueStripState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final canListen = ref.watch(deviceInfoProvider).microphone && !ref.watch(micOnProvider);
+    final noInput = issues.any((i) => i.rule == ConfigRule.noInput);
+    return Material(
+      key: const Key('notices'),
+      color: theme.colorScheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 12),
+        child: Row(
+          children: [
+            const Icon(Icons.info_outline, size: 16),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                issues.map((i) => i.reason).join('  '),
+                style: theme.textTheme.bodySmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (noInput && canListen)
+              TextButton.icon(
+                key: const Key('noticeMic'),
+                icon: const Icon(Icons.mic, size: 18),
+                label: const Text('Listen to me'),
+                onPressed: () => toggleMic(context, ref, true),
+              ),
+            IconButton(
+              tooltip: 'Hide',
+              visualDensity: VisualDensity.compact,
+              iconSize: 18,
+              icon: const Icon(Icons.close),
+              onPressed: onClose,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _IssueStripState extends State<_IssueStrip> {
-  bool _open = false;
+/// How far through the piece the music is; tap or drag to move there.
+class _ProgressBar extends StatelessWidget {
+  const _ProgressBar({required this.c});
+  final SessionController c;
 
   @override
   Widget build(BuildContext context) {
-    final shown = widget.issues.where((i) => i.kind == IssueKind.fix || i.kind == IssueKind.hint).toList();
-    return Material(
-      color: Theme.of(context).colorScheme.secondaryContainer,
-      child: InkWell(
-        onTap: shown.length > 1 ? () => setState(() => _open = !_open) : null,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Row(
-            children: [
-              const Icon(Icons.info_outline, size: 16),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  _open || shown.length == 1
-                      ? shown.map((i) => i.reason).join('  ')
-                      : '${shown.first.reason}  +${shown.length - 1} more',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+    final end = c.session?.presentedScore.performanceEnd ?? 0;
+    final scheme = Theme.of(context).colorScheme;
+    if (end <= 0) return const SizedBox.shrink();
+    void seekTo(double x, double width) {
+      c.seek(((x / width).clamp(0.0, 1.0) * end).round());
+      c.position.value = c.session?.positionTicks ?? c.position.value;
+    }
+
+    return LayoutBuilder(
+      builder: (context, box) => GestureDetector(
+        key: const Key('progress'),
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (d) => seekTo(d.localPosition.dx, box.maxWidth),
+        onHorizontalDragUpdate: (d) => seekTo(d.localPosition.dx, box.maxWidth),
+        child: SizedBox(
+          height: 10,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ValueListenableBuilder(
+              valueListenable: c.position,
+              builder: (context, pos, _) => LinearProgressIndicator(
+                value: (pos / end).clamp(0.0, 1.0),
+                minHeight: 4,
+                backgroundColor: scheme.surfaceContainerHighest,
               ),
-            ],
+            ),
           ),
         ),
       ),

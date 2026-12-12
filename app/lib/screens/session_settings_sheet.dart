@@ -5,6 +5,9 @@ import 'package:practice_engine/practice_engine.dart';
 import '../session/session_controller.dart';
 import '../state/guitar.dart';
 import '../state/providers.dart';
+import '../state/services.dart';
+import '../views/mic_button.dart';
+import 'instrument_setup_screen.dart' show MicResponseTile;
 import 'metronome_controls.dart';
 
 /// Every switch of 6.3. Blocked switches are disabled with their reason;
@@ -167,7 +170,9 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
             r.midiIn,
             (v) => _set(r.copyWith(midiIn: v)),
           ),
-          _switch('Microphone', ConfigSwitch.mic, r.mic, (v) => _set(r.copyWith(mic: v))),
+          // One switch for the whole app; the player rebuilds the session when the sheet closes.
+          _switch('Microphone', ConfigSwitch.mic, ref.watch(micOnProvider), (v) => toggleMic(context, ref, v)),
+          if (ref.watch(micOnProvider) && !recorder) const MicResponseTile(),
           if (!recorder)
             _choice(guitar ? 'On-screen neck' : 'On-screen keys', ConfigSwitch.touch, r.touch, [
               (TouchMode.auto, guitar ? 'Auto: on without a guitar' : 'Auto: on without a piano'),

@@ -10,6 +10,7 @@ import 'package:score_model/score_model.dart';
 import '../dsp/multi_pitch.dart';
 import '../engine.dart';
 import '../native/bindings.dart';
+import 'input_gain.dart';
 import 'mono_tracker.dart';
 import 'note_detector.dart';
 
@@ -41,8 +42,23 @@ class MicStream {
       own: _engine.synth.own,
       toTimeline: _masterFrame,
     );
+    inputGain = InputGain(sampleRate: _engine.sampleRate);
     _timer = Timer.periodic(const Duration(milliseconds: 10), (_) => _poll());
   }
+
+  /// Brings a quiet mic up to the level the detectors expect; everything downstream hears the gained signal.
+  late final InputGain inputGain;
+
+  /// A fixed input gain in dB, or null to follow the room.
+  void setInputGain(double? db) {
+    _check();
+    inputGain.manualDb = db;
+    if (_ownRaw.isNotEmpty) _applyOwnGain();
+  }
+
+  /// Own-sound levels as captured, before [inputGain].
+  Map<int, double> _ownRaw = const {};
+  double _ownAtDb = 0;
 
   static const SourceId source = 'mic';
   static const _chunk = 1 << 16;
@@ -168,7 +184,16 @@ class MicStream {
   Duration? get micLatency => _micLatency;
 
   /// Own sound level at the mic per pitch band, from [LoopbackCalibrator].
-  void setOwnLevels(Map<int, double> levelByBand) => _engine.synth.own.levelByBand = Map.unmodifiable(levelByBand);
+  void setOwnLevels(Map<int, double> levelByBand) {
+    _ownRaw = Map.unmodifiable(levelByBand);
+    _applyOwnGain();
+  }
+
+  void _applyOwnGain() {
+    _ownAtDb = inputGain.db;
+    final g = inputGain.linear;
+    _engine.synth.own.levelByBand = Map.unmodifiable({for (final e in _ownRaw.entries) e.key: e.value * g});
+  }
 
   /// Input latency the platform reports now; the stamps already include it.
   Duration get platformInputLatency {
@@ -227,6 +252,8 @@ class MicStream {
       total += n;
       // A view of the native buffer: everything below copies what it keeps before the next read.
       final samples = _buf.asTypedList(n);
+      inputGain.process(samples);
+      if (_ownRaw.isNotEmpty && (inputGain.db - _ownAtDb).abs() > 0.25) _applyOwnGain();
       final first = _firstIndex.value;
       _offset = _firstFrame.value - first;
       if (!_haveBase) {

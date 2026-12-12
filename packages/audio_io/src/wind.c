@@ -54,15 +54,16 @@ struct ai_wind {
   wd_voice voices[WD_VOICES];
 };
 
-// Harmonic levels against the fundamental: wood is rounder, plastic brighter and airier.
+// Harmonic levels against the fundamental. Wood is dark, soft and breathy; plastic bright and edgy with a
+// crisp chiff. Closer than about 15 dB on the 2nd and 3rd harmonics, a phone speaker makes them one sound.
 static const float harm[2][WD_HARM] = {
-    {1.0f, 0.10f, 0.12f, 0.030f, 0.035f, 0.012f, 0.012f, 0.005f},
-    {1.0f, 0.24f, 0.30f, 0.10f, 0.11f, 0.05f, 0.04f, 0.022f},
+    {1.0f, 0.06f, 0.065f, 0.015f, 0.018f, 0.005f, 0.005f, 0.002f},
+    {1.0f, 0.42f, 0.48f, 0.20f, 0.22f, 0.11f, 0.09f, 0.05f},
 };
-static const float hiss_level[2] = {0.010f, 0.022f};
-static const float core_level[2] = {0.030f, 0.045f};
-static const float chiff_level[2] = {0.30f, 0.42f};
-static const float attack_s[2] = {0.030f, 0.018f};
+static const float hiss_level[2] = {0.018f, 0.012f};
+static const float core_level[2] = {0.040f, 0.030f};
+static const float chiff_level[2] = {0.20f, 0.50f};
+static const float attack_s[2] = {0.045f, 0.015f};
 
 static float rnd(uint32_t* s) {
   *s = *s * 1664525u + 1013904223u;

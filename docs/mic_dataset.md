@@ -284,3 +284,13 @@ Galaxy S23 (SM-S911B, Snapdragon 8 Gen 2, Android 17), paced calibration, two ru
 - Tab S3: `gles` passes parity (7.6e-6), so unset runs it there too; paced, the GPU worker measured 10.6 ms wall and 16% of a core against 9.3 ms and 45% for the CPU step.
 
 Rerun: `packages/audio_io/tool/std_bench.sh` for the native cost, alone and with a reference (its checksum covers every comb score and rise); `app/tool/mic_perf.sh [minutes, 5 in the S23 sessions] "[modes]"` (modes `idle`, `standard`, `ai-cpu`, `ai-<backend>`, `""` for the bench alone; `SKIP_BENCH=1` skips the bench phase; `MPE_PREF=auto|battery|<backend>` calibrates as that setting would, into `bench-<pref>.json`, and every bench reports what each setting picks) for the rest, reports in `app/build/mic_perf/`.
+
+## Live input gain
+
+The benchmark feeds `NoteDetector` the files directly, at studio level. A phone on the unprocessed input preset captures 20 to 30 dB lower, under the fixed gates (onset at -60 dBFS, tuner and one-note tracker at -55 dBFS), so a player had to sit next to the mic. `MicStream` now runs `InputGain` before everything else: it lifts the room's noise floor to -66 dBFS (0 to +30 dB), climbs at most 1 dB/s so no rise reads as a strike, and drops at once to keep peaks under 0.9. Own-sound levels are stored as captured and scaled by the gain in effect. Detector thresholds are unchanged; a loud input (the Linux laptop, floor above -66 dBFS) gets 0 dB.
+
+The player can fix the gain by hand (0 to +30 dB, `micInputGain`) in the setup's microphone check, which shows what it hears while they set it.
+
+## What the app offers
+
+From the tables above: Fast (`MicResponse.fast`, 78 ms median, 100 ms cap) and Chords (`slow`, 134 ms median, 200 ms cap); `medium` answers within 15 ms of `slow` and hears 13 fewer points of chords in the room, so the app no longer offers it and reads a stored `medium` as Chords. AI always runs at its 100 ms deadline over the fast comb: shorter lost chords, longer let wrong notes in. Notes are stamped at the strike, so none of these moves timing verdicts; they change how soon the app reacts.

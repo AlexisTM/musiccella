@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:drift/native.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:audio_io/audio_io.dart' show MicStream;
 import 'package:midi_io/midi_io.dart';
 import 'package:midi_io/testing.dart';
 import 'package:sonivella/data/db.dart';
@@ -20,6 +18,8 @@ import 'package:sonivella/state/services.dart';
 import 'package:sonivella/views/recorder_fingering.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
+
+import 'support/fake_mic.dart';
 
 class _FakeAudio extends AudioService {
   _FakeAudio(super.ref, this.clock, [this.sink = const NullSink()]);
@@ -33,32 +33,6 @@ class _Recording extends NullSink {
   final ons = <int>[];
   @override
   void scheduleNoteOn(int pitch, int velocity, Timestamp at, {int channel = 0}) => ons.add(pitch);
-}
-
-class _FakeStream implements MicStream {
-  final input = StreamController<NoteInput>.broadcast();
-  @override
-  Stream<NoteInput> get notes => input.stream;
-  @override
-  void setInstrument(PitchRange range, {required bool polyphonic, double stretchCentsPerOctave = 0}) {}
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _FakeMic extends MicService {
-  _FakeMic(super.ref);
-  final stream = _FakeStream();
-  var opens = 0, closes = 0;
-  @override
-  Future<bool> available() async => true;
-  @override
-  Future<MicStream?> open() async {
-    opens++;
-    return stream;
-  }
-
-  @override
-  Future<void> close() async => closes++;
 }
 
 // Chords in the middle of the staff: the recorder keeps their tops, an octave up.
@@ -159,13 +133,13 @@ void main() {
     final clock = ManualClock(const Timestamp(1000000));
     const device = MidiDeviceInfo(id: 'w', name: 'Wind controller', link: MidiLink.usb, hasOutput: false);
     final backend = FakeMidiBackend(clock: clock, devices: [device]);
-    _FakeMic? mic;
+    FakeMic? mic;
     final container = await _container(
       tester,
       clock,
       input: 'mic',
       extra: [
-        micServiceProvider.overrideWith((ref) => mic = _FakeMic(ref)),
+        micServiceProvider.overrideWith((ref) => mic = FakeMic(ref)),
         midiServiceProvider.overrideWith((ref) => MidiService(clock: clock, backend: backend)),
       ],
     );
@@ -204,11 +178,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final clock = ManualClock(const Timestamp(1000000));
-    _FakeMic? mic;
+    FakeMic? mic;
     final container = await _container(
       tester,
       clock,
-      extra: [micServiceProvider.overrideWith((ref) => mic = _FakeMic(ref))],
+      extra: [micServiceProvider.overrideWith((ref) => mic = FakeMic(ref))],
     );
     await tester.pumpWidget(
       UncontrolledProviderScope(

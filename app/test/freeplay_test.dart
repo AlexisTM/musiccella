@@ -54,7 +54,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  String held(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('heldNotes'))).data!.trim();
+  String held(WidgetTester tester) =>
+      tester.widget<Text>(find.byKey(const Key('heldNotes'))).textSpan!.toPlainText().trim();
 
   testWidgets('a touched key sounds, shows its name while held and stops on release', (tester) async {
     await open(tester);

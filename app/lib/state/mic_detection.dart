@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'providers.dart';
 import 'services.dart';
 
-/// Who judges chords at the mic, and how soon the network must answer.
+/// Who judges chords at the mic; the network always answers at [MicDetection.defaultAiDeadlineMs].
 class MicDetectionSettings {
   const MicDetectionSettings(this.detection, this.aiDeadlineMs);
   final MicDetection detection;
@@ -29,10 +29,10 @@ class MicDetectionController extends AsyncNotifier<MicDetectionSettings> {
   Future<MicDetectionSettings> build() async {
     final db = ref.watch(databaseProvider);
     final stored = MicDetection.values.asNameMap()[await db.setting('micDetection')] ?? MicDetection.standard;
-    final ms = int.tryParse(await db.setting('micAiDeadlineMs') ?? '') ?? MicDetection.defaultAiDeadlineMs;
+    // Shorter only lost chords and longer let wrong notes in (docs/mic_dataset.md), so it is not a choice.
     return MicDetectionSettings(
       ref.watch(mpeAvailableProvider) ? stored : MicDetection.standard,
-      MicDetection.snapAiDeadline(ms),
+      MicDetection.defaultAiDeadlineMs,
     );
   }
 
@@ -40,14 +40,6 @@ class MicDetectionController extends AsyncNotifier<MicDetectionSettings> {
     final current = await future;
     state = AsyncData(MicDetectionSettings(detection, current.aiDeadlineMs));
     await ref.read(databaseProvider).putSetting('micDetection', detection.name);
-  }
-
-  Future<void> setAiDeadline(int ms) async {
-    final current = await future;
-    final snapped = MicDetection.snapAiDeadline(ms);
-    if (snapped == current.aiDeadlineMs) return;
-    state = AsyncData(MicDetectionSettings(current.detection, snapped));
-    await ref.read(databaseProvider).putSetting('micAiDeadlineMs', '$snapped');
   }
 }
 

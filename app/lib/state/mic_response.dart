@@ -19,3 +19,16 @@ class MicResponseController extends AsyncNotifier<MicResponse> {
 }
 
 final micResponseProvider = AsyncNotifierProvider<MicResponseController, MicResponse>(MicResponseController.new);
+
+/// The player's mic gain in dB, or null for automatic, which follows the room.
+class MicInputGainController extends AsyncNotifier<double?> {
+  @override
+  Future<double?> build() async => double.tryParse(await ref.watch(databaseProvider).setting('micInputGain') ?? '');
+
+  Future<void> set(double? db) async {
+    state = AsyncData(db);
+    await ref.read(databaseProvider).putSetting('micInputGain', db == null ? 'auto' : db.toStringAsFixed(0));
+  }
+}
+
+final micInputGainProvider = AsyncNotifierProvider<MicInputGainController, double?>(MicInputGainController.new);

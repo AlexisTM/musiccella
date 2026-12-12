@@ -19,6 +19,7 @@ export 'src/dsp/partials.dart' show Partial, PartialAnalyzer, PartialFit;
 export 'src/dsp/pitch_tracker.dart' show PitchAlgorithm, PitchEstimate, PitchTracker;
 export 'src/dsp/salience.dart' show RiseAnalysis, SalienceDetector;
 export 'src/engine.dart' show AudioEngine, AudioException, AudioTestBackend;
+export 'src/mic/input_gain.dart' show InputGain;
 export 'src/mic/mic_stream.dart' show MicBlock, MicStream;
 export 'src/mic/mono_tracker.dart' show MonophonicNoteTracker;
 export 'src/mic/note_detector.dart'

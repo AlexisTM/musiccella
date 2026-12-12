@@ -73,6 +73,9 @@ class LoopbackCalibrator {
 
   Future<LoopbackResult> run(AudioEngine e) async {
     final mic = await e.openMic();
+    // One gain for the whole measurement, taken out of the levels at the end.
+    final held = mic.inputGain.hold;
+    mic.inputGain.hold = true;
     final sr = e.sampleRate;
     final captured = <MicBlock>[];
     final sub = mic.blocks.listen(captured.add);
@@ -107,7 +110,9 @@ class LoopbackCalibrator {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     } finally {
       await sub.cancel();
+      mic.inputGain.hold = held;
     }
+    final gain = mic.inputGain.linear;
 
     if (captured.isEmpty) throw CalibrationException('no audio captured');
     final first = captured.first.firstIndex;
@@ -157,7 +162,7 @@ class LoopbackCalibrator {
       final before = local ~/ s.hop - 1;
       final after = s.frameEndingAfter(local + (0.6 * s.window).round());
       if (s.hasFrame(before) && s.hasFrame(after)) {
-        levels[pitch ~/ 12] = s.rise(after: after, before: before).riseOf(pitch) * 100 / noteVelocity;
+        levels[pitch ~/ 12] = s.rise(after: after, before: before).riseOf(pitch) * 100 / noteVelocity / gain;
       }
       s.dispose();
     }

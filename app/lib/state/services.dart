@@ -527,6 +527,21 @@ class MicService {
     }
   }
 
+  /// Asks for the microphone where the system guards it; [MicAccess.blocked] means only the system settings can grant it.
+  Future<MicAccess> requestAccess() async {
+    if (!_ref.read(deviceInfoProvider).microphone) return MicAccess.none;
+    if (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) {
+      return MicAccess.granted;
+    }
+    try {
+      final status = await Permission.microphone.request();
+      if (status.isGranted) return MicAccess.granted;
+      return status.isPermanentlyDenied ? MicAccess.blocked : MicAccess.denied;
+    } on Exception {
+      return MicAccess.none;
+    }
+  }
+
   /// The shared mic stream. Each non-null result needs one [close].
   Future<MicStream?> open() async {
     final stream = await (_opening ??= _open().whenComplete(() => _opening = null));
@@ -555,6 +570,8 @@ class MicService {
     if (levels != null) stream.setOwnLevels(levels);
     final response = await _ref.read(micResponseProvider.future);
     if (!stream.isClosed) stream.setResponse(response);
+    final gain = await _ref.read(micInputGainProvider.future);
+    if (!stream.isClosed) stream.setInputGain(gain);
     _stream = stream;
     final detection = await _ref.read(micDetectionProvider.future);
     if (detection.detection == MicDetection.ai) unawaited(_ref.read(mpeModelProvider.notifier).load());
@@ -575,6 +592,15 @@ class MicService {
       return null;
     }
   }
+
+  /// Applies a changed gain choice to the open stream.
+  void setInputGain(double? db) {
+    final s = _stream;
+    if (s != null && !s.isClosed) s.setInputGain(db);
+  }
+
+  /// The open stream, for a screen that shows what it hears.
+  MicStream? get current => _stream;
 
   /// Applies a changed response choice to the open stream.
   void setResponse(MicResponse response) {
@@ -625,9 +651,41 @@ class MicService {
   }
 }
 
+enum MicAccess { granted, denied, blocked, none }
+
+/// How the player plays, app wide: `midi`, `mic` or `none`. Lessons, pieces and free play all follow it.
+class InputDeviceController extends AsyncNotifier<String> {
+  @override
+  Future<String> build() async => await ref.watch(databaseProvider).setting('inputDevice') ?? 'none';
+
+  Future<void> set(String key) async {
+    state = AsyncData(key);
+    await ref.read(databaseProvider).putSetting('inputDevice', key);
+  }
+
+  /// Turns the microphone on or off; off falls back to a connected MIDI instrument.
+  Future<MicAccess> setMic(bool on) async {
+    if (!on) {
+      await set(ref.read(midiProvider).connection != null ? 'midi' : 'none');
+      return MicAccess.granted;
+    }
+    final access = await ref.read(micServiceProvider).requestAccess();
+    if (access == MicAccess.granted) await set('mic');
+    return access;
+  }
+}
+
+final inputDeviceProvider = AsyncNotifierProvider<InputDeviceController, String>(InputDeviceController.new);
+
+/// Whether the microphone is the chosen input.
+final micOnProvider = Provider<bool>((ref) => ref.watch(inputDeviceProvider).value == 'mic');
+
 final micServiceProvider = Provider<MicService>((ref) {
   final s = MicService(ref);
   ref.onDispose(s.dispose);
+  ref.listen(micInputGainProvider, (_, next) {
+    if (next case AsyncData(:final value)) s.setInputGain(value);
+  });
   ref.listen(micResponseProvider, (_, next) {
     final r = next.value;
     if (r != null) s.setResponse(r);
@@ -647,11 +705,10 @@ final micServiceProvider = Provider<MicService>((ref) {
 final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
   final midiDevice = ref.watch(midiProvider.select((m) => m.connection?.device.name));
   final repo = ref.watch(instrumentRepoProvider);
-  final db = ref.watch(databaseProvider);
   final instrument = await ref.watch(instrumentIdProvider.future);
   // A keyboard's saved range says nothing about a guitar.
   if (instrument == 'guitar') return Profiles.guitar(await ref.watch(guitarProvider.selectAsync((g) => g.tuning)));
-  final key = midiDevice ?? (await db.setting('inputDevice') ?? 'none');
+  final String key = midiDevice ?? await ref.watch(inputDeviceProvider.future);
   final chosen = instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
   final saved = await repo.forDevice(key);
   // A range saved for another instrument on this input does not apply.

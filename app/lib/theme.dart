@@ -29,4 +29,7 @@ abstract final class FeedbackColours {
   static const wrong = Color(0xFFE5484D);
   static const missed = Color(0xFF8A8F98);
   static const pressed = Color(0xFF7C5CFF);
+
+  /// What the microphone heard.
+  static const heard = Color(0xFF12A4B8);
 }
