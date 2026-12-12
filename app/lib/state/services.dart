@@ -444,6 +444,9 @@ final mpeModelProvider = NotifierProvider<MpeModelController, MpeModelState>(Mpe
 
 const mpeNpuSetting = 'micNpu';
 
+/// True only in builds made with flauk's NPU=1, the others leave the NPU component out.
+final mpeNpuBuiltProvider = Provider<bool>((ref) => const String.fromEnvironment('NPU') == '1');
+
 /// Installs the optional `mpe_npu_qualcomm` component (Qualcomm's QNN runtime); its
 /// libraries are loaded on the Android side once it is in.
 Future<void> loadMpeNpu() async {

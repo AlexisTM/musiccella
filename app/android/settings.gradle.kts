@@ -30,5 +30,8 @@ plugins {
 }
 
 include(":app")
-include(":mpe")
-include(":mpe_npu_qualcomm")
+// Feature modules link against the base's universal output, which --split-per-abi APKs don't have.
+if (startParameter.projectProperties["deferred-components"] == "true") {
+    include(":mpe")
+    if (startParameter.projectProperties["npu"] == "1") include(":mpe_npu_qualcomm")
+}

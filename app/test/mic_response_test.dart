@@ -34,6 +34,7 @@ Future<void> _pumpTile(
   required bool available,
   Future<Map<String, Uint8List>> Function()? files,
   bool snapdragon = false,
+  bool npuBuilt = true,
   Future<void> Function()? npu,
 }) => tester.pumpWidget(
   ProviderScope(
@@ -54,6 +55,7 @@ Future<void> _pumpTile(
           ),
         ),
       if (npu != null) mpeNpuLoaderProvider.overrideWithValue(npu),
+      mpeNpuBuiltProvider.overrideWithValue(npuBuilt),
     ],
     child: const MaterialApp(home: Scaffold(body: MicResponseTile())),
   ),
@@ -157,6 +159,14 @@ void main() {
     await pickAi(tester);
     expect(find.byKey(const Key('micNpu')), findsOneWidget);
     expect(tester.widget<SwitchListTile>(find.byKey(const Key('micNpu'))).value, isFalse);
+  });
+
+  testWidgets('a build without the NPU never offers it, even on a Snapdragon', (tester) async {
+    final files = modelFiles();
+    await _pumpTile(tester, _db(), available: true, files: () async => files, snapdragon: true, npuBuilt: false);
+    await pickAi(tester);
+    expect(find.text('AI'), findsOneWidget);
+    expect(find.byKey(const Key('micNpu')), findsNothing);
   });
 
   testWidgets('switching the neural processor on proposes the install; cancel or a failure leaves it off and unsaved', (

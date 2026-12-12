@@ -772,6 +772,7 @@ class MicResponseTile extends ConsumerWidget {
       children: [
         if (ref.watch(mpeAvailableProvider)) _detection(context, ref, ai),
         if (ai &&
+            ref.watch(mpeNpuBuiltProvider) &&
             ref.watch(deviceInfoProvider).qualcommNpu &&
             ref.watch(mpeModelProvider).status == MpeModelStatus.ready)
           _npu(ref),

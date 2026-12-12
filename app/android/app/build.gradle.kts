@@ -36,16 +36,21 @@ tasks.matching { it.name.startsWith("compileFlutterBuild") }.configureEach {
 
 // Libraries the optional NPU module brings, for the deferred component manager to load once it is in: all but
 // the Hexagon skeletons (DSP code), the delegate last.
+// QNN only goes in with -Pnpu=1 (flauk's NPU=1).
+val npu = project.findProperty("npu")?.toString() == "1"
 val qnnLibs = rootProject.file("../../packages/audio_io/third_party/litert-qnn/arm64-v8a")
-    .listFiles { f -> f.name.endsWith(".so") && !f.name.contains("Skel") }.orEmpty()
+    .listFiles { f -> npu && f.name.endsWith(".so") && !f.name.contains("Skel") }.orEmpty()
     .map { it.name.removePrefix("lib").removeSuffix(".so") }
     .sortedBy { it == "QnnTFLiteDelegate" }
+if (!npu) android.dynamicFeatures.remove(":mpe_npu_qualcomm")
 android.buildFeatures.buildConfig = true
 android.defaultConfig.buildConfigField("String", "QNN_LIBS", "\"${qnnLibs.joinToString(",")}\"")
 
 // An APK has no modules to download, so LiteRT goes in the base like the model's assets, and QNN too when the
 // build fetched it (tool/fetch_litert.sh --qnn), extracted because the DSP loads its skeletons from files.
 if (project.findProperty("deferred-components")?.toString() != "true") {
+    // Flutter registers them on every build; settings.gradle.kts only includes them for bundles.
+    android.dynamicFeatures.clear()
     val main = android.sourceSets.getByName("main")
     main.jniLibs.srcDir(rootProject.file("../../packages/audio_io/third_party/litert"))
     if (qnnLibs.isNotEmpty()) {
