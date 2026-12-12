@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/platform/keep_awake.dart';
+import 'package:sonivella/platform/keep_awake.dart';
 
 void main() {
   late List<bool> calls;

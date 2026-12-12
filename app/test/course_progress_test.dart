@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/curriculum/course.dart';
-import 'package:musiccella/curriculum/progress.dart';
+import 'package:sonivella/curriculum/course.dart';
+import 'package:sonivella/curriculum/progress.dart';
 
 final _course = Course(
   't',

@@ -7,7 +7,7 @@ plugins {
 val app = project(":app").extensions.getByType(ApplicationExtension::class.java)
 
 android {
-    namespace = "com.aukmind.musiccella.mpe"
+    namespace = "com.aukmind.sonivella.mpe"
     compileSdk = app.compileSdk
 
     defaultConfig {

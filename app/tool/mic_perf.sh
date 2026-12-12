@@ -10,7 +10,7 @@ modes="${2-idle standard ai-cpu}"
 out=build/mic_perf
 mkdir -p "$out"
 device="$(adb get-serialno)"
-pkg=com.aukmind.musiccella
+pkg=com.aukmind.sonivella
 drive() {
   flutter drive --profile -d "$device" --driver=test_driver/integration_test.dart \
     --target=integration_test/mic_perf_test.dart "$@" > "$out/drive.log" 2>&1 || { tail -40 "$out/drive.log"; exit 1; }

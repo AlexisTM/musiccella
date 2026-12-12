@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/views/lyrics_strip.dart';
+import 'package:sonivella/views/lyrics_strip.dart';
 import 'package:score_io/score_io.dart';
 
 void main() {

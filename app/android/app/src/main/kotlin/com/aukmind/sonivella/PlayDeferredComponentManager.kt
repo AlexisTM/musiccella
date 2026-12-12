@@ -1,4 +1,4 @@
-package com.aukmind.musiccella
+package com.aukmind.sonivella
 
 import android.content.Context
 import android.content.pm.PackageManager

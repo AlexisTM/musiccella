@@ -26,7 +26,7 @@ class PianoApp extends ConsumerWidget {
     return Shortcuts(
       shortcuts: device.tv ? _tvShortcuts : const {},
       child: MaterialApp(
-        title: 'Musiccella',
+        title: 'Sonivella',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light, tv: device.tv),
         darkTheme: buildTheme(Brightness.dark, tv: device.tv),

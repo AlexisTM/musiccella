@@ -191,7 +191,7 @@ class LibraryScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 4, 0),
                 child: Text(
-                  'Every score here is free to play: public domain, openly licensed or written for Musiccella. '
+                  'Every score here is free to play: public domain, openly licensed or written for Sonivella. '
                   'Import MIDI, MusicXML, MuseScore or ABC files to add your own.',
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),

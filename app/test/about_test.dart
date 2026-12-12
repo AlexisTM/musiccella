@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/main.dart';
-import 'package:musiccella/screens/about_screen.dart';
+import 'package:sonivella/main.dart';
+import 'package:sonivella/screens/about_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
   setUp(() {
     PackageInfo.setMockInitialValues(
-      appName: 'Musiccella',
-      packageName: 'musiccella',
+      appName: 'Sonivella',
+      packageName: 'sonivella',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',
@@ -35,7 +35,7 @@ void main() {
     expect(find.text('Version 0.1.0'), findsOneWidget);
     await tester.tap(find.byKey(const Key('feedback')));
     await tester.pumpAndSettle();
-    expect(sent?.path, 'musiccella@aukmind.com');
+    expect(sent?.path, 'sonivella@aukmind.com');
     expect('$sent', contains('(0.1.0)'));
     expect(find.byType(AlertDialog), findsNothing);
   });
@@ -45,7 +45,7 @@ void main() {
     await open(tester);
     await tester.tap(find.byKey(const Key('feedback')));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AlertDialog, 'musiccella@aukmind.com'), findsOneWidget);
+    expect(find.widgetWithText(AlertDialog, 'sonivella@aukmind.com'), findsOneWidget);
   });
 
   test('the licenses page lists what ships outside Dart packages', () async {

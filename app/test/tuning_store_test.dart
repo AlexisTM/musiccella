@@ -2,10 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
-import 'package:musiccella/state/tuning.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
+import 'package:sonivella/state/tuning.dart';
 
 ProviderContainer _container(AppDatabase db, InstrumentProfile profile) {
   final c = ProviderContainer(

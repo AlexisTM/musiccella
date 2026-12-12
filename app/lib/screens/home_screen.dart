@@ -206,7 +206,7 @@ class _Header extends StatelessWidget {
       children: [
         const AppLogo(size: 32),
         const SizedBox(width: 12),
-        Text('Musiccella', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+        Text('Sonivella', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
         const Spacer(),
         IconButton.filledTonal(
           key: const Key('instrumentSetup'),

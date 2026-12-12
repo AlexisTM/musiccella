@@ -20,7 +20,7 @@ OUT = ROOT / 'tool/store/build/listing'
 PAGES = ROOT / 'tool/store/build/pages'
 BLUE, DEEP, ORANGE, GROUND, INK = '#3D7DF5', '#1F3A9E', '#F08A24', '#F7F8FC', '#1B1F3B'
 
-NAME = 'Musiccella'
+NAME = 'Sonivella'
 TAGLINE = 'Learn piano with short lessons, on any keyboard.'
 
 # Screen, title, subtitle. Phone and tablet use the same captions.

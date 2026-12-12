@@ -30,7 +30,7 @@ class InstrumentChoiceScreen extends ConsumerWidget {
                 children: [
                   const AppLogo(size: 32),
                   const SizedBox(width: 12),
-                  Text('Musiccella', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                  Text('Sonivella', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 ],
               ),
               const SizedBox(height: 20),

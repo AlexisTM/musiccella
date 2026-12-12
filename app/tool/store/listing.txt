@@ -1,10 +1,10 @@
-Musiccella: Learn Piano
+Sonivella: Learn Piano
 
 Learn piano with short lessons, on any keyboard, piano or right on screen.
 
 ---
 
-Musiccella teaches piano one small step at a time, and listens to whatever you play on.
+Sonivella teaches piano one small step at a time, and listens to whatever you play on.
 
 • Five courses: basics, scales, rhythm, chords and songs, each a clear path of short lessons
 • Play along with falling notes and the score, in time with you

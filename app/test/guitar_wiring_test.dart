@@ -9,13 +9,13 @@ import 'package:instrument_kit/instrument_kit.dart';
 import 'package:score_model/score_model.dart';
 import 'package:midi_io/midi_io.dart';
 import 'package:midi_io/testing.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/screens/instrument_choice_screen.dart';
-import 'package:musiccella/session/session_controller.dart';
-import 'package:musiccella/screens/tuner_screen.dart';
-import 'package:musiccella/state/guitar.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/screens/instrument_choice_screen.dart';
+import 'package:sonivella/session/session_controller.dart';
+import 'package:sonivella/screens/tuner_screen.dart';
+import 'package:sonivella/state/guitar.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
 
 void main() {
   testWidgets('the first page saves the instrument picked', (tester) async {

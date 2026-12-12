@@ -18,8 +18,8 @@
     <uses-feature android:name="android.software.midi" android:required="false" tools:replace="android:required"/>
 
     <application
-        android:label="Musiccella"
-        android:name=".MusiccellaApplication"
+        android:label="Sonivella"
+        android:name=".SonivellaApplication"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner">
         <activity

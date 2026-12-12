@@ -45,7 +45,7 @@ void addBundledLicenses() => LicenseRegistry.addLicense(() async* {
   final credited = (await loadLibraryIndex()).where((e) => !e.unconditional).toList();
   if (credited.isNotEmpty) {
     yield LicenseEntryWithLineBreaks(
-      ['Musiccella score library'],
+      ['Sonivella score library'],
       [
         'These library scores are piano editions of public-domain works, shared under Creative Commons. '
             'The licence applies to the edition.',

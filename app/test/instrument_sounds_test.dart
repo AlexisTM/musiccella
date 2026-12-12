@@ -5,11 +5,11 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/state/guitar.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
-import 'package:musiccella/state/sounds.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/state/guitar.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
+import 'package:sonivella/state/sounds.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

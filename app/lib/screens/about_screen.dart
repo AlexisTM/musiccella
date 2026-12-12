@@ -69,7 +69,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
   void _licenses() => showLicensePage(
     context: context,
-    applicationName: 'Musiccella',
+    applicationName: 'Sonivella',
     applicationVersion: _version,
     applicationIcon: const Padding(padding: EdgeInsets.all(12), child: AppLogo(size: 64)),
   );
@@ -98,7 +98,7 @@ class _AboutScreenState extends State<AboutScreen> {
       children: [
         const AppLogo(size: 96),
         const SizedBox(height: 16),
-        Text('Musiccella', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+        Text('Sonivella', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text(
           _version.isEmpty ? 'Learn piano, one small step at a time' : 'Version $_version',
@@ -123,7 +123,7 @@ class _AboutScreenState extends State<AboutScreen> {
           const Key('licenses'),
           Icons.article_outlined,
           'Open source licenses',
-          'The piano sound, fonts and libraries Musiccella is built with',
+          'The piano sound, fonts and libraries Sonivella is built with',
           _licenses,
         ),
       ],

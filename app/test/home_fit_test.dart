@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/screens/home_screen.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
-import 'package:musiccella/theme.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/screens/home_screen.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
+import 'package:sonivella/theme.dart';
 
 import 'support/text_fit.dart';
 

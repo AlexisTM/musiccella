@@ -6,12 +6,12 @@ plugins {
 
 // Signing, Java 17 and plugin versions come from flauk (android/build-logic).
 android {
-    namespace = "com.aukmind.musiccella"
+    namespace = "com.aukmind.sonivella"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     defaultConfig {
-        applicationId = "com.aukmind.musiccella"
+        applicationId = "com.aukmind.sonivella"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

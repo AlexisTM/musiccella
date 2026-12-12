@@ -6,13 +6,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/platform/device_info.dart';
-import 'package:musiccella/screens/instrument_setup_screen.dart';
-import 'package:musiccella/state/mic_detection.dart';
-import 'package:musiccella/state/mic_response.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/platform/device_info.dart';
+import 'package:sonivella/screens/instrument_setup_screen.dart';
+import 'package:sonivella/state/mic_detection.dart';
+import 'package:sonivella/state/mic_response.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
 
 ProviderContainer _container(AppDatabase db, {bool available = true}) {
   final c = ProviderContainer(

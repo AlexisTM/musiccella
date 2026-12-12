@@ -25,7 +25,7 @@
 loading-units:
   - id: 2
     libraries:
-      - package:musiccella/state/mpe_component.dart
+      - package:sonivella/state/mpe_component.dart
   - id: 3
     libraries:
-      - package:musiccella/state/mpe_npu_qualcomm_component.dart
+      - package:sonivella/state/mpe_npu_qualcomm_component.dart

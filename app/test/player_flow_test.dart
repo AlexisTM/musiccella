@@ -6,11 +6,11 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/screens/player_screen.dart';
-import 'package:musiccella/session/play_request.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/screens/player_screen.dart';
+import 'package:sonivella/session/play_request.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
 import 'package:practice_engine/practice_engine.dart';
 import 'package:score_model/score_model.dart';
 

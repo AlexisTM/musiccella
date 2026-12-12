@@ -1,4 +1,4 @@
-name: musiccella
+name: sonivella
 description: Learn piano with short lessons, any keyboard, any input.
 publish_to: none
 version: 0.1.0+1
@@ -60,12 +60,12 @@ flutter:
   deferred-components:
     - name: mpe
       libraries:
-        - package:musiccella/state/mpe_component.dart
+        - package:sonivella/state/mpe_component.dart
       assets:
         - assets/mpe/
     - name: mpe_npu_qualcomm
       libraries:
-        - package:musiccella/state/mpe_npu_qualcomm_component.dart
+        - package:sonivella/state/mpe_npu_qualcomm_component.dart
 
 flutter_launcher_icons:
   android: true

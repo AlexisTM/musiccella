@@ -5,12 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:musiccella/curriculum/course.dart';
-import 'package:musiccella/screens/course_map_screen.dart';
-import 'package:musiccella/screens/lesson_screen.dart';
-import 'package:musiccella/state/guitar.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/theme.dart';
+import 'package:sonivella/curriculum/course.dart';
+import 'package:sonivella/screens/course_map_screen.dart';
+import 'package:sonivella/screens/lesson_screen.dart';
+import 'package:sonivella/state/guitar.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/theme.dart';
 
 Map<String, int> _stars() {
   int steps(String id) =>

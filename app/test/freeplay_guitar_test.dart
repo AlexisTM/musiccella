@@ -7,12 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:midi_io/midi_io.dart';
 import 'package:midi_io/testing.dart';
-import 'package:musiccella/data/db.dart';
-import 'package:musiccella/screens/freeplay_screen.dart';
-import 'package:musiccella/state/providers.dart';
-import 'package:musiccella/state/services.dart';
-import 'package:musiccella/views/fretboard_view.dart';
-import 'package:musiccella/views/keyboard.dart';
+import 'package:sonivella/data/db.dart';
+import 'package:sonivella/screens/freeplay_screen.dart';
+import 'package:sonivella/state/providers.dart';
+import 'package:sonivella/state/services.dart';
+import 'package:sonivella/views/fretboard_view.dart';
+import 'package:sonivella/views/keyboard.dart';
 import 'package:score_model/score_model.dart';
 
 class _Sink extends NullSink {

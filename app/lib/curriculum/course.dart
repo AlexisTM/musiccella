@@ -254,13 +254,13 @@ class LibraryEntry {
   final String source;
   final String licenseUrl;
 
-  /// The edition the notes came from, empty when written for Musiccella or from memory.
+  /// The edition the notes came from, empty when written for Sonivella or from memory.
   final String sourceUrl;
 
   /// The credit the licence asks for, copyright line included.
   final String attribution;
 
-  /// What Musiccella changed from the source.
+  /// What Sonivella changed from the source.
   final String changes;
 
   /// Free of any condition: public domain or CC0.
