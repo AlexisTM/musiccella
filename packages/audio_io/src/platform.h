@@ -14,6 +14,8 @@ int ai_platform_latencies(int64_t* output_ns, int64_t* input_ns, int64_t* io_buf
 /* AAudio stream queries resolved with dlsym; return 0 when unavailable. */
 int ai_aaudio_timestamp(void* stream, int64_t* frame, int64_t* time_ns);
 int64_t ai_aaudio_frames_written(void* stream);
+// Underruns AAudio counted on the stream; -1 elsewhere.
+int32_t ai_aaudio_xruns(void* stream);
 int64_t ai_aaudio_frames_read(void* stream);
 
 #endif

@@ -11,6 +11,7 @@ class DeviceInfo {
     required this.logicalPixelsPerInch,
     required this.headphones,
     required this.bluetoothAudio,
+    this.qualcommNpu = false,
   });
 
   static const desktop = DeviceInfo(
@@ -28,6 +29,9 @@ class DeviceInfo {
   final double logicalPixelsPerInch;
   final bool headphones;
   final bool bluetoothAudio;
+
+  /// An arm64 Snapdragon, whose Hexagon NPU the optional QNN download can use.
+  final bool qualcommNpu;
 
   double mmFromLogical(double px) => px / logicalPixelsPerInch * 25.4;
 
@@ -81,6 +85,7 @@ class DeviceInfo {
         logicalPixelsPerInch: xdpi / density,
         headphones: m['headphones'] as bool? ?? false,
         bluetoothAudio: m['bluetoothAudio'] as bool? ?? false,
+        qualcommNpu: m['qualcommNpu'] as bool? ?? false,
       );
     } catch (_) {
       // OEM builds can send odd types; a bad reading must not block startup.

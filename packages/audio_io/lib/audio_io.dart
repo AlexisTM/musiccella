@@ -1,10 +1,19 @@
 /// Native synth with frame-stamped scheduling and an output-position master
 /// clock, microphone capture on the same timeline, harmonic comb pitch
-/// salience, and loopback latency measurement. No machine learning.
+/// salience, an optional multi-pitch network (JIT-MPE), and loopback latency
+/// measurement.
 library;
 
 export 'src/calibration.dart' show CalibrationException, LoopbackCalibrator, LoopbackResult;
 export 'src/clock.dart' show AudioMasterClock, MonotonicMasterClock, monotonicNanos;
+export 'src/dsp/multi_pitch.dart'
+    show
+        MultiPitchBackend,
+        MultiPitchCalibration,
+        MultiPitchEstimator,
+        MultiPitchModel,
+        MultiPitchPreference,
+        MultiPitchTiming;
 export 'src/dsp/onset.dart' show Onset, OnsetDetector;
 export 'src/dsp/partials.dart' show Partial, PartialAnalyzer, PartialFit;
 export 'src/dsp/pitch_tracker.dart' show PitchAlgorithm, PitchEstimate, PitchTracker;
@@ -12,7 +21,8 @@ export 'src/dsp/salience.dart' show RiseAnalysis, SalienceDetector;
 export 'src/engine.dart' show AudioEngine, AudioException, AudioTestBackend;
 export 'src/mic/mic_stream.dart' show MicBlock, MicStream;
 export 'src/mic/mono_tracker.dart' show MonophonicNoteTracker;
-export 'src/mic/note_detector.dart' show DetectedNote, MicResponse, NoteDetector, NoteDetectorTuning, SalienceSettings;
+export 'src/mic/note_detector.dart'
+    show DetectedNote, MicDetection, MicResponse, NoteDetector, NoteDetectorTuning, SalienceSettings;
 export 'src/mic/tuner.dart' show Tuner, TunerReading;
 export 'src/npno.dart' show NpnoFormatException, NpnoLibrary, NpnoStroke;
 export 'src/own_sound.dart' show OwnNote, OwnSoundModel;

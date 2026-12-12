@@ -10,6 +10,7 @@ import 'package:score_model/score_model.dart';
 import '../data/repositories.dart';
 import '../state/providers.dart';
 import '../state/services.dart';
+import '../platform/keep_awake.dart';
 
 /// Bluetooth output latency is often misreported: a click and a bouncing
 /// ball, and one slider to line them up by eye and ear.
@@ -92,7 +93,9 @@ class _SyncScreenState extends ConsumerState<SyncScreen> with SingleTickerProvid
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepAwake(child: _screen(context));
+
+  Widget _screen(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Audio sync')),

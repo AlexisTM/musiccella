@@ -18,6 +18,7 @@ import '../state/tuning.dart';
 import '../theme.dart';
 import '../views/keyboard.dart';
 import '../views/tuner_meter.dart';
+import '../platform/keep_awake.dart';
 
 enum MicProblem { missing, denied }
 
@@ -179,7 +180,9 @@ class TunerScreen extends ConsumerWidget {
   const TunerScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => KeepAwake(child: _screen(context, ref));
+
+  Widget _screen(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(activeInstrumentProvider).value;
     final transposition = profile?.transposition ?? 0;
     final strings = profile?.fretted ?? false

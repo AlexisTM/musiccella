@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:audio_io/audio_io.dart';
@@ -30,6 +31,27 @@ int topPitch(RiseAnalysis ra, {int low = 21, int high = 108}) {
     if (ra.riseOf(p) > ra.riseOf(best)) best = p;
   }
   return best;
+}
+
+/// Partials of [pitch] as [pianoTone] lays them out, but on one clock: sample
+/// i of the result is time [from] + i, so two calls continue each other in
+/// phase, [shift] radians apart, with [gain] on the amplitude at [from].
+Float32List coherentTone(int pitch, int from, int length, {double shift = 0, double gain = 1}) {
+  final out = Float32List(length);
+  final f0 = pitchHz(pitch), b = inharmonicity(pitch);
+  final rng = math.Random(pitch);
+  for (var k = 1; k <= 20; k++) {
+    final fk = k * f0 * math.sqrt((1 + b * k * k) / (1 + b));
+    if (fk > 0.45 * sr) break;
+    final a = 0.1 / k, decay = 1.5 + 0.4 * k * f0 / 1000, phase = rng.nextDouble() * 2 * math.pi;
+    final level = gain * math.exp(-decay * from / sr);
+    for (var i = 0; i < length; i++) {
+      final attack = math.min(1.0, i / (0.003 * sr));
+      out[i] +=
+          attack * a * level * math.exp(-decay * i / sr) * math.sin(2 * math.pi * fk * (from + i) / sr + phase + shift);
+    }
+  }
+  return out;
 }
 
 void main() {
@@ -122,5 +144,80 @@ void main() {
       final top = s.estimate(maxVoices: 2).pitches.map((e) => e.$1).toSet();
       expect(top, {57, 64}, reason: 'tail $tailMs ms');
     }
+  });
+
+  group('rise modes', () {
+    SalienceDetector make({bool complex = false, bool reassign = false}) {
+      final s = SalienceDetector(tailMs: 10)..setRiseMode(complex: complex, reassign: reassign);
+      addTearDown(s.dispose);
+      return s;
+    }
+
+    RiseAnalysis look(SalienceDetector s, Float32List x, int after, {bool since = false}) {
+      s.push(Float32List.sublistView(x, 0, s.frameEnd(after)));
+      return s.rise(after: after, before: onset ~/ s.hop - 1, since: since ? onset : null);
+    }
+
+    test('a re-struck A4 out of phase with its ringing self shows in the complex rise only', () {
+      final x = mix(1.2, [
+        (coherentTone(69, 0, 57600), 0),
+        (coherentTone(69, onset, 33600, shift: math.pi / 2), onset),
+      ]);
+      final plain = make(), complex = make(complex: true);
+      final after = plain.frameEndingAfter(onset + 2400);
+      final m = look(plain, x, after).riseOf(69), c = look(complex, x, after).riseOf(69);
+      expect(c, greaterThan(2 * m));
+      expect(topPitch(look(make(complex: true), x, after)), 69);
+    });
+
+    test('E4 added to a held C4 and G4: the complex rise tops E4, nothing at C4 or G4', () {
+      final x = mix(1.2, [
+        (coherentTone(60, 0, 57600), 0),
+        (coherentTone(67, 0, 57600), 0),
+        (coherentTone(64, onset, 33600, gain: 3), onset),
+      ]);
+      final s = make(complex: true);
+      final ra = look(s, x, s.frameEndingAfter(onset + 4800));
+      expect(topPitch(ra), 64);
+      expect(ra.riseOf(60), lessThan(0.2 * ra.riseOf(64)));
+      expect(ra.riseOf(67), lessThan(0.2 * ra.riseOf(64)));
+    });
+
+    test('the onset window over a held C3 tops the new A4, as a full window over new sound does', () {
+      final x = mix(1.5, [(coherentTone(48, 0, 72000), 0), (coherentTone(69, onset, 48000, gain: 2), onset)]);
+      final since = make(complex: true);
+      final ra = look(since, x, since.frameEndingAfter(onset + 2880), since: true);
+      final full = make();
+      final later = look(full, x, full.frameEndingAfter(onset + full.window + full.hop));
+      expect(topPitch(ra), topPitch(later));
+      expect(topPitch(ra), 69);
+      expect(ra.riseOf(48), lessThan(0.3 * ra.riseOf(69)));
+    });
+
+    test('A0 against A#0 60 ms after the strike: the reassigned comb tells them apart, the plain one does not', () {
+      for (final pitch in [21, 22]) {
+        final x = mix(1.2, [(pianoTone(pitch, 0.8, amplitude: 0.4), onset)]);
+        final plain = make(), sharp = make(complex: true, reassign: true);
+        final after = plain.frameEndingAfter(onset + 2880);
+        expect(topPitch(look(plain, x, after), low: 21, high: 46), isNot(pitch), reason: 'plain $pitch');
+        expect(topPitch(look(sharp, x, after), low: 21, high: 46), pitch, reason: 'reassigned $pitch');
+      }
+    });
+
+    test('the optimal window keeps its fall and concentrates more energy than sin² over it', () {
+      final opt = SalienceDetector(tailMs: 10, optimalWindow: true);
+      addTearDown(opt.dispose);
+      for (var r = 0; r < opt.resolutions; r++) {
+        expect(opt.delayOf(r), 480);
+      }
+      final x = mix(1.0, [(sine(440, 0.6, amplitude: 0.3), 0)]);
+      final plain = make();
+      final frame = opt.frameEndingAfter(30000);
+      opt.push(Float32List.sublistView(x, 0, opt.frameEnd(frame)));
+      plain.push(Float32List.sublistView(x, 0, plain.frameEnd(frame)));
+      final a = opt.scores(frame), b = plain.scores(frame);
+      double share(Float32List v) => v[69 - opt.lowPitch] / v.fold(0.0, (t, e) => t + e);
+      expect(share(a), greaterThanOrEqualTo(share(b)));
+    });
   });
 }

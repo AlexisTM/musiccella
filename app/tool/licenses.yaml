@@ -4,3 +4,6 @@ licenses:
   miniaudio: {path: ../packages/audio_io/src/third_party/miniaudio/miniaudio.h, from: "This software is available as a choice", to: "*/"}
   stb_vorbis: {path: ../packages/audio_io/src/third_party/stb_vorbis/stb_vorbis.c, from: "This software is available under 2 licenses", to: "*/"}
   Bravura: ../packages/notation_render/fonts/OFL.txt
+  JIT-MPE: ../packages/audio_io/assets/mpe/LICENSE
+  PFFFT: ../packages/audio_io/src/third_party/pffft/LICENSE.txt
+  LiteRT (TensorFlow Lite): {asset: assets/licenses/litert.txt}

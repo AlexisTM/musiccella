@@ -37,7 +37,7 @@ void main() {
     final slow = _time(() => exact.analyze(x, hz, priorB: b), runs: 3);
     // ignore: avoid_print
     print('A4 0.5 s fit: fast ${quick.toStringAsFixed(2)} ms, exact ${slow.toStringAsFixed(1)} ms');
-    expect(slow / quick, greaterThan(8), reason: "a slide back to exact probing would make this about 1");
+    expect(slow / quick, greaterThan(8), reason: 'a slide back to exact probing would make this about 1');
   });
 
   test('the tuner costs less per second of audio than two exact fits', () {

@@ -7,6 +7,7 @@ import '../curriculum/names.dart';
 import '../session/play_request.dart';
 import '../state/providers.dart';
 import 'player_screen.dart';
+import '../platform/keep_awake.dart';
 
 const _roles = {
   'rh': GeneratorRole(id: 'rh', clef: Clef.treble, comfortable: PitchRange(60, 79)),
@@ -96,7 +97,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepAwake(child: _screen(context));
+
+  Widget _screen(BuildContext context) {
     final items = _items;
     return Scaffold(
       appBar: AppBar(title: const Text('5 minute workout')),

@@ -94,7 +94,7 @@ String _table(Map<String, BenchCounts> results, Map<String, BenchCounts>? base) 
 
   final b = StringBuffer()
     ..writeln(
-      '${'set | category'.padRight(30)} files  notes  recall    prec      F1  noOnset noVerify  wrongs falseAcc  caught  err ms  lat ms  med ms  p90 ms  p95 ms    xRT',
+      '${'set | category'.padRight(30)} files  notes  recall   r@50ms    prec      F1  noOnset noVerify  wrongs falseAcc  caught  err ms  lat ms  med ms  p90 ms  p95 ms    xRT',
     );
   final keys = results.keys.toList()..sort();
   final totals = <String, BenchCounts>{};
@@ -112,7 +112,8 @@ String _table(Map<String, BenchCounts> results, Map<String, BenchCounts>? base) 
     }
     b.writeln(
       '${k.padRight(30)} ${'${c.files}'.padLeft(5)} ${'${c.notes}'.padLeft(6)}'
-      ' ${pct(c.recall)}${delta(c.recall, was?.recall)} ${pct(c.precision)}${delta(c.precision, was?.precision)}'
+      ' ${pct(c.recall)}${delta(c.recall, was?.recall)} ${pct(c.recallBy50)}${delta(c.recallBy50, was?.recallBy50)}'
+      ' ${pct(c.precision)}${delta(c.precision, was?.precision)}'
       ' ${pct(c.f1)}${delta(c.f1, was?.f1)}'
       ' ${pct(c.notes == 0 ? 0 : c.noOnset / c.notes)} ${pct(c.notes == 0 ? 0 : c.notVerified / c.notes)}'
       ' ${pct(c.wrongRate)}${delta(c.wrongRate, was?.wrongRate)}'

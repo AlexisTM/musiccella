@@ -99,6 +99,14 @@ class AudioEngine {
 
   /// Platform output latency included in the presented frame, plus the user
   /// correction.
+  /// Output underruns the platform counted since start, or null where it
+  /// does not tell (only AAudio does).
+  int? get xruns {
+    _check();
+    final n = aiEngineXruns(_engine);
+    return n < 0 ? null : n;
+  }
+
   Duration get outputLatency => platformOutputLatency + clock.correction;
 
   Duration get platformOutputLatency {

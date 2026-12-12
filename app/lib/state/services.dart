@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:midi_io/midi_io.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:practice_engine/practice_engine.dart';
@@ -17,7 +18,10 @@ import '../data/repositories.dart';
 import '../platform/device_info.dart';
 import 'guitar.dart';
 import 'metronome.dart';
+import 'mic_detection.dart';
 import 'mic_response.dart';
+import 'mpe_component.dart' deferred as mpe_component;
+import 'mpe_npu_qualcomm_component.dart' deferred as mpe_npu_qualcomm_component;
 import 'providers.dart';
 import 'sounds.dart';
 
@@ -348,6 +352,158 @@ class MidiController extends Notifier<MidiState> {
 
 final midiProvider = NotifierProvider<MidiController, MidiState>(MidiController.new);
 
+enum MpeModelStatus { idle, downloading, ready, failed }
+
+class MpeModelState {
+  const MpeModelState(this.status, [this.model, this.calibration]);
+  final MpeModelStatus status;
+  final MultiPitchModel? model;
+
+  /// What each backend measured here; null until calibration ran.
+  final MultiPitchCalibration? calibration;
+}
+
+/// Every file of the multi-pitch model by name. On a Play install the files
+/// come in the `mpe` deferred component, fetched by its first [loadLibrary].
+Future<Map<String, Uint8List>> loadMpeFiles() async {
+  await mpe_component.loadLibrary();
+  final dir = mpe_component.mpeAssetDir();
+  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  return {
+    for (final asset in manifest.listAssets().where((a) => a.startsWith(dir)))
+      asset.substring(dir.length): (await rootBundle.load(asset)).buffer.asUint8List(),
+  };
+}
+
+final mpeFilesProvider = Provider<Future<Map<String, Uint8List>> Function()>((ref) => loadMpeFiles);
+
+/// The one [MultiPitchModel] every mic detector shares, loaded on first [load].
+class MpeModelController extends Notifier<MpeModelState> {
+  Future<MultiPitchModel?>? _loading;
+
+  @override
+  MpeModelState build() => const MpeModelState(MpeModelStatus.idle);
+
+  /// Downloads where needed; after a failure, tries again.
+  Future<MultiPitchModel?> load() {
+    if (state.status == MpeModelStatus.ready) return Future.value(state.model);
+    return _loading ??= _load().whenComplete(() => _loading = null);
+  }
+
+  Future<MultiPitchModel?> _load() async {
+    state = const MpeModelState(MpeModelStatus.downloading);
+    try {
+      final model = MultiPitchModel.fromFiles(await ref.read(mpeFilesProvider)());
+      if (await ref.read(databaseProvider).setting(mpeNpuSetting) == 'on' && ref.read(deviceInfoProvider).qualcommNpu) {
+        try {
+          await ref.read(mpeNpuLoaderProvider)();
+        } on Object catch (e) {
+          debugPrint('NPU libraries unavailable: $e');
+        }
+      }
+      state = MpeModelState(MpeModelStatus.ready, model, await _pickBackend(model));
+      return model;
+    } on Object catch (e) {
+      debugPrint('AI model unavailable: $e');
+      state = const MpeModelState(MpeModelStatus.failed);
+      return null;
+    }
+  }
+
+  /// Picks the backend again after the NPU libraries came or went, or the
+  /// processor setting changed; measures only backends with no result yet.
+  Future<void> recalibrate() async {
+    final model = state.model;
+    if (model == null) return;
+    final calibration = await _pickBackend(model);
+    if (state.model == model) state = MpeModelState(state.status, model, calibration ?? state.calibration);
+  }
+
+  /// Measured once per device, OS, app and model, then chosen by the
+  /// processor setting; a failure leaves the CPU step.
+  Future<MultiPitchCalibration?> _pickBackend(MultiPitchModel model) async {
+    try {
+      final store = File(p.join(ref.read(storageDirProvider).path, 'mpe_backend.json'));
+      final app = await PackageInfo.fromPlatform();
+      final db = ref.read(databaseProvider);
+      final npu = await db.setting(mpeNpuSetting) == 'on';
+      return await model.calibrate(
+        store: store,
+        appVersion: '${app.version}+${app.buildNumber}',
+        exclude: npu ? const {} : const {MultiPitchBackend.liteRtQnn},
+        preference: micProcessorPreference(await db.setting(micProcessorSetting)),
+      );
+    } on Object catch (e) {
+      debugPrint('AI backend check failed, staying on the CPU: $e');
+      return null;
+    }
+  }
+}
+
+final mpeModelProvider = NotifierProvider<MpeModelController, MpeModelState>(MpeModelController.new);
+
+const mpeNpuSetting = 'micNpu';
+
+/// Installs the optional `mpe_npu_qualcomm` component (Qualcomm's QNN runtime); its
+/// libraries are loaded on the Android side once it is in.
+Future<void> loadMpeNpu() async {
+  await mpe_npu_qualcomm_component.loadLibrary();
+  mpe_npu_qualcomm_component.mpeNpuLoaded();
+}
+
+final mpeNpuLoaderProvider = Provider<Future<void> Function()>((ref) => loadMpeNpu);
+
+enum MpeNpuStatus { off, downloading, ready, unsupported, failed }
+
+/// The optional NPU download: off until the player asks for it.
+class MpeNpuController extends AsyncNotifier<MpeNpuStatus> {
+  @override
+  Future<MpeNpuStatus> build() async {
+    final on = await ref.watch(databaseProvider).setting(mpeNpuSetting) == 'on';
+    if (!on) return MpeNpuStatus.off;
+    final model = ref.watch(mpeModelProvider).model;
+    if (model == null) return MpeNpuStatus.downloading;
+    return model.backends.contains(MultiPitchBackend.liteRtQnn) ? MpeNpuStatus.ready : MpeNpuStatus.unsupported;
+  }
+
+  /// QNN came in the build itself (a plain APK built with it): nothing to download.
+  bool get builtIn => ref.read(mpeModelProvider).model?.backends.contains(MultiPitchBackend.liteRtQnn) ?? false;
+
+  Future<void> enable() async {
+    state = const AsyncData(MpeNpuStatus.downloading);
+    try {
+      await ref.read(mpeNpuLoaderProvider)();
+    } on Object catch (e) {
+      debugPrint('NPU download failed: $e');
+      state = const AsyncData(MpeNpuStatus.failed);
+      return;
+    }
+    await ref.read(databaseProvider).putSetting(mpeNpuSetting, 'on');
+    final models = ref.read(mpeModelProvider.notifier);
+    final model = await models.load();
+    await models.recalibrate();
+    state = AsyncData(
+      model != null && model.backends.contains(MultiPitchBackend.liteRtQnn)
+          ? MpeNpuStatus.ready
+          : MpeNpuStatus.unsupported,
+    );
+  }
+
+  Future<void> disable() async {
+    state = const AsyncData(MpeNpuStatus.off);
+    await ref.read(databaseProvider).putSetting(mpeNpuSetting, 'off');
+    await ref.read(mpeModelProvider.notifier).recalibrate();
+    if (builtIn) return;
+    try {
+      await DeferredComponent.uninstallDeferredComponent(componentName: 'mpe_npu_qualcomm');
+    } on Object catch (e) {
+      debugPrint('NPU module kept: $e');
+    }
+  }
+}
+
+final mpeNpuProvider = AsyncNotifierProvider<MpeNpuController, MpeNpuStatus>(MpeNpuController.new);
+
 /// Microphone permission and stream.
 class MicService {
   MicService(this._ref);
@@ -396,7 +552,11 @@ class MicService {
     if (levels != null) stream.setOwnLevels(levels);
     final response = await _ref.read(micResponseProvider.future);
     if (!stream.isClosed) stream.setResponse(response);
-    return _stream = stream;
+    _stream = stream;
+    final detection = await _ref.read(micDetectionProvider.future);
+    if (detection.detection == MicDetection.ai) unawaited(_ref.read(mpeModelProvider.notifier).load());
+    setDetection(detection, _ref.read(mpeModelProvider).model);
+    return stream;
   }
 
   Future<Map<int, double>?> _ownLevels() async {
@@ -417,6 +577,18 @@ class MicService {
   void setResponse(MicResponse response) {
     final s = _stream;
     if (s != null && !s.isClosed) s.setResponse(response);
+  }
+
+  /// Applies the detection choice to the open stream; AI waits for [model].
+  void setDetection(MicDetectionSettings settings, MultiPitchModel? model) {
+    final s = _stream;
+    if (s == null || s.isClosed) return;
+    final ai = settings.detection == MicDetection.ai && model != null;
+    s.setDetection(
+      ai ? MicDetection.ai : MicDetection.standard,
+      aiDeadlineMs: settings.aiDeadlineMs,
+      model: ai ? model : null,
+    );
   }
 
   /// Keeps what loopback calibration measured for every later mic session.
@@ -457,6 +629,13 @@ final micServiceProvider = Provider<MicService>((ref) {
     final r = next.value;
     if (r != null) s.setResponse(r);
   });
+  void detection() {
+    final d = ref.read(micDetectionProvider).value;
+    if (d != null) s.setDetection(d, ref.read(mpeModelProvider).model);
+  }
+
+  ref.listen(micDetectionProvider, (_, _) => detection());
+  ref.listen(mpeModelProvider, (_, _) => detection());
   return s;
 });
 

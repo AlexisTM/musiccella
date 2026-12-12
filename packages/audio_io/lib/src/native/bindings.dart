@@ -80,6 +80,9 @@ external void aiEngineClock(Pointer<AiEngine> e, Pointer<AiClock> out);
 @Native<Void Function(Pointer<AiEngine>)>(symbol: 'ai_engine_refresh_latency')
 external void aiEngineRefreshLatency(Pointer<AiEngine> e);
 
+@Native<Int32 Function(Pointer<AiEngine>)>(symbol: 'ai_engine_xruns', isLeaf: true)
+external int aiEngineXruns(Pointer<AiEngine> e);
+
 @Native<Int32 Function(Pointer<AiEngine>, Int32, Int32, Int32, Int32, Int64)>(symbol: 'ai_engine_post', isLeaf: true)
 external int aiEnginePost(Pointer<AiEngine> e, int type, int channel, int a, int b, int frame);
 
@@ -157,7 +160,22 @@ external int aiFontPreset(
 );
 
 @Native<
-  Pointer<Void> Function(Int32, Int32, Int32, Int32, Float, Float, Float, Float, Int32, Int32, Float, Float, Float)
+  Pointer<Void> Function(
+    Int32,
+    Int32,
+    Int32,
+    Int32,
+    Float,
+    Float,
+    Float,
+    Float,
+    Int32,
+    Int32,
+    Float,
+    Float,
+    Float,
+    Int32,
+  )
 >(symbol: 'ai_sal_create')
 external Pointer<Void> aiSalCreate(
   int sampleRate,
@@ -173,6 +191,37 @@ external Pointer<Void> aiSalCreate(
   double cycles,
   double tail,
   double tailMs,
+  int windowKind,
+);
+
+@Native<Void Function(Pointer<Void>, Int32)>(symbol: 'ai_sal_set_mode', isLeaf: true)
+external void aiSalSetMode(Pointer<Void> h, int mode);
+
+@Native<
+  Int32 Function(
+    Pointer<Void>,
+    Int64,
+    Int64,
+    Int64,
+    Pointer<Float>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Pointer<Float>,
+  )
+>(symbol: 'ai_sal_rise_since', isLeaf: true)
+external int aiSalRiseSince(
+  Pointer<Void> h,
+  int after,
+  int before,
+  int onset,
+  Pointer<Float> rise,
+  Pointer<Float> even,
+  Pointer<Float> odd,
+  Pointer<Float> third,
+  Pointer<Float> other,
+  Pointer<Float> support,
 );
 
 @Native<Int32 Function(Pointer<Void>, Int32)>(symbol: 'ai_sal_res_window', isLeaf: true)
@@ -301,6 +350,34 @@ external int aiOnsetPushRef(
   int maxOut,
 );
 
+@Native<Int32 Function(Pointer<Void>, Float)>(symbol: 'ai_onset_add_tier', isLeaf: true)
+external int aiOnsetAddTier(Pointer<Void> h, double thresholdDb);
+
+@Native<
+  Int32 Function(
+    Pointer<Void>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Int32,
+    Pointer<Int64>,
+    Pointer<Float>,
+    Pointer<Float>,
+    Pointer<Int32>,
+    Int32,
+  )
+>(symbol: 'ai_onset_push_tiers', isLeaf: true)
+external int aiOnsetPushTiers(
+  Pointer<Void> h,
+  Pointer<Float> x,
+  Pointer<Float> ref,
+  int n,
+  Pointer<Int64> at,
+  Pointer<Float> strength,
+  Pointer<Float> levelDb,
+  Pointer<Int32> tier,
+  int maxOut,
+);
+
 @Native<Pointer<Void> Function(Int32, Int32, Float, Float, Int32, Float)>(symbol: 'ai_pitch_create')
 external Pointer<Void> aiPitchCreate(
   int sampleRate,
@@ -344,3 +421,68 @@ external void aiDtftPower(
 
 @Native<Int32 Function(Pointer<Double>, Int32, Int32, Pointer<Double>)>(symbol: 'ai_decimate', isLeaf: true)
 external int aiDecimate(Pointer<Double> x, int n, int factor, Pointer<Double> out);
+
+@Native<Int32 Function()>(symbol: 'ai_mpe_available', isLeaf: true)
+external int aiMpeAvailable();
+
+@Native<Int32 Function(Int32)>(symbol: 'ai_mpe_backend_available')
+external int aiMpeBackendAvailable(int backend);
+
+@Native<Pointer<Void> Function(Pointer<Uint8>, Int32, Pointer<Uint8>, Int32, Int32, Int32)>(symbol: 'ai_mpe_create')
+external Pointer<Void> aiMpeCreate(
+  Pointer<Uint8> weights,
+  int weightsSize,
+  Pointer<Uint8> model,
+  int modelSize,
+  int backend,
+  int sampleRate,
+);
+
+@Native<Int32 Function(Pointer<Void>)>(symbol: 'ai_mpe_backend', isLeaf: true)
+external int aiMpeBackend(Pointer<Void> h);
+
+@Native<Void Function(Pointer<Void>, Int32)>(symbol: 'ai_mpe_set_budget', isLeaf: true)
+external void aiMpeSetBudget(Pointer<Void> h, int us);
+
+@Native<Int32 Function(Pointer<Void>, Pointer<Float>, Int32, Pointer<Float>, Pointer<Int64>, Int32, Pointer<Int64>)>(
+  symbol: 'ai_mpe_run',
+)
+external int aiMpeRun(
+  Pointer<Void> h,
+  Pointer<Float> x,
+  int rows,
+  Pointer<Float> logits,
+  Pointer<Int64> ns,
+  int paceUs,
+  Pointer<Int64> cpuNs,
+);
+
+@Native<Int32 Function(Pointer<Char>, Int32)>(symbol: 'ai_mpe_device', isLeaf: true)
+external int aiMpeDevice(Pointer<Char> out, int cap);
+
+@Native<Void Function(Pointer<Void>)>(symbol: 'ai_mpe_destroy')
+external void aiMpeDestroy(Pointer<Void> h);
+
+@Native<Void Function(Pointer<Void>, Pointer<Float>)>(symbol: 'ai_mpe_set_calibration', isLeaf: true)
+external void aiMpeSetCalibration(Pointer<Void> h, Pointer<Float> bias);
+
+@Native<Void Function(Pointer<Void>, Pointer<Int32>, Pointer<Int32>, Int32)>(symbol: 'ai_mpe_set_heads', isLeaf: true)
+external void aiMpeSetHeads(Pointer<Void> h, Pointer<Int32> deadlineMs, Pointer<Int32> delay, int n);
+
+@Native<Int32 Function(Pointer<Void>, Pointer<Float>, Int32)>(symbol: 'ai_mpe_push')
+external int aiMpePush(Pointer<Void> h, Pointer<Float> x, int n);
+
+@Native<Int64 Function(Pointer<Void>)>(symbol: 'ai_mpe_rows', isLeaf: true)
+external int aiMpeRows(Pointer<Void> h);
+
+@Native<Int64 Function(Pointer<Void>, Int64)>(symbol: 'ai_mpe_row_end', isLeaf: true)
+external int aiMpeRowEnd(Pointer<Void> h, int row);
+
+@Native<Int64 Function(Pointer<Void>, Int32, Pointer<Float>)>(symbol: 'ai_mpe_read', isLeaf: true)
+external int aiMpeRead(Pointer<Void> h, int deadlineMs, Pointer<Float> out);
+
+@Native<Int32 Function(Pointer<Void>, Int64, Int32, Pointer<Float>)>(symbol: 'ai_mpe_read_row', isLeaf: true)
+external int aiMpeReadRow(Pointer<Void> h, int row, int delay, Pointer<Float> out);
+
+@Native<Int32 Function(Pointer<Void>, Pointer<Float>)>(symbol: 'ai_mpe_features', isLeaf: true)
+external int aiMpeFeatures(Pointer<Void> h, Pointer<Float> out);

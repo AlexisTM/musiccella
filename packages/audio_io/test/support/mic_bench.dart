@@ -90,6 +90,9 @@ class BenchCounts {
     return 0;
   }
 
+  /// Share of the notes found within 50 ms of their labelled strike.
+  double get recallBy50 => notes == 0 ? 0 : latencyBins.take(5).fold(0, (a, b) => a + b) / notes;
+
   double get realtime => cpuSeconds == 0 ? 0 : audioSeconds / cpuSeconds;
   double get meanErrorMs => hits == 0 ? 0 : 1000 * absError / hits;
 
@@ -161,11 +164,23 @@ final NoteDetectorTuning benchTuning = () {
     minRepeat: ms('minRepeatMs', d.minRepeat),
     maxLatency: ms('maxLatencyMs', d.maxLatency),
     partialEvidence: v['partialEvidence'] ?? d.partialEvidence,
+    mpe: v['mpe'] == null ? d.mpe : v['mpe'] != 0,
+    mpeDeadline: ms('mpeDeadlineMs', d.mpeDeadline),
+    mpeMargin: v['mpeMargin'] ?? d.mpeMargin,
+    mpeRise: v['mpeRise'] ?? d.mpeRise,
+    mpeConfirm: v['mpeConfirm'] ?? d.mpeConfirm,
+    mpeVeto: v['mpeVeto'] ?? d.mpeVeto,
+    mpePolyphony: v['mpePolyphony']?.round() ?? d.mpePolyphony,
+    complexRise: v['complexRise'] == null ? d.complexRise : v['complexRise'] != 0,
+    onsetWindow: v['onsetWindow'] == null ? d.onsetWindow : v['onsetWindow'] != 0,
+    reassign: v['reassign'] == null ? d.reassign : v['reassign'] != 0,
   );
 }();
 
+final MultiPitchModel? benchMpe = benchTuning.mpe ? MultiPitchModel.fromDirectory('assets/mpe') : null;
+
 /// Analysis settings from MIC_SAL over the standard ones, e.g.
-/// `tail=0.1,tailMs=20,cycles=40,hop=256,harm=30,maxHz=8000,res=2`.
+/// `tail=0.1,tailMs=20,cycles=40,hop=256,harm=30,maxHz=8000,res=2,win=1`.
 final SalienceSettings benchAnalysis = () {
   final tokens = (Platform.environment['MIC_SAL'] ?? 'standard').split(',');
   final d =
@@ -183,6 +198,7 @@ final SalienceSettings benchAnalysis = () {
     cycles: v['cycles'] ?? d.cycles,
     tail: v['tail'] ?? d.tail,
     tailMs: v['tailMs'] ?? d.tailMs,
+    optimalWindow: v['win'] == null ? d.optimalWindow : v['win'] != 0,
   );
 }();
 
@@ -203,7 +219,7 @@ bool _accepted(DetectedNote d) => d.pitch != null && d.certainty == InputCertain
   Float32List? reference,
   void Function(String)? log,
 }) {
-  final d = NoteDetector(sampleRate: rate, tuning: benchTuning, analysis: benchAnalysis);
+  final d = NoteDetector(sampleRate: rate, tuning: benchTuning, analysis: benchAnalysis, mpeModel: benchMpe);
   final out = <(double, int, double)>[];
   var wrongs = 0, unjudged = 0;
   final wrongAt = <double>[];

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:audio_io/audio_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,5 +40,29 @@ void main() {
     final d = OnsetDetector();
     addTearDown(d.dispose);
     expect(d.push(mix(1.0, [], noise: 1e-3)), isEmpty);
+  });
+
+  test('a second tier finds exactly what a detector of its own would, from one analysis', () {
+    final x = mix(3, [
+      for (final (p, at, a) in [(60, 4800, 0.3), (64, 30000, 0.05), (67, 52000, 0.3), (72, 60000, 0.02)])
+        (pianoTone(p, 1.5, amplitude: a), at),
+    ]);
+    final strong = OnsetDetector(), weak = OnsetDetector(thresholdDb: 4);
+    final tiers = OnsetDetector()..addTier(4);
+    addTearDown(strong.dispose);
+    addTearDown(weak.dispose);
+    addTearDown(tiers.dispose);
+    final s = <int>[], w = <int>[], t0 = <int>[], t1 = <int>[];
+    for (var i = 0; i < x.length; i += 480) {
+      final block = Float32List.sublistView(x, i, i + 480 > x.length ? x.length : i + 480);
+      s.addAll(strong.push(block).map((o) => o.sample));
+      w.addAll(weak.push(block).map((o) => o.sample));
+      for (final (o, tier) in tiers.pushTiers(block)) {
+        (tier == 0 ? t0 : t1).add(o.sample);
+      }
+    }
+    expect(t0, s);
+    expect(t1, w);
+    expect(w.length, greaterThan(s.length));
   });
 }

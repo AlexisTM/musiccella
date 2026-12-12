@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:score_model/score_model.dart';
 
+import '../dsp/multi_pitch.dart';
 import '../dsp/onset.dart';
 import '../dsp/salience.dart';
 import '../own_sound.dart';
@@ -22,8 +23,21 @@ enum MicResponse {
 
   /// Fast judges chords before low notes settle, so a chord that only partly
   /// verifies yet gets no verdict rather than a wrong-note guess.
-  NoteDetectorTuning get tuning =>
-      NoteDetectorTuning(maxLatency: maxLatency, partialEvidence: this == MicResponse.fast ? 0.3 : 0);
+  NoteDetectorTuning get tuning => NoteDetectorTuning.forResponse(this);
+}
+
+/// Who judges a chord: the harmonic comb alone, or the multi-pitch network
+/// ([MultiPitchEstimator]) where two or more pitches are expected.
+enum MicDetection {
+  standard,
+  ai;
+
+  /// One step per 20 ms network row.
+  static const aiDeadlines = [20, 40, 60, 80, 100, 120, 140];
+  static const defaultAiDeadlineMs = 100;
+
+  /// The nearest of [aiDeadlines].
+  static int snapAiDeadline(int ms) => (ms.clamp(aiDeadlines.first, aiDeadlines.last) / 20).round() * 20;
 }
 
 /// What the polyphonic detector analyses. Measured in docs/mic_dataset.md.
@@ -36,6 +50,7 @@ class SalienceSettings {
     this.cycles = 66.7,
     this.tail = 0.5,
     this.tailMs = 0,
+    this.optimalWindow = false,
   });
 
   /// Samples between analysis frames at 48 kHz; scaled to the actual rate.
@@ -62,6 +77,10 @@ class SalienceSettings {
   /// when above 0; a window shorter than twice this stays Hann.
   final double tailMs;
 
+  /// The rise before the fall chosen for the most energy in the main lobe
+  /// instead of sin², for a sharper spectrum at the same delay.
+  final bool optimalWindow;
+
   static const standard = SalienceSettings();
 
   /// Windows falling over their newest 10 ms, so a strike counts fully within
@@ -77,10 +96,11 @@ class SalienceSettings {
       other.maxHz == maxHz &&
       other.cycles == cycles &&
       other.tail == tail &&
-      other.tailMs == tailMs;
+      other.tailMs == tailMs &&
+      other.optimalWindow == optimalWindow;
 
   @override
-  int get hashCode => Object.hash(hop, resolutions, harmonics, maxHz, cycles, tail, tailMs);
+  int get hashCode => Object.hash(hop, resolutions, harmonics, maxHz, cycles, tail, tailMs, optimalWindow);
 }
 
 /// A note (or unpitched strike) found in the mic signal.
@@ -131,7 +151,42 @@ class NoteDetectorTuning {
     this.maxLatency = const Duration(milliseconds: 100),
     this.inputBlock = const Duration(milliseconds: 10),
     this.partialEvidence = 0,
+    this.mpe = false,
+    this.mpeDeadline = const Duration(milliseconds: 50),
+    this.mpeMargin = -2,
+    this.mpeRise = 2,
+    this.mpeConfirm = double.infinity,
+    this.mpeVeto = double.negativeInfinity,
+    this.mpePolyphony = 2,
+    this.complexRise = false,
+    this.onsetWindow = false,
+    this.reassign = true,
   });
+
+  /// [response]'s tuning, or with [MicDetection.ai] the network judging
+  /// chords by [aiDeadlineMs] (snapped to [MicDetection.aiDeadlines]). That
+  /// deadline is then the comb's budget too, never under fast's: below it
+  /// the comb has too little sound past the strike.
+  factory NoteDetectorTuning.forResponse(
+    MicResponse response, {
+    MicDetection detection = MicDetection.standard,
+    int aiDeadlineMs = MicDetection.defaultAiDeadlineMs,
+  }) {
+    final ai = detection == MicDetection.ai;
+    final deadline = Duration(milliseconds: MicDetection.snapAiDeadline(aiDeadlineMs));
+    final budget = ai
+        ? (deadline > MicResponse.fast.maxLatency ? deadline : MicResponse.fast.maxLatency)
+        : response.maxLatency;
+    return NoteDetectorTuning(
+      maxLatency: budget,
+      partialEvidence: budget <= MicResponse.fast.maxLatency ? 0.3 : 0,
+      mpe: ai,
+      mpeDeadline: deadline,
+      mpeMargin: 0,
+      mpeVeto: double.infinity,
+      mpePolyphony: 2,
+    );
+  }
 
   /// A pitch's comb rise must reach this fraction of the strongest rise.
   final double relativeRise;
@@ -204,6 +259,44 @@ class NoteDetectorTuning {
   /// rose by this fraction of the strongest real rise, the strike gets no
   /// verdict instead of a wrong-note guess; 0 always guesses.
   final double partialEvidence;
+
+  /// Reads the multi-pitch network ([MultiPitchEstimator]) at strong strikes
+  /// where at least [mpePolyphony] pitches are expected. Measured in
+  /// docs/mic_dataset.md.
+  final bool mpe;
+
+  /// The network's first look: its last row ending this long after the
+  /// strike accepts expected pitches ahead of the comb. Zero for no first look.
+  final Duration mpeDeadline;
+
+  /// At the first look an expected pitch is accepted from this margin up
+  /// (0 is the network's own decision point), if it rose by [mpeRise] since
+  /// before the strike.
+  final double mpeMargin;
+  final double mpeRise;
+
+  /// At the comb's look, an expected pitch the comb did not verify is still
+  /// accepted from this margin up (and [mpeRise]); infinity never.
+  final double mpeConfirm;
+
+  /// At the comb's look, a pitch the comb verified is dropped under this
+  /// margin; negative infinity never.
+  final double mpeVeto;
+  final int mpePolyphony;
+
+  /// The rise subtracts the frame before the strike carried forward in
+  /// phase, so a note still ringing in the same bins cancels instead of
+  /// beating against the new one.
+  final bool complexRise;
+
+  /// The rise's after spectra hold only the samples since the onset, with
+  /// the sound before it carried on and taken out when [complexRise] is on.
+  final bool onsetWindow;
+
+  /// The comb reads a partial only from bins whose reassigned frequency is
+  /// that partial's, so a semitone neighbour's leakage does not count. On by
+  /// default: measured in docs/mic_dataset.md, as are the two above (off).
+  final bool reassign;
 }
 
 /// Polyphonic mic detector of 7.3: onset, then harmonic comb verification of
@@ -218,6 +311,7 @@ class NoteDetector {
     this.analysis = SalienceSettings.recent,
     OwnSoundModel? own,
     int Function(int sample)? toTimeline,
+    this.mpeModel,
   }) : _instrument = range,
        _stretch = stretchCentsPerOctave,
        own = own ?? OwnSoundModel(),
@@ -237,13 +331,21 @@ class NoteDetector {
   /// Maps a detector sample index to the frame timeline of [own].
   int Function(int sample) toTimeline;
 
+  /// The network [NoteDetectorTuning.mpe] reads; without it, or in a build
+  /// without ONNX Runtime, the comb works alone.
+  final MultiPitchModel? mpeModel;
+  MultiPitchEstimator? _mpe;
+
+  /// Pitches the network's first look accepted, by onset sample.
+  final Map<int, Set<int>> _early = {};
+
   PitchRange _instrument;
   double _stretch;
   Set<int> _expected = const {};
   late SalienceDetector _salience;
   late int _mainWindow;
+  /// Strong onsets as tier 0, weak ones as tier 1, from one analysis.
   late OnsetDetector _onsets;
-  late OnsetDetector _weakOnsets;
 
   /// Onsets waiting for their frames, by sample.
   final List<_Pending> _pending = [];
@@ -287,7 +389,7 @@ class NoteDetector {
   void setInstrument(PitchRange range, {double stretchCentsPerOctave = 0}) {
     _salience.dispose();
     _onsets.dispose();
-    _weakOnsets.dispose();
+    _mpe?.dispose();
     _instrument = range;
     _stretch = stretchCentsPerOctave;
     _build();
@@ -305,11 +407,17 @@ class NoteDetector {
       cycles: analysis.cycles,
       tail: analysis.tail,
       tailMs: analysis.tailMs,
+      optimalWindow: analysis.optimalWindow,
     );
+    _salience.setRiseMode(complex: tuning.complexRise, reassign: tuning.reassign);
     // The verification frame is placed for the 170 ms window; a longer one only serves the late look.
     _mainWindow = _salience.windowOf(math.min(2, _salience.resolutions - 1));
-    _onsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.strongOnsetDb);
-    _weakOnsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.weakOnsetDb);
+    _onsets = OnsetDetector(sampleRate: sampleRate, thresholdDb: tuning.strongOnsetDb)..addTier(tuning.weakOnsetDb);
+    final model = mpeModel;
+    _mpe = tuning.mpe && model != null && MultiPitchEstimator.available
+        ? MultiPitchEstimator(model, sampleRate: sampleRate)
+        : null;
+    _early.clear();
     _pending.clear();
     _strongAt.clear();
     _lastFound.clear();
@@ -335,18 +443,25 @@ class NoteDetector {
       final end = math.min(samples.length, i + hop);
       final chunk = Float32List.sublistView(samples, i, end);
       final ref = reference == null ? null : Float32List.sublistView(reference, i, end);
-      for (final o in _onsets.push(chunk, reference: ref)) {
-        _queue(_Pending(Onset(o.sample + _onsetBase, o.strength, o.levelDb), _Kind.strong));
+      final found = _onsets.pushTiers(chunk, reference: ref);
+      for (final (o, tier) in found) {
+        if (tier != 0) continue;
+        final onset = Onset(o.sample + _onsetBase, o.strength, o.levelDb);
+        _queue(_Pending(onset, _Kind.strong));
+        if (_mpe != null && tuning.mpeDeadline > Duration.zero) _queue(_Pending(onset, _Kind.early));
         _strongAt.add(o.sample + _onsetBase);
       }
-      for (final o in _weakOnsets.push(chunk, reference: ref)) {
+      for (final (o, tier) in found) {
+        if (tier != 1) continue;
         _queue(_Pending(Onset(o.sample + _onsetBase, o.strength, o.levelDb), _Kind.weak));
       }
       _salience.push(chunk, reference: ref);
+      _mpe?.push(chunk);
       _fed += chunk.length;
       _drain(out);
     }
     _pruneExpected();
+    _early.removeWhere((s, _) => s < _fed - sampleRate);
     return out;
   }
 
@@ -415,6 +530,24 @@ class NoteDetector {
         _pending.removeAt(i);
         continue;
       }
+      if (p.kind == _Kind.early) {
+        var reach = (tuning.mpeDeadline.inMicroseconds * sampleRate / 1e6).round();
+        // What rises after the next strike is that strike's: a key's noise ahead of its hammer would take the chord.
+        for (final s in _strongAt) {
+          if (s > o.sample) reach = math.min(reach, s - o.sample + (0.02 * sampleRate).round());
+        }
+        final row = _mpe!.rowEndingBy(local + reach);
+        if (row >= _mpe!.rows) {
+          i++;
+          continue;
+        }
+        _pending.removeAt(i);
+        final found = _heard(o, row, tuning.mpeMargin, _expectedSince(o.sample));
+        if (found.isNotEmpty) _early[o.sample] = {for (final n in found) n.pitch!};
+        out.addAll(found.where((n) => _fresh(n, tuning.minRepeat)));
+        if (found.isEmpty) out.addAll(p.guesses);
+        continue;
+      }
       final before = (local ~/ _salience.hop) - 1;
       final after = _salience.frameEndingAfter(local + (p.kind == _Kind.late ? _lateReach()! : _reach()));
       if (after >= frames) {
@@ -425,8 +558,10 @@ class NoteDetector {
       _pending.removeAt(i);
       if (before < 0 || !_salience.hasFrame(before) || !_salience.hasFrame(after)) continue;
       if (p.kind == _Kind.weak && _nearStrong(o.sample)) continue;
-      final ra = _salience.rise(after: after, before: before);
-      final notes = _evaluate(o, ra, _salience.ownRise(after: after, before: before));
+      final ra = _salience.rise(after: after, before: before, since: tuning.onsetWindow ? local : null);
+      var notes = _evaluate(o, ra, _salience.ownRise(after: after, before: before));
+      final early = p.kind == _Kind.weak ? const <int>{} : (_early[o.sample] ?? const <int>{});
+      if (_mpe != null && p.kind != _Kind.weak) notes = _withNetwork(o, notes, early);
       final level = _salience.scores(before);
       bool fresh(DetectedNote n, double k) =>
           n.pitch == null || k <= 0 || ra.riseOf(n.pitch!) >= k * level[n.pitch! - _salience.lowPitch];
@@ -442,10 +577,13 @@ class NoteDetector {
               if (n.certainty == InputCertainty.guessed || n.pitch == null) n,
           ];
           out.addAll(judged.where((n) => fresh(n, tuning.strongFreshness) && _fresh(n, tuning.minRepeat)));
-          final open = _expectedSince(o.sample).difference({for (final n in judged) n.pitch!});
+          final open = _expectedSince(o.sample).difference({...early, for (final n in judged) n.pitch!});
+          final later = judged.isEmpty ? _networkLooksLater(o) : null;
           if (_lateReach() != null && open.any((e) => e >= _instrument.low && e <= _instrument.high)) {
             // Low notes resolve on the long window wholly past the strike: look again before calling it wrong.
             _queue(_Pending(o, _Kind.late, open: open, guesses: guesses));
+          } else if (later != null) {
+            later.guesses = guesses;
           } else {
             out.addAll(guesses);
           }
@@ -455,14 +593,93 @@ class NoteDetector {
               ? const <DetectedNote>[]
               : notes.where((n) => sure(n) && p.open.contains(n.pitch) && _fresh(n, tuning.minRepeat)).toList();
           out.addAll(late);
-          if (late.isEmpty) out.addAll(p.guesses);
+          if (late.isEmpty && (_early[o.sample] ?? const {}).isEmpty) out.addAll(p.guesses);
         case _Kind.weak:
           out.addAll(notes.where((n) => sure(n) && fresh(n, tuning.weakFreshness) && _fresh(n, _weakRepeat)));
+        case _Kind.early:
+          break;
       }
     }
   }
 
   static const _weakRepeat = Duration(milliseconds: 250);
+
+  /// The network's look at this strike when it is still to come: a wrong-note guess waits for it.
+  _Pending? _networkLooksLater(Onset o) {
+    for (final p in _pending) {
+      if (p.kind == _Kind.early && p.onset.sample == o.sample) return p;
+    }
+    return null;
+  }
+
+  int _velocity(Onset onset) => (20 + (onset.levelDb + 60) / 60 * 107).round().clamp(1, 127);
+
+  /// The network has no notion of the app's own sound, so it is not asked
+  /// about a strike the app shares.
+  bool _networkAsked(Onset o, Set<int> expected) {
+    if (_mpe == null || expected.length < tuning.mpePolyphony) return false;
+    final at = toTimeline(o.sample);
+    final window = (tuning.ownWindow.inMicroseconds * sampleRate / 1e6).round();
+    return own.onsetsNear(at, window).isEmpty && !own.clickNear(at, window);
+  }
+
+  /// Expected pitches the network hears at [row] from [margin] up, risen
+  /// since the last row before the strike.
+  List<DetectedNote> _heard(Onset o, int row, double margin, Set<int> expected, {Set<int> skip = const {}}) {
+    if (!_networkAsked(o, expected)) return const [];
+    final mpe = _mpe!;
+    final now = mpe.readRow(row);
+    if (now == null) return const [];
+    final was = mpe.readRow(mpe.rowEndingBy(o.sample - _salienceBase - (0.005 * sampleRate).round()));
+    const low = MultiPitchEstimator.lowPitch;
+    return [
+      for (final p in expected.toList()..sort())
+        if (!skip.contains(p) &&
+            p >= math.max(low, _instrument.low) &&
+            p <= math.min(MultiPitchEstimator.highPitch, _instrument.high) &&
+            now[p - low] >= margin &&
+            now[p - low] - (was == null ? -100 : was[p - low]) >= tuning.mpeRise)
+          DetectedNote(sample: o.sample, pitch: p, certainty: InputCertainty.certain, velocity: _velocity(o)),
+    ];
+  }
+
+  /// The comb's verdict at a strike with the network's: pitches it vetoes
+  /// out, pitches it confirms in, and no wrong-note guess once it heard an
+  /// expected pitch.
+  List<DetectedNote> _withNetwork(Onset o, List<DetectedNote> notes, Set<int> early) {
+    final expected = _expectedSince(o.sample);
+    if (!_networkAsked(o, expected)) return notes;
+    final t = tuning;
+    final row = _mpe!.rows - 1;
+    final now = _mpe!.readRow(row);
+    bool sure(DetectedNote n) => n.pitch != null && n.certainty == InputCertainty.certain;
+    const low = MultiPitchEstimator.lowPitch;
+    var out = notes;
+    if (now != null && t.mpeVeto > double.negativeInfinity) {
+      out = [
+        for (final n in out)
+          if (!sure(n) ||
+              early.contains(n.pitch) ||
+              n.pitch! < low ||
+              n.pitch! > MultiPitchEstimator.highPitch ||
+              now[n.pitch! - low] >= t.mpeVeto)
+            n,
+      ];
+    }
+    final found = {
+      for (final n in out)
+        if (sure(n)) n.pitch!,
+    };
+    final added = t.mpeConfirm < double.infinity
+        ? _heard(o, row, t.mpeConfirm, expected, skip: {...found, ...early})
+        : const <DetectedNote>[];
+    if (early.isEmpty && added.isEmpty) return out;
+    return [
+      for (final n in out)
+        if (n.pitch != null && n.certainty != InputCertainty.guessed) n,
+      ...added,
+    ];
+  }
 
   Float32List _template(int pitch) => _templates.putIfAbsent(pitch, () => _salience.template(pitch));
 
@@ -481,7 +698,7 @@ class NoteDetector {
       final o = ra.oddOf(p), e = ra.evenOf(p);
       if (o < 0 || e < 0 || o >= t.oddRatio * e) realMax = math.max(realMax, v);
     }
-    final velocity = (20 + (onset.levelDb + 60) / 60 * 107).round().clamp(1, 127);
+    final velocity = _velocity(onset);
     if (maxRise <= t.absoluteFloor) {
       if (ownRise != null && ownRise.any((v) => v > t.absoluteFloor)) return const [];
       return [DetectedNote(sample: onset.sample, pitch: null, certainty: InputCertainty.certain, velocity: velocity)];
@@ -610,18 +827,19 @@ class NoteDetector {
   void dispose() {
     _salience.dispose();
     _onsets.dispose();
-    _weakOnsets.dispose();
+    _mpe?.dispose();
   }
 }
 
-enum _Kind { strong, weak, late }
+enum _Kind { strong, weak, late, early }
 
 /// An onset waiting for its frames. A late look re-judges a strong onset's
-/// [open] expected pitches and emits its [guesses] only if none verifies.
+/// [open] expected pitches and emits its [guesses] only if none verifies;
+/// so does the network's look when it comes after the comb's.
 class _Pending {
   _Pending(this.onset, this.kind, {this.open = const {}, this.guesses = const []});
   final Onset onset;
   final _Kind kind;
   final Set<int> open;
-  final List<DetectedNote> guesses;
+  List<DetectedNote> guesses;
 }

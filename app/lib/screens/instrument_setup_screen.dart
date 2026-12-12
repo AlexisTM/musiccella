@@ -16,6 +16,7 @@ import 'package:score_model/score_model.dart';
 import '../data/db.dart';
 import '../data/repositories.dart';
 import '../state/guitar.dart';
+import '../state/mic_detection.dart';
 import '../state/mic_response.dart';
 import '../state/note_system.dart';
 import '../state/providers.dart';
@@ -24,6 +25,7 @@ import '../state/sounds.dart';
 import 'key_light_editor_screen.dart';
 import 'sync_screen.dart';
 import 'tuner_screen.dart';
+import '../platform/keep_awake.dart';
 
 class _GuitarTuningPicker extends ConsumerWidget {
   const _GuitarTuningPicker();
@@ -133,7 +135,9 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepAwake(child: _screen(context));
+
+  Widget _screen(BuildContext context) {
     final theme = Theme.of(context);
     final midi = ref.watch(midiProvider);
     final profile = ref.watch(activeInstrumentProvider).value;
@@ -222,7 +226,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               onTap: () => _setInput('mic'),
             ),
           // The recorder goes through the one-note tracker, which has nothing to tune.
-          if (device.microphone && _input == 'mic' && _instrument != 'recorder') const _MicResponseTile(),
+          if (device.microphone && _input == 'mic' && _instrument != 'recorder') const MicResponseTile(),
           ListTile(
             leading: const Icon(Icons.touch_app),
             title: Text(
@@ -751,11 +755,196 @@ class _SoundSources extends ConsumerWidget {
   }
 }
 
-class _MicResponseTile extends ConsumerWidget {
-  const _MicResponseTile();
+/// How the mic judges strikes: the response mode, or the AI and its deadline.
+class MicResponseTile extends ConsumerWidget {
+  const MicResponseTile({super.key});
+
+  static const _padding = EdgeInsets.only(left: 56, right: 16);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final settings =
+        ref.watch(micDetectionProvider).value ??
+        const MicDetectionSettings(MicDetection.standard, MicDetection.defaultAiDeadlineMs);
+    final ai = settings.detection == MicDetection.ai;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (ref.watch(mpeAvailableProvider)) _detection(context, ref, ai),
+        if (ai &&
+            ref.watch(deviceInfoProvider).qualcommNpu &&
+            ref.watch(mpeModelProvider).status == MpeModelStatus.ready)
+          _npu(ref),
+        if (ai && ref.watch(mpeModelProvider).calibration != null) _processor(ref),
+        if (ai) _deadline(ref, settings.aiDeadlineMs) else _response(ref),
+      ],
+    );
+  }
+
+  Widget _detection(BuildContext context, WidgetRef ref, bool ai) {
+    final model = ref.watch(mpeModelProvider).status;
+    void load() => unawaited(ref.read(mpeModelProvider.notifier).load());
+    final (String subtitle, Widget? action) = !ai
+        ? ('Harmonic analysis of each strike', null)
+        : switch (model) {
+            MpeModelStatus.ready => ('A neural network hears the chords', null),
+            MpeModelStatus.downloading => (
+              'Downloading the AI model',
+              const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            ),
+            MpeModelStatus.failed => (
+              'Download failed',
+              TextButton(key: const Key('micAiRetry'), onPressed: load, child: const Text('Retry')),
+            ),
+            MpeModelStatus.idle => (
+              'The AI model is not downloaded yet',
+              TextButton(key: const Key('micAiDownload'), onPressed: load, child: const Text('Download')),
+            ),
+          };
+    return ListTile(
+      contentPadding: _padding,
+      title: const Text('Detection'),
+      subtitle: Row(
+        children: [
+          Flexible(child: Text(subtitle)),
+          if (action != null) ...[const SizedBox(width: 8), action],
+        ],
+      ),
+      trailing: SegmentedButton<MicDetection>(
+        key: const Key('micDetection'),
+        segments: const [
+          ButtonSegment(value: MicDetection.standard, label: Text('Standard')),
+          ButtonSegment(value: MicDetection.ai, label: Text('AI')),
+        ],
+        selected: {ai ? MicDetection.ai : MicDetection.standard},
+        onSelectionChanged: (s) {
+          unawaited(ref.read(micDetectionProvider.notifier).setDetection(s.single));
+          if (s.single == MicDetection.ai) load();
+        },
+      ),
+    );
+  }
+
+  Widget _npu(WidgetRef ref) {
+    final status = ref.watch(mpeNpuProvider).value ?? MpeNpuStatus.off;
+    final npu = ref.read(mpeNpuProvider.notifier);
+    final subtitle = switch (status) {
+      MpeNpuStatus.off => 'Optional 230 MB download for the Snapdragon neural processor',
+      MpeNpuStatus.downloading => 'Downloading',
+      MpeNpuStatus.ready => 'Used when it answers faster than the processor',
+      MpeNpuStatus.unsupported => 'This phone cannot run it; the processor answers',
+      MpeNpuStatus.failed => 'Download failed',
+    };
+    return SwitchListTile(
+      key: const Key('micNpu'),
+      contentPadding: _padding,
+      title: const Text('Use the neural processor'),
+      subtitle: Text(subtitle),
+      secondary: status == MpeNpuStatus.downloading
+          ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : null,
+      value: status != MpeNpuStatus.off && status != MpeNpuStatus.failed,
+      onChanged: status == MpeNpuStatus.downloading
+          ? null
+          : (on) async {
+              if (!on) return npu.disable();
+              if (npu.builtIn || await _confirmNpuInstall(ref.context)) await npu.enable();
+            },
+    );
+  }
+
+  static const _processorLabels = {
+    MultiPitchBackend.cpu: 'Processor',
+    MultiPitchBackend.cpuFp16: 'Processor (fp16)',
+    MultiPitchBackend.gles: 'GPU',
+    MultiPitchBackend.liteRtGpu: 'GPU via LiteRT',
+    MultiPitchBackend.liteRtQnn: 'Neural processor',
+    MultiPitchBackend.coreMl: 'Apple Neural Engine',
+  };
+
+  /// For backends whose results are only close to the processor's, fp16 ones here.
+  static const _approximateLabels = {
+    MultiPitchBackend.cpuFp16: 'Processor (fp16, approximate)',
+    MultiPitchBackend.liteRtQnn: 'Neural processor (fp16, approximate)',
+  };
+
+  Widget _processor(WidgetRef ref) {
+    final model = ref.watch(mpeModelProvider);
+    final here = model.model?.backends ?? const [];
+    final npu = ref.watch(mpeNpuProvider).value == MpeNpuStatus.ready;
+    final results = model.calibration!.results;
+    final offered = [
+      for (final e in results.entries)
+        if (e.value.usable && here.contains(e.key) && (e.key != MultiPitchBackend.liteRtQnn || npu)) e.key,
+    ]..sort((a, b) => a.index.compareTo(b.index));
+    String label(MultiPitchBackend b) {
+      final name = _processorLabels[b] ?? b.name;
+      return results[b]!.approximate ? _approximateLabels[b] ?? '$name (approximate)' : name;
+    }
+
+    final shown = micProcessorShown(ref.watch(micProcessorProvider).value, offered);
+    final subtitle = switch (shown) {
+      'auto' => 'The fastest here',
+      'battery' => 'The least work for the processor, for longer practice on battery',
+      'cpu' => 'Always the main processor',
+      _ => 'Falls back to the main processor if it cannot keep up',
+    };
+    return ListTile(
+      contentPadding: _padding,
+      title: const Text('Processor'),
+      subtitle: Text(subtitle),
+      trailing: DropdownButton<String>(
+        key: const Key('micProcessor'),
+        value: shown,
+        items: [
+          const DropdownMenuItem(value: 'auto', child: Text('Automatic')),
+          const DropdownMenuItem(value: 'battery', child: Text('Battery saver')),
+          for (final b in offered) DropdownMenuItem(value: b.name, child: Text(label(b))),
+        ],
+        onChanged: (v) {
+          if (v != null) unawaited(ref.read(micProcessorProvider.notifier).set(v));
+        },
+      ),
+    );
+  }
+
+  static Future<bool> _confirmNpuInstall(BuildContext context) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Install neural processor support?'),
+          content: const Text(
+            "A 230 MB download from Google Play that lets the AI run on this phone's Snapdragon neural processor. "
+            "You can then pick it under Processor; Automatic uses it only where its results match the processor's.",
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+            FilledButton(
+              key: const Key('micNpuInstall'),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Install'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
+
+  Widget _deadline(WidgetRef ref, int ms) => ListTile(
+    contentPadding: _padding,
+    title: const Text('AI answers within'),
+    subtitle: Slider(
+      key: const Key('micAiDeadline'),
+      min: MicDetection.aiDeadlines.first.toDouble(),
+      max: MicDetection.aiDeadlines.last.toDouble(),
+      divisions: MicDetection.aiDeadlines.length - 1,
+      value: ms.toDouble(),
+      label: '$ms ms',
+      onChanged: (v) => ref.read(micDetectionProvider.notifier).setAiDeadline(v.round()),
+    ),
+    trailing: Text('$ms ms'),
+  );
+
+  Widget _response(WidgetRef ref) {
     final response = ref.watch(micResponseProvider).value ?? MicResponse.fast;
     final subtitle = switch (response) {
       MicResponse.fast => 'Answers within a tenth of a second',
@@ -763,7 +952,7 @@ class _MicResponseTile extends ConsumerWidget {
       MicResponse.slow => 'Waits for low notes in chords to settle',
     };
     return ListTile(
-      contentPadding: const EdgeInsets.only(left: 56, right: 16),
+      contentPadding: _padding,
       title: const Text('Response'),
       subtitle: Text(subtitle),
       trailing: SegmentedButton<MicResponse>(

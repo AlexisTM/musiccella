@@ -28,6 +28,7 @@ dependencies:
   yaml: ^3.1.0
   url_launcher: ^6.3.3
   package_info_plus: ^10.2.2
+  wakelock_plus: ^1.8.0
 
 dev_dependencies:
   flutter_test:
@@ -55,6 +56,16 @@ flutter:
     - assets/sounds/
     - assets/icon/icon.png
     - assets/licenses/
+  # An on-demand Play module in the app bundle; apk, debug and iOS builds keep it in the main bundle.
+  deferred-components:
+    - name: mpe
+      libraries:
+        - package:musiccella/state/mpe_component.dart
+      assets:
+        - assets/mpe/
+    - name: mpe_npu_qualcomm
+      libraries:
+        - package:musiccella/state/mpe_npu_qualcomm_component.dart
 
 flutter_launcher_icons:
   android: true

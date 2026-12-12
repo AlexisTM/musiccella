@@ -4,11 +4,16 @@
   "TinySoundFont": "assets/licenses/tinysoundfont.txt",
   "miniaudio": "assets/licenses/miniaudio.txt",
   "stb_vorbis": "assets/licenses/stb-vorbis.txt",
-  "Bravura": "assets/licenses/bravura.txt"
+  "Bravura": "assets/licenses/bravura.txt",
+  "JIT-MPE": "assets/licenses/jit-mpe.txt",
+  "PFFFT": "assets/licenses/pffft.txt",
+  "LiteRT (TensorFlow Lite)": "assets/licenses/litert.txt"
  },
  "generated": [
   "bravura.txt",
+  "jit-mpe.txt",
   "miniaudio.txt",
+  "pffft.txt",
   "stb-vorbis.txt",
   "tinysoundfont.txt"
  ]

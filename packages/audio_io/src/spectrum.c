@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "pffft.h"
+
 #define SP_PI 3.14159265358979323846
 
 /* Double precision real FFT plan: a half-size complex radix-2 FFT plus the
@@ -18,6 +20,9 @@ typedef struct ai_spec {
   double* ws;
   double* re;
   double* im;
+  /* Float PFFFT (SIMD) when it takes the size; the double radix-2 above otherwise. */
+  PFFFT_Setup* fast;
+  float *fin, *fout, *fwork;
 } ai_spec;
 
 AI_API void ai_spec_destroy(void* p) {
@@ -30,6 +35,10 @@ AI_API void ai_spec_destroy(void* p) {
   free(s->ws);
   free(s->re);
   free(s->im);
+  if (s->fast) pffft_destroy_setup(s->fast);
+  pffft_aligned_free(s->fin);
+  pffft_aligned_free(s->fout);
+  pffft_aligned_free(s->fwork);
   free(s);
 }
 
@@ -39,6 +48,19 @@ AI_API void* ai_spec_create(int32_t nfft) {
   if (s == NULL) return NULL;
   s->n = nfft;
   s->h = nfft / 2;
+  if (pffft_is_valid_size(nfft, PFFFT_REAL)) {
+    s->fast = pffft_new_setup(nfft, PFFFT_REAL);
+    s->fin = (float*)pffft_aligned_malloc(sizeof(float) * (size_t)nfft);
+    s->fout = (float*)pffft_aligned_malloc(sizeof(float) * (size_t)nfft);
+    s->fwork = (float*)pffft_aligned_malloc(sizeof(float) * (size_t)nfft);
+    if (s->fast && s->fin && s->fout && s->fwork) return s;
+    if (s->fast) pffft_destroy_setup(s->fast);
+    pffft_aligned_free(s->fin);
+    pffft_aligned_free(s->fout);
+    pffft_aligned_free(s->fwork);
+    s->fast = NULL;
+    s->fin = s->fout = s->fwork = NULL;
+  }
   int h = s->h;
   s->rev = (int*)malloc(sizeof(int) * (size_t)h);
   s->cs = (double*)malloc(sizeof(double) * (size_t)(h / 2 + 1));
@@ -104,6 +126,15 @@ AI_API int32_t ai_spec_power(void* p, const double* x, int32_t n, double* power)
   ai_spec* s = (ai_spec*)p;
   if (s == NULL || n > s->n) return 0;
   int h = s->h;
+  if (s->fast) {
+    for (int i = 0; i < s->n; i++) s->fin[i] = i < n ? (float)x[i] : 0.0f;
+    pffft_transform_ordered(s->fast, s->fin, s->fout, s->fwork, PFFFT_FORWARD);
+    const float* o = s->fout;
+    power[0] = (double)o[0] * o[0];
+    power[h] = (double)o[1] * o[1];
+    for (int k = 1; k < h; k++) power[k] = (double)o[2 * k] * o[2 * k] + (double)o[2 * k + 1] * o[2 * k + 1];
+    return h + 1;
+  }
   for (int k = 0; k < h; k++) {
     int i = 2 * k;
     s->re[k] = i < n ? x[i] : 0.0;

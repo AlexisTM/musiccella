@@ -72,13 +72,8 @@ class PartialFit {
 /// the exact DTFT, all partials in one native pass. With [exact] every probe
 /// is an exact DTFT instead: the slow reference the fast path is held to.
 class PartialAnalyzer {
-  PartialAnalyzer({
-    this.sampleRate = 48000,
-    this.maxPartials = 24,
-    double? maxHz,
-    this.minSnr = 20,
-    this.exact = false,
-  }) : maxHz = maxHz ?? math.min(0.42 * sampleRate, 18000);
+  PartialAnalyzer({this.sampleRate = 48000, this.maxPartials = 24, double? maxHz, this.minSnr = 20, this.exact = false})
+    : maxHz = maxHz ?? math.min(0.42 * sampleRate, 18000);
 
   final bool exact;
 
@@ -241,9 +236,7 @@ class PartialAnalyzer {
     }
     aiDtftPower(_xBuf.ensure(_len), _len, _hzBuf.ensure(k), k, _rate, _outBuf.ensure(k));
     final p = _outBuf.view(k);
-    return [
-      for (var i = 0; i < ps.length; i++) _step(ps[i], p[3 * i], p[3 * i + 1], p[3 * i + 2], h),
-    ];
+    return [for (var i = 0; i < ps.length; i++) _step(ps[i], p[3 * i], p[3 * i + 1], p[3 * i + 2], h)];
   }
 
   static Partial _step(Partial p, double lo, double mid, double hi, double h) {
@@ -356,7 +349,8 @@ class PartialAnalyzer {
       final f1sq = alpha + beta;
       final vF1sq = vAlpha + vBeta + 2 * cov;
       final sigmaF1 = math.sqrt(math.max(vF1sq, 0)) / (2 * math.sqrt(f1sq));
-      final vB = vBeta / (alpha * alpha) + beta * beta * vAlpha / math.pow(alpha, 4) - 2 * beta * cov / math.pow(alpha, 3);
+      final vB =
+          vBeta / (alpha * alpha) + beta * beta * vAlpha / math.pow(alpha, 4) - 2 * beta * cov / math.pow(alpha, 3);
       use.sort((a, b) => a.n - b.n);
       return PartialFit(
         f0: f0,

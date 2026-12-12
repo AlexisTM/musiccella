@@ -129,4 +129,31 @@ void main() {
     addTearDown(d.dispose);
     expect(d.range.low, 48);
   });
+
+  group('AI detection', () {
+    test('forResponse(fast, ai) turns the network on where a chord is expected', () {
+      final t = NoteDetectorTuning.forResponse(MicResponse.fast, detection: MicDetection.ai);
+      expect(t.mpe, isTrue);
+      expect(t.mpePolyphony, 2);
+      expect(NoteDetectorTuning.forResponse(MicResponse.fast).mpe, isFalse);
+    });
+
+    test('the AI deadline sets the network deadline on the 20 ms grid within 20..140 ms', () {
+      Duration at(int ms) =>
+          NoteDetectorTuning.forResponse(MicResponse.fast, detection: MicDetection.ai, aiDeadlineMs: ms).mpeDeadline;
+      expect(at(60), const Duration(milliseconds: 60));
+      expect(at(70), anyOf(const Duration(milliseconds: 60), const Duration(milliseconds: 80)));
+      expect(at(10), const Duration(milliseconds: 20));
+      expect(at(200), const Duration(milliseconds: 140));
+      expect(MicDetection.aiDeadlines, [20, 40, 60, 80, 100, 120, 140]);
+    });
+
+    test('the comb under AI takes the deadline as its budget, never under the fast budget', () {
+      Duration budget(MicResponse r, int ms) =>
+          NoteDetectorTuning.forResponse(r, detection: MicDetection.ai, aiDeadlineMs: ms).maxLatency;
+      expect(budget(MicResponse.slow, 40), MicResponse.fast.maxLatency);
+      expect(budget(MicResponse.fast, 140), const Duration(milliseconds: 140));
+      expect(NoteDetectorTuning.forResponse(MicResponse.slow).maxLatency, MicResponse.slow.maxLatency);
+    });
+  });
 }

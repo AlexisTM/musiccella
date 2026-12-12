@@ -34,11 +34,13 @@ int ai_platform_latencies(int64_t* output_ns, int64_t* input_ns, int64_t* io_buf
 
 typedef int32_t (*ai_pfn_timestamp)(void*, clockid_t, int64_t*, int64_t*);
 typedef int64_t (*ai_pfn_frames)(void*);
+typedef int32_t (*ai_pfn_xruns)(void*);
 
 static pthread_once_t g_aaudio_once = PTHREAD_ONCE_INIT;
 static ai_pfn_timestamp g_get_timestamp;
 static ai_pfn_frames g_frames_written;
 static ai_pfn_frames g_frames_read;
+static ai_pfn_xruns g_xruns;
 
 static void ai_aaudio_load(void) {
   void* lib = dlopen("libaaudio.so", RTLD_NOW | RTLD_LOCAL);
@@ -46,6 +48,13 @@ static void ai_aaudio_load(void) {
   g_get_timestamp = (ai_pfn_timestamp)dlsym(lib, "AAudioStream_getTimestamp");
   g_frames_written = (ai_pfn_frames)dlsym(lib, "AAudioStream_getFramesWritten");
   g_frames_read = (ai_pfn_frames)dlsym(lib, "AAudioStream_getFramesRead");
+  g_xruns = (ai_pfn_xruns)dlsym(lib, "AAudioStream_getXRunCount");
+}
+
+int32_t ai_aaudio_xruns(void* stream) {
+  pthread_once(&g_aaudio_once, ai_aaudio_load);
+  if (stream == NULL || g_xruns == NULL) return -1;
+  return g_xruns(stream);
 }
 
 // Keeps dlopen off the audio thread.
@@ -84,6 +93,11 @@ int64_t ai_aaudio_frames_written(void* stream) {
 }
 
 int64_t ai_aaudio_frames_read(void* stream) {
+  (void)stream;
+  return -1;
+}
+
+int32_t ai_aaudio_xruns(void* stream) {
   (void)stream;
   return -1;
 }

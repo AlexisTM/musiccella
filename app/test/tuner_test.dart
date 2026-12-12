@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:instrument_kit/instrument_kit.dart';
 import 'package:musiccella/data/db.dart';
+import 'package:musiccella/platform/keep_awake.dart';
 import 'package:musiccella/screens/tuner_screen.dart';
 import 'package:musiccella/state/providers.dart';
 import 'package:musiccella/state/services.dart';
@@ -177,6 +178,17 @@ void main() {
     expect(during, greaterThan(start));
     expect(during, lessThan(end));
     expect(end - start, closeTo(600 * 40 / 100 * 20 / 21, 8));
+  });
+
+  testWidgets('the tuner keeps the screen on while shown, and lets it sleep after', (tester) async {
+    final calls = <bool>[];
+    final was = KeepAwake.toggle;
+    KeepAwake.toggle = (on) async => calls.add(on);
+    addTearDown(() => KeepAwake.toggle = was);
+    await _pumpScreen(tester, Stream.value(_reading(69, 0)));
+    expect(calls, [true]);
+    await tester.pumpWidget(const SizedBox());
+    expect(calls, [true, false]);
   });
 
   testWidgets('a piano says it learns, then how many notes it has learned', (tester) async {

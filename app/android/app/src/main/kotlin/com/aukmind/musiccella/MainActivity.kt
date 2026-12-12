@@ -23,6 +23,23 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    // QNN's HTP backend needs Hexagon V68 or later: Snapdragon 888 (SM8350) and the 7, 6 and 4 series after it.
+    private fun qualcommNpu(): Boolean {
+        if (!Build.SUPPORTED_64_BIT_ABIS.contains("arm64-v8a") || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
+        val maker = Build.SOC_MANUFACTURER
+        if (!maker.equals("QTI", ignoreCase = true) && !maker.equals("Qualcomm", ignoreCase = true)) return false
+        val m = Regex("^SM(\\d)(\\d{3})").find(Build.SOC_MODEL) ?: return false
+        val tier = m.groupValues[1].toInt()
+        val number = m.groupValues[2].toInt()
+        return when (tier) {
+            8 -> number >= 350
+            7 -> number >= 325
+            6 -> number >= 450
+            4 -> number >= 450
+            else -> false
+        }
+    }
+
     private fun info(): Map<String, Any> {
         val uiMode = getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
         val tv = uiMode.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
@@ -62,6 +79,7 @@ class MainActivity : FlutterActivity() {
             "density" to metrics.density.toDouble(),
             "headphones" to headphones,
             "bluetoothAudio" to bluetooth,
+            "qualcommNpu" to qualcommNpu(),
         )
     }
 }

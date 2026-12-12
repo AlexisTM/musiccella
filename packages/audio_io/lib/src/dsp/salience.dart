@@ -67,6 +67,7 @@ class SalienceDetector implements Finalizable {
     double cycles = 66.7,
     double tail = 0.5,
     double tailMs = 0,
+    bool optimalWindow = false,
     int rivalReach = 19,
   }) : range = range,
        lowPitch = (range.low - rivalReach).clamp(0, 127),
@@ -85,6 +86,7 @@ class SalienceDetector implements Finalizable {
       cycles,
       tail,
       tailMs,
+      optimalWindow ? 1 : 0,
     );
     if (_handle == nullptr) throw StateError('salience detector allocation failed');
     _finalizer.attach(this, _handle, detach: this);
@@ -181,11 +183,26 @@ class SalienceDetector implements Finalizable {
     return Float32List.fromList(p.asTypedList(pitchCount));
   }
 
-  /// Comb rise from [before] to [after] with the partial medians.
-  RiseAnalysis rise({required int after, required int before}) {
+  /// How [rise] compares frames: [complex] carries the before frame forward
+  /// in phase so a note still sounding cancels; [reassign] reads each partial
+  /// only from bins whose own frequency is that partial's. Complex history
+  /// starts here, so set it before pushing.
+  void setRiseMode({bool complex = false, bool reassign = false}) {
+    _check();
+    aiSalSetMode(_handle, (complex ? 1 : 0) | (reassign ? 2 : 0));
+  }
+
+  /// Comb rise from [before] to [after] with the partial medians. With
+  /// [since], the sample index of the onset, the after spectra hold only the
+  /// samples from it on (the sound before carried on and taken out when the
+  /// rise is complex), while they are still buffered.
+  RiseAnalysis rise({required int after, required int before, int? since}) {
     _check();
     final ptrs = [for (final b in _out) b.ensure(pitchCount)];
-    if (aiSalRise(_handle, after, before, ptrs[0], ptrs[1], ptrs[2], ptrs[3], ptrs[4], ptrs[5]) == 0) {
+    final ok = since == null
+        ? aiSalRise(_handle, after, before, ptrs[0], ptrs[1], ptrs[2], ptrs[3], ptrs[4], ptrs[5])
+        : aiSalRiseSince(_handle, after, before, since, ptrs[0], ptrs[1], ptrs[2], ptrs[3], ptrs[4], ptrs[5]);
+    if (ok == 0) {
       throw RangeError('frames $before..$after are not in the history');
     }
     Float32List copy(int i) => Float32List.fromList(ptrs[i].asTypedList(pitchCount));

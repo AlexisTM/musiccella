@@ -4,8 +4,10 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:score_model/score_model.dart';
 
+import '../dsp/multi_pitch.dart';
 import '../engine.dart';
 import '../native/bindings.dart';
 import 'mono_tracker.dart';
@@ -65,6 +67,9 @@ class MicStream {
 
   PitchRange _range = const PitchRange(21, 108);
   MicResponse _response = MicResponse.fast;
+  MicDetection _detection = MicDetection.standard;
+  int _aiDeadlineMs = MicDetection.defaultAiDeadlineMs;
+  MultiPitchModel? _mpeModel;
   bool _polyphonic = true;
   double _stretch = 0;
   NoteDetector? _detector;
@@ -122,8 +127,9 @@ class MicStream {
         stretchCentsPerOctave: stretchCentsPerOctave,
         own: _engine.synth.own,
         toTimeline: _masterFrame,
-        tuning: _response.tuning,
+        tuning: NoteDetectorTuning.forResponse(_response, detection: detection, aiDeadlineMs: _aiDeadlineMs),
         analysis: _response.analysis,
+        mpeModel: _mpeModel,
       )..setExpected(_expected);
     } else {
       _mono = MonophonicNoteTracker(sampleRate: _engine.sampleRate, range: range, stretchCentsPerOctave: _stretch);
@@ -137,6 +143,22 @@ class MicStream {
     _check();
     if (response == _response) return;
     _response = response;
+    if (_polyphonic) setInstrument(_range, polyphonic: true, stretchCentsPerOctave: _stretch);
+  }
+
+  /// The detection in effect: AI only once it has a model.
+  MicDetection get detection => _mpeModel == null ? MicDetection.standard : _detection;
+
+  int get aiDeadlineMs => _aiDeadlineMs;
+
+  /// Who judges chords; [MicDetection.ai] needs [model], one shared by every stream.
+  void setDetection(MicDetection detection, {int? aiDeadlineMs, MultiPitchModel? model}) {
+    _check();
+    final ms = MicDetection.snapAiDeadline(aiDeadlineMs ?? _aiDeadlineMs);
+    if (detection == _detection && ms == _aiDeadlineMs && identical(model, _mpeModel)) return;
+    _detection = detection;
+    _aiDeadlineMs = ms;
+    _mpeModel = model;
     if (_polyphonic) setInstrument(_range, polyphonic: true, stretchCentsPerOctave: _stretch);
   }
 
@@ -177,19 +199,41 @@ class MicStream {
   /// Master clock time of capture index [index].
   Timestamp timestampOf(int index) => _engine.clock.frameToTimestamp(index + _offset - _shiftFrames);
 
+  /// Called after every poll with its duration and the samples it handled, for cost measurements.
+  @visibleForTesting
+  void Function(int micros, int samples)? onPoll;
+
+  final _pollWatch = Stopwatch();
+
   void _poll() {
     if (_closed) return;
+    final hook = onPoll;
+    if (hook != null) {
+      _pollWatch
+        ..reset()
+        ..start();
+      final n = _pollOnce();
+      hook(_pollWatch.elapsedMicroseconds, n);
+    } else {
+      _pollOnce();
+    }
+  }
+
+  int _pollOnce() {
+    var total = 0;
     for (var guard = 0; guard < 8; guard++) {
       final n = aiEngineMicRead(_native, _buf, _chunk, _firstIndex, _firstFrame);
       if (n <= 0) break;
-      final samples = Float32List.fromList(_buf.asTypedList(n));
+      total += n;
+      // A view of the native buffer: everything below copies what it keeps before the next read.
+      final samples = _buf.asTypedList(n);
       final first = _firstIndex.value;
       _offset = _firstFrame.value - first;
       if (!_haveBase) {
         _detectorBase = first;
         _haveBase = true;
       }
-      if (_blocks.hasListener) _blocks.add(MicBlock(samples, first, _firstFrame.value));
+      if (_blocks.hasListener) _blocks.add(MicBlock(Float32List.fromList(samples), first, _firstFrame.value));
       _meter(samples);
       final found = _polyphonic
           ? _detector!.process(samples, reference: _reference(first, n))
@@ -208,6 +252,7 @@ class MicStream {
       }
       if (n < _chunk) break;
     }
+    return total;
   }
 
   /// What the app played over capture indices [first, first + n), on the
@@ -218,7 +263,7 @@ class MicStream {
     final valid = aiEngineOutputRead(_native, from, _refBuf, n);
     if (valid == 0 && !_refSeen) return null;
     _refSeen = true;
-    return Float32List.fromList(_refBuf.asTypedList(n));
+    return _refBuf.asTypedList(n);
   }
 
   void _meter(Float32List samples) {

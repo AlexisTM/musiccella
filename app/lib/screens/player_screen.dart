@@ -23,6 +23,7 @@ import 'session_settings_sheet.dart';
 import 'metronome_controls.dart';
 import 'score_info_sheet.dart';
 import 'tempo_controls.dart';
+import '../platform/keep_awake.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
   const PlayerScreen({super.key, required this.request, this.onNext});
@@ -208,7 +209,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepAwake(child: _screen(context));
+
+  Widget _screen(BuildContext context) {
     // Clicks are scheduled when the session is built, so turning them on needs a new one.
     ref.listen(metronomeProvider.select((m) => m.value?.on), (was, on) {
       if (was != null && on != null && was != on && _built && _lastSize != null && !_inSettings) {

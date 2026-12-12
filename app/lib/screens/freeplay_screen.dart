@@ -17,6 +17,7 @@ import '../theme.dart';
 import '../views/fretboard_view.dart';
 import '../views/keyboard.dart';
 import '../views/recorder_fingering.dart';
+import '../platform/keep_awake.dart';
 
 const _sustain = 64;
 const _lowest = 21, _highest = 108;
@@ -369,7 +370,9 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepAwake(child: _screen(context));
+
+  Widget _screen(BuildContext context) {
     final theme = Theme.of(context);
     final midi = ref.watch(midiProvider);
     final system = ref.watchNoteSystem();

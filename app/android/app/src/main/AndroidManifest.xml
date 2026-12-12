@@ -19,7 +19,7 @@
 
     <application
         android:label="Musiccella"
-        android:name="${applicationName}"
+        android:name=".MusiccellaApplication"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner">
         <activity
@@ -51,6 +51,14 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Loading unit to Play module, checked by flutter build appbundle. -->
+        <meta-data
+            android:name="io.flutter.embedding.engine.deferredcomponents.DeferredComponentManager.loadingUnitMapping"
+            android:value="2:mpe,3:mpe_npu_qualcomm" />
+        <!-- Vendor libraries apps reach only when listed: OpenCL for LiteRT's GPU delegate, the Hexagon
+             DSP transport for QNN. -->
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
     </application>
     <queries>
         <intent>

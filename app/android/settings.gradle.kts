@@ -30,3 +30,5 @@ plugins {
 }
 
 include(":app")
+include(":mpe")
+include(":mpe_npu_qualcomm")

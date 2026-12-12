@@ -584,6 +584,11 @@ static void* aaudio_stream(ma_device* device, int playback) {
 #endif
 }
 
+AI_API int32_t ai_engine_xruns(ai_engine* e) {
+  if (e == NULL || e->context.backend != ma_backend_aaudio) return -1;
+  return ai_aaudio_xruns(aaudio_stream(&e->playback, 1));
+}
+
 static void playback_callback(ma_device* device, void* output, const void* input, ma_uint32 n) {
   (void)input;
   ai_engine* e = (ai_engine*)device->pUserData;
@@ -858,23 +863,30 @@ AI_API int32_t ai_engine_start(ai_engine* e) {
   config.pUserData = e;
   config.aaudio.usage = ma_aaudio_usage_media;
   config.aaudio.contentType = ma_aaudio_content_type_music;
-  result = ma_device_init(&e->context, &config, &e->playback);
-  if (result != MA_SUCCESS) return (int32_t)result;
-  e->playback_ok = 1;
-  e->buffer_latency_ns = (double)e->playback.playback.internalPeriodSizeInFrames *
-                         (double)(e->playback.playback.internalPeriods > 0 ? e->playback.playback.internalPeriods : 1) *
-                         1e9 / (double)(e->playback.playback.internalSampleRate > 0
-                                            ? e->playback.playback.internalSampleRate
-                                            : (ma_uint32)e->sample_rate);
-  const char* name = ma_get_backend_name(e->context.backend);
-  strncpy(e->backend, name ? name : "unknown", sizeof(e->backend) - 1);
-  ai_engine_refresh_latency(e);
+  // Some vendor HALs fail the first start of a fresh MMAP stream (Galaxy S23: the speaker route is not ready
+  // and AAudio reports the stream as stolen); a new stream then starts.
+  for (int attempt = 0;; attempt++) {
+    result = ma_device_init(&e->context, &config, &e->playback);
+    if (result != MA_SUCCESS) return (int32_t)result;
+    e->buffer_latency_ns = (double)e->playback.playback.internalPeriodSizeInFrames *
+                           (double)(e->playback.playback.internalPeriods > 0 ? e->playback.playback.internalPeriods : 1) *
+                           1e9 / (double)(e->playback.playback.internalSampleRate > 0
+                                              ? e->playback.playback.internalSampleRate
+                                              : (ma_uint32)e->sample_rate);
+    const char* name = ma_get_backend_name(e->context.backend);
+    strncpy(e->backend, name ? name : "unknown", sizeof(e->backend) - 1);
+    e->playback_ok = 1;
+    ai_engine_refresh_latency(e);
 
-  int64_t now = ai_platform_monotonic_ns();
-  e->clock.anchor_frame = 0;
-  e->clock.anchor_ns = now + (int64_t)e->buffer_latency_ns;
-  result = ma_device_start(&e->playback);
-  if (result != MA_SUCCESS) return (int32_t)result;
+    int64_t now = ai_platform_monotonic_ns();
+    e->clock.anchor_frame = 0;
+    e->clock.anchor_ns = now + (int64_t)e->buffer_latency_ns;
+    result = ma_device_start(&e->playback);
+    if (result == MA_SUCCESS) break;
+    ma_device_uninit(&e->playback);
+    e->playback_ok = 0;
+    if (e->context.backend != ma_backend_aaudio || attempt == 2) return (int32_t)result;
+  }
   return 0;
 }
 
@@ -1069,8 +1081,17 @@ AI_API int32_t ai_engine_mic_open(ai_engine* e) {
                                                                             : (ma_uint32)e->sample_rate);
   ai_engine_refresh_latency(e);
   result = ma_device_start(&e->capture);
-  if (result != MA_SUCCESS) {
+  // A fresh stream after a failed start, as for playback.
+  for (int attempt = 1; result != MA_SUCCESS && e->context.backend == ma_backend_aaudio && attempt < 3; attempt++) {
     ma_device_uninit(&e->capture);
+    e->capture_ok = 0;
+    result = ma_device_init(&e->context, &config, &e->capture);
+    if (result != MA_SUCCESS) break;
+    e->capture_ok = 1;
+    result = ma_device_start(&e->capture);
+  }
+  if (result != MA_SUCCESS) {
+    if (e->capture_ok) ma_device_uninit(&e->capture);
     e->capture_ok = 0;
     ai_platform_session(0, e->sample_rate);
     return (int32_t)result;
