@@ -31,7 +31,10 @@ enum SynthVoice {
   guitarNylon('Nylon classical', 'guitar'),
   guitarElectric('Electric clean', 'guitar'),
   recorderWood('Wooden recorder', 'recorder'),
-  recorderPlastic('Plastic recorder', 'recorder');
+  recorderPlastic('Plastic recorder', 'recorder'),
+  pianoElectric('Electric piano', 'piano'),
+  pianoFelt('Felt piano', 'piano'),
+  pianoBright('Honky-tonk piano', 'piano');
 
   const SynthVoice(this.label, this.instrument);
   final String label;

@@ -17,7 +17,7 @@ List<SynthVoice> voicesFor(String instrument) => [
 
 String defaultSound(String instrument) {
   final voices = voicesFor(instrument);
-  return voices.isEmpty ? bundledFont : voices.first.name;
+  return instrument == 'piano' || voices.isEmpty ? bundledFont : voices.first.name;
 }
 
 /// Font id of a `font:` choice, else null.

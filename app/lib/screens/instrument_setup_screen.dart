@@ -652,6 +652,9 @@ class _SoundSources extends ConsumerWidget {
     'guitarElectric': 'Clean amp, long sustain',
     'recorderWood': 'Soft and warm, a wooden soprano',
     'recorderPlastic': 'Clear and airy, a school recorder',
+    'pianoElectric': 'Mellow and bell-like, a tine electric piano',
+    'pianoFelt': 'Soft and close, a felted upright',
+    'pianoBright': 'Bright and jangly, a honky-tonk upright',
   };
 
   Future<void> _use(BuildContext context, WidgetRef ref, String sound, String name) async {

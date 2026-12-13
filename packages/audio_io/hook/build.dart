@@ -16,6 +16,7 @@ void main(List<String> args) async {
         'src/engine.c',
         'src/pluck.c',
         'src/wind.c',
+        'src/piano.c',
         'src/dsp.c',
         'src/third_party/pffft/pffft.c',
         'src/third_party/pffft/pffft_common.c',
