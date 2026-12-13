@@ -194,6 +194,17 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// Grows text with the box it fills, on top of the user's own text size, so a
+/// tablet's large cards are not phone text in empty space.
+Widget _grown(BuildContext context, double scale, Widget child) {
+  if (scale <= 1) return child;
+  final mq = MediaQuery.of(context);
+  return MediaQuery(
+    data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(1) * scale)),
+    child: child,
+  );
+}
+
 class _Header extends StatelessWidget {
   const _Header({required this.onSetup, required this.onAbout});
   final VoidCallback onSetup;
@@ -294,9 +305,10 @@ class _HeroState extends State<_Hero> {
           child: LayoutBuilder(
             builder: (context, box) {
               // Short heroes drop the keys so the text keeps a readable size.
+              final scale = math.min(box.maxWidth / 280, box.maxHeight / 300).clamp(1.0, 2.0);
               final keysHeight = box.maxHeight < 160
                   ? 0.0
-                  : math.min(110.0, math.min(box.maxWidth * 0.22, box.maxHeight * 0.3));
+                  : math.min(110.0 * scale, math.min(box.maxWidth * 0.22, box.maxHeight * 0.3));
               return Stack(
                 children: [
                   Positioned(
@@ -307,89 +319,93 @@ class _HeroState extends State<_Hero> {
                     child: CustomPaint(painter: painter),
                   ),
                   Padding(
-                    padding: EdgeInsets.fromLTRB(24, 24, 24, keysHeight + 16),
-                    child: FitBox(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            started
-                                ? 'Up next in ${l?.course ?? ''}'.toUpperCase()
-                                : widget.learning
-                                ? 'WELCOME'
-                                : 'SONGS',
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: on.withValues(alpha: 0.8),
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            started
-                                ? (l?.title ?? '')
-                                : widget.learning
-                                ? 'Learn the ${widget.instrument}, one small step at a time'
-                                : widget.instrument == 'recorder'
-                                ? 'Pick a song and play its melody, with the fingering for each note'
-                                : 'Pick a song and play it on the neck, with the highway and tab',
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              color: on,
-                              fontWeight: FontWeight.w700,
-                              height: 1.2,
-                            ),
-                          ),
-                          const Spacer(),
-                          const SizedBox(height: 12),
-                          if (started && l != null && l.total > 0) ...[
+                    padding: EdgeInsets.fromLTRB(24 * scale, 24 * scale, 24 * scale, keysHeight + 16 * scale),
+                    child: _grown(
+                      context,
+                      scale,
+                      FitBox(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              '${l.done} of ${l.total} lessons done',
-                              style: theme.textTheme.bodyMedium?.copyWith(color: on.withValues(alpha: 0.85)),
-                            ),
-                            const SizedBox(height: 8),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: LinearProgressIndicator(
-                                value: l.done / l.total,
-                                minHeight: 6,
-                                color: _Brand.orange,
-                                backgroundColor: on.withValues(alpha: 0.25),
+                              started
+                                  ? 'Up next in ${l?.course ?? ''}'.toUpperCase()
+                                  : widget.learning
+                                  ? 'WELCOME'
+                                  : 'SONGS',
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: on.withValues(alpha: 0.8),
+                                letterSpacing: 1.2,
                               ),
                             ),
-                            const SizedBox(height: 14),
-                          ],
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: _Brand.orange,
-                              borderRadius: BorderRadius.circular(24),
-                              boxShadow: const [
-                                BoxShadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4)),
-                              ],
+                            const SizedBox(height: 6),
+                            Text(
+                              started
+                                  ? (l?.title ?? '')
+                                  : widget.learning
+                                  ? 'Learn the ${widget.instrument}, one small step at a time'
+                                  : widget.instrument == 'recorder'
+                                  ? 'Pick a song and play its melody, with the fingering for each note'
+                                  : 'Pick a song and play it on the neck, with the highway and tab',
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                color: on,
+                                fontWeight: FontWeight.w700,
+                                height: 1.2,
+                              ),
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.play_arrow_rounded, color: on),
-                                  const SizedBox(width: 8),
-                                  Flexible(
-                                    child: Text(
-                                      started
-                                          ? 'Continue'
-                                          : widget.learning
-                                          ? 'Start learning'
-                                          : 'Open the library',
-                                      style: theme.textTheme.labelLarge?.copyWith(
-                                        color: on,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
+                            const Spacer(),
+                            const SizedBox(height: 12),
+                            if (started && l != null && l.total > 0) ...[
+                              Text(
+                                '${l.done} of ${l.total} lessons done',
+                                style: theme.textTheme.bodyMedium?.copyWith(color: on.withValues(alpha: 0.85)),
+                              ),
+                              const SizedBox(height: 8),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(4),
+                                child: LinearProgressIndicator(
+                                  value: l.done / l.total,
+                                  minHeight: 6,
+                                  color: _Brand.orange,
+                                  backgroundColor: on.withValues(alpha: 0.25),
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                            ],
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: _Brand.orange,
+                                borderRadius: BorderRadius.circular(24),
+                                boxShadow: const [
+                                  BoxShadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4)),
                                 ],
                               ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.play_arrow_rounded, color: on, size: 24 * scale),
+                                    const SizedBox(width: 8),
+                                    Flexible(
+                                      child: Text(
+                                        started
+                                            ? 'Continue'
+                                            : widget.learning
+                                            ? 'Start learning'
+                                            : 'Open the library',
+                                        style: theme.textTheme.labelLarge?.copyWith(
+                                          color: on,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -571,19 +587,35 @@ class _Tile extends StatelessWidget {
         onTap: onTap,
         child: Stack(
           children: [
-            Positioned(
-              right: -18,
-              bottom: -22,
-              child: Icon(icon, size: 96, color: accent.withValues(alpha: dark ? 0.12 : 0.09)),
+            Positioned.fill(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final scale = math.min(box.maxWidth / 200, box.maxHeight / 110).clamp(1.0, 1.7);
+                  return Align(
+                    alignment: Alignment.bottomRight,
+                    child: Transform.translate(
+                      offset: Offset(18 * scale, 22 * scale),
+                      child: Icon(
+                        icon,
+                        size: 96 * scale,
+                        color: accent.withValues(alpha: dark ? 0.12 : 0.09),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
             LayoutBuilder(
               builder: (context, box) {
                 final narrow = box.maxWidth < 250;
+                final scale = math.min(box.maxWidth / 200, box.maxHeight / 110).clamp(1.0, 1.7);
+                // Tall tiles stack the badge over the words, which fills them better than one row.
+                final tall = !narrow && box.maxHeight >= 180;
                 final badge = DecoratedBox(
-                  decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(12 * scale)),
                   child: Padding(
-                    padding: EdgeInsets.all(narrow ? 7 : 9),
-                    child: Icon(icon, size: narrow ? 20 : 22, color: Colors.white),
+                    padding: EdgeInsets.all((narrow ? 7 : 9) * scale),
+                    child: Icon(icon, size: (narrow ? 20 : 22) * scale, color: Colors.white),
                   ),
                 );
                 final titleText = Text(
@@ -596,38 +628,54 @@ class _Tile extends StatelessWidget {
                 );
                 // Narrow tiles put the words under the icon row; FitBox shrinks what still does not fit.
                 return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 16, vertical: 8),
-                  child: FitBox(
-                    alignment: Alignment.centerLeft,
-                    child: narrow
-                        ? Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  badge,
-                                  const SizedBox(width: 10),
-                                  Expanded(child: titleText),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              subtitleText,
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              badge,
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [titleText, const SizedBox(height: 2), subtitleText],
+                  padding: EdgeInsets.symmetric(horizontal: (narrow ? 12 : 16) * scale, vertical: 8 * scale),
+                  child: _grown(
+                    context,
+                    scale,
+                    FitBox(
+                      alignment: Alignment.centerLeft,
+                      child: tall
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                badge,
+                                SizedBox(height: 12 * scale),
+                                titleText,
+                                const SizedBox(height: 4),
+                                subtitleText,
+                              ],
+                            )
+                          : narrow
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    badge,
+                                    const SizedBox(width: 10),
+                                    Expanded(child: titleText),
+                                  ],
                                 ),
-                              ),
-                            ],
-                          ),
+                                const SizedBox(height: 6),
+                                subtitleText,
+                              ],
+                            )
+                          : Row(
+                              children: [
+                                badge,
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [titleText, const SizedBox(height: 2), subtitleText],
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
                   ),
                 );
               },
