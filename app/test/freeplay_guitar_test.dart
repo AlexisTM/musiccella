@@ -46,6 +46,13 @@ void main() {
           storageDirProvider.overrideWithValue(Directory.systemTemp),
           audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, ManualClock(const Timestamp(1000000)), sink)),
           activeInstrumentProvider.overrideWith((ref) async => Profiles.guitar()),
+          midiServiceProvider.overrideWith((ref) {
+            final clock = ManualClock(const Timestamp(1000000));
+            return MidiService(
+              clock: clock,
+              backend: FakeMidiBackend(clock: clock),
+            );
+          }),
         ],
         child: const MaterialApp(home: FreeplayScreen()),
       ),
@@ -141,6 +148,13 @@ void main() {
           storageDirProvider.overrideWithValue(Directory.systemTemp),
           audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, ManualClock(const Timestamp(1000000)), sink)),
           activeInstrumentProvider.overrideWith((ref) async => Profiles.guitar()),
+          midiServiceProvider.overrideWith((ref) {
+            final clock = ManualClock(const Timestamp(1000000));
+            return MidiService(
+              clock: clock,
+              backend: FakeMidiBackend(clock: clock),
+            );
+          }),
         ],
         child: const MaterialApp(home: FreeplayScreen()),
       ),
@@ -177,6 +191,13 @@ void main() {
           storageDirProvider.overrideWithValue(Directory.systemTemp),
           audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, ManualClock(const Timestamp(1000000)), sink)),
           activeInstrumentProvider.overrideWith((ref) async => Profiles.guitar()),
+          midiServiceProvider.overrideWith((ref) {
+            final clock = ManualClock(const Timestamp(1000000));
+            return MidiService(
+              clock: clock,
+              backend: FakeMidiBackend(clock: clock),
+            );
+          }),
         ],
         child: const MaterialApp(home: FreeplayScreen()),
       ),

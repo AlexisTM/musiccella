@@ -252,10 +252,13 @@ final audioServiceProvider = Provider<AudioService>((ref) {
 
 /// The connected MIDI device, if any, plus its key light driver.
 class MidiState {
-  const MidiState({this.connection, this.lights, this.makesOwnSound = true});
+  const MidiState({this.connection, this.lights, this.makesOwnSound = true, this.offerRange = false});
   final MidiConnection? connection;
   final KeyLightDriver? lights;
   final bool makesOwnSound;
+
+  /// A keyboard connected for the first time, with no range measured: offer to measure it.
+  final bool offerRange;
 
   String get deviceKey => connection?.device.name ?? 'none';
 }
@@ -268,9 +271,45 @@ final midiServiceProvider = Provider<MidiService>((ref) {
 
 class MidiController extends Notifier<MidiState> {
   int _generation = 0;
+  bool _auto = false;
+
+  static const _knownKey = 'midi:known';
+  static String _manualOffKey(String name) => 'midi:off:$name';
+  static String _rangeAskedKey(String name) => 'midi:rangeAsked:$name';
 
   @override
-  MidiState build() => const MidiState();
+  MidiState build() {
+    final service = ref.watch(midiServiceProvider);
+    final sub = service.devices.listen(_autoConnect);
+    ref.onDispose(sub.cancel);
+    service.refresh().ignore();
+    return const MidiState();
+  }
+
+  /// Connects a keyboard connected before as soon as it shows up, unless it was disconnected by hand.
+  Future<void> _autoConnect(List<MidiDeviceInfo> devices) async {
+    if (_auto || state.connection != null || devices.isEmpty) return;
+    _auto = true;
+    try {
+      final db = ref.read(databaseProvider);
+      final known = await _known();
+      for (final d in devices) {
+        if (!known.contains(d.name) || await db.setting(_manualOffKey(d.name)) == 'true') continue;
+        if (state.connection != null) return;
+        await connect(d);
+        return;
+      }
+    } on Object catch (e) {
+      debugPrint('MIDI autoconnect failed: $e');
+    } finally {
+      _auto = false;
+    }
+  }
+
+  Future<Set<String>> _known() async {
+    final raw = await ref.read(databaseProvider).setting(_knownKey);
+    return raw == null ? <String>{} : {...(jsonDecode(raw) as List<Object?>).cast<String>()};
+  }
 
   Future<void> connect(MidiDeviceInfo device) async {
     final gen = ++_generation;
@@ -286,10 +325,19 @@ class MidiController extends Notifier<MidiState> {
     final c = await ref.read(midiServiceProvider).connect(device);
     final bool ownSound;
     final KeyLightProfile? profile;
+    final bool offerRange;
     try {
       final db = ref.read(databaseProvider);
       ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
       profile = KeyLightProfiles.match(device.name) ?? await _manualProfile(device.name);
+      final known = await _known();
+      if (known.add(device.name)) await db.putSetting(_knownKey, jsonEncode(known.toList()));
+      await db.putSetting(_manualOffKey(device.name), 'false');
+      // Guitars and recorders bring their range with them; only a keyboard's size varies.
+      offerRange =
+          await db.setting('instrument') == 'piano' &&
+          await db.setting(_rangeAskedKey(device.name)) != 'true' &&
+          await ref.read(instrumentRepoProvider).forDevice(device.name) == null;
     } on Object {
       await c.close();
       rethrow;
@@ -302,7 +350,23 @@ class MidiController extends Notifier<MidiState> {
       connection: c,
       lights: profile == null || !device.hasOutput ? null : KeyLightDriver(c, profile),
       makesOwnSound: ownSound,
+      offerRange: offerRange,
     );
+    // Unplugged: forget it, so plugging it back connects it again.
+    unawaited(
+      c.done.then((_) {
+        if (identical(state.connection, c)) state = const MidiState();
+      }),
+    );
+  }
+
+  /// The measure was offered for this keyboard: not again, whatever the answer.
+  Future<void> rangeOffered() async {
+    final c = state.connection;
+    if (c == null) return;
+    await ref.read(databaseProvider).putSetting(_rangeAskedKey(c.device.name), 'true');
+    if (!identical(state.connection, c)) return;
+    state = MidiState(connection: c, lights: state.lights, makesOwnSound: state.makesOwnSound);
   }
 
   Future<KeyLightProfile?> _manualProfile(String deviceName) async {
@@ -319,7 +383,7 @@ class MidiController extends Notifier<MidiState> {
     if (c == null) return;
     await ref.read(databaseProvider).putSetting('ownSound:${c.device.name}', '$v');
     if (!identical(state.connection, c)) return;
-    state = MidiState(connection: c, lights: state.lights, makesOwnSound: v);
+    state = MidiState(connection: c, lights: state.lights, makesOwnSound: v, offerRange: state.offerRange);
   }
 
   Future<void> reloadLights() async {
@@ -332,11 +396,15 @@ class MidiController extends Notifier<MidiState> {
       connection: c,
       lights: profile == null || !c.device.hasOutput ? null : KeyLightDriver(c, profile),
       makesOwnSound: state.makesOwnSound,
+      offerRange: state.offerRange,
     );
   }
 
+  /// By hand: this keyboard is not connected again by itself until connected by hand.
   Future<void> disconnect() async {
     _generation++;
+    final name = state.connection?.device.name;
+    if (name != null) await ref.read(databaseProvider).putSetting(_manualOffKey(name), 'true');
     await _close();
   }
 

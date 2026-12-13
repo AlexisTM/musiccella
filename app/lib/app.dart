@@ -7,9 +7,12 @@ import 'screens/instrument_choice_screen.dart';
 import 'state/guitar.dart';
 import 'state/providers.dart';
 import 'theme.dart';
+import 'views/keyboard_range_offer.dart';
 
 class PianoApp extends ConsumerWidget {
   const PianoApp({super.key});
+
+  static final _navigator = GlobalKey<NavigatorState>();
 
   // D-pad centre and game pad A act like a tap; Back pops.
   static const _tvShortcuts = <ShortcutActivator, Intent>{
@@ -27,6 +30,8 @@ class PianoApp extends ConsumerWidget {
       shortcuts: device.tv ? _tvShortcuts : const {},
       child: MaterialApp(
         title: 'Sonivella',
+        navigatorKey: _navigator,
+        builder: (context, child) => KeyboardRangeOffer(navigator: _navigator, child: child!),
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light, tv: device.tv),
         darkTheme: buildTheme(Brightness.dark, tv: device.tv),
