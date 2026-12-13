@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -8,6 +10,7 @@ import 'package:midi_io/midi_io.dart';
 import 'package:midi_io/testing.dart';
 import 'package:score_model/score_model.dart';
 import 'package:sonivella/data/db.dart';
+import 'package:sonivella/platform/usb_reset.dart';
 import 'package:sonivella/state/providers.dart';
 import 'package:sonivella/state/services.dart';
 import 'package:sonivella/views/keyboard_glitch_banner.dart';
@@ -18,6 +21,8 @@ void main() {
   late AppDatabase db;
   late FakeMidiBackend backend;
   late ManualClock clock;
+  final resets = <String>[];
+  final resetGate = Completer<void>();
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
@@ -34,6 +39,12 @@ void main() {
         midiServiceProvider.overrideWith(
           (ref) => MidiService(clock: clock, backend: backend, probeTimeout: Duration.zero),
         ),
+        usbResetProvider.overrideWithValue((d, progress) async {
+          resets.add(d.name);
+          progress(1, 8);
+          await resetGate.future;
+          return 'Reset sent to ${d.name}.';
+        }),
       ],
     );
     addTearDown(c.dispose);
@@ -101,6 +112,16 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('home'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('resetKeyboard')));
+    await tester.pump();
+    expect(resets, ['MIDI KEYBOARD']);
+    expect(find.text('Resetting, try 1 of 8'), findsOneWidget, reason: 'something visibly happens');
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    resetGate.complete();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+    expect(find.text('Reset sent to MIDI KEYBOARD.'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     await send([0x90, 53, 127]);
     expect(
       find.textContaining('Press C2'),

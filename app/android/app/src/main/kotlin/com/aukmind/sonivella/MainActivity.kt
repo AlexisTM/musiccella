@@ -1,7 +1,11 @@
 package com.aukmind.sonivella
 
+import android.app.PendingIntent
 import android.app.UiModeManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
@@ -9,6 +13,8 @@ import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbDeviceConnection
+import android.hardware.usb.UsbManager
 import android.media.midi.MidiDeviceInfo
 import android.media.midi.MidiManager
 import io.flutter.embedding.android.FlutterActivity
@@ -22,6 +28,26 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "info" -> result.success(info())
                 "midiHardware" -> result.success(midiHardware(call.arguments as? String))
+                "midiUsbOpen" -> openMidiUsb(call.arguments as? String, result)
+                "midiUsbClose" -> {
+                    // SET_INTERFACE on each interface restarts the keyboard's MIDI endpoints, as the
+                    // Linux driver does after a reset; a plain port reset leaves its queue as it was.
+                    val c = usbOpen
+                    val device = usbDevice(midiInfo(call.arguments as? String))
+                    var rebound = 0
+                    if (c != null && device != null) {
+                        for (i in 0 until device.interfaceCount) {
+                            val itf = device.getInterface(i)
+                            if (c.claimInterface(itf, true)) {
+                                if (c.setInterface(itf)) rebound++
+                                c.releaseInterface(itf)
+                            }
+                        }
+                    }
+                    c?.close()
+                    usbOpen = null
+                    result.success(rebound)
+                }
                 else -> result.notImplemented()
             }
         }
@@ -44,18 +70,57 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    // The plugin's id is MidiDeviceInfo.id, with "#port=N" for multi-port devices. Android has no USB port path.
-    private fun midiHardware(id: String?): String? {
+    private var usbOpen: UsbDeviceConnection? = null
+
+    // The plugin's id is MidiDeviceInfo.id, with "#port=N" for multi-port devices.
+    private fun midiInfo(id: String?): MidiDeviceInfo? {
         if (id == null || !packageManager.hasSystemFeature(PackageManager.FEATURE_MIDI)) return null
         val midi = getSystemService(Context.MIDI_SERVICE) as? MidiManager ?: return null
         val base = id.substringBefore("#port=")
         @Suppress("DEPRECATION")
-        val info = midi.devices.firstOrNull { it.id.toString() == base } ?: return null
-        @Suppress("DEPRECATION")
-        val usb = info.properties.getParcelable<UsbDevice>(MidiDeviceInfo.PROPERTY_USB_DEVICE) ?: return null
+        return midi.devices.firstOrNull { it.id.toString() == base }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun usbDevice(info: MidiDeviceInfo?): UsbDevice? =
+        info?.properties?.getParcelable(MidiDeviceInfo.PROPERTY_USB_DEVICE)
+
+    // Android has no USB port path.
+    private fun midiHardware(id: String?): String? {
+        val info = midiInfo(id) ?: return null
+        val usb = usbDevice(info) ?: return null
         val serial = info.properties.getString(MidiDeviceInfo.PROPERTY_SERIAL_NUMBER)
         val type = "usb:%04x:%04x".format(usb.vendorId, usb.productId)
         return if (serial.isNullOrBlank()) type else "$type#$serial"
+    }
+
+    // Opens the keyboard's USB node and hands its descriptor to Dart, which resets it; asks for access once.
+    private fun openMidiUsb(id: String?, result: MethodChannel.Result) {
+        val device = usbDevice(midiInfo(id)) ?: return result.error("nousb", "Not a USB device", null)
+        val usb = getSystemService(Context.USB_SERVICE) as UsbManager
+        fun open() {
+            val c = usb.openDevice(device) ?: return result.error("open", "Android would not open ${device.productName}", null)
+            usbOpen?.close()
+            usbOpen = c
+            result.success(c.fileDescriptor)
+        }
+        if (usb.hasPermission(device)) return open()
+        val action = "$packageName.USB_PERMISSION"
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                unregisterReceiver(this)
+                if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) open()
+                else result.error("denied", "USB access to ${device.productName} was refused", null)
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(receiver, IntentFilter(action), Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(receiver, IntentFilter(action))
+        }
+        // Mutable: the system adds the grant to it.
+        val pending = PendingIntent.getBroadcast(this, 0, Intent(action).setPackage(packageName), PendingIntent.FLAG_MUTABLE)
+        usb.requestPermission(device, pending)
     }
 
     private fun info(): Map<String, Any> {

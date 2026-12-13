@@ -21,15 +21,20 @@ Future<String?> describeMidiHardware(MidiDeviceInfo device) async {
   return null;
 }
 
-/// An ALSA kernel client (`aseq:client:port`) belongs to sound card (client - 16) / 4,
-/// whose USB ids and port are in /proc and /sys.
-@visibleForTesting
-String? linuxMidiHardware(String id, {String root = ''}) {
+/// An ALSA kernel client (`aseq:client:port`) belongs to sound card (client - 16) / 4.
+int? _linuxCard(String id) {
   final m = RegExp(r'^aseq:(\d+):\d+$').firstMatch(id);
   if (m == null) return null;
   final client = int.parse(m[1]!);
   if (client < 16 || client >= 80) return null;
-  final card = (client - 16) ~/ 4;
+  return (client - 16) ~/ 4;
+}
+
+/// The card's USB ids and port are in /proc and /sys.
+@visibleForTesting
+String? linuxMidiHardware(String id, {String root = ''}) {
+  final card = _linuxCard(id);
+  if (card == null) return null;
   final usbid = File('$root/proc/asound/card$card/usbid');
   if (!usbid.existsSync()) return null;
   final type = usbid.readAsStringSync().trim();
@@ -41,4 +46,20 @@ String? linuxMidiHardware(String id, {String root = ''}) {
     port = null;
   }
   return 'usb:$type${port == null ? '' : '@$port'}';
+}
+
+/// The /dev/bus/usb node of the USB device behind an ALSA client, from the bus and device
+/// numbers of the card's interface's parent.
+String? linuxUsbNode(String id, {String root = ''}) {
+  final card = _linuxCard(id);
+  if (card == null) return null;
+  try {
+    final iface = Directory('$root/sys/class/sound/card$card/device').resolveSymbolicLinksSync();
+    final dev = iface.substring(0, iface.lastIndexOf('/'));
+    final bus = int.parse(File('$dev/busnum').readAsStringSync().trim());
+    final num = int.parse(File('$dev/devnum').readAsStringSync().trim());
+    return '/dev/bus/usb/${bus.toString().padLeft(3, '0')}/${num.toString().padLeft(3, '0')}';
+  } on Object {
+    return null;
+  }
 }

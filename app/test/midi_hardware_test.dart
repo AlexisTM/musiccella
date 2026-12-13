@@ -13,6 +13,8 @@ void main() {
       ..createSync(recursive: true)
       ..writeAsStringSync('04d9:b574\n');
     final port = Directory('${root.path}/sys/devices/pci0000:00/usb1/1-5/1-5:1.0')..createSync(recursive: true);
+    File('${root.path}/sys/devices/pci0000:00/usb1/1-5/busnum').writeAsStringSync('1\n');
+    File('${root.path}/sys/devices/pci0000:00/usb1/1-5/devnum').writeAsStringSync('3\n');
     Directory('${root.path}/sys/class/sound/card1').createSync(recursive: true);
     Link('${root.path}/sys/class/sound/card1/device').createSync(port.path);
   });
@@ -31,5 +33,10 @@ void main() {
   test('a Bluetooth device is known by its own address', () async {
     const ble = MidiDeviceInfo(id: 'AA:BB:CC:DD:EE:FF', name: 'BLE Piano', link: MidiLink.ble);
     expect(await describeMidiHardware(ble), 'ble:AA:BB:CC:DD:EE:FF');
+  });
+
+  test('on Linux an ALSA client resolves to its USB device node', () {
+    expect(linuxUsbNode('aseq:20:0', root: root.path), '/dev/bus/usb/001/003');
+    expect(linuxUsbNode('aseq:24:0', root: root.path), isNull);
   });
 }
