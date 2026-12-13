@@ -92,6 +92,7 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
     replies.sendPort,
     ref.read(audioServiceProvider).engine?.sampleRate ?? 48000,
     profile.range,
+    profile.polyphonic,
   ));
   if (!ref.mounted) {
     worker.kill();
@@ -120,8 +121,8 @@ final tunerReadingsProvider = StreamProvider.autoDispose<TunerReading?>((ref) as
 
 /// Runs the tuner off the UI isolate. Takes targets, mic blocks, and null to
 /// stop; sends its port first, then each new reading.
-void _tunerWorker((SendPort, int, PitchRange) args) {
-  final (out, sampleRate, range) = args;
+void _tunerWorker((SendPort, int, PitchRange, bool) args) {
+  final (out, sampleRate, range, struck) = args;
   late (Float64List, Float64List) targets;
   Tuner? tuner;
   TunerReading? last;
@@ -137,6 +138,7 @@ void _tunerWorker((SendPort, int, PitchRange) args) {
           range: range,
           target: (p) => targets.$1[p.clamp(0, 127)],
           priorB: (p) => targets.$2[p.clamp(0, 127)],
+          followStrikes: struck,
         )).process(samples.materialize().asFloat32List());
         if (!identical(r, last)) out.send(last = r);
       case null:

@@ -12,8 +12,13 @@ List<TunerReading?> listen(Tuner t, Float32List x) => [
   for (var i = 0; i < x.length; i += 480) t.process(Float32List.sublistView(x, i, math.min(i + 480, x.length))),
 ];
 
-Tuner tuner({double stretch = 0, double reference = 440, PitchRange range = const PitchRange(21, 108)}) {
-  final t = Tuner(range: range, stretchCentsPerOctave: stretch, referenceHz: reference);
+Tuner tuner({
+  double stretch = 0,
+  double reference = 440,
+  PitchRange range = const PitchRange(21, 108),
+  bool followStrikes = true,
+}) {
+  final t = Tuner(range: range, stretchCentsPerOctave: stretch, referenceHz: reference, followStrikes: followStrikes);
   addTearDown(t.dispose);
   return t;
 }
@@ -75,12 +80,39 @@ void main() {
   });
 
   test('follows a new note quickly and clears when the sound stops', () {
-    final x = mix(1.2, [(sine(440, 0.5), 0), (sine(493.88, 0.4), 24000)]);
-    final readings = listen(tuner(range: const PitchRange(60, 96)), x);
-    expect(readings[45]?.pitch, 69, reason: 'A4 at 450 ms');
-    expect(readings[45 + 15]?.pitch, 71, reason: 'B4 150 ms after it starts');
-    expect(readings[85]?.pitch, 71, reason: 'B4 at 850 ms');
-    expect(readings.last, isNull, reason: 'cleared 300 ms after the end');
+    for (final strikes in [true, false]) {
+      final x = mix(1.2, [(sine(440, 0.5), 0), (sine(493.88, 0.4), 24000)]);
+      final readings = listen(tuner(range: const PitchRange(60, 96), followStrikes: strikes), x);
+      final why = strikes ? 'following strikes' : 'tracker alone';
+      expect(readings[45]?.pitch, 69, reason: 'A4 at 450 ms, $why');
+      expect(readings[45 + 15]?.pitch, 71, reason: 'B4 150 ms after it starts, $why');
+      expect(readings[85]?.pitch, 71, reason: 'B4 at 850 ms, $why');
+      expect(readings.last, isNull, reason: 'cleared 300 ms after the end, $why');
+    }
+  });
+
+  test('a struck note that stops hands back to the note still ringing', () {
+    for (final next in [74, 67, 62, 72]) {
+      final x = mix(3, [(pianoTone(60, 3), 0), (pianoTone(next, 0.6, seed: 3, amplitude: 0.15), 48000)]);
+      final readings = listen(tuner(), x);
+      final why = 'C4 ringing, $next from 1.0 to 1.6 s';
+      expect(readings[140]?.pitch, next, reason: why);
+      expect([for (var i = 200; i <= 260; i += 10) readings[i]?.pitch], everyElement(60), reason: why);
+    }
+  });
+
+  test('a new strike reads the new note while the last one still rings', () {
+    for (final amp in [0.3, 0.15, 0.08]) {
+      for (final next in [62, 74, 72, 67]) {
+        final x = mix(3, [(pianoTone(60, 3), 0), (pianoTone(next, 1.5, seed: 3, amplitude: amp), 48000)]);
+        final readings = listen(tuner(), x);
+        final why = 'C4 ringing, then $next at $amp';
+        expect(readings[90]?.pitch, 60, reason: why);
+        expect([for (var i = 130; i <= 240; i += 10) readings[i]?.pitch], everyElement(next), reason: why);
+        // An octave shares its partials with the note under it, so only the others read clean.
+        if (next != 72) expect(readings[240]!.cents.abs(), lessThan(2), reason: why);
+      }
+    }
   });
 
   group('partials of a held note', () {

@@ -5,6 +5,7 @@ import 'package:score_model/score_model.dart';
 
 import '../dsp/partials.dart';
 import '../dsp/pitch_tracker.dart';
+import 'note_detector.dart';
 
 /// A steady pitch heard by the [Tuner]: the nearest note and how far off it is.
 class TunerReading {
@@ -49,6 +50,11 @@ class TunerReading {
 /// are fitted with the string's stiffness held, which follows a tuning pin
 /// as it turns. Every [analysisSeconds] a longer fit over everything held
 /// since the attack measures the stiffness itself, for [TunerReading.fit].
+///
+/// A note still ringing under a new strike makes one periodic mixture the
+/// tracker misreads, so with [followStrikes] the polyphonic [NoteDetector]
+/// names each strike and the fits aim at the newest one for as long as they
+/// find it there.
 class Tuner {
   Tuner({
     this.sampleRate = 48000,
@@ -68,6 +74,8 @@ class Tuner {
     this.restartCents = 6,
     this.liveSeconds = 0.04,
     this.smoothSeconds = 0.08,
+    this.followStrikes = true,
+    this.releaseDropDb = 15,
     PitchAlgorithm algorithm = PitchAlgorithm.yin,
   }) {
     _minHz = 0.9 * _equalHz(range.low);
@@ -83,7 +91,11 @@ class Tuner {
     _ring = Float32List(cap);
     _analyzer = PartialAnalyzer(sampleRate: sampleRate);
     _liveAnalyzer = PartialAnalyzer(sampleRate: sampleRate, maxPartials: 12);
+    _strikes = followStrikes ? _newStrikes() : null;
   }
+
+  NoteDetector _newStrikes() =>
+      NoteDetector(sampleRate: sampleRate, range: range, stretchCentsPerOctave: stretchCentsPerOctave);
 
   final int sampleRate;
 
@@ -131,6 +143,16 @@ class Tuner {
   /// Time constant smoothing the displayed pitch.
   final double smoothSeconds;
 
+  /// Struck instruments: the newest strike names the note. Off for soft
+  /// attacks and slurs, which give the detector no strike to see.
+  final bool followStrikes;
+
+  /// The struck note's low partials falling this far within [_releaseWindow]
+  /// is its key let go: a damper is much faster than a string's own decay.
+  /// Needed when its partials are shared with a note still ringing (an octave).
+  final double releaseDropDb;
+  static const _releaseWindow = 0.15;
+
   late final double _minHz, _maxHz;
   late final PitchTracker _tracker;
   late final Float32List _frame;
@@ -166,6 +188,15 @@ class Tuner {
   double? _b;
   int _lastLive = -1 << 40;
   double? _liveLog;
+  NoteDetector? _strikes;
+
+  /// The last strike's pitch, while the fits still find it.
+  int? _struck;
+  int _struckMisses = 0;
+
+  /// Struck with nothing ringing: no mixture to misread, so a confident tracker outranks the strike.
+  bool _struckAlone = false;
+  final List<(int, double)> _struckLevels = [];
 
   double get _octaveScale => (1200 + stretchCentsPerOctave) / 1200;
 
@@ -179,6 +210,18 @@ class Tuner {
 
   /// Feeds captured samples and returns the reading after them.
   TunerReading? process(Float32List samples) {
+    for (final n in _strikes?.process(samples) ?? const <DetectedNote>[]) {
+      final p = n.pitch;
+      if (n.on && p != null && range.contains(p) && p != _heldPitch) {
+        _struckAlone = _reading == null;
+        _struck = _heldPitch = p;
+        _struckMisses = 0;
+        _struckLevels.clear();
+        _midis.clear();
+        _confidences.clear();
+        _onset(n.sample);
+      }
+    }
     final mask = _ring.length - 1;
     var i = 0;
     while (i < samples.length) {
@@ -211,26 +254,36 @@ class Tuner {
     if (db > _prevDb + 6) _onset(end - hop);
     _prevDb = db;
     _floorDb = db < _floorDb ? db : _floorDb + 0.02;
-    final e = db > math.max(-55.0, _floorDb + 9) ? _tracker.estimate(_trackFrame()) : null;
+    final loud = db > math.max(-55.0, _floorDb + 9);
+    var e = loud ? _tracker.estimate(_trackFrame()) : null;
     // A tone just outside the search band pins the tracker to the band edge.
-    if (e == null || e.confidence < minConfidence || e.hz < 1.02 * _minHz || e.hz > 0.98 * _maxHz) {
-      if (++_missed >= releaseHops) _clear();
-      return;
+    if (e != null && (e.confidence < minConfidence || e.hz < 1.02 * _minHz || e.hz > 0.98 * _maxHz)) e = null;
+    if (_struckAlone && e != null && _midiOf(e.hz).round() != _struck) _struck = null;
+    final struck = _struck;
+    final double heard;
+    if (struck != null && loud) {
+      _missed = 0;
+      heard = targetHz(struck);
+    } else {
+      if (e == null) {
+        if (++_missed >= releaseHops) _clear();
+        return;
+      }
+      _missed = 0;
+      _midis.add(_midiOf(e.hz));
+      _confidences.add(e.confidence);
+      if (_midis.length > smoothHops) {
+        _midis.removeAt(0);
+        _confidences.removeAt(0);
+      }
+      if (_midis.length < minHops) return;
+      final m = (List.of(_midis)..sort())[_midis.length ~/ 2];
+      if (m.round() != _heldPitch) {
+        _heldPitch = m.round();
+        _onset(end - minHops * hop);
+      }
+      heard = referenceHz * math.pow(2, (m - 69) / 12 * _octaveScale).toDouble();
     }
-    _missed = 0;
-    _midis.add(69 + 12 * (math.log(e.hz / referenceHz) / math.ln2) / _octaveScale);
-    _confidences.add(e.confidence);
-    if (_midis.length > smoothHops) {
-      _midis.removeAt(0);
-      _confidences.removeAt(0);
-    }
-    if (_midis.length < minHops) return;
-    final m = (List.of(_midis)..sort())[_midis.length ~/ 2];
-    if (m.round() != _heldPitch) {
-      _heldPitch = m.round();
-      _onset(end - minHops * hop);
-    }
-    final heard = referenceHz * math.pow(2, (m - 69) / 12 * _octaveScale).toDouble();
     if (end - _lastFit >= analysisSeconds * sampleRate) {
       final f = _analyse(end, heard);
       if (f != null) {
@@ -242,6 +295,14 @@ class Tuner {
       _lastLive = end;
       final rough = _liveLog == null ? (_fit?.fundamentalHz ?? heard) : math.pow(2, _liveLog!).toDouble();
       final live = _analyse(end, rough, live: true);
+      if (struck != null && _lostStrike(end, struck, live)) {
+        _struck = _heldPitch = null;
+        _midis.clear();
+        _confidences.clear();
+        _fit = null;
+        _liveLog = null;
+        return;
+      }
       if (live != null) {
         final l = math.log(live.fundamentalHz) / math.ln2;
         final a = 1 - math.exp(-liveSeconds / smoothSeconds);
@@ -258,11 +319,11 @@ class Tuner {
     final hz = _liveLog != null
         ? math.pow(2, _liveLog!).toDouble()
         : (_fit?.fundamentalHz ?? _fundamental(heard) ?? heard);
-    final pitch = _nearest(hz);
+    final pitch = _struck ?? _nearest(hz);
     final aim = targetHz(pitch);
     _reading = TunerReading(
       hz: hz,
-      confidence: _confidences.reduce((a, b) => a + b) / _confidences.length,
+      confidence: _confidences.isEmpty ? e?.confidence ?? 1 : _confidences.reduce((a, b) => a + b) / _confidences.length,
       pitch: pitch,
       cents: (1200 * math.log(hz / aim) / math.ln2).clamp(-50.0, 50.0),
       targetHz: aim,
@@ -270,11 +331,41 @@ class Tuner {
     );
   }
 
+  /// The struck note has stopped, or never was, once a few live fits in a
+  /// row miss its low partials or land over a quarter tone away.
+  bool _lostStrike(int end, int struck, PartialFit? live) {
+    final aim = targetHz(struck);
+    final settled = end - _noteStart - attackSeconds * sampleRate >= _liveWindowFor(aim);
+    if (!settled) return false;
+    // A fit always extrapolates a fundamental; stray upper partials are not the note.
+    final found =
+        live != null &&
+        live.partials.where((p) => p.n <= 3).length >= 2 &&
+        (math.log(live.fundamentalHz / aim) / math.ln2).abs() * 1200 <= 50;
+    _struckMisses = found ? 0 : _struckMisses + 1;
+    if (_struckMisses >= 3) return true;
+    if (live == null || releaseDropDb == double.infinity) return false;
+    var power = 0.0;
+    for (final p in live.partials) {
+      if (p.n <= 6) power += p.power;
+    }
+    final db = 10 * math.log(power + 1e-30) / math.ln10;
+    final from = end - _releaseWindow * sampleRate;
+    _struckLevels
+      ..removeWhere((l) => l.$1 < from)
+      ..add((end, db));
+    final peak = _struckLevels.map((l) => l.$2).reduce(math.max);
+    return peak - db >= releaseDropDb;
+  }
+
+  double _midiOf(double hz) => 69 + 12 * (math.log(hz / referenceHz) / math.ln2) / _octaveScale;
+
   /// The whole frame finds any note in range; while one is held, four of its
   /// periods are enough to follow it and to notice a move to the octave below.
   Float32List _trackFrame() {
     final r = _reading;
-    if (r == null) return _frame;
+    // A lone strike may be a harmonic of the real note; only the whole frame holds its period.
+    if (r == null || (_struckAlone && _struck != null)) return _frame;
     var n = 1024;
     while (n < 4 * sampleRate / r.hz && n < _frame.length) {
       n <<= 1;
@@ -378,7 +469,8 @@ class Tuner {
       top = _power(f);
       step /= 2;
     }
-    if ((math.log(f / hz) / math.ln2).abs() * 1200 > 30 || top < 0.01 * _power(2 * f)) return null;
+    // Negated so a step below 0 Hz (a NaN log) fails too.
+    if (!(f > 0 && (math.log(f / hz) / math.ln2).abs() * 1200 <= 30) || top < 0.01 * _power(2 * f)) return null;
     return f;
   }
 
@@ -403,6 +495,7 @@ class Tuner {
     _confidences.clear();
     _reading = null;
     _heldPitch = null;
+    _struck = null;
     _fit = null;
     _b = null;
     _liveLog = null;
@@ -416,11 +509,14 @@ class Tuner {
     _missed = 0;
     _floorDb = -90;
     _prevDb = -120;
+    _strikes?.dispose();
+    _strikes = followStrikes ? _newStrikes() : null;
   }
 
   void dispose() {
     _tracker.dispose();
     _analyzer.dispose();
     _liveAnalyzer.dispose();
+    _strikes?.dispose();
   }
 }
