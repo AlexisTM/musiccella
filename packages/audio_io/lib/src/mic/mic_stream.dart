@@ -1,17 +1,19 @@
 import 'dart:async';
 import 'dart:ffi';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show internal, visibleForTesting;
 import 'package:score_model/score_model.dart';
 
 import '../dsp/multi_pitch.dart';
 import '../engine.dart';
 import '../native/bindings.dart';
+import '../own_sound.dart';
 import 'input_gain.dart';
-import 'mono_tracker.dart';
+import 'mic_worker.dart';
 import 'note_detector.dart';
 
 /// Captured samples with their place on the output timeline.
@@ -29,31 +31,46 @@ class MicBlock {
 
 /// The microphone as a note source (7.3). Polyphonic instruments go through the
 /// harmonic comb [NoteDetector]; monophonic ones through [MonophonicNoteTracker].
+///
+/// Reading and detection run on an isolate of their own; this side only hears what was found.
 class MicStream {
   MicStream.internal(this._engine, this._native, this._onClose) {
-    _buf = calloc<Float>(_chunk);
-    _refBuf = calloc<Float>(_chunk);
-    _firstIndex = calloc<Int64>();
-    _firstFrame = calloc<Double>();
     _info = calloc<AiMicInfo>();
-    _detector = NoteDetector(
-      sampleRate: _engine.sampleRate,
-      range: _range,
-      own: _engine.synth.own,
-      toTimeline: _masterFrame,
+    _gain = _GainMirror(this);
+    _inbox.listen(_onMessage);
+    _own.onChange = _ownSink;
+    _engine.clock.onCorrection = _correctionSink;
+    Isolate.spawn(
+      micWorkerMain,
+      MicBoot(
+        _inbox.sendPort,
+        _native.address,
+        _engine.sampleRate,
+        _engine.latencyCorrection.inMicroseconds,
+        _own.snapshot(),
+      ),
+      errorsAreFatal: false,
+      onError: _inbox.sendPort,
+      onExit: _inbox.sendPort,
+      debugName: 'mic',
+    ).then<void>(
+      (_) {},
+      onError: (Object e, StackTrace s) {
+        _workerGone();
+        Zone.current.handleUncaughtError(e, s);
+      },
     );
-    inputGain = InputGain(sampleRate: _engine.sampleRate);
-    _timer = Timer.periodic(const Duration(milliseconds: 10), (_) => _poll());
   }
 
   /// Brings a quiet mic up to the level the detectors expect; everything downstream hears the gained signal.
-  late final InputGain inputGain;
+  /// A mirror of the worker's: [InputGain.db] is as of the last [level] tick.
+  InputGain get inputGain => _gain;
+  late final _GainMirror _gain;
 
   /// A fixed input gain in dB, or null to follow the room.
   void setInputGain(double? db) {
     _check();
-    inputGain.manualDb = db;
-    if (_ownRaw.isNotEmpty) _applyOwnGain();
+    _gain.manualDb = db;
   }
 
   /// Own-sound levels as captured, before [inputGain].
@@ -61,43 +78,57 @@ class MicStream {
   double _ownAtDb = 0;
 
   static const SourceId source = 'mic';
-  static const _chunk = 1 << 16;
 
   final AudioEngine _engine;
   final Pointer<AiEngine> _native;
   final void Function() _onClose;
-  late final Pointer<Float> _buf;
-  late final Pointer<Float> _refBuf;
-  bool _refSeen = false;
+
+  final _inbox = ReceivePort();
+  SendPort? _worker;
+  final List<(MicOp, Object?)> _queued = [];
+  final _started = Completer<void>();
+  final _stopped = Completer<void>();
+  Future<void>? _closing;
+  late final void Function(Object) _ownSink = _ownChanged;
+  late final void Function(Duration) _correctionSink = _correctionChanged;
+  bool _ownWrite = false;
+
+  /// Completes once the worker reads the microphone.
+  @internal
+  Future<void> get started => _started.future;
 
   /// Takes what the app plays out of the mic signal before detection.
-  bool subtractOwnSound = true;
-  late final Pointer<Int64> _firstIndex;
-  late final Pointer<Double> _firstFrame;
+  bool get subtractOwnSound => _subtractOwnSound;
+  set subtractOwnSound(bool on) {
+    _subtractOwnSound = on;
+    _send(MicOp.subtract, on);
+  }
+
+  bool _subtractOwnSound = true;
   late final Pointer<AiMicInfo> _info;
-  late final Timer _timer;
 
   final _notes = StreamController<NoteInput>.broadcast();
   final _level = StreamController<double>.broadcast();
-  final _blocks = StreamController<MicBlock>.broadcast();
+  late final _blocks = StreamController<MicBlock>.broadcast(
+    onListen: () => _send(MicOp.blocks, true),
+    onCancel: () => _send(MicOp.blocks, false),
+  );
 
   PitchRange _range = const PitchRange(21, 108);
   MicResponse _response = MicResponse.fast;
   MicDetection _detection = MicDetection.standard;
   int _aiDeadlineMs = MicDetection.defaultAiDeadlineMs;
   MultiPitchModel? _mpeModel;
+
+  /// The model the worker holds a copy of.
+  MultiPitchModel? _sentModel;
   bool _polyphonic = true;
   double _stretch = 0;
-  NoteDetector? _detector;
-  MonophonicNoteTracker? _mono;
-  Set<int> _expected = const {};
   Duration? _micLatency;
   double _offset = 0;
-  int _detectorBase = 0;
-  bool _haveBase = false;
-  double _levelAcc = 0;
-  int _levelCount = 0;
   bool _closed = false;
+
+  OwnSoundModel get _own => _engine.synth.own;
 
   Stream<NoteInput> get notes => _notes.stream;
 
@@ -120,36 +151,30 @@ class MicStream {
           makesOwnSound: true,
         );
 
-  void setExpected(Set<int> pitches) {
-    _expected = Set.unmodifiable(pitches);
-    _detector?.setExpected(_expected);
-  }
+  void setExpected(Set<int> pitches) => _send(MicOp.expected, Set<int>.of(pitches));
 
   void setInstrument(PitchRange range, {required bool polyphonic, double stretchCentsPerOctave = 0}) {
     _check();
     _range = range;
     _polyphonic = polyphonic;
     _stretch = stretchCentsPerOctave;
-    _detector?.dispose();
-    _mono?.dispose();
-    _detector = null;
-    _mono = null;
-    _haveBase = false;
-    _refSeen = false;
-    if (polyphonic) {
-      _detector = NoteDetector(
-        sampleRate: _engine.sampleRate,
-        range: range,
-        stretchCentsPerOctave: stretchCentsPerOctave,
-        own: _engine.synth.own,
-        toTimeline: _masterFrame,
+    final model = _mpeModel;
+    final keep = !polyphonic || identical(model, _sentModel);
+    _send(
+      MicOp.instrument,
+      MicInstrument(
+        range,
+        polyphonic: polyphonic,
+        stretch: stretchCentsPerOctave,
         tuning: NoteDetectorTuning.forResponse(_response, detection: detection, aiDeadlineMs: _aiDeadlineMs),
         analysis: _response.analysis,
-        mpeModel: _mpeModel,
-      )..setExpected(_expected);
-    } else {
-      _mono = MonophonicNoteTracker(sampleRate: _engine.sampleRate, range: range, stretchCentsPerOctave: _stretch);
-    }
+        keepModel: keep,
+        model: keep ? null : model,
+        backend: model?.backend,
+        budget: model?.budget,
+      ),
+    );
+    if (!keep) _sentModel = model;
   }
 
   MicResponse get response => _response;
@@ -179,20 +204,33 @@ class MicStream {
   }
 
   /// Raw mic input latency from [LoopbackCalibrator] for this device.
-  void setMicLatency(Duration d) => _micLatency = d;
+  void setMicLatency(Duration d) {
+    _micLatency = d;
+    _send(MicOp.micLatency, d.inMicroseconds);
+  }
 
   Duration? get micLatency => _micLatency;
 
   /// Own sound level at the mic per pitch band, from [LoopbackCalibrator].
   void setOwnLevels(Map<int, double> levelByBand) {
     _ownRaw = Map.unmodifiable(levelByBand);
-    _applyOwnGain();
+    _send(MicOp.ownLevels, _ownRaw);
+    _mirrorOwnLevels();
   }
 
-  void _applyOwnGain() {
-    _ownAtDb = inputGain.db;
-    final g = inputGain.linear;
-    _engine.synth.own.levelByBand = Map.unmodifiable({for (final e in _ownRaw.entries) e.key: e.value * g});
+  /// The worker gains its own copy; this keeps the engine's model saying the same.
+  void _mirrorOwnLevels() {
+    _ownAtDb = _gain.db;
+    final g = _gain.linear;
+    _ownWrite = true;
+    _own.levelByBand = Map.unmodifiable({for (final e in _ownRaw.entries) e.key: e.value * g});
+    _ownWrite = false;
+  }
+
+  void _correctionChanged(Duration d) => _send(MicOp.correction, d.inMicroseconds);
+
+  void _ownChanged(Object change) {
+    if (!_ownWrite) _send(MicOp.ownChange, change);
   }
 
   /// Input latency the platform reports now; the stamps already include it.
@@ -218,111 +256,138 @@ class MicStream {
     return (residual + corr) * sr / 1e6;
   }
 
-  /// Master frame of a detector sample index.
-  int _masterFrame(int sample) => (sample + _detectorBase + _offset - _shiftFrames).round();
-
   /// Master clock time of capture index [index].
   Timestamp timestampOf(int index) => _engine.clock.frameToTimestamp(index + _offset - _shiftFrames);
 
-  /// Called after every poll with its duration and the samples it handled, for cost measurements.
+  /// Called after every poll of the worker with its duration and the samples it handled, for cost measurements.
   @visibleForTesting
-  void Function(int micros, int samples)? onPoll;
+  void Function(int micros, int samples)? get onPoll => _onPoll;
+  @visibleForTesting
+  set onPoll(void Function(int micros, int samples)? hook) {
+    _onPoll = hook;
+    _send(MicOp.timing, hook != null);
+  }
 
-  final _pollWatch = Stopwatch();
+  void Function(int micros, int samples)? _onPoll;
 
-  void _poll() {
-    if (_closed) return;
-    final hook = onPoll;
-    if (hook != null) {
-      _pollWatch
-        ..reset()
-        ..start();
-      final n = _pollOnce();
-      hook(_pollWatch.elapsedMicroseconds, n);
+  /// Queued until the worker answers, so nothing overtakes anything.
+  void _send(MicOp op, [Object? arg]) {
+    final worker = _worker;
+    if (worker == null) {
+      _queued.add((op, arg));
     } else {
-      _pollOnce();
+      worker.send((op, arg));
     }
   }
 
-  int _pollOnce() {
-    var total = 0;
-    for (var guard = 0; guard < 8; guard++) {
-      final n = aiEngineMicRead(_native, _buf, _chunk, _firstIndex, _firstFrame);
-      if (n <= 0) break;
-      total += n;
-      // A view of the native buffer: everything below copies what it keeps before the next read.
-      final samples = _buf.asTypedList(n);
-      inputGain.process(samples);
-      if (_ownRaw.isNotEmpty && (inputGain.db - _ownAtDb).abs() > 0.25) _applyOwnGain();
-      final first = _firstIndex.value;
-      _offset = _firstFrame.value - first;
-      if (!_haveBase) {
-        _detectorBase = first;
-        _haveBase = true;
-      }
-      if (_blocks.hasListener) _blocks.add(MicBlock(Float32List.fromList(samples), first, _firstFrame.value));
-      _meter(samples);
-      final found = _polyphonic
-          ? _detector!.process(samples, reference: _reference(first, n))
-          : _mono!.process(samples);
-      for (final d in found) {
-        _notes.add(
-          NoteInput(
-            pitch: d.pitch,
-            at: timestampOf(d.sample + _detectorBase),
-            on: d.on,
-            velocity: d.velocity,
-            source: source,
-            certainty: d.certainty,
-          ),
-        );
-      }
-      if (n < _chunk) break;
+  void _onMessage(Object? message) {
+    switch (message) {
+      case final SendPort port:
+        _worker = port;
+        for (final m in _queued) {
+          port.send(m);
+        }
+        _queued.clear();
+        if (!_started.isCompleted) _started.complete();
+      case (final MicEvent event, final Object? arg):
+        _onEvent(event, arg);
+      case [final Object? error, final Object? stack]:
+        Zone.current.handleUncaughtError(RemoteError('$error', '$stack'), StackTrace.fromString('$stack'));
+      case null:
+        _workerGone();
     }
-    return total;
   }
 
-  /// What the app played over capture indices [first, first + n), on the
-  /// master timeline the mic samples are mapped to; null until it has played.
-  Float32List? _reference(int first, int n) {
-    final from = (first + _offset - _shiftFrames).round();
-    if (!subtractOwnSound) return null;
-    final valid = aiEngineOutputRead(_native, from, _refBuf, n);
-    if (valid == 0 && !_refSeen) return null;
-    _refSeen = true;
-    return _refBuf.asTypedList(n);
+  void _workerGone() {
+    if (!_started.isCompleted) _started.complete();
+    if (!_stopped.isCompleted) _stopped.complete();
   }
 
-  void _meter(Float32List samples) {
-    for (final s in samples) {
-      _levelAcc += s * s;
+  void _onEvent(MicEvent event, Object? arg) {
+    if (event == MicEvent.stopped) {
+      _workerGone();
+      return;
     }
-    _levelCount += samples.length;
-    if (_levelCount < _engine.sampleRate ~/ 20) return;
-    final db = 10 * math.log(_levelAcc / _levelCount + 1e-12) / math.ln10;
-    _levelAcc = 0;
-    _levelCount = 0;
-    if (_level.hasListener) _level.add(((db + 60) / 60).clamp(0.0, 1.0));
+    if (_closed) return;
+    switch (event) {
+      case MicEvent.notes:
+        for (final (pitch, frame, on, velocity, certainty) in arg! as List<MicNote>) {
+          _notes.add(
+            NoteInput(
+              pitch: pitch,
+              at: _engine.clock.frameToTimestamp(frame),
+              on: on,
+              velocity: velocity,
+              source: source,
+              certainty: certainty,
+            ),
+          );
+        }
+      case MicEvent.status:
+        final (level, db, offset) = arg! as (double, double, double);
+        _offset = offset;
+        _gain._seen = db;
+        if (_ownRaw.isNotEmpty && (_gain.db - _ownAtDb).abs() > 0.25) _mirrorOwnLevels();
+        if (_level.hasListener) _level.add(level);
+      case MicEvent.block:
+        final (data, first, frame) = arg! as (TransferableTypedData, int, double);
+        if (_blocks.hasListener) _blocks.add(MicBlock(data.materialize().asFloat32List(), first, frame));
+      case MicEvent.poll:
+        final (micros, samples) = arg! as (int, int);
+        _onPoll?.call(micros, samples);
+      case MicEvent.stopped:
+        break;
+    }
   }
 
   void _check() {
     if (_closed) throw StateError('MicStream used after close');
   }
 
-  Future<void> close() async {
-    if (_closed) return;
+  Future<void> close() => _closing ??= _close();
+
+  Future<void> _close() async {
     _closed = true;
-    _timer.cancel();
+    if (identical(_own.onChange, _ownSink)) _own.onChange = null;
+    if (identical(_engine.clock.onCorrection, _correctionSink)) _engine.clock.onCorrection = null;
+    _send(MicOp.stop);
+    // The worker is the ring's reader: it must be done before the engine closes the mic.
+    await _stopped.future;
     _onClose();
-    _detector?.dispose();
-    _mono?.dispose();
-    calloc.free(_buf);
-    calloc.free(_refBuf);
-    calloc.free(_firstIndex);
-    calloc.free(_firstFrame);
+    _inbox.close();
     calloc.free(_info);
     await _notes.close();
     await _level.close();
     await _blocks.close();
   }
+}
+
+/// The worker's [InputGain] as the main isolate sees it.
+class _GainMirror extends InputGain {
+  _GainMirror(this._mic) : super(sampleRate: _mic._engine.sampleRate);
+
+  final MicStream _mic;
+  double _seen = 0;
+  bool _hold = false;
+
+  @override
+  bool get hold => _hold;
+  @override
+  set hold(bool on) {
+    _hold = on;
+    _mic._send(MicOp.gainHold, on);
+  }
+
+  @override
+  set manualDb(double? db) {
+    super.manualDb = db;
+    if (manualDb case final m?) _seen = m;
+    _mic._send(MicOp.gainManual, manualDb);
+    if (_mic._ownRaw.isNotEmpty) _mic._mirrorOwnLevels();
+  }
+
+  @override
+  double get db => manualDb ?? _seen;
+  @override
+  double get linear => math.pow(10, db / 20).toDouble();
 }

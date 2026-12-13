@@ -209,7 +209,8 @@ Ten minutes per mode with the engine playing and the mic open, screen awake thro
 | Standard | 39.4% | 7.8% | 0.62 / 1.56 / 10.2 ms | 23 | 0 | 32 to 34 C |
 | AI, CPU | 59.7% | 28.1% | 3.3 / 8.6 / 17.7 ms | 21 | 0 | 35 to 39 C |
 
-- Per block times are higher than on the bench because the governor keeps the cores at low clocks under this light load. They run off the audio thread, so a slow block delays a verdict, not the sound: no xrun in any mode.
+- Per block times are higher than on the bench because the governor keeps the cores at low clocks under this light load. Detection runs on an isolate of its own, off the audio thread and off the UI isolate, so a slow block delays a verdict, not the sound or a frame: no xrun in any mode.
+- The table above was measured while `MicStream` still polled on the UI isolate. With the worker isolate, one minute per mode on the same tablet, before and after: a 10 ms timer on the UI isolate fires with gaps of p95 12.2 / p99 13.9 ms before and 10.9 / 11.7 ms after in Standard, and 15.7 / 17.4 ms before and 10.8 / 11.4 ms after with AI on the CPU. The UI thread's CPU goes from 35% to 16% of a core in Standard and from 43% to 13% with AI; the worker takes 13% and 36%. Per block on the worker: 0.80 / 2.1 / 12.6 ms (median / p95 / max) in Standard, 3.8 / 7.6 / 32 ms with AI. No xrun.
 - Standard's 7.8% is mostly Dart (note logic, isolate messages); its C part is the 1.16% above.
 - Ticks over 20 ms happen as often with no detection, so they come from scheduling, not from the detector.
 - Temperatures are the hottest CPU sensor after the first minute (the first sample still carries the build's heat). The battery stayed at 25 to 30 C.

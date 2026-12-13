@@ -273,10 +273,10 @@ void main() {
           'mode': mode,
           'minutes': minutes,
           'ran_on': model.backend.name,
-          // One MicStream poll handles what the mic delivered since the last, about one 10 ms block.
+          // One poll of the mic worker handles what the mic delivered since the last, about one 10 ms block.
           'per_poll': stats(polls),
           'samples_per_poll': polls.isEmpty ? 0 : polled / polls.length,
-          // A poll is due every 10 ms; a longer gap means the isolate fell behind the mic.
+          // A 10 ms timer on the UI isolate, which no longer polls the mic: a longer gap is a frame held up.
           'tick_gap': stats(gaps),
           'tick_gaps_over_20ms': gaps.where((g) => g > 20000).length,
           'cpu_percent_of_one_core': 100 * ticks / 100 / seconds,

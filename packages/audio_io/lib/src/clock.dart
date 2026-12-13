@@ -77,7 +77,16 @@ class AudioMasterClock implements MasterClock {
   int _lastMicros = -1 << 62;
 
   /// Output delay the platform does not report, added on top of its estimate.
-  Duration correction = Duration.zero;
+  Duration get correction => _correction;
+  set correction(Duration d) {
+    _correction = d;
+    onCorrection?.call(d);
+  }
+
+  Duration _correction = Duration.zero;
+
+  /// Told when [correction] changes: the mic worker keeps a copy.
+  void Function(Duration correction)? onCorrection;
 
   double get _correctionFrames => correction.inMicroseconds * sampleRate / 1e6;
 

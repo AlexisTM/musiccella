@@ -140,16 +140,23 @@ class AudioEngine {
   /// record permission first.
   Future<MicStream> openMic({Duration? micLatency}) async {
     _check();
-    final open = _mic;
-    if (open != null && !open.isClosed) {
-      if (micLatency != null) open.setMicLatency(micLatency);
-      return open;
+    for (var open = _mic; open != null; open = _mic) {
+      if (!open.isClosed) {
+        if (micLatency != null) open.setMicLatency(micLatency);
+        await open.started;
+        return open;
+      }
+      // Its worker still reads the ring until the close is through.
+      await open.close();
+      if (identical(_mic, open)) _mic = null;
+      _check();
     }
     final rc = aiEngineMicOpen(_engine);
     if (rc != 0) throw AudioException('could not open the microphone', rc);
     final mic = MicStream.internal(this, _engine, () => aiEngineMicClose(_engine));
     if (micLatency != null) mic.setMicLatency(micLatency);
     _mic = mic;
+    await mic.started;
     return mic;
   }
 
