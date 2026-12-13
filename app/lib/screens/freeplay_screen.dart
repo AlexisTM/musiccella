@@ -104,7 +104,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       }
       _mic = mic;
       _micSub = mic.notes.listen(_onHeard);
-      setState(() {});
+      _showWhole();
     }
     mic.setExpected(const {});
     mic.setInstrument(
@@ -120,7 +120,6 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     final p = n.pitch;
     if (p != null && n.on) {
       _shown.value = p;
-      _follow(p);
     }
   }
 
@@ -165,6 +164,7 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     }
     _connection = c;
     if (c == null) return;
+    if (mounted) _showWhole();
     _subs
       ..add(
         c.notes.listen((n) {
@@ -207,7 +207,6 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
         _ringShown.remove(pitch);
         if (mounted) _refresh();
       });
-      _follow(pitch);
     } else if (strings > 1) {
       _plucked[pitch] = strings - 1;
     } else {
@@ -243,19 +242,17 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
       }
     }
     _refresh();
-    if (down) _follow(pitch);
   }
 
-  /// A MIDI note off the visible keys moves them by octaves until it shows.
-  void _follow(int pitch) {
-    final low = _low, octaves = _octaves;
-    if (low == null || octaves == null) return;
-    final high = low + octaves * 12;
-    if (pitch < _visibleLow(low)) {
-      setState(() => _low = _clampLow(low - ((low - pitch + 11) ~/ 12) * 12, octaves));
-    } else if (pitch > high) {
-      setState(() => _low = _clampLow(low + ((pitch - high + 11) ~/ 12) * 12, octaves));
-    }
+  /// An instrument or the mic can play any of its notes, so all of them show; the keys never move on their own.
+  void _showWhole() {
+    final r = ref.read(activeInstrumentProvider).value?.range ?? const PitchRange(_lowest, _highest);
+    final from = math.max(24, r.low - r.low % 12);
+    final octaves = ((math.min(_highest, r.high) - from) / 12).ceil().clamp(1, 7);
+    setState(() {
+      _octaves = octaves;
+      _low = _clampLow(from, octaves);
+    });
   }
 
   /// The lowest octave also shows A0 to B0, the keys below the piano's first C.

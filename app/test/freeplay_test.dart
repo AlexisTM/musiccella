@@ -4,6 +4,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:midi_io/midi_io.dart';
+import 'package:midi_io/testing.dart';
 import 'package:sonivella/data/db.dart';
 import 'package:sonivella/screens/freeplay_screen.dart';
 import 'package:sonivella/state/providers.dart';
@@ -47,6 +49,12 @@ void main() {
           databaseProvider.overrideWithValue(db),
           storageDirProvider.overrideWithValue(Directory.systemTemp),
           audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, clock, sink)),
+          midiServiceProvider.overrideWith(
+            (ref) => MidiService(
+              clock: clock,
+              backend: FakeMidiBackend(clock: clock),
+            ),
+          ),
         ],
         child: const MaterialApp(home: FreeplayScreen()),
       ),
@@ -107,5 +115,51 @@ void main() {
     await tester.tap(find.byKey(const Key('pedal')));
     await tester.pump();
     expect(sink.events, ['cc 64 127', 'cc 64 0']);
+  });
+
+  testWidgets('a MIDI keyboard shows all its keys, which never move', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final clock = ManualClock(const Timestamp(1000000));
+    sink = _Sink();
+    const device = MidiDeviceInfo(id: 'k', name: 'MIDI KEYBOARD', link: MidiLink.usb, hasOutput: false);
+    final backend = FakeMidiBackend(clock: clock, devices: [device]);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        storageDirProvider.overrideWithValue(Directory.systemTemp),
+        audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, clock, sink)),
+        midiServiceProvider.overrideWith((ref) => MidiService(clock: clock, backend: backend)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: FreeplayScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await db.putSetting('ownSound:MIDI KEYBOARD', 'false');
+      await container.read(midiProvider.notifier).connect(device);
+    });
+    await tester.pumpAndSettle();
+    final keys = tester.widget<KeyboardView>(find.byType(KeyboardView)).layout.range;
+    expect((keys.low, keys.high), (21, 108), reason: 'a connected keyboard shows all its keys');
+    await tester.runAsync(() async {
+      backend.inject('k', [0x90, 60, 127]);
+      backend.inject('k', [0x90, 96, 127]);
+      backend.inject('k', [0x80, 96, 0]);
+      await Future<void>.delayed(Duration.zero);
+    });
+    await tester.pump();
+    expect(held(tester), 'C4');
+    expect(sink.events, ['on 60', 'on 96', 'off 96']);
+    expect(tester.widget<KeyboardView>(find.byType(KeyboardView)).layout.range, keys);
+    await tester.pumpWidget(const SizedBox());
   });
 }
