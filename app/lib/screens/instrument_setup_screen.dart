@@ -24,6 +24,7 @@ import '../state/services.dart';
 import '../state/sounds.dart';
 import '../state/heard_notes.dart';
 import '../theme.dart';
+import '../views/keyboard_glitch_banner.dart' show rockjamGlitchInfo;
 import '../views/keyboard.dart' show noteLabel;
 import '../views/mic_button.dart';
 import 'key_light_editor_screen.dart';
@@ -115,7 +116,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
   String get _input => ref.watch(inputDeviceProvider).value ?? 'none';
 
   String get _deviceKey =>
-      ref.read(midiProvider).connection?.device.name ?? ref.read(inputDeviceProvider).value ?? 'none';
+      ref.read(midiProvider).connection?.device.key ?? ref.read(inputDeviceProvider).value ?? 'none';
 
   Future<void> _saveRange(PitchRange range) async {
     final base = _instrument == 'recorder' ? Profiles.recorder() : Profiles.piano();
@@ -127,6 +128,26 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
       () => _status =
           'Saved range ${ref.readPitchText(range.low)} to ${ref.readPitchText(range.high)} (${range.span} keys).',
     );
+  }
+
+  Future<void> _forgetMidi(BuildContext context) async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Forget remembered MIDI devices?'),
+        content: const Text(
+          'Keyboards stop connecting by themselves, and what was set for each one (range, speakers, '
+          'Rockjam fix, timing) is cleared. A keyboard plugged in is offered again.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Forget')),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    final n = await ref.read(midiProvider.notifier).forgetRemembered();
+    if (mounted) setState(() => _status = n == 1 ? 'Forgot 1 MIDI device.' : 'Forgot $n MIDI devices.');
   }
 
   Future<void> _setInput(String key) async {
@@ -222,6 +243,26 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
               value: midi.makesOwnSound,
               onChanged: (v) => ref.read(midiProvider.notifier).setMakesOwnSound(v),
             ),
+          if (midi.connection != null && _instrument == 'piano')
+            SwitchListTile(
+              key: const Key('rockjamFix'),
+              contentPadding: const EdgeInsets.only(left: 56, right: 16),
+              title: const Text('Rockjam MIDI firmware fix'),
+              subtitle: const Text(
+                '$rockjamGlitchInfo Detects it, releases the held keys and tells you how to fix it. '
+                'Leave off for any other keyboard.',
+              ),
+              value: midi.rockjamFix,
+              onChanged: (v) => ref.read(midiProvider.notifier).setRockjamFix(v),
+            ),
+          ListTile(
+            key: const Key('forgetMidi'),
+            contentPadding: const EdgeInsets.only(left: 56, right: 16),
+            title: const Text('Forget remembered MIDI devices'),
+            subtitle: const Text('They stop connecting by themselves, and their settings and ranges are cleared.'),
+            trailing: const Icon(Icons.delete_sweep),
+            onTap: () => _forgetMidi(context),
+          ),
           if (device.microphone)
             ListTile(
               leading: const Icon(Icons.mic),
@@ -289,7 +330,7 @@ class _InstrumentSetupScreenState extends ConsumerState<InstrumentSetupScreen> {
           header('Timing'),
           _LatencyTiles(input: _input),
           if (midi.connection != null && midi.connection!.device.hasOutput)
-            _MidiOutLatency(key: ValueKey(midi.connection!.device.name), deviceName: midi.connection!.device.name),
+            _MidiOutLatency(key: ValueKey(midi.connection!.device.key), deviceName: midi.connection!.device.key),
           if (midi.connection != null && midi.connection!.device.hasOutput) ...[
             header('Key lights'),
             ListTile(
@@ -658,19 +699,13 @@ class _SoundSources extends ConsumerWidget {
   };
 
   Future<void> _use(BuildContext context, WidgetRef ref, String sound, String name) async {
-    final audio = ref.read(audioServiceProvider);
-    // Read before the await: a slow font load can outlive the screen.
-    final choice = ref.read(soundChoiceProvider.notifier);
     try {
-      await audio.use(sound);
+      await ref.read(audioServiceProvider).choose(instrument, sound);
     } on Object catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not use $name: $e')));
       }
-      return;
     }
-    await choice.select(instrument, sound);
-    unawaited(audio.preview(instrument));
   }
 
   Future<void> _import(BuildContext context, WidgetRef ref) async {

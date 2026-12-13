@@ -70,6 +70,23 @@ void main() {
     });
   });
 
+  test('a device gone from the list closes its connection, even if the backend never reports the unplug', () {
+    fakeAsync((fa) {
+      final rig = Rig(fa, devices: [usbPiano]);
+      rig.service.refresh();
+      fa.flushMicrotasks();
+      final c = rig.connect();
+      var done = false;
+      c.done.then((_) => done = true);
+      rig.backend.devices.clear();
+      rig.service.refresh();
+      fa.flushMicrotasks();
+      expect(c.isOpen, isFalse);
+      expect(done, isTrue);
+      expect(rig.service.connections, isEmpty);
+    });
+  });
+
   test('an output-only connection sends but does not probe', () {
     fakeAsync((fa) {
       final rig = Rig(fa);

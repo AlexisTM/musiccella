@@ -14,9 +14,14 @@ import 'timing.dart';
 class FlutterMidiBackend implements MidiBackend {
   /// [MidiCommand] is a process-wide singleton, so [dispose] only disposes it
   /// when [ownsCommand] is set.
-  FlutterMidiBackend({MidiCommand? command, MidiBleTransport? bleTransport, bool ble = true, this.ownsCommand = false})
-    : _command = command ?? MidiCommand(),
-      _platform = defaultTargetPlatform {
+  FlutterMidiBackend({
+    MidiCommand? command,
+    MidiBleTransport? bleTransport,
+    bool ble = true,
+    this.ownsCommand = false,
+    this.describe,
+  }) : _command = command ?? MidiCommand(),
+       _platform = defaultTargetPlatform {
     // The plugin merges BLE streams only if the transport is set before they are read.
     if (ble && !kIsWeb && _bleConfigured[_command] == null) {
       _command.configureBleTransport(bleTransport ?? UniversalBleMidiTransport());
@@ -32,6 +37,10 @@ class FlutterMidiBackend implements MidiBackend {
 
   final MidiCommand _command;
   final bool ownsCommand;
+
+  /// Fills [MidiDeviceInfo.hardware] from the platform; asked once per device id.
+  final Future<String?> Function(MidiDeviceInfo device)? describe;
+  final _described = <String, String?>{};
   final TargetPlatform _platform;
   MachTimebase? _mach;
   StreamSubscription<MidiPacket>? _packetSub;
@@ -75,16 +84,24 @@ class FlutterMidiBackend implements MidiBackend {
       _devices[d.id] = d;
       // A device's input ports are where the app sends; BLE lists none before connecting.
       final portsUnknown = d.inputPorts.isEmpty && d.outputPorts.isEmpty;
-      out.add(
-        MidiDeviceInfo(
-          id: d.id,
-          name: d.name,
-          link: _link(d.type),
-          hasInput: portsUnknown || d.outputPorts.isNotEmpty,
-          hasOutput: portsUnknown || d.inputPorts.isNotEmpty,
-        ),
+      final info = MidiDeviceInfo(
+        id: d.id,
+        name: d.name,
+        link: _link(d.type),
+        hasInput: portsUnknown || d.outputPorts.isNotEmpty,
+        hasOutput: portsUnknown || d.inputPorts.isNotEmpty,
       );
+      final describe = this.describe;
+      if (describe != null && !_described.containsKey(d.id)) {
+        try {
+          _described[d.id] = await describe(info);
+        } on Object {
+          _described[d.id] = null;
+        }
+      }
+      out.add(info.copyWith(hardware: _described[d.id]));
     }
+    _described.removeWhere((id, _) => !_devices.containsKey(id) || !found.any((d) => d.id == id));
     return out;
   }
 

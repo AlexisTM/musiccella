@@ -11,6 +11,7 @@ class MidiDeviceInfo {
     required this.link,
     this.hasInput = true,
     this.hasOutput = true,
+    this.hardware,
   });
 
   final String id;
@@ -19,6 +20,23 @@ class MidiDeviceInfo {
   final bool hasInput;
   final bool hasOutput;
 
+  /// What and where the device is when the platform tells, like `usb:04d9:b574@1-5`
+  /// (vendor:product at a USB port); null when it does not.
+  final String? hardware;
+
+  /// What remembers the device: the same one on the same port keeps its settings,
+  /// another with the same name does not.
+  String get key => hardware == null ? name : '$name @ $hardware';
+
+  MidiDeviceInfo copyWith({String? id, String? hardware}) => MidiDeviceInfo(
+    id: id ?? this.id,
+    name: name,
+    link: link,
+    hasInput: hasInput,
+    hasOutput: hasOutput,
+    hardware: hardware ?? this.hardware,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is MidiDeviceInfo &&
@@ -26,13 +44,14 @@ class MidiDeviceInfo {
       other.name == name &&
       other.link == link &&
       other.hasInput == hasInput &&
-      other.hasOutput == hasOutput;
+      other.hasOutput == hasOutput &&
+      other.hardware == hardware;
 
   @override
-  int get hashCode => Object.hash(id, name, link, hasInput, hasOutput);
+  int get hashCode => Object.hash(id, name, link, hasInput, hasOutput, hardware);
 
   @override
-  String toString() => 'MidiDeviceInfo($id, $name, ${link.name}, in: $hasInput, out: $hasOutput)';
+  String toString() => 'MidiDeviceInfo($id, $name, ${link.name}, in: $hasInput, out: $hasOutput, $hardware)';
 }
 
 /// What an open connection delivers (7.2).

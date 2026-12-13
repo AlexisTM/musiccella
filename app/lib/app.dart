@@ -7,7 +7,9 @@ import 'screens/instrument_choice_screen.dart';
 import 'state/guitar.dart';
 import 'state/providers.dart';
 import 'theme.dart';
+import 'views/keyboard_glitch_banner.dart';
 import 'views/keyboard_range_offer.dart';
+import 'views/midi_plug_offer.dart';
 
 class PianoApp extends ConsumerWidget {
   const PianoApp({super.key});
@@ -31,7 +33,10 @@ class PianoApp extends ConsumerWidget {
       child: MaterialApp(
         title: 'Sonivella',
         navigatorKey: _navigator,
-        builder: (context, child) => KeyboardRangeOffer(navigator: _navigator, child: child!),
+        builder: (context, child) => KeyboardRangeOffer(
+          navigator: _navigator,
+          child: MidiPlugOffer(child: KeyboardGlitchBanner(child: child!)),
+        ),
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light, tv: device.tv),
         darkTheme: buildTheme(Brightness.dark, tv: device.tv),

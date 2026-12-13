@@ -11,6 +11,7 @@ import 'package:sonivella/screens/freeplay_screen.dart';
 import 'package:sonivella/state/providers.dart';
 import 'package:sonivella/state/services.dart';
 import 'package:sonivella/views/keyboard.dart';
+import 'package:practice_engine/practice_engine.dart' show NoteNames;
 import 'package:score_model/score_model.dart';
 
 class _Sink extends NullSink {
@@ -160,6 +161,61 @@ void main() {
     expect(held(tester), 'C4');
     expect(sink.events, ['on 60', 'on 96', 'off 96']);
     expect(tester.widget<KeyboardView>(find.byType(KeyboardView)).layout.range, keys);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the note names button cycles C, C D E, Do, Do Re Mi, and sets the app-wide naming', (tester) async {
+    await open(tester);
+    KeyboardView keys() => tester.widget<KeyboardView>(find.byType(KeyboardView));
+    String label() =>
+        tester.widget<Text>(find.descendant(of: find.byKey(const Key('noteNames')), matching: find.byType(Text))).data!;
+    expect((label(), keys().noteNames, keys().system), ('C', NoteNames.off, NoteNames.letters));
+    final expected = [
+      ('C D E', NoteNames.letters, NoteNames.letters),
+      ('Do', NoteNames.off, NoteNames.solfege),
+      ('Do Re Mi', NoteNames.solfege, NoteNames.solfege),
+      ('C', NoteNames.off, NoteNames.letters),
+    ];
+    for (final e in expected) {
+      await tester.tap(find.byKey(const Key('noteNames')));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pumpAndSettle();
+      expect((label(), keys().noteNames, keys().system), e);
+    }
+  });
+
+  testWidgets('the measure button shows only with a MIDI keyboard, and opens the measure', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final clock = ManualClock(const Timestamp(1000000));
+    sink = _Sink();
+    const device = MidiDeviceInfo(id: 'k', name: 'MIDI KEYBOARD', link: MidiLink.usb, hasOutput: false);
+    final backend = FakeMidiBackend(clock: clock, devices: [device]);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        storageDirProvider.overrideWithValue(Directory.systemTemp),
+        audioServiceProvider.overrideWith((ref) => _FakeAudio(ref, clock, sink)),
+        midiServiceProvider.overrideWith((ref) => MidiService(clock: clock, backend: backend)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: FreeplayScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('measureKeyboard')), findsNothing);
+    await tester.runAsync(() => container.read(midiProvider.notifier).connect(device));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('measureKeyboard')));
+    await tester.pumpAndSettle();
+    expect(find.text('Press the lowest key'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

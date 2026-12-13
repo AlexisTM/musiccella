@@ -58,7 +58,13 @@ class MidiService {
     if (_disposed) return;
     final gen = ++_refreshGen;
     final list = await _backend.listDevices();
-    if (_disposed || gen != _refreshGen || listEquals(list, _devices)) return;
+    if (_disposed || gen != _refreshGen) return;
+    // Some backends (ALSA) never report an unplug: a device off the list is gone.
+    final present = {for (final d in list) d.id};
+    for (final id in [..._connections.keys]) {
+      if (!present.contains(id)) _connections.remove(id)?._finish();
+    }
+    if (listEquals(list, _devices)) return;
     _devices = List.unmodifiable(list);
     _devicesCtrl.add(_devices);
   }

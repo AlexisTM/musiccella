@@ -111,4 +111,45 @@ void main() {
     await c.read(midiProvider.notifier).connect(pickup);
     expect(c.read(midiProvider).offerRange, isFalse);
   });
+
+  test('an unknown keyboard plugged in is offered, not connected, and the offer connects it', () async {
+    final c = app();
+    await settle();
+    expect(c.read(midiProvider).connection, isNull);
+    expect(c.read(midiOfferProvider)?.name, 'MIDI KEYBOARD', reason: 'present at launch, never connected');
+    await c.read(midiOfferProvider.notifier).accept();
+    expect(c.read(midiProvider).connection?.device.name, 'MIDI KEYBOARD');
+    expect(c.read(midiOfferProvider), isNull);
+  });
+
+  test('a keyboard disconnected by hand and plugged in again is offered', () async {
+    final c = app();
+    await c.read(midiProvider.notifier).connect(_kbd);
+    await c.read(midiProvider.notifier).disconnect();
+    c.read(midiOfferProvider.notifier).dismiss();
+    backend.unplug('k');
+    await settle();
+    backend.plug(_kbd);
+    await settle();
+    expect(c.read(midiProvider).connection, isNull);
+    expect(c.read(midiOfferProvider)?.name, 'MIDI KEYBOARD');
+  });
+
+  test('forgetting remembered devices clears their settings, so a replug offers instead of connecting', () async {
+    final c = app();
+    await c.read(midiProvider.notifier).connect(_kbd);
+    await c.read(midiProvider.notifier).setRockjamFix(true);
+    await InstrumentRepository(db).save('MIDI KEYBOARD', Profiles.piano(const PitchRange(36, 96)));
+    await LatencyRepository(db).put('MIDI KEYBOARD', LatencyDirection.midiOut, const Duration(milliseconds: 9));
+    expect(await c.read(midiProvider.notifier).forgetRemembered(), 1);
+    expect(c.read(midiProvider).rockjamFix, isFalse);
+    expect(await InstrumentRepository(db).forDevice('MIDI KEYBOARD'), isNull);
+    expect(await LatencyRepository(db).get('MIDI KEYBOARD', LatencyDirection.midiOut), isNull);
+    backend.unplug('k');
+    await settle();
+    backend.plug(_kbd);
+    await settle();
+    expect(c.read(midiProvider).connection, isNull);
+    expect(c.read(midiOfferProvider)?.name, 'MIDI KEYBOARD');
+  });
 }

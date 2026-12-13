@@ -8,6 +8,9 @@ import android.os.Build
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.hardware.usb.UsbDevice
+import android.media.midi.MidiDeviceInfo
+import android.media.midi.MidiManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -18,6 +21,7 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "piano/device").setMethodCallHandler { call, result ->
             when (call.method) {
                 "info" -> result.success(info())
+                "midiHardware" -> result.success(midiHardware(call.arguments as? String))
                 else -> result.notImplemented()
             }
         }
@@ -38,6 +42,20 @@ class MainActivity : FlutterActivity() {
             4 -> number >= 450
             else -> false
         }
+    }
+
+    // The plugin's id is MidiDeviceInfo.id, with "#port=N" for multi-port devices. Android has no USB port path.
+    private fun midiHardware(id: String?): String? {
+        if (id == null || !packageManager.hasSystemFeature(PackageManager.FEATURE_MIDI)) return null
+        val midi = getSystemService(Context.MIDI_SERVICE) as? MidiManager ?: return null
+        val base = id.substringBefore("#port=")
+        @Suppress("DEPRECATION")
+        val info = midi.devices.firstOrNull { it.id.toString() == base } ?: return null
+        @Suppress("DEPRECATION")
+        val usb = info.properties.getParcelable<UsbDevice>(MidiDeviceInfo.PROPERTY_USB_DEVICE) ?: return null
+        val serial = info.properties.getString(MidiDeviceInfo.PROPERTY_SERIAL_NUMBER)
+        val type = "usb:%04x:%04x".format(usb.vendorId, usb.productId)
+        return if (serial.isNullOrBlank()) type else "$type#$serial"
     }
 
     private fun info(): Map<String, Any> {

@@ -164,8 +164,10 @@ class NativeSynth implements RenderHorizon {
     calloc.free(name);
     aiEngineCollect(_engine);
     aiEngineSetFont(_engine, font);
-    // The audio thread retires the old font on its next callback.
-    Timer(const Duration(milliseconds: 250), collect);
+    // The audio thread retires the old font on its next callback, and holds a later swap until it is freed.
+    for (final ms in const [30, 100, 250]) {
+      Timer(Duration(milliseconds: ms), collect);
+    }
     _presets = List.unmodifiable(list);
     return _presets;
   }

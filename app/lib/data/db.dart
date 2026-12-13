@@ -183,6 +183,8 @@ class AppDatabase extends _$AppDatabase {
   Future<String?> setting(String key) async =>
       (await (select(settings)..where((s) => s.key.equals(key))).getSingleOrNull())?.value;
 
+  Future<void> deleteSetting(String key) => (delete(settings)..where((s) => s.key.equals(key))).go();
+
   Future<void> putSetting(String key, String value) =>
       into(settings).insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
 }

@@ -16,6 +16,7 @@ import 'package:score_model/score_model.dart';
 
 import '../data/repositories.dart';
 import '../platform/device_info.dart';
+import '../platform/midi_hardware.dart';
 import 'guitar.dart';
 import 'metronome.dart';
 import 'mic_detection.dart';
@@ -49,13 +50,18 @@ const bundledSoundBytes = 5350664;
 
 /// Starts the native engine once and loads the selected sound.
 class AudioService {
-  AudioService(this._ref);
+  AudioService(this._ref) {
+    _ref.listen(currentSoundProvider, (_, next) {
+      if (next case AsyncData(:final value)) _follow(value.sound);
+    });
+  }
   final Ref _ref;
   AudioEngine? _engine;
   Future<AudioEngine>? _starting;
   bool _disposed = false;
   String? _fontId;
   Future<void> _queue = Future.value();
+  Object? _lastPick;
   String? _sound;
   String? _pending;
 
@@ -131,6 +137,26 @@ class AudioService {
     final run = _queue.then((_) => _apply(engine, sound, strict: true));
     _queue = run.catchError((Object _) {});
     await run;
+  }
+
+  /// Picks [sound] for [instrument] and plays it. The choice is saved first, so the
+  /// change it causes applies the same sound and the preview hears no older one.
+  Future<void> choose(String instrument, String sound) async {
+    final pick = _lastPick = Object();
+    final choice = _ref.read(soundChoiceProvider.notifier);
+    final before = (await _ref.read(soundChoiceProvider.future))[instrument];
+    await choice.select(instrument, sound);
+    try {
+      await use(sound);
+    } on Object {
+      if (before != null) await choice.select(instrument, before);
+      rethrow;
+    }
+    await _ref.read(currentSoundProvider.future);
+    await settled;
+    // A later pick took over meanwhile; its own preview plays it.
+    if (!identical(pick, _lastPick)) return;
+    await preview(instrument);
   }
 
   /// A short phrase in [instrument]'s style, so a picked sound is heard at once.
@@ -243,16 +269,19 @@ final audioEngineStarterProvider = Provider<Future<AudioEngine> Function()>((ref
 
 final audioServiceProvider = Provider<AudioService>((ref) {
   final s = AudioService(ref);
-  ref.listen(currentSoundProvider, (_, next) {
-    if (next case AsyncData(:final value)) s._follow(value.sound);
-  });
   ref.onDispose(s.dispose);
   return s;
 });
 
 /// The connected MIDI device, if any, plus its key light driver.
 class MidiState {
-  const MidiState({this.connection, this.lights, this.makesOwnSound = true, this.offerRange = false});
+  const MidiState({
+    this.connection,
+    this.lights,
+    this.makesOwnSound = true,
+    this.offerRange = false,
+    this.rockjamFix = false,
+  });
   final MidiConnection? connection;
   final KeyLightDriver? lights;
   final bool makesOwnSound;
@@ -260,11 +289,31 @@ class MidiState {
   /// A keyboard connected for the first time, with no range measured: offer to measure it.
   final bool offerRange;
 
-  String get deviceKey => connection?.device.name ?? 'none';
+  /// The Rockjam firmware glitch guard is on for this keyboard; see [MidiConnection.rockjamGuard].
+  final bool rockjamFix;
+
+  MidiState copyWith({
+    KeyLightDriver? lights,
+    bool clearLights = false,
+    bool? makesOwnSound,
+    bool? offerRange,
+    bool? rockjamFix,
+  }) => MidiState(
+    connection: connection,
+    lights: clearLights ? null : lights ?? this.lights,
+    makesOwnSound: makesOwnSound ?? this.makesOwnSound,
+    offerRange: offerRange ?? this.offerRange,
+    rockjamFix: rockjamFix ?? this.rockjamFix,
+  );
+
+  String get deviceKey => connection?.device.key ?? 'none';
 }
 
 final midiServiceProvider = Provider<MidiService>((ref) {
-  final s = MidiService(clock: ref.watch(clockHubProvider));
+  final s = MidiService(
+    clock: ref.watch(clockHubProvider),
+    backend: FlutterMidiBackend(describe: describeMidiHardware),
+  );
   ref.onDispose(s.dispose);
   return s;
 });
@@ -276,6 +325,10 @@ class MidiController extends Notifier<MidiState> {
   static const _knownKey = 'midi:known';
   static String _manualOffKey(String name) => 'midi:off:$name';
   static String _rangeAskedKey(String name) => 'midi:rangeAsked:$name';
+  static String _rockjamKey(String name) => 'midi:rockjamFix:$name';
+
+  /// Device ids in the last list, to tell a device just plugged in.
+  final _seen = <String>{};
 
   @override
   MidiState build() {
@@ -288,15 +341,28 @@ class MidiController extends Notifier<MidiState> {
 
   /// Connects a keyboard connected before as soon as it shows up, unless it was disconnected by hand.
   Future<void> _autoConnect(List<MidiDeviceInfo> devices) async {
+    final fresh = [
+      for (final d in devices)
+        if (_seen.add(d.id)) d,
+    ];
+    _seen.removeWhere((id) => !devices.any((d) => d.id == id));
+    final offered = ref.read(midiOfferProvider);
+    if (offered != null && !devices.any((d) => d.id == offered.id)) ref.read(midiOfferProvider.notifier).dismiss();
     if (_auto || state.connection != null || devices.isEmpty) return;
     _auto = true;
     try {
       final db = ref.read(databaseProvider);
       final known = await _known();
       for (final d in devices) {
-        if (!known.contains(d.name) || await db.setting(_manualOffKey(d.name)) == 'true') continue;
+        if (!known.contains(d.key) || await db.setting(_manualOffKey(d.key)) == 'true') continue;
         if (state.connection != null) return;
         await connect(d);
+        return;
+      }
+      // Nothing it may connect by itself: offer one just plugged in. Bluetooth ones only list while scanning in setup.
+      for (final d in fresh) {
+        if (d.link != MidiLink.usb || state.connection != null) continue;
+        ref.read(midiOfferProvider.notifier).offer(d);
         return;
       }
     } on Object catch (e) {
@@ -326,18 +392,20 @@ class MidiController extends Notifier<MidiState> {
     final bool ownSound;
     final KeyLightProfile? profile;
     final bool offerRange;
+    final bool rockjamFix;
     try {
       final db = ref.read(databaseProvider);
-      ownSound = (await db.setting('ownSound:${device.name}')) != 'false';
+      rockjamFix = await db.setting(_rockjamKey(device.key)) == 'true';
+      ownSound = (await db.setting('ownSound:${device.key}')) != 'false';
       profile = KeyLightProfiles.match(device.name) ?? await _manualProfile(device.name);
       final known = await _known();
-      if (known.add(device.name)) await db.putSetting(_knownKey, jsonEncode(known.toList()));
-      await db.putSetting(_manualOffKey(device.name), 'false');
+      if (known.add(device.key)) await db.putSetting(_knownKey, jsonEncode(known.toList()));
+      await db.putSetting(_manualOffKey(device.key), 'false');
       // Guitars and recorders bring their range with them; only a keyboard's size varies.
       offerRange =
           await db.setting('instrument') == 'piano' &&
-          await db.setting(_rangeAskedKey(device.name)) != 'true' &&
-          await ref.read(instrumentRepoProvider).forDevice(device.name) == null;
+          await db.setting(_rangeAskedKey(device.key)) != 'true' &&
+          await ref.read(instrumentRepoProvider).forDevice(device.key) == null;
     } on Object {
       await c.close();
       rethrow;
@@ -346,11 +414,14 @@ class MidiController extends Notifier<MidiState> {
       await c.close();
       return;
     }
+    c.rockjamGuard = rockjamFix;
+    ref.read(midiOfferProvider.notifier).dismiss();
     state = MidiState(
       connection: c,
       lights: profile == null || !device.hasOutput ? null : KeyLightDriver(c, profile),
       makesOwnSound: ownSound,
       offerRange: offerRange,
+      rockjamFix: rockjamFix,
     );
     // Unplugged: forget it, so plugging it back connects it again.
     unawaited(
@@ -364,9 +435,19 @@ class MidiController extends Notifier<MidiState> {
   Future<void> rangeOffered() async {
     final c = state.connection;
     if (c == null) return;
-    await ref.read(databaseProvider).putSetting(_rangeAskedKey(c.device.name), 'true');
+    await ref.read(databaseProvider).putSetting(_rangeAskedKey(c.device.key), 'true');
     if (!identical(state.connection, c)) return;
-    state = MidiState(connection: c, lights: state.lights, makesOwnSound: state.makesOwnSound);
+    state = state.copyWith(offerRange: false);
+  }
+
+  /// Turns the Rockjam firmware glitch guard on or off for the connected keyboard, and remembers it.
+  Future<void> setRockjamFix(bool v) async {
+    final c = state.connection;
+    if (c == null) return;
+    await ref.read(databaseProvider).putSetting(_rockjamKey(c.device.key), '$v');
+    if (!identical(state.connection, c)) return;
+    c.rockjamGuard = v;
+    state = state.copyWith(rockjamFix: v);
   }
 
   Future<KeyLightProfile?> _manualProfile(String deviceName) async {
@@ -381,9 +462,9 @@ class MidiController extends Notifier<MidiState> {
   Future<void> setMakesOwnSound(bool v) async {
     final c = state.connection;
     if (c == null) return;
-    await ref.read(databaseProvider).putSetting('ownSound:${c.device.name}', '$v');
+    await ref.read(databaseProvider).putSetting('ownSound:${c.device.key}', '$v');
     if (!identical(state.connection, c)) return;
-    state = MidiState(connection: c, lights: state.lights, makesOwnSound: v, offerRange: state.offerRange);
+    state = state.copyWith(makesOwnSound: v);
   }
 
   Future<void> reloadLights() async {
@@ -392,19 +473,33 @@ class MidiController extends Notifier<MidiState> {
     final profile = KeyLightProfiles.match(c.device.name) ?? await _manualProfile(c.device.name);
     if (!identical(state.connection, c)) return;
     state.lights?.allOff();
-    state = MidiState(
-      connection: c,
-      lights: profile == null || !c.device.hasOutput ? null : KeyLightDriver(c, profile),
-      makesOwnSound: state.makesOwnSound,
-      offerRange: state.offerRange,
-    );
+    final lights = profile == null || !c.device.hasOutput ? null : KeyLightDriver(c, profile);
+    state = state.copyWith(lights: lights, clearLights: lights == null);
+  }
+
+  /// Forgets every keyboard connected before and what was set for it; the connected one stays connected.
+  Future<int> forgetRemembered() async {
+    final db = ref.read(databaseProvider);
+    final known = await _known();
+    for (final k in known) {
+      for (final s in [_manualOffKey(k), _rangeAskedKey(k), _rockjamKey(k), 'ownSound:$k']) {
+        await db.deleteSetting(s);
+      }
+      await (db.delete(db.instrumentProfiles)..where((t) => t.deviceKey.equals(k))).go();
+      await (db.delete(db.deviceLatencies)..where((t) => t.deviceKey.equals(k))).go();
+    }
+    await db.deleteSetting(_knownKey);
+    state.connection?.rockjamGuard = false;
+    if (state.connection != null) state = state.copyWith(rockjamFix: false, makesOwnSound: true, offerRange: false);
+    ref.invalidate(activeInstrumentProvider);
+    return known.length;
   }
 
   /// By hand: this keyboard is not connected again by itself until connected by hand.
   Future<void> disconnect() async {
     _generation++;
-    final name = state.connection?.device.name;
-    if (name != null) await ref.read(databaseProvider).putSetting(_manualOffKey(name), 'true');
+    final key = state.connection?.device.key;
+    if (key != null) await ref.read(databaseProvider).putSetting(_manualOffKey(key), 'true');
     await _close();
   }
 
@@ -419,6 +514,25 @@ class MidiController extends Notifier<MidiState> {
 }
 
 final midiProvider = NotifierProvider<MidiController, MidiState>(MidiController.new);
+
+/// A MIDI device just plugged in that the app did not connect by itself, offered with one tap.
+class MidiOfferController extends Notifier<MidiDeviceInfo?> {
+  @override
+  MidiDeviceInfo? build() => null;
+
+  void offer(MidiDeviceInfo device) => state = device;
+
+  void dismiss() => state = null;
+
+  Future<void> accept() async {
+    final d = state;
+    if (d == null) return;
+    state = null;
+    await ref.read(midiProvider.notifier).connect(d);
+  }
+}
+
+final midiOfferProvider = NotifierProvider<MidiOfferController, MidiDeviceInfo?>(MidiOfferController.new);
 
 enum MpeModelStatus { idle, downloading, ready, failed }
 
@@ -771,7 +885,7 @@ final micServiceProvider = Provider<MicService>((ref) {
 /// Instrument profile for whatever is connected: the MIDI device's own
 /// calibration, else the mic or no-instrument profile.
 final activeInstrumentProvider = FutureProvider<InstrumentProfile>((ref) async {
-  final midiDevice = ref.watch(midiProvider.select((m) => m.connection?.device.name));
+  final midiDevice = ref.watch(midiProvider.select((m) => m.connection?.device.key));
   final repo = ref.watch(instrumentRepoProvider);
   final instrument = await ref.watch(instrumentIdProvider.future);
   // A keyboard's saved range says nothing about a guitar.

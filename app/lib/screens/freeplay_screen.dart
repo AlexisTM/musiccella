@@ -17,6 +17,7 @@ import '../state/services.dart';
 import '../theme.dart';
 import '../views/fretboard_view.dart';
 import '../views/keyboard.dart';
+import '../views/keyboard_range_offer.dart';
 import '../views/mic_button.dart';
 import '../views/recorder_fingering.dart';
 import '../platform/keep_awake.dart';
@@ -267,6 +268,17 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
     _low = _clampLow(_low!, _octaves!);
   });
 
+  /// C, then every letter, then Do, then every syllable; the letters or syllables are the app-wide naming.
+  void _nextNames(NoteNames system) {
+    if (!_allNames) {
+      setState(() => _allNames = true);
+      return;
+    }
+    setState(() => _allNames = false);
+    final next = system == NoteNames.solfege ? NoteNames.letters : NoteNames.solfege;
+    unawaited(ref.read(noteSystemProvider.notifier).set(next));
+  }
+
   void _setPedal(bool on) {
     setState(() => _pedal = on);
     _cc(_sustain, on ? 127 : 0);
@@ -515,12 +527,22 @@ class _FreeplayScreenState extends ConsumerState<FreeplayScreen> {
               icon: const Icon(Icons.zoom_out),
               onPressed: _octaves == null || _octaves! >= 7 ? null : () => _zoom(1),
             ),
-            IconButton(
+            if (midi.connection case final c?)
+              IconButton(
+                key: const Key('measureKeyboard'),
+                tooltip: 'Measure my keyboard',
+                icon: const Icon(Icons.straighten),
+                onPressed: () => showKeyboardMeasure(context, c),
+              ),
+            TextButton(
               key: const Key('noteNames'),
-              tooltip: _allNames ? 'Name only the Cs' : 'Name every key',
-              isSelected: _allNames,
-              icon: const Icon(Icons.abc),
-              onPressed: () => setState(() => _allNames = !_allNames),
+              onPressed: () => _nextNames(system),
+              child: Text(switch ((system, _allNames)) {
+                (NoteNames.solfege, false) => 'Do',
+                (NoteNames.solfege, true) => 'Do Re Mi',
+                (_, false) => 'C',
+                (_, true) => 'C D E',
+              }),
             ),
             const SizedBox(width: 8),
           ],

@@ -43,6 +43,23 @@ class MidiConnection {
   var _sustain = false;
   var _localControlOff = false;
   var _open = true;
+  final _held = <(int, int)>{};
+  var _glitched = false;
+
+  /// While glitched, a velocity 127 press not yet released; its release proves the keyboard healthy.
+  int? _recovering;
+  final _glitchCtrl = StreamController<bool>.broadcast();
+
+  /// For Rockjam keyboards, which after a key held at power-up send each press
+  /// as two garbled note-ons and no release. Their sound is always velocity 127,
+  /// so anything else is the glitch: it is dropped, held keys are released, and
+  /// [glitched] stays true until a clean press is released, as the glitch never
+  /// sends releases. Off for any other instrument.
+  bool rockjamGuard = false;
+
+  bool get glitched => _glitched;
+
+  Stream<bool> get glitchChanges => _glitchCtrl.stream;
   Completer<void>? _probeEcho;
 
   MidiPortCapabilities get capabilities => _caps;
@@ -207,21 +224,52 @@ class MidiConnection {
     final status = m[0];
     if (status < 0x80 || status >= 0xF0) return;
     final ch = status & 0x0F;
+    if (rockjamGuard && !_passesGuard(m, ch, at)) return;
     if (_channels.add(ch)) _channelsView = null;
     _transmitChannel ??= ch;
     switch (status & 0xF0) {
       case 0x90 when m[2] > 0:
+        _held.add((ch, m[1]));
         _noteOns[ch]++;
         if (_noteOns[ch] > _noteOns[_transmitChannel!]) _transmitChannel = ch;
         _notes.add(NoteInput(pitch: m[1], at: at, on: true, velocity: m[2], source: sourceId));
       case 0x90:
+        _held.remove((ch, m[1]));
         _notes.add(NoteInput(pitch: m[1], at: at, on: false, velocity: 0, source: sourceId));
       case 0x80:
+        _held.remove((ch, m[1]));
         _notes.add(NoteInput(pitch: m[1], at: at, on: false, velocity: m[2], source: sourceId));
       case 0xB0 when _pedals.contains(m[1]):
         if (m[1] == MidiBytes.sustain) _sustain = m[2] >= 64;
         _controls.add(ControlInput(controller: m[1], value: m[2], at: at, source: sourceId));
     }
+  }
+
+  bool _passesGuard(List<int> m, int ch, Timestamp at) {
+    final kind = m[0] & 0xF0;
+    if (kind != 0x80 && kind != 0x90) return !_glitched;
+    final press = kind == 0x90 && m[2] > 0;
+    if (press && (m[2] != 127 || m[1] == 0 || m[1] == 127)) {
+      _recovering = null;
+      if (!_glitched) {
+        _glitched = true;
+        _glitchCtrl.add(true);
+        for (final (c, p) in _held.toList()) {
+          _notes.add(NoteInput(pitch: p, at: at, on: false, velocity: 0, source: sourceId));
+          _held.remove((c, p));
+        }
+      }
+      return false;
+    }
+    if (!_glitched) return true;
+    if (press) {
+      _recovering = m[1];
+    } else if (m[1] == _recovering) {
+      _recovering = null;
+      _glitched = false;
+      _glitchCtrl.add(false);
+    }
+    return false;
   }
 
   void _finish() {
@@ -234,6 +282,7 @@ class MidiConnection {
     unawaited(_notes.close());
     unawaited(_controls.close());
     unawaited(_capsCtrl.close());
+    unawaited(_glitchCtrl.close());
     _done.complete();
   }
 }

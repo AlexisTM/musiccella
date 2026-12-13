@@ -23,21 +23,25 @@ class KeyboardRangeOffer extends ConsumerWidget {
       final at = navigator.currentContext;
       if (at == null) return;
       unawaited(ref.read(midiProvider.notifier).rangeOffered());
-      unawaited(
-        showDialog<void>(
-          context: at,
-          barrierDismissible: false,
-          builder: (_) => _MeasureDialog(connection: c),
-        ),
-      );
+      unawaited(showKeyboardMeasure(at, c, offered: true));
     });
     return child;
   }
 }
 
+/// Asks for the lowest then the highest key and saves the keyboard's range. [offered] on first
+/// connection: skipping saves 88 keys. Opened by hand, cancelling keeps the range as it was.
+Future<void> showKeyboardMeasure(BuildContext context, MidiConnection connection, {bool offered = false}) =>
+    showDialog<void>(
+      context: context,
+      barrierDismissible: !offered,
+      builder: (_) => _MeasureDialog(connection: connection, offered: offered),
+    );
+
 class _MeasureDialog extends ConsumerStatefulWidget {
-  const _MeasureDialog({required this.connection});
+  const _MeasureDialog({required this.connection, required this.offered});
   final MidiConnection connection;
+  final bool offered;
 
   @override
   ConsumerState<_MeasureDialog> createState() => _MeasureDialogState();
@@ -83,10 +87,15 @@ class _MeasureDialogState extends ConsumerState<_MeasureDialog> {
     title: Text(_cal.step == MidiCalibrationStep.lowest ? 'Press the lowest key' : 'Now press the highest key'),
     content: Text(
       _cal.error ??
-          'New keyboard: ${widget.connection.device.name}. Its first and last key tell the app its size, '
-              'so pieces fit it.',
+          '${widget.offered ? 'New keyboard: ${widget.connection.device.name}. ' : ''}'
+              'Its first and last key tell the app its size, so pieces fit it.',
     ),
-    // Without a measure the app assumes a full piano.
-    actions: [TextButton(onPressed: () => _save(Profiles.fullRange), child: const Text('Skip (88 keys)'))],
+    actions: [
+      // Without a measure the app assumes a full piano.
+      if (widget.offered)
+        TextButton(onPressed: () => _save(Profiles.fullRange), child: const Text('Skip (88 keys)'))
+      else
+        TextButton(onPressed: _close, child: const Text('Cancel')),
+    ],
   );
 }

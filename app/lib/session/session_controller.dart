@@ -390,7 +390,7 @@ class SessionController extends ChangeNotifier {
           final c = midi.connection;
           final latency = c == null
               ? null
-              : await _ref.read(latencyRepoProvider).get(c.device.name, LatencyDirection.midiOut);
+              : await _ref.read(latencyRepoProvider).get(c.device.key, LatencyDirection.midiOut);
           if (stale()) return false;
           _sound = c != null
               ? MidiOutSink(c, latency: latency ?? MidiOutSink.defaultLatency, avoidChannels: c.transmitChannels)

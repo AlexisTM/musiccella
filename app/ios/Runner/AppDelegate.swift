@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreMIDI
 import Flutter
 import UIKit
 
@@ -11,11 +12,31 @@ import UIKit
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  // The plugin's id starts with the CoreMIDI device reference: "<device>:<entity>[:<port>]".
+  static func midiHardware(_ id: String?) -> String? {
+    guard let first = id?.split(separator: ":").first, let ref = MIDIDeviceRef(first) else { return nil }
+    var vendorProduct: Int32 = 0
+    guard MIDIObjectGetIntegerProperty(ref, kMIDIPropertyUSBVendorProduct, &vendorProduct) == noErr,
+      vendorProduct != 0
+    else { return nil }
+    let vp = UInt32(bitPattern: vendorProduct)
+    var type = String(format: "usb:%04x:%04x", vp >> 16, vp & 0xFFFF)
+    var location: Int32 = 0
+    if MIDIObjectGetIntegerProperty(ref, kMIDIPropertyUSBLocationID, &location) == noErr, location != 0 {
+      type += String(format: "@%08x", UInt32(bitPattern: location))
+    }
+    return type
+  }
+
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PianoDevice") else { return }
     let channel = FlutterMethodChannel(name: "piano/device", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in
+      if call.method == "midiHardware" {
+        result(AppDelegate.midiHardware(call.arguments as? String))
+        return
+      }
       guard call.method == "info" else {
         result(FlutterMethodNotImplemented)
         return
