@@ -127,7 +127,6 @@ class KeyboardView extends StatefulWidget {
     this.system = NoteNames.letters,
     this.pressedColour,
     this.onKey,
-    this.displayOnlyReason,
   });
 
   final KeyboardLayout layout;
@@ -136,7 +135,6 @@ class KeyboardView extends StatefulWidget {
   final NoteNames system;
   final Color? pressedColour;
   final void Function(int pitch, bool down)? onKey;
-  final String? displayOnlyReason;
 
   @override
   State<KeyboardView> createState() => _KeyboardViewState();
@@ -240,26 +238,7 @@ class _KeyboardViewState extends State<KeyboardView> {
             child: keys,
           );
         }
-        if (widget.displayOnlyReason == null) return keys;
-        return Stack(
-          children: [
-            keys,
-            Positioned(
-              right: 8,
-              top: 4,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surface.withValues(alpha: 0.85),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  child: Text(widget.displayOnlyReason!, style: theme.textTheme.labelSmall),
-                ),
-              ),
-            ),
-          ],
-        );
+        return keys;
       },
     );
   }

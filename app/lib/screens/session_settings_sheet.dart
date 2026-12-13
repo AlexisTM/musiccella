@@ -174,11 +174,12 @@ class _SessionSettingsSheetState extends ConsumerState<SessionSettingsSheet> {
           _switch('Microphone', ConfigSwitch.mic, ref.watch(micOnProvider), (v) => toggleMic(context, ref, v)),
           if (ref.watch(micOnProvider) && !recorder) const MicResponseTile(),
           if (!recorder)
-            _choice(guitar ? 'On-screen neck' : 'On-screen keys', ConfigSwitch.touch, r.touch, [
-              (TouchMode.auto, guitar ? 'Auto: on without a guitar' : 'Auto: on without a piano'),
-              (TouchMode.on, 'On'),
-              (TouchMode.off, 'Off'),
-            ], (v) => _set(r.copyWith(touch: v))),
+            _switch(
+              guitar ? 'On-screen neck' : 'On-screen keys',
+              ConfigSwitch.touch,
+              r.touch != TouchMode.off,
+              (v) => _set(r.copyWith(touch: v ? TouchMode.on : TouchMode.off)),
+            ),
           _choice('Autoplay', ConfigSwitch.autoplay, r.autoplay, const [
             (AutoplayMode.off, 'Off'),
             (AutoplayMode.playedRoles, 'My part'),

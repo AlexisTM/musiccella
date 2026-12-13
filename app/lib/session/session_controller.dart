@@ -127,7 +127,6 @@ class SessionController extends ChangeNotifier {
   TickRange? loop;
   SpeedTrainer? trainer;
   LayoutClass layoutClass = LayoutClass.regular;
-  double keyWidthMm = 20;
 
   PracticeSession? session;
   SessionResult? result;
@@ -343,7 +342,6 @@ class SessionController extends ChangeNotifier {
             ),
       micAvailable: await _micService.available(),
       touchAvailable: device.touch && !device.tv,
-      keyWidthMm: keyWidthMm,
       visualizerHasLanes: profile.lanes() != null,
       keyLightDriver: midi.lights != null,
       keyLightsAudible: midi.lights?.audible ?? false,

@@ -216,7 +216,7 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
               position: position,
               highlights: highlights,
               hidden: hideNotes,
-              onNote: cfg.touch && !cfg.touchDisplayOnly ? onKey : null,
+              onNote: cfg.touch ? onKey : null,
             ),
           ),
         );
@@ -266,8 +266,7 @@ class _PlayerViewStackState extends State<PlayerViewStack> {
                   layout: keys,
                   highlights: highlights,
                   noteNames: cfg.noteNames,
-                  onKey: cfg.touch && !cfg.touchDisplayOnly ? onKey : null,
-                  displayOnlyReason: cfg.touchDisplayOnly ? 'Keys too small to play by touch' : null,
+                  onKey: cfg.touch ? onKey : null,
                 ),
               ),
             ],

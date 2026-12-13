@@ -206,7 +206,6 @@ void main() {
         midiIn: null,
         micAvailable: false,
         touchAvailable: true,
-        keyWidthMm: 20,
         visualizerHasLanes: true,
         keyLightDriver: false,
         keyLightsAudible: false,

@@ -8,7 +8,6 @@ const _midi = Capabilities(
   midiIn: InputCapabilities.midi,
   micAvailable: true,
   touchAvailable: true,
-  keyWidthMm: 10,
   midiOutAvailable: true,
   keyLightDriver: true,
 );
@@ -106,16 +105,13 @@ void main() {
       expect(_issue(r.issues, ConfigRule.micWithSpeaker)!.target, ConfigSwitch.mic);
     });
 
-    test('touch with keys under 6 mm is turned off and the visualizer is display only', () {
-      final r = _resolve(SessionConfig.defaults.copyWith(touch: TouchMode.on), caps: _midi.copyWith(keyWidthMm: 5.5));
-      expect(r.config.touch, isFalse);
-      expect(r.config.touchDisplayOnly, isTrue);
-      expect(_issue(r.issues, ConfigRule.touchSmallKeys)!.kind, IssueKind.block);
-      expect(_resolve(SessionConfig.defaults).config.touchDisplayOnly, isFalse);
+    test('auto touch stays on with a MIDI instrument and the mic', () {
+      final r = _resolve(SessionConfig.defaults.copyWith(mic: true));
+      expect((r.config.midiIn, r.config.mic, r.config.touch), (true, true, true));
     });
 
     test('compact layout with three views turns the visualizer into the ruler (fix)', () {
-      final r = _resolve(SessionConfig.defaults, layout: LayoutClass.compact);
+      final r = _resolve(SessionConfig.defaults.copyWith(touch: TouchMode.off), layout: LayoutClass.compact);
       expect(r.config.visualizer, isFalse);
       expect(r.config.keyRuler, isTrue);
       expect(r.config.staff && r.config.fallingNotes, isTrue);
@@ -136,7 +132,6 @@ void main() {
     test('touch is unavailable on a device without touch', () {
       final r = _resolve(SessionConfig.defaults, caps: _midi.copyWith(touchAvailable: false));
       expect(r.config.touch, isFalse);
-      expect(r.config.touchDisplayOnly, isFalse);
       expect(_issue(r.issues, ConfigRule.touchUnavailable)!.kind, IssueKind.block);
     });
 
@@ -170,7 +165,7 @@ void main() {
   });
 
   group('touch mode', () {
-    const noInstrument = Capabilities(touchAvailable: true, keyWidthMm: 10, micAvailable: true);
+    const noInstrument = Capabilities(touchAvailable: true, micAvailable: true);
 
     test('compact with three views hides falling notes when touch is on', () {
       for (final (c, caps) in [
@@ -189,7 +184,7 @@ void main() {
     });
 
     test('compact with three views keeps the ruler when touch cannot be used', () {
-      for (final caps in [noInstrument.copyWith(keyWidthMm: 5), noInstrument.copyWith(touchAvailable: false)]) {
+      for (final caps in [noInstrument.copyWith(touchAvailable: false)]) {
         final r = _resolve(SessionConfig.defaults, caps: caps, layout: LayoutClass.compact);
         expect((r.config.visualizer, r.config.fallingNotes, r.config.keyRuler), (false, true, true));
         expect(r.config.touch, isFalse);
@@ -211,21 +206,15 @@ void main() {
       expect(r.config.mode, Mode.tempo);
     });
 
-    test('auto turns touch off with a MIDI device, without an issue', () {
+    test('auto keeps touch on with a MIDI device, without an issue', () {
       final r = _resolve(SessionConfig.defaults);
-      expect(r.config.touch, isFalse);
+      expect(r.config.touch, isTrue);
       expect(r.issues.where((i) => i.target == ConfigSwitch.touch), isEmpty);
     });
 
-    test('auto turns touch off when the mic is on', () {
+    test('auto keeps touch on while the mic listens', () {
       final r = _resolve(SessionConfig.defaults.copyWith(mic: true), caps: noInstrument);
-      expect(r.config.mic, isTrue);
-      expect(r.config.touch, isFalse);
-    });
-
-    test('auto sees the mic as off when it is unavailable', () {
-      final r = _resolve(SessionConfig.defaults.copyWith(mic: true), caps: noInstrument.copyWith(micAvailable: false));
-      expect(r.config.touch, isTrue);
+      expect((r.config.mic, r.config.touch), (true, true));
     });
 
     test('explicit on keeps touch with a MIDI device', () {
@@ -276,7 +265,6 @@ void main() {
         midiIn: inputs[rng.nextInt(2)]?.copyWith(makesOwnSound: b()),
         micAvailable: b(),
         touchAvailable: b(),
-        keyWidthMm: 3 + rng.nextDouble() * 10,
         visualizerHasLanes: b(),
         keyLightDriver: b(),
         keyLightsAudible: b(),
@@ -292,7 +280,7 @@ void main() {
       if (r.midiIn) expect(caps.midiIn, isNotNull, reason: reason);
       if (r.mic) expect(caps.micAvailable, isTrue, reason: reason);
       if (r.touch) {
-        expect(caps.touchAvailable && caps.keyWidthMm >= 6 && r.visualizer, isTrue, reason: reason);
+        expect(caps.touchAvailable && r.visualizer, isTrue, reason: reason);
       }
       if (r.fallingNotes) expect(caps.visualizerHasLanes, isTrue, reason: reason);
       if (r.fallingNotes && !r.visualizer) expect(r.keyRuler, isTrue, reason: reason);
@@ -311,10 +299,7 @@ void main() {
         expect(r.sounding, isNot(contains(Sounding.userEcho)), reason: reason);
         expect(caps.midiOutAvailable, isTrue, reason: reason);
       }
-      final wantsTouch =
-          c.touch == TouchMode.on ||
-          (c.touch == TouchMode.auto && caps.midiIn == null && !(c.mic && caps.micAvailable));
-      if (wantsTouch && caps.touchAvailable && caps.keyWidthMm >= 6 && c.visualizer) {
+      if (c.touch != TouchMode.off && caps.touchAvailable && c.visualizer) {
         expect(r.touch, isTrue, reason: reason);
       }
       final again = ConfigResolver.resolve(r.toSessionConfig(), caps, layout, mode).config;

@@ -105,14 +105,6 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
   void _measure(Size size) {
     _lastSize = size;
     c.layoutClass = size.height < 480 ? LayoutClass.compact : LayoutClass.regular;
-    final device = ref.read(deviceInfoProvider);
-    if (c.profile.fretted) {
-      // The narrowest fret column is what a finger has to hit.
-      c.keyWidthMm = device.mmFromLogical(size.width * _fretLayout().cells.last.width);
-      return;
-    }
-    final kb = KeyboardLayout(_visibleRange());
-    c.keyWidthMm = device.mmFromLogical(size.width * kb.whiteKeyWidth);
   }
 
   /// Where the music is and whether it is moving, to carry over a rebuild.
@@ -145,10 +137,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> with SingleTickerPr
 
   void _resized(Size size) {
     if (!mounted || size == _lastSize) return;
-    final cls = c.layoutClass, mm = c.keyWidthMm;
+    final cls = c.layoutClass;
     _measure(size);
-    const min = ConfigResolver.minTouchKeyWidthMm;
-    if (cls != c.layoutClass || (mm < min) != (c.keyWidthMm < min)) {
+    if (cls != c.layoutClass) {
       final keep = _where();
       c.pause();
       unawaited(_buildFor(size, keep: keep));

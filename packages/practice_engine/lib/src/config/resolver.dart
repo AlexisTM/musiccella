@@ -6,8 +6,6 @@ import 'config.dart';
 /// requested value, so the settings sheet can disable it. Fixes and hints are
 /// reported only when they change or concern the requested config.
 abstract final class ConfigResolver {
-  static const minTouchKeyWidthMm = 6.0;
-
   static ({ResolvedConfig config, List<ConfigIssue> issues}) resolve(
     SessionConfig c,
     Capabilities caps,
@@ -28,7 +26,6 @@ abstract final class ConfigResolver {
     final sounding = {...c.sounding};
     var effectiveMode = mode;
     var keyRuler = false;
-    var touchDisplayOnly = false;
 
     if (caps.midiIn == null) {
       add(ConfigRule.midiInUnavailable, ConfigSwitch.midiIn, IssueKind.block, 'No MIDI input device is connected.');
@@ -39,21 +36,11 @@ abstract final class ConfigResolver {
       mic = false;
     }
     var touch = switch (c.touch) {
-      TouchMode.on => true,
+      TouchMode.auto || TouchMode.on => true,
       TouchMode.off => false,
-      TouchMode.auto => !midiIn && !mic,
     };
     if (!caps.touchAvailable) {
       add(ConfigRule.touchUnavailable, ConfigSwitch.touch, IssueKind.block, 'This device has no touch screen.');
-      touch = false;
-    } else if (caps.keyWidthMm < minTouchKeyWidthMm) {
-      touchDisplayOnly = true;
-      add(
-        ConfigRule.touchSmallKeys,
-        ConfigSwitch.touch,
-        IssueKind.block,
-        'Keys are narrower than 6 mm, so the visualizer is display only.',
-      );
       touch = false;
     }
 
@@ -179,7 +166,6 @@ abstract final class ConfigResolver {
         outOfRange: c.outOfRange,
         mode: effectiveMode,
         keyRuler: keyRuler,
-        touchDisplayOnly: touchDisplayOnly,
       ),
       issues: List.unmodifiable(issues),
     );

@@ -16,7 +16,7 @@ enum Sounding { userEcho, accompaniment, autoplay, metronome }
 
 enum LayoutClass { regular, compact }
 
-/// On-screen key input. `auto` is on only when no instrument input is present.
+/// On-screen key input. `auto` is on, kept so saved settings still read.
 enum TouchMode { auto, on, off }
 
 enum OutOfRangePolicy { appPlays, transpose, fold }
@@ -208,7 +208,6 @@ class Capabilities {
     this.midiIn,
     this.micAvailable = false,
     this.touchAvailable = true,
-    this.keyWidthMm = 10,
     this.visualizerHasLanes = true,
     this.keyLightDriver = false,
     this.keyLightsAudible = false,
@@ -222,8 +221,6 @@ class Capabilities {
   /// False on a TV.
   final bool touchAvailable;
 
-  /// Narrowest on-screen key width.
-  final double keyWidthMm;
   final bool visualizerHasLanes;
   final bool keyLightDriver;
   final bool keyLightsAudible;
@@ -234,7 +231,6 @@ class Capabilities {
     bool clearMidiIn = false,
     bool? micAvailable,
     bool? touchAvailable,
-    double? keyWidthMm,
     bool? visualizerHasLanes,
     bool? keyLightDriver,
     bool? keyLightsAudible,
@@ -243,7 +239,6 @@ class Capabilities {
     midiIn: clearMidiIn ? null : (midiIn ?? this.midiIn),
     micAvailable: micAvailable ?? this.micAvailable,
     touchAvailable: touchAvailable ?? this.touchAvailable,
-    keyWidthMm: keyWidthMm ?? this.keyWidthMm,
     visualizerHasLanes: visualizerHasLanes ?? this.visualizerHasLanes,
     keyLightDriver: keyLightDriver ?? this.keyLightDriver,
     keyLightsAudible: keyLightsAudible ?? this.keyLightsAudible,
@@ -294,7 +289,6 @@ enum ConfigRule {
   echoWithMidiOut,
   echoWithOwnSound,
   micWithSpeaker,
-  touchSmallKeys,
   compactThreeViews,
   compactKeepsTouch,
   touchUnavailable,
@@ -338,7 +332,6 @@ class ResolvedConfig {
     this.outOfRange = OutOfRangePolicy.appPlays,
     this.mode = Mode.wait,
     this.keyRuler = false,
-    this.touchDisplayOnly = false,
   });
 
   final bool staff;
@@ -364,9 +357,6 @@ class ResolvedConfig {
   /// The visualizer is reduced to a key ruler under the falling notes.
   final bool keyRuler;
 
-  /// On-screen keys are too narrow to play; the visualizer says so.
-  final bool touchDisplayOnly;
-
   bool get anyView => staff || fallingNotes || visualizer;
   bool get anyInput => midiIn || mic || touch;
 
@@ -389,7 +379,6 @@ class ResolvedConfig {
     OutOfRangePolicy? outOfRange,
     Mode? mode,
     bool? keyRuler,
-    bool? touchDisplayOnly,
   }) => ResolvedConfig(
     staff: staff ?? this.staff,
     fallingNotes: fallingNotes ?? this.fallingNotes,
@@ -409,7 +398,6 @@ class ResolvedConfig {
     outOfRange: outOfRange ?? this.outOfRange,
     mode: mode ?? this.mode,
     keyRuler: keyRuler ?? this.keyRuler,
-    touchDisplayOnly: touchDisplayOnly ?? this.touchDisplayOnly,
   );
 
   /// The effective values as a request. Device fallbacks are baked in, so
