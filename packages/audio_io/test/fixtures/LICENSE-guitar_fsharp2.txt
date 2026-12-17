@@ -1,0 +1,6 @@
+guitar_fsharp2.wav: one F#2 on the low E string of a real guitar, mezzo forte.
+From the University of Iowa Musical Instrument Samples, recorded by Lawrence Fritts.
+Source: https://theremin.music.uiowa.edu/MISguitar.html (Guitar.mf.sulE.E2B2.mono.aif)
+Terms, from https://theremin.music.uiowa.edu/MIS.html: "freely available on this
+website and may be downloaded and used for any projects, without restrictions."
+Cut to 8 seconds from 22.4 s and resampled to 24 kHz, 16 bit.

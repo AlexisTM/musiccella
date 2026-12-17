@@ -2118,8 +2118,21 @@ static int pitch_yin(ai_pitch* p, const float* x, int n, float* hz, float* conf)
   int best = -1;
   for (int t = tmin; t <= tmax; t++) {
     if (d[t] < p->threshold) {
-      while (t + 1 <= tmax && d[t + 1] < d[t]) t++;
+      /* Noise ripples the dip: its floor is the period, not its first wiggle. */
       best = t;
+      for (t++; t <= tmax && d[t] < p->threshold; t++)
+        if (d[t] < d[best]) best = t;
+      /* A strong second harmonic dips at half the period first, but only just:
+         the period itself dips far deeper. */
+      float first = d[best];
+      for (; first > 0.5f * p->threshold && t <= tmax; t++) {
+        if (d[t] < 0.3f * first) {
+          best = t;
+          for (t++; t <= tmax && d[t] < p->threshold; t++)
+            if (d[t] < d[best]) best = t;
+          break;
+        }
+      }
       break;
     }
   }

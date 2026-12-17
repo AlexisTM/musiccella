@@ -76,6 +76,7 @@ class Tuner {
     this.smoothSeconds = 0.08,
     this.followStrikes = true,
     this.releaseDropDb = 15,
+    this.holdDb = 3,
     PitchAlgorithm algorithm = PitchAlgorithm.yin,
   }) {
     _minHz = 0.9 * _equalHz(range.low);
@@ -153,6 +154,10 @@ class Tuner {
   final double releaseDropDb;
   static const _releaseWindow = 0.15;
 
+  /// Level over the noise floor that keeps a reading alive once it shows. A
+  /// plucked string fades far below the level a new note needs to start.
+  final double holdDb;
+
   late final double _minHz, _maxHz;
   late final PitchTracker _tracker;
   late final Float32List _frame;
@@ -162,6 +167,10 @@ class Tuner {
   late final Float32List _hopBuf;
   int _hopFill = 0;
   double _floorDb = -90;
+
+  /// The room's own level, for holding a note: learnt between notes, not from a note fading into it.
+  double _roomDb = -60;
+  final List<double> _recentDb = [];
   final List<double> _midis = [];
   final List<double> _confidences = [];
   int _missed = 0;
@@ -196,7 +205,23 @@ class Tuner {
 
   /// Struck with nothing ringing: no mixture to misread, so a confident tracker outranks the strike.
   bool _struckAlone = false;
-  final List<(int, double)> _struckLevels = [];
+
+  /// Where the tracker heard the note it handed to the fits; null after a strike.
+  double? _struckHz;
+
+  /// The tracker has read the struck note too.
+  bool _struckAgreed = false;
+
+  /// The tracker's note on the last hop.
+  int? _tracked;
+
+  /// Notes struck since the last quiet: they may still ring.
+  final Set<int> _rung = {};
+
+  /// The last hop was loud enough to start a note.
+  bool _nameable = false;
+
+  final List<(int, Map<int, double>)> _struckLevels = [];
 
   double get _octaveScale => (1200 + stretchCentsPerOctave) / 1200;
 
@@ -212,9 +237,12 @@ class Tuner {
   TunerReading? process(Float32List samples) {
     for (final n in _strikes?.process(samples) ?? const <DetectedNote>[]) {
       final p = n.pitch;
-      if (n.on && p != null && range.contains(p) && p != _heldPitch) {
+      if (p != null && n.on) _rung.add(p);
+      if (n.on && p != null && range.contains(p) && p != _heldPitch && _nameable) {
         _struckAlone = _reading == null;
         _struck = _heldPitch = p;
+        _struckHz = null;
+        _struckAgreed = false;
         _struckMisses = 0;
         _struckLevels.clear();
         _midis.clear();
@@ -254,16 +282,44 @@ class Tuner {
     if (db > _prevDb + 6) _onset(end - hop);
     _prevDb = db;
     _floorDb = db < _floorDb ? db : _floorDb + 0.02;
-    final loud = db > math.max(-55.0, _floorDb + 9);
+    _roomDb = db < _roomDb ? db : _roomDb + (_reading == null ? 0.1 : 0);
+    _recentDb.add(db);
+    if (_recentDb.length > 6) _recentDb.removeAt(0);
+    // A note already showing is followed down into the noise; confidence ends it.
+    final open = math.max(-55.0, _floorDb + 9);
+    // A string fades; a level that falls off a cliff has been stopped.
+    final stopped = db < _recentDb.reduce(math.max) - 20;
+    final loud = db > open || (_reading != null && !stopped && db > _roomDb + holdDb);
     var e = loud ? _tracker.estimate(_trackFrame()) : null;
     // A tone just outside the search band pins the tracker to the band edge.
     if (e != null && (e.confidence < minConfidence || e.hz < 1.02 * _minHz || e.hz > 0.98 * _maxHz)) e = null;
-    if (_struckAlone && e != null && _midiOf(e.hz).round() != _struck) _struck = null;
+    _tracked = e == null ? null : _midiOf(e.hz).round();
+    // A note is held down into the noise, but none is named there.
+    _nameable = db > open;
+    // Quiet: whatever was struck before has died away.
+    if (!_nameable && _reading == null) _rung.clear();
+    if (!_nameable) e = null;
+    if (_struckAlone && e != null && _struck != null) {
+      // Once the tracker has agreed, one hop on another note is a slip; a few in a row is another note.
+      if (_tracked == _struck) {
+        _struckAgreed = true;
+        _midis.clear();
+        _confidences.clear();
+      } else {
+        _midis.add(_midiOf(e.hz));
+        _confidences.add(e.confidence);
+        if (!_struckAgreed || _midis.length >= minHops) {
+          _struck = _heldPitch = _struckHz = null;
+          _midis.removeLast();
+          _confidences.removeLast();
+        }
+      }
+    }
     final struck = _struck;
     final double heard;
     if (struck != null && loud) {
       _missed = 0;
-      heard = targetHz(struck);
+      heard = _struckHz ?? targetHz(struck);
     } else {
       if (e == null) {
         if (++_missed >= releaseHops) _clear();
@@ -283,6 +339,16 @@ class Tuner {
         _onset(end - minHops * hop);
       }
       heard = referenceHz * math.pow(2, (m - 69) / 12 * _octaveScale).toDouble();
+      // A lone note is held by the fits from here, as after a strike: the tracker
+      // loses a real string long before it stops. Among other notes the fits can't tell whose partials they find.
+      if (_rung.every((p) => p == _heldPitch)) {
+        _struck = _heldPitch;
+        _struckHz = heard;
+        _struckAlone = _struckAgreed = true;
+        _struckMisses = 0;
+        _struckLevels.clear();
+        _midis.clear();
+      }
     }
     if (end - _lastFit >= analysisSeconds * sampleRate) {
       final f = _analyse(end, heard);
@@ -296,7 +362,7 @@ class Tuner {
       final rough = _liveLog == null ? (_fit?.fundamentalHz ?? heard) : math.pow(2, _liveLog!).toDouble();
       final live = _analyse(end, rough, live: true);
       if (struck != null && _lostStrike(end, struck, live)) {
-        _struck = _heldPitch = null;
+        _struck = _heldPitch = _struckHz = null;
         _midis.clear();
         _confidences.clear();
         _fit = null;
@@ -323,7 +389,9 @@ class Tuner {
     final aim = targetHz(pitch);
     _reading = TunerReading(
       hz: hz,
-      confidence: _confidences.isEmpty ? e?.confidence ?? 1 : _confidences.reduce((a, b) => a + b) / _confidences.length,
+      confidence: _confidences.isEmpty
+          ? e?.confidence ?? 1
+          : _confidences.reduce((a, b) => a + b) / _confidences.length,
       pitch: pitch,
       cents: (1200 * math.log(hz / aim) / math.ln2).clamp(-50.0, 50.0),
       targetHz: aim,
@@ -345,17 +413,29 @@ class Tuner {
     _struckMisses = found ? 0 : _struckMisses + 1;
     if (_struckMisses >= 3) return true;
     if (live == null || releaseDropDb == double.infinity) return false;
-    var power = 0.0;
-    for (final p in live.partials) {
-      if (p.n <= 6) power += p.power;
-    }
-    final db = 10 * math.log(power + 1e-30) / math.ln10;
+    final now = {
+      for (final p in live.partials)
+        if (p.n <= 6) p.n: p.power,
+    };
     final from = end - _releaseWindow * sampleRate;
     _struckLevels
       ..removeWhere((l) => l.$1 < from)
-      ..add((end, db));
-    final peak = _struckLevels.map((l) => l.$2).reduce(math.max);
-    return peak - db >= releaseDropDb;
+      ..add((end, now));
+    double db(double from, double to) => 10 * math.log((from + 1e-30) / (to + 1e-30)) / math.ln10;
+    final total = now.values.fold(0.0, (a, b) => a + b);
+    for (final (_, then) in _struckLevels) {
+      if (db(then.values.fold(0.0, (a, b) => a + b), total) < releaseDropDb) continue;
+      // A fit that only missed a strong partial has the others where they were.
+      var before = 0.0, after = 0.0;
+      for (final MapEntry(key: n, value: power) in now.entries) {
+        final was = then[n];
+        if (was == null) continue;
+        before += was;
+        after += power;
+      }
+      if (before == 0 || db(before, after) >= releaseDropDb / 2) return true;
+    }
+    return false;
   }
 
   double _midiOf(double hz) => 69 + 12 * (math.log(hz / referenceHz) / math.ln2) / _octaveScale;
@@ -495,7 +575,7 @@ class Tuner {
     _confidences.clear();
     _reading = null;
     _heldPitch = null;
-    _struck = null;
+    _struck = _struckHz = null;
     _fit = null;
     _b = null;
     _liveLog = null;
@@ -508,9 +588,12 @@ class Tuner {
     _hopFill = 0;
     _missed = 0;
     _floorDb = -90;
+    _roomDb = -60;
+    _recentDb.clear();
     _prevDb = -120;
     _strikes?.dispose();
     _strikes = followStrikes ? _newStrikes() : null;
+    _rung.clear();
   }
 
   void dispose() {

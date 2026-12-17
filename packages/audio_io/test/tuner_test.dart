@@ -5,6 +5,7 @@ import 'package:audio_io/audio_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:score_model/score_model.dart';
 
+import 'support/maps.dart';
 import 'support/signals.dart';
 
 /// Feeds [x] in 10 ms blocks like the mic does; returns every reading after a block.
@@ -24,6 +25,24 @@ Tuner tuner({
 }
 
 double centsBetween(double hz, double ref) => 1200 * math.log(hz / ref) / math.ln2;
+
+/// The synth's steel string plucked half a second in, with a quiet room behind it.
+Float32List pluck(int pitch, double seconds) {
+  final e = AudioEngine.offline(sampleRate: 48000);
+  e.synth.setVoice(SynthVoice.guitarSteel);
+  e.synth.setReverb(0);
+  e.synth.frames.scheduleNoteOn(pitch, 100, 24000);
+  final out = Float32List((seconds * 48000).round());
+  for (var at = 0; at < out.length; at += 256) {
+    final n = math.min(256, out.length - at);
+    final stereo = e.render(n);
+    for (var i = 0; i < n; i++) {
+      out[at + i] = stereo[2 * i];
+    }
+  }
+  e.dispose();
+  return mix(seconds, [(out, 0)]);
+}
 
 void main() {
   test('440 Hz reads A4 in tune', () {
@@ -51,6 +70,30 @@ void main() {
       final r = listen(tuner(), mix(1, [(pianoTone(p, 1), 0)])).last!;
       expect(r.pitch, p);
       expect(r.cents.abs(), lessThan(1), reason: 'pitch $p read $r');
+    }
+  });
+
+  test('a plucked string is followed as it fades, well under the level a note needs to start', () {
+    final heard = listen(tuner(range: const PitchRange(40, 88)), pluck(59, 6));
+    // 10 ms blocks: one second after the pluck to five seconds after it.
+    for (final r in heard.sublist(150, 550)) {
+      expect(r?.pitch, 59);
+      expect(r!.cents.abs(), lessThan(3));
+    }
+  });
+
+  test('a real guitar string is held through the tracker slipping to its octave', () {
+    final wav = readWavMono('test/fixtures/guitar_fsharp2.wav');
+    final t = Tuner(sampleRate: wav.sampleRate, range: const PitchRange(40, 88));
+    addTearDown(t.dispose);
+    final block = wav.sampleRate ~/ 100;
+    final heard = [
+      for (var i = 0; i + block <= wav.samples.length; i += block)
+        t.process(Float32List.sublistView(wav.samples, i, i + block)),
+    ];
+    // Plucked 0.45 s in; this guitar sits a third of a semitone flat.
+    for (final r in heard.sublist(80, 500)) {
+      expect(r?.pitch, 42);
     }
   });
 
